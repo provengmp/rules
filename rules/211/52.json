@@ -1,0 +1,82 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.52",
+  "citation": "21 CFR 211.52",
+  "heading": "Washing and toilet facilities",
+  "part": "211",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/211/52",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.52",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Adequate washing facilities shall be provided, including hot and cold water, soap or detergent, air driers or single-service towels, and clean toilet facilities easily accesible to working areas."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_52"
+  ],
+  "requirements": [
+    {
+      "id": "211.52-1",
+      "citation": "21 CFR 211.52",
+      "quote": "Adequate washing facilities shall be provided, including hot and cold water, soap or detergent, air driers or single-service towels, and clean toilet facilities easily accesible to working areas.",
+      "type": "rule",
+      "plain": "People who work with drug products have hot water, cold water, soap or detergent, a way to dry their hands that is not shared (an air drier or single-use towels), and clean toilets. The strict reading taken here (D0) is that work does not go on in an area whose facilities lack any of these. If the hot water fails or the soap runs out, it is fixed first. (The misspelling 'accesible' is in the regulation.)",
+      "pair": {
+        "must": "The system must let work go on in an area whose washing facilities have every listed item.",
+        "must_not": "People are never working in an area whose washing facilities lack any listed item."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_52.r211_52_must",
+        "must_not": "GmpRules.Part211.S211_52.r211_52_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_52.r211_52_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Keep working for a short time while an item is missing (for example, during a hot-water outage), with a temporary substitute.",
+          "risk": "People handle product with poorly washed hands, and the temporary fix becomes permanent.",
+          "control": "Only through the firm's own documented change process: a written procedure that names the substitute, the longest time allowed, and the open-product tasks that stop anyway."
+        }
+      ],
+      "key": "211.52-1",
+      "version": "v1",
+      "content_hash": "df1007f88f1b",
+      "url": "https://provengmp.org/rules/211/52#211.52-1"
+    },
+    {
+      "id": "211.52-2",
+      "citation": "21 CFR 211.52",
+      "quote": "easily accesible to working areas",
+      "type": "judgment",
+      "plain": "Having the facilities is not enough. Someone decides that there are enough of them and that they are close enough to be used every time they should be.",
+      "decider": "Quality control unit, with facilities management",
+      "evidence": [
+        "Number of people per shift compared with the number of sinks and toilets",
+        "The walk from each working area, including any gowning or ungowning on the way",
+        "Observation of whether people actually wash when the hygiene procedure says to (211.28(b))"
+      ],
+      "settles_into": {
+        "firm_decides": "The most people per shift for each sink and each toilet, and the longest walk from each working area to them.",
+        "hard_rule": "No shift is staffed above {people per sink and per toilet}, and no working area is used whose walk to washing facilities exceeds {the firm's limit}.",
+        "signals": [
+          "people seen skipping hand-washing",
+          "queues at sinks or toilets",
+          "hygiene-linked contamination"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.52-2",
+      "version": "v2",
+      "content_hash": "de67f6ef7e49",
+      "url": "https://provengmp.org/rules/211/52#211.52-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,86 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.1",
+  "citation": "21 CFR 211.1",
+  "heading": "Scope",
+  "part": "211",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/211/1",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.1",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The regulations in this part contain the minimum current good manufacturing practice for preparation of drug products (excluding positron emission tomography drugs and medical gases as defined in § 213.3(b)(12) of this chapter) for administration to humans or animals.",
+    "(b) The current good manufacturing practice regulations in this chapter as they pertain to drug products; in parts 600 through 680 of this chapter, as they pertain to drugs that are also biological products for human use; and in part 1271 of this chapter, as they are applicable to drugs that are also human cells, tissues, and cellular and tissue-based products (HCT/Ps) and that are drugs (subject to review under an application submitted under section 505 of the act or under a biological product license application under section 351 of the Public Health Service Act); supplement and do not supersede the regulations in this part unless the regulations explicitly provide otherwise. In the event of a conflict between applicable regulations in this part and in other parts of this chapter, or in parts 600 through 680 of this chapter, or in part 1271 of this chapter, the regulation specifically applicable to the drug product in question shall supersede the more general.",
+    "(c) Pending consideration of a proposed exemption, published in the Federal Register of September 29, 1978, the requirements in this part shall not be enforced for OTC drug products if the products and all their ingredients are ordinarily marketed and consumed as human foods, and which products may also fall within the legal definition of drugs by virtue of their intended use. Therefore, until further notice, regulations under parts 110 and 117 of this chapter, and where applicable, parts 113 through 129 of this chapter, shall be applied in determining whether these OTC drug products that are also foods are manufactured, processed, packed, or held under current good manufacturing practice."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "211.1(a)",
+      "citation": "21 CFR 211.1(a)",
+      "quote": "The regulations in this part contain the minimum current good manufacturing practice for preparation of drug products (excluding positron emission tomography drugs and medical gases as defined in § 213.3(b)(12) of this chapter) for administration to humans or animals.",
+      "type": "scope",
+      "plain": "Part 211 applies to drug products for people and for animals. It does not apply to positron emission tomography (PET) drugs or to medical gases. The text calls these rules the minimum, so a firm may always do more, and meeting them is where compliance starts.",
+      "status": "machine_checked",
+      "key": "211.1(a)",
+      "version": "v1",
+      "content_hash": "84c089452f09",
+      "url": "https://provengmp.org/rules/211/1#211.1(a)"
+    },
+    {
+      "id": "211.1(b)-1",
+      "citation": "21 CFR 211.1(b)",
+      "quote": "supplement and do not supersede the regulations in this part unless the regulations explicitly provide otherwise",
+      "type": "scope",
+      "plain": "A drug that is also a biological product, or a human cell or tissue product, follows Part 211 and its own rules (parts 600 through 680, or part 1271). The extra rules are added on top. They replace a Part 211 rule only where they say so in words.",
+      "status": "machine_checked",
+      "key": "211.1(b)-1",
+      "version": "v1",
+      "content_hash": "f59daee27f83",
+      "url": "https://provengmp.org/rules/211/1#211.1(b)-1"
+    },
+    {
+      "id": "211.1(b)-2",
+      "citation": "21 CFR 211.1(b)",
+      "quote": "In the event of a conflict between applicable regulations in this part and in other parts of this chapter, or in parts 600 through 680 of this chapter, or in part 1271 of this chapter, the regulation specifically applicable to the drug product in question shall supersede the more general.",
+      "type": "scope",
+      "plain": "When two rules truly conflict, the one written specifically for that product wins over the general one. The strict reading taken here (D0) is that two rules conflict only when a firm cannot obey both. If both can be obeyed, both apply.",
+      "status": "machine_checked",
+      "key": "211.1(b)-2",
+      "version": "v1",
+      "content_hash": "4bf8d231031a",
+      "url": "https://provengmp.org/rules/211/1#211.1(b)-2"
+    },
+    {
+      "id": "211.1(c)-1",
+      "citation": "21 CFR 211.1(c)",
+      "quote": "Pending consideration of a proposed exemption, published in the Federal Register of September 29, 1978, the requirements in this part shall not be enforced for OTC drug products if the products and all their ingredients are ordinarily marketed and consumed as human foods, and which products may also fall within the legal definition of drugs by virtue of their intended use.",
+      "type": "scope",
+      "plain": "FDA does not enforce Part 211 for an over-the-counter drug that is really a food: the product AND every one of its ingredients must be ordinarily sold and eaten as human food. One ingredient that is not ordinarily eaten as food takes the product out of this exception. The strict reading taken here (D0) is that a firm that cannot show both parts follows Part 211 in full.",
+      "status": "machine_checked",
+      "key": "211.1(c)-1",
+      "version": "v1",
+      "content_hash": "f3aa7310daeb",
+      "url": "https://provengmp.org/rules/211/1#211.1(c)-1"
+    },
+    {
+      "id": "211.1(c)-2",
+      "citation": "21 CFR 211.1(c)",
+      "quote": "Therefore, until further notice, regulations under parts 110 and 117 of this chapter, and where applicable, parts 113 through 129 of this chapter, shall be applied in determining whether these OTC drug products that are also foods are manufactured, processed, packed, or held under current good manufacturing practice.",
+      "type": "scope",
+      "plain": "Products inside that food exception are not free of good manufacturing practice. They are judged by FDA's food rules instead: parts 110 and 117, and parts 113 through 129 where those apply.",
+      "status": "machine_checked",
+      "key": "211.1(c)-2",
+      "version": "v1",
+      "content_hash": "71552c729761",
+      "url": "https://provengmp.org/rules/211/1#211.1(c)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

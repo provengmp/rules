@@ -1,0 +1,341 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Waste and rejected material",
+  "citation": "ProvenGMP cosmetics baseline: Waste and rejected material",
+  "heading": "Waste and rejected material",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/waste",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "waste",
+    "iso_22716": [
+      "11"
+    ],
+    "parallels": [
+      "211.50",
+      "211.89",
+      "111.170",
+      "111.370",
+      "111.515"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Waste"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.waste-1",
+      "citation": "ProvenGMP cosmetics baseline: rejected material is marked and kept apart",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "11"
+        ],
+        "parallels": [
+          "211.89",
+          "111.170",
+          "111.370",
+          "211.204-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "A rejected raw material, packaging lot or batch, and a returned batch, is marked as rejected or returned at once and kept apart from good stock, under control, in a place or system that stops it being used by mistake. Nothing is done with it (destroyed, sent back, reprocessed or put back in stock) until it has been marked and kept apart.",
+      "pair": {
+        "must": "A rejected or returned item must be marked and kept apart.",
+        "must_not": "Nothing is ever done with a rejected or returned item that was not first marked and kept apart."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Waste.hold_must",
+        "must_not": "GmpRules.Cosmetics.Waste.hold_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Waste.hold_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Waste.waste_topic_consistent"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Keep rejected stock apart by a status in a validated warehouse system instead of a locked, separate area.",
+          "risk": "A system error, a manual override or a mislabeled location lets rejected stock be picked for production or shipping.",
+          "control": "Only through the firm's documented change process, with the system validated to refuse picking rejected stock, overrides restricted to the quality function, and the rejected status visible on the material itself."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.waste-1",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/waste#cosmetics.waste-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.waste-2",
+      "citation": "ProvenGMP cosmetics baseline: written disposition by the quality function",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "11"
+        ],
+        "parallels": [
+          "111.170",
+          "111.370",
+          "111.515",
+          "211.22(a)-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "What happens to each rejected or returned item (destroy it or send it back to the supplier; for a returned batch only, also put it back in stock under cosmetics.waste-5, or hand it to the failure path in cosmetics.out-of-specification, where it is reprocessed only if its failure record closes with the decision 'reprocess') is decided in writing by an independent member of the firm's quality function: someone who did not make or supervise it. Nothing is done with the item before that written decision exists, and an unwritten decision decides nothing. This carries the ProvenGMP baseline on independence (D8) over to cosmetics.",
+      "pair": {
+        "must": "An independent member of the quality function must be able to decide, in writing, what happens to a held item.",
+        "must_not": "Nothing is ever done with a rejected or returned item without a written decision, and no decision is ever made by someone outside the quality function or by someone who made or supervised the item."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Waste.decide_must",
+        "must_not": "GmpRules.Cosmetics.Waste.decision_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Waste.decide_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Waste.decider_mustNot",
+          "GmpRules.Cosmetics.Waste.unwritten_decides_nothing"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.waste-2",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/waste#cosmetics.waste-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.waste-3",
+      "citation": "ProvenGMP cosmetics baseline: rejected material never returns to use",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "11"
+        ],
+        "parallels": [
+          "211.89",
+          "111.170",
+          "111.370"
+        ]
+      },
+      "type": "rule",
+      "plain": "A rejection is final. A rejected material or batch never goes back into stock, so it is never used in production and never shipped, and it is never reprocessed. Its only ways out are destruction or return to the supplier. This agrees with cosmetics.out-of-specification-6, where a 'reject' decision is final: a failing batch reaches reprocessing only when its failure record closes with the decision 'reprocess' (cosmetics.out-of-specification-7), and such a batch is held under that record, not rejected. Only a returned batch can go back into stock, under cosmetics.waste-5.",
+      "pair": {
+        "must": "A rejected item with a written decision to destroy it must be able to be destroyed.",
+        "must_not": "A rejected material or batch never goes back into stock and is never reprocessed, so it is never used or shipped."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Waste.destroy_must",
+        "must_not": "GmpRules.Cosmetics.Waste.rejected_never_restocked",
+        "do_nothing_fails": "GmpRules.Cosmetics.Waste.destroy_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Waste.rejected_never_reprocessed",
+          "GmpRules.Cosmetics.Waste.reprocess_only_returned",
+          "GmpRules.Cosmetics.OutOfSpecification.reject_is_final"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Sell a batch rejected only for a cosmetic packaging defect (a misprinted carton, a scuffed bottle) as marked-down seconds.",
+          "risk": "A batch with a hidden quality failure, or with a label that misstates ingredients or warnings, reaches consumers, and it is harder to trace and recall.",
+          "control": "Only through the firm's documented change process: the quality function confirms in writing that the product itself meets its specification and that every required label statement is correct and legible, the batch keeps its batch number and distribution record, and the sale is recorded as a disposition."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Deface or destroy the labels of rejected product before it leaves the site, so it cannot be salvaged and resold."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.waste-3",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/waste#cosmetics.waste-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.waste-4",
+      "citation": "ProvenGMP cosmetics baseline: every disposition is recorded",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.204-4",
+          "111.515"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every disposition that is carried out (destroyed, sent back to the supplier, sent for reprocessing, or put back in stock) is recorded with the item, its lot or batch number, the quantity, what was done, when, by whom, and the written decision behind it. A disposition with no record has not happened: the item stays held.",
+      "pair": {
+        "must": "A held item with a written decision to destroy it must be able to be destroyed, with its record.",
+        "must_not": "No item is ever shown as destroyed, returned, reprocessed or restocked without a record."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Waste.destroy_must",
+        "must_not": "GmpRules.Cosmetics.Waste.record_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Waste.destroy_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Waste.unrecorded_does_nothing"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "When a contractor destroys material, keep its certificate of destruction with the firm's own record, and check that the quantities match."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.waste-4",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/waste#cosmetics.waste-4",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.waste-5",
+      "citation": "ProvenGMP cosmetics baseline: returned product",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.204-1",
+          "211.204-2",
+          "211.204-3",
+          "111.515"
+        ]
+      },
+      "type": "rule",
+      "plain": "A returned batch is held like rejected material. It goes back into stock only when it passes every item of the returned-product rule in cosmetics.complaints-recalls-10, which this topic uses as its own: it was quarantined on receipt; an independent member of the quality function evaluated it; how it was stored and shipped while away is known and acceptable; its containers, closures and labels are intact; it was examined or tested and found within its specification; and the evaluation and decision are recorded. The same member has also decided in writing to restock it. A return whose storage while away is unknown does not go back into stock. With no such decision it is not sold again. A return is also a signal about the product: it is captured in the firm's quality feedback system (cosmetics.out-of-specification and the complaints topic).",
+      "pair": {
+        "must": "A returned batch that passed every item of the returned-product evaluation (cosmetics.complaints-recalls-10), with a written decision to restock it, must be able to go back into stock.",
+        "must_not": "No returned batch goes back into stock unless every item of the returned-product evaluation of cosmetics.complaints-recalls-10 passed, including known and acceptable storage while away and intact containers, and an independent member decided in writing to restock it."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Waste.restock_must",
+        "must_not": "GmpRules.Cosmetics.Waste.restock_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Waste.restock_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Waste.restock_uses_complaints_rule",
+          "GmpRules.Cosmetics.ComplaintsRecalls.restock_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.204-1",
+          "211.204-5",
+          "211.198",
+          "111.515"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Put unopened returns from a retailer's overstock back in stock after a visual check only, without testing.",
+          "risk": "Product stored hot, frozen or for too long at the retailer degrades or loses preservative efficacy without any visible sign.",
+          "control": "Only through the firm's documented change process: limited to sealed product whose storage and shipping conditions are documented as within its storage conditions, with enough shelf life left, and with the quality function's written decision for each return."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.waste-5",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/waste#cosmetics.waste-5",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.waste-6",
+      "citation": "ProvenGMP cosmetics baseline: collecting and removing waste",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "11"
+        ],
+        "parallels": [
+          "211.50",
+          "111.15(g)",
+          "111.15(j)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Waste (production scrap, used packaging, spills, laboratory waste, sewage and trash) is collected in marked, closed containers, held where it cannot contaminate product, materials or equipment or attract pests, and removed from the building and its grounds often enough that it never builds up.",
+      "decider": "The quality function, with the person responsible for the site",
+      "evidence": [
+        "A list of the site's waste streams and where each is collected and held",
+        "Container marking, lids, and their distance from production and storage areas",
+        "Removal records and the waste contractor's schedule",
+        "Pest-control findings near waste areas"
+      ],
+      "settles_into": {
+        "firm_decides": "The waste streams, the container for each and where it stands, how often each area is emptied, and where waste is held before removal from the site.",
+        "hard_rule": "{waste stream} is collected only in {marked closed container} at {location}, emptied at least every {interval}, and held only in {holding area} until it leaves the site at least every {removal interval}.",
+        "signals": [
+          "overflowing or open waste containers found during walk-throughs",
+          "pest activity near waste areas",
+          "waste found in production or storage areas",
+          "missed collections by the waste contractor"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Empty production-area containers at least at the end of every shift or batch, so no waste carries over to the next product."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.waste-6",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/waste#cosmetics.waste-6",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.waste-7",
+      "citation": "ProvenGMP cosmetics baseline: how rejected material is destroyed",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "11"
+        ],
+        "parallels": [
+          "211.50",
+          "111.515"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Rejected material and product are destroyed in a way that keeps them from being salvaged, resold or used, and that meets the environmental and waste law where the firm operates (for example, rules on flammable aerosols, alcohol-based products and chemical waste).",
+      "decider": "The quality function, with the person responsible for environmental compliance",
+      "evidence": [
+        "The method of destruction for each kind of material or product",
+        "The waste contractor's licenses and certificates of destruction",
+        "The local, state and federal rules that apply to each waste stream"
+      ],
+      "settles_into": {
+        "firm_decides": "The destruction method for each kind of rejected material or product, who may carry it out, and which contractors are approved.",
+        "hard_rule": "Rejected {kind of material or product} is destroyed only by {method}, by {own staff or approved contractor}, and every destruction is backed by {certificate or witness record}.",
+        "signals": [
+          "the firm's product found for sale after it was sent for destruction",
+          "quantities on certificates of destruction that do not match the firm's records",
+          "a regulator's or contractor's finding about waste handling"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "independence",
+          "text": "A witness from the quality function at destruction, or a contractor's certificate with quantities, closes the gap where product leaves the site but is not destroyed."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.waste-7",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/waste#cosmetics.waste-7",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

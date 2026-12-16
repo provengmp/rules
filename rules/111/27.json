@@ -1,0 +1,538 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.27",
+  "citation": "21 CFR 111.27",
+  "heading": "What requirements apply to the equipment and utensils that you use?",
+  "part": "111",
+  "subpart": "D",
+  "url": "https://provengmp.org/rules/111/27",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.27",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must use equipment and utensils that are of appropriate design, construction, and workmanship to enable them to be suitable for their intended use and to be adequately cleaned and properly maintained.",
+    "(1) Equipment and utensils include the following:",
+    "(i) Equipment used to hold or convey;",
+    "(ii) Equipment used to measure;",
+    "(iii) Equipment using compressed air or gas;",
+    "(iv) Equipment used to carry out processes in closed pipes and vessels; and",
+    "(v) Equipment used in automated, mechanical, or electronic systems.",
+    "(2) You must use equipment and utensils of appropriate design and construction so that use will not result in the contamination of components or dietary supplements with:",
+    "(i) Lubricants;",
+    "(ii) Fuel;",
+    "(iii) Coolants;",
+    "(iv) Metal or glass fragments;",
+    "(v) Filth or any other extraneous material;",
+    "(vi) Contaminated water; or",
+    "(vii) Any other contaminants.",
+    "(3) All equipment and utensils you use must be:",
+    "(i) Installed and maintained to facilitate cleaning the equipment, utensils, and all adjacent spaces;",
+    "(ii) Corrosion-resistant if the equipment or utensils contact components or dietary supplements;",
+    "(iii) Made of nontoxic materials;",
+    "(iv) Designed and constructed to withstand the environment in which they are used, the action of components or dietary supplements, and, if applicable, cleaning compounds and sanitizing agents; and",
+    "(v) Maintained to protect components and dietary supplements from being contaminated by any source.",
+    "(4) Equipment and utensils you use must have seams that are smoothly bonded or maintained to minimize accumulation of dirt, filth, organic material, particles of components or dietary supplements, or any other extraneous materials or contaminants.",
+    "(5) Each freezer, refrigerator, and other cold storage compartment you use to hold components or dietary supplements:",
+    "(i) Must be fitted with an indicating thermometer, temperature-measuring device, or temperature-recording device that indicates and records, or allows for recording by hand, the temperature accurately within the compartment; and",
+    "(ii) Must have an automated device for regulating temperature or an automated alarm system to indicate a significant temperature change in a manual operation.",
+    "(6) Instruments or controls used in the manufacturing, packaging, labeling, or holding of a dietary supplement, and instruments or controls that you use to measure, regulate, or record temperatures, hydrogen-ion concentration (pH), water activity, or other conditions, to control or prevent the growth of microorganisms or other contamination must be:",
+    "(i) Accurate and precise;",
+    "(ii) Adequately maintained; and",
+    "(iii) Adequate in number for their designated uses.",
+    "(7) Compressed air or other gases you introduce mechanically into or onto a component, dietary supplement, or contact surface or that you use to clean any contact surface must be treated in such a way that the component, dietary supplement, or contact surface is not contaminated.",
+    "(b) You must calibrate instruments and controls you use in manufacturing or testing a component or dietary supplement. You must calibrate:",
+    "(1) Before first use; and",
+    "(2) At the frequency specified in writing by the manufacturer of the instrument and control; or",
+    "(3) At routine intervals or as otherwise necessary to ensure the accuracy and precision of the instrument and control.",
+    "(c) You must repair or replace instruments or controls that cannot be adjusted to agree with the reference standard.",
+    "(d) You must maintain, clean, and sanitize, as necessary, all equipment, utensils, and any other contact surfaces used to manufacture, package, label, or hold components or dietary supplements.",
+    "(1) Equipment and utensils must be taken apart as necessary for thorough maintenance, cleaning, and sanitizing.",
+    "(2) You must ensure that all contact surfaces, used for manufacturing or holding low-moisture components or dietary supplements, are in a dry and sanitary condition when in use. When the surfaces are wet-cleaned, they must be sanitized, when necessary, and thoroughly dried before subsequent use.",
+    "(3) If you use wet processing during manufacturing, you must clean and sanitize all contact surfaces, as necessary, to protect against the introduction of microorganisms into components or dietary supplements. When cleaning and sanitizing is necessary, you must clean and sanitize all contact surfaces before use and after any interruption during which the contact surface may have become contaminated. If you use contact surfaces in a continuous production operation or in consecutive operations involving different batches of the same dietary supplement, you must adequately clean and sanitize the contact surfaces, as necessary.",
+    "(4) You must clean surfaces that do not come into direct contact with components or dietary supplements as frequently as necessary to protect against contaminating components or dietary supplements.",
+    "(5) Single-service articles (such as utensils intended for one-time use, paper cups, and paper towels) must be:",
+    "(i) Stored in appropriate containers; and",
+    "(ii) Handled, dispensed, used, and disposed of in a manner that protects against contamination of components, dietary supplements, or any contact surface.",
+    "(6) Cleaning compounds and sanitizing agents must be adequate for their intended use and safe under their conditions of use;",
+    "(7) You must store cleaned and sanitized portable equipment and utensils that have contact surfaces in a location and manner that protects them from contamination."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part111.SubpartC",
+    "GmpRules.Part111.SubpartD"
+  ],
+  "requirements": [
+    {
+      "id": "111.27(a)",
+      "citation": "21 CFR 111.27(a)",
+      "quote": "You must use equipment and utensils that are of appropriate design, construction, and workmanship to enable them to be suitable for their intended use and to be adequately cleaned and properly maintained.",
+      "type": "judgment",
+      "plain": "Equipment and utensils suit the work they are used for, and they can be cleaned and kept up.",
+      "decider": "Engineering, with the approval of quality control personnel",
+      "evidence": [
+        "What the process needs, compared with what the equipment can do",
+        "Cleaning results",
+        "Maintenance history"
+      ],
+      "settles_into": {
+        "firm_decides": "For each piece of equipment and type of utensil, the design, construction, and workmanship it needs for its intended use and to be cleaned and maintained, and who approves it for use against those needs.",
+        "hard_rule": "No equipment or utensil is used for {an intended use} until {the approver} has signed that it meets {the firm's written requirements for that use}, including that it can be cleaned and maintained.",
+        "signals": [
+          "cleaning results that fail on the same piece of equipment again and again",
+          "repairs that keep recurring",
+          "equipment used for a purpose it was not approved for"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the approval with the equipment's own file, so that a change in its use shows up as a gap."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.27(a)",
+      "version": "v2",
+      "content_hash": "868df0deb630",
+      "url": "https://provengmp.org/rules/111/27#111.27(a)"
+    },
+    {
+      "id": "111.27(a)(2)",
+      "citation": "21 CFR 111.27(a)(2)",
+      "quote": "You must use equipment and utensils of appropriate design and construction so that use will not result in the contamination of components or dietary supplements with:",
+      "type": "judgment",
+      "plain": "Using the equipment does not put anything into the product: no oil, fuel, coolant, metal, glass, dirt, or bad water. Someone decides whether the design prevents that.",
+      "decider": "Engineering, with the approval of quality control personnel",
+      "evidence": [
+        "Where lubricants and coolants are, compared with where the product is",
+        "Metal detection results and equipment wear",
+        "Complaints and test results about foreign material"
+      ],
+      "settles_into": {
+        "firm_decides": "For each piece of equipment, the design features and checks that keep lubricants, fuel, coolant, metal fragments, contaminated water, and other contaminants out of the product (for example food-grade lubricants, guards, and metal detection), and who approves them.",
+        "hard_rule": "No equipment is used with exposed components or dietary supplements unless {the contamination controls the firm has written for it} are in place and {the check that confirms them} has passed.",
+        "signals": [
+          "foreign material found in product or in complaints",
+          "metal detector rejects rising",
+          "lubricant or coolant leaks found near product zones"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.27(a)(2)",
+      "version": "v2",
+      "content_hash": "4a269f1b246f",
+      "url": "https://provengmp.org/rules/111/27#111.27(a)(2)"
+    },
+    {
+      "id": "111.27(a)(3)",
+      "citation": "21 CFR 111.27(a)(3)",
+      "quote": "All equipment and utensils you use must be:",
+      "type": "rule",
+      "plain": "Equipment can be cleaned easily, including the space around it; does not rust if it touches the product; is made of nontoxic materials; stands up to the product and the cleaners; and is maintained so that it contaminates nothing. Equipment that loses one of these properties goes out of use.",
+      "pair": {
+        "must": "The system must let equipment with all these properties be used.",
+        "must_not": "Equipment is never in use while one of these properties is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_a3_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_a3_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_a3_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.27(a)(3)",
+      "version": "v1",
+      "content_hash": "ddf7a25bf9cc",
+      "url": "https://provengmp.org/rules/111/27#111.27(a)(3)"
+    },
+    {
+      "id": "111.27(a)(4)",
+      "citation": "21 CFR 111.27(a)(4)",
+      "quote": "Equipment and utensils you use must have seams that are smoothly bonded or maintained to minimize accumulation of dirt, filth, organic material, particles of components or dietary supplements, or any other extraneous materials or contaminants.",
+      "type": "rule",
+      "plain": "Seams and joints are smooth, so that dirt and old product cannot collect in them.",
+      "pair": {
+        "must": "The system must let equipment with smooth seams and the other required properties be used.",
+        "must_not": "Equipment with rough or open seams is never in use."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_a3_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_a3_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_a3_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.27(a)(4)",
+      "version": "v1",
+      "content_hash": "1dcd76672f25",
+      "url": "https://provengmp.org/rules/111/27#111.27(a)(4)"
+    },
+    {
+      "id": "111.27(a)(5)",
+      "citation": "21 CFR 111.27(a)(5)",
+      "quote": "Each freezer, refrigerator, and other cold storage compartment you use to hold components or dietary supplements: (i) Must be fitted with an indicating thermometer, temperature-measuring device, or temperature-recording device that indicates and records, or allows for recording by hand, the temperature accurately within the compartment; and (ii) Must have an automated device for regulating temperature or an automated alarm system to indicate a significant temperature change in a manual operation.",
+      "type": "rule",
+      "plain": "Every cold storage unit shows its temperature accurately, the temperature is recorded, and the unit either controls its temperature automatically or has an automated alarm for a significant change (both routes stay in the rule, the ProvenGMP baseline). The text does not say who has to hear the alarm; an alarm that rings in an empty building at night warns nobody, so the strict reading taken here (D0), which goes beyond the regulation's words, is that the alarm reaches a responsible person at any hour.",
+      "pair": {
+        "must": "The system must let a properly equipped cold storage unit hold product.",
+        "must_not": "Product is never held in a cold storage unit with no accurate reading, no record, or neither an automatic regulator nor an alarm that reaches a responsible person at any hour."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_a5_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_a5_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_a5_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartD.manual_cold_needs_alarm",
+          "GmpRules.Part111.SubpartD.unheard_alarm_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Use a local alarm that sounds only on site, with nobody there outside working hours.",
+          "risk": "A failure at night or over a weekend goes unnoticed until the next shift, and the product has been warm for hours.",
+          "control": "Only through the firm's own documented change process: data showing how long the unit holds temperature with the power off, a first check of the record at the start of every shift, and a written rule for product found after an unwatched alarm."
+        }
+      ],
+      "key": "111.27(a)(5)",
+      "version": "v3",
+      "content_hash": "0031165b1b62",
+      "url": "https://provengmp.org/rules/111/27#111.27(a)(5)"
+    },
+    {
+      "id": "111.27(a)(6)",
+      "citation": "21 CFR 111.27(a)(6)",
+      "quote": "Instruments or controls used in the manufacturing, packaging, labeling, or holding of a dietary supplement, and instruments or controls that you use to measure, regulate, or record temperatures, hydrogen-ion concentration (pH), water activity, or other conditions, to control or prevent the growth of microorganisms or other contamination must be: (i) Accurate and precise; (ii) Adequately maintained; and (iii) Adequate in number for their designated uses.",
+      "type": "rule",
+      "plain": "Instruments and controls meet all three items of 111.27(a)(6): they are accurate and precise; they are adequately maintained; and there are enough of them for their designated uses. An instrument that is no longer accurate, or is not maintained, is not used, and an operation that lacks the instruments its designated uses need does not run on a borrowed or shared one beyond what those uses allow.",
+      "pair": {
+        "must": "The system must let an accurate, maintained, calibrated instrument be used when there are enough instruments for their designated uses.",
+        "must_not": "An instrument is never in use while it is inaccurate or not maintained, or while instruments are too few for their designated uses."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_b_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartD.too_few_instruments_fail"
+        ]
+      },
+      "status": "machine_checked",
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "To show (a)(6)(iii) is met, list for each use the instruments it needs, so that a missing or broken instrument is noticed instead of shared between uses."
+        }
+      ],
+      "key": "111.27(a)(6)",
+      "version": "v3",
+      "content_hash": "b23cbe7504ea",
+      "url": "https://provengmp.org/rules/111/27#111.27(a)(6)"
+    },
+    {
+      "id": "111.27(a)(7)",
+      "citation": "21 CFR 111.27(a)(7)",
+      "quote": "Compressed air or other gases you introduce mechanically into or onto a component, dietary supplement, or contact surface or that you use to clean any contact surface must be treated in such a way that the component, dietary supplement, or contact surface is not contaminated.",
+      "type": "rule",
+      "plain": "Air or gas that blows on the product, or on a surface the product touches, is treated first (for example, filtered to remove oil, water, and particles) so that it contaminates nothing.",
+      "pair": {
+        "must": "The system must let properly treated air or gas be used.",
+        "must_not": "Untreated air or gas is never blown onto product, components, or contact surfaces."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_a7_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_a7_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_a7_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.27(a)(7)",
+      "version": "v1",
+      "content_hash": "5465ea65336e",
+      "url": "https://provengmp.org/rules/111/27#111.27(a)(7)"
+    },
+    {
+      "id": "111.27(b)",
+      "citation": "21 CFR 111.27(b)",
+      "quote": "You must calibrate instruments and controls you use in manufacturing or testing a component or dietary supplement. You must calibrate: (1) Before first use; and (2) At the frequency specified in writing by the manufacturer of the instrument and control; or (3) At routine intervals or as otherwise necessary to ensure the accuracy and precision of the instrument and control.",
+      "type": "rule",
+      "plain": "Every instrument is calibrated before it is used for the first time, and again on schedule. Following the ProvenGMP baseline, both routes the regulation names are part of the rule, each with its condition: the frequency the instrument's manufacturer specifies in writing, or the firm's own routine interval (or other timing as necessary), which counts only when it ensures the instrument's accuracy and precision. So a firm's own interval is written down and supported by the instrument's calibration history; an interval nobody can show keeps the instrument accurate does not count. The strict reading taken here (D0) is that an instrument one day past its date is not used.",
+      "pair": {
+        "must": "The system must let an instrument that was calibrated before first use and is within its interval (the manufacturer's, or the firm's own supported interval) be used.",
+        "must_not": "An instrument is never in use before its first calibration, after its due date, or on an interval that is neither the manufacturer's written frequency nor a written interval of the firm's own that its calibration history shows keeps the instrument accurate and precise."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_b_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartD.new_instrument_waits",
+          "GmpRules.Part111.SubpartD.unsupported_interval_fails",
+          "GmpRules.Part111.SubpartD.supported_own_interval_ok"
+        ]
+      },
+      "status": "machine_checked",
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "A calibration that finds the instrument out of limits is the signal that the interval is too long. Shorten it, and look at what was made or tested since the last good calibration."
+        }
+      ],
+      "key": "111.27(b)",
+      "version": "v4",
+      "content_hash": "ff677f90e06b",
+      "url": "https://provengmp.org/rules/111/27#111.27(b)"
+    },
+    {
+      "id": "111.27(b)-interval",
+      "citation": "21 CFR 111.27(b)(2)-(3)",
+      "quote": "At the frequency specified in writing by the manufacturer of the instrument and control; or",
+      "type": "metric",
+      "plain": "The number of days since the last calibration is never more than the interval set for that instrument.",
+      "measure": "Days since the last calibration",
+      "threshold": "At most the manufacturer's written interval, or the firm's own routine interval",
+      "lean": {
+        "at_most": "GmpRules.Part111.SubpartD.CalibrationCurrent",
+        "example": "GmpRules.Part111.SubpartD.one_day_late_is_late"
+      },
+      "status": "machine_checked",
+      "key": "111.27(b)-interval",
+      "version": "v1",
+      "content_hash": "b6e9f98a966c",
+      "url": "https://provengmp.org/rules/111/27#111.27(b)-interval"
+    },
+    {
+      "id": "111.27(c)",
+      "citation": "21 CFR 111.27(c)",
+      "quote": "You must repair or replace instruments or controls that cannot be adjusted to agree with the reference standard.",
+      "type": "rule",
+      "plain": "An instrument that cannot be adjusted to agree with the reference standard is out of use until it has been repaired or replaced. Writing a correction on a sticker is not a repair.",
+      "pair": {
+        "must": "The system must let a repaired or new instrument that agrees with the standard be used.",
+        "must_not": "An instrument that does not agree with the reference standard is never in use."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_b_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.27(c)",
+      "version": "v2",
+      "content_hash": "3360b2cc2c0d",
+      "url": "https://provengmp.org/rules/111/27#111.27(c)"
+    },
+    {
+      "id": "111.27(d)",
+      "citation": "21 CFR 111.27(d)",
+      "quote": "You must maintain, clean, and sanitize, as necessary, all equipment, utensils, and any other contact surfaces used to manufacture, package, label, or hold components or dietary supplements.",
+      "type": "rule",
+      "plain": "Surfaces that touch the product are maintained, clean, and sanitized whenever they are in use. The text says 'as necessary'. The strict reading taken here (D0) is that maintenance, cleaning, and sanitizing are always necessary before use.",
+      "pair": {
+        "must": "The system must let a maintained, clean, sanitized, protected surface be used.",
+        "must_not": "A contact surface is never in use while it is not maintained, dirty, or not sanitized."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_d_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Clean without sanitizing when sanitizing is not necessary, or make several batches of the same product between cleanings. The regulation allows this.",
+          "risk": "Microorganisms or old product build up slowly, and nobody can say which batch was the first one affected.",
+          "control": "Only through the firm's own documented change process: data for the surface and the product show that it stays clean for the whole time, and there is a firm limit in hours or batches."
+        }
+      ],
+      "key": "111.27(d)",
+      "version": "v2",
+      "content_hash": "d02e45fdd3f6",
+      "url": "https://provengmp.org/rules/111/27#111.27(d)"
+    },
+    {
+      "id": "111.27(d)(1)",
+      "citation": "21 CFR 111.27(d)(1)",
+      "quote": "Equipment and utensils must be taken apart as necessary for thorough maintenance, cleaning, and sanitizing.",
+      "type": "judgment",
+      "plain": "Equipment is taken apart far enough to clean the places that cannot be seen. Someone decides how far, for each machine, and writes it into the cleaning procedure.",
+      "decider": "The sanitation supervisor, with engineering",
+      "evidence": [
+        "What is found inside when the machine is taken apart completely",
+        "The manufacturer's cleaning instructions"
+      ],
+      "settles_into": {
+        "firm_decides": "For each machine and utensil, how far it is taken apart for maintenance, cleaning, and sanitizing, written into the cleaning procedure.",
+        "hard_rule": "No cleaning, maintenance, or sanitizing of {equipment} is recorded as done unless it was taken apart to {the level the procedure names for it} and the record says so.",
+        "signals": [
+          "residue or growth found when the machine is taken apart further than usual",
+          "cleaning failures on parts that are not normally taken apart",
+          "a new machine with no disassembly level written"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Name the parts to be removed for each machine, not a general level such as 'as needed': the finer the grain, the stronger this rule."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.27(d)(1)",
+      "version": "v2",
+      "content_hash": "411c31cf6a72",
+      "url": "https://provengmp.org/rules/111/27#111.27(d)(1)"
+    },
+    {
+      "id": "111.27(d)(2)",
+      "citation": "21 CFR 111.27(d)(2)",
+      "quote": "You must ensure that all contact surfaces, used for manufacturing or holding low-moisture components or dietary supplements, are in a dry and sanitary condition when in use. When the surfaces are wet-cleaned, they must be sanitized, when necessary, and thoroughly dried before subsequent use.",
+      "type": "rule",
+      "plain": "Surfaces for dry products, such as powders, are dry as well as clean when they are used. After washing with water they are dried completely first, because a little water in a powder lets microorganisms grow.",
+      "pair": {
+        "must": "The system must let a clean, sanitized, dry surface be used for a dry product.",
+        "must_not": "A wet surface is never in use for a dry product."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_d_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartD.wet_surface_waits"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.27(d)(2)",
+      "version": "v2",
+      "content_hash": "61770a84fc05",
+      "url": "https://provengmp.org/rules/111/27#111.27(d)(2)"
+    },
+    {
+      "id": "111.27(d)(3)",
+      "citation": "21 CFR 111.27(d)(3)",
+      "quote": "If you use wet processing during manufacturing, you must clean and sanitize all contact surfaces, as necessary, to protect against the introduction of microorganisms into components or dietary supplements. When cleaning and sanitizing is necessary, you must clean and sanitize all contact surfaces before use and after any interruption during which the contact surface may have become contaminated. If you use contact surfaces in a continuous production operation or in consecutive operations involving different batches of the same dietary supplement, you must adequately clean and sanitize the contact surfaces, as necessary.",
+      "type": "rule",
+      "plain": "In wet processing, surfaces are cleaned and sanitized before use and again after any interruption in which they may have become contaminated. An interruption like that stops the work until the cleaning is done. The text gives no time after which a stopped surface 'may have become contaminated'; the strict reading taken here (D0) is that any interruption counts.",
+      "pair": {
+        "must": "The system must let a surface that was cleaned and sanitized be used.",
+        "must_not": "A surface is never in use after an interruption that may have contaminated it until it is cleaned and sanitized again."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_d_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartD.interruption_stops_work"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Allow wet equipment to stand still for a set time without cleaning and sanitizing again, instead of treating every interruption as possible contamination.",
+          "risk": "Microorganisms grow in standing water faster than expected, and the next batch carries them.",
+          "control": "Only through the firm's own documented change process: the hold time comes from the firm's own microbial data for that surface and product, quality control personnel approve it, and any stop longer than the hold time means cleaning and sanitizing again."
+        }
+      ],
+      "key": "111.27(d)(3)",
+      "version": "v2",
+      "content_hash": "bda1053b0a20",
+      "url": "https://provengmp.org/rules/111/27#111.27(d)(3)"
+    },
+    {
+      "id": "111.27(d)(4)",
+      "citation": "21 CFR 111.27(d)(4)",
+      "quote": "You must clean surfaces that do not come into direct contact with components or dietary supplements as frequently as necessary to protect against contaminating components or dietary supplements.",
+      "type": "judgment",
+      "plain": "Surfaces that do not touch the product, such as the outside of a machine, are cleaned often enough that nothing gets from them to the product.",
+      "decider": "The sanitation supervisor",
+      "evidence": [
+        "The cleaning schedule and the reason for each interval",
+        "Dust and microbial results from these surfaces"
+      ],
+      "settles_into": {
+        "firm_decides": "For each non-contact surface (outside of machines, frames, panels, overhead structures), how often it is cleaned, with the reason for each interval.",
+        "hard_rule": "No {non-contact surface} goes longer than {the firm's written cleaning interval for it} without a recorded cleaning, and a missed cleaning is a deviation.",
+        "signals": [
+          "dust or microbial results on these surfaces rising",
+          "cleanings recorded late or missed",
+          "product contamination traced to a non-contact surface"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Set the interval from results on the surface itself, and shorten it when results drift up."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.27(d)(4)",
+      "version": "v2",
+      "content_hash": "a94057d48857",
+      "url": "https://provengmp.org/rules/111/27#111.27(d)(4)"
+    },
+    {
+      "id": "111.27(d)(5)",
+      "citation": "21 CFR 111.27(d)(5)",
+      "quote": "Single-service articles (such as utensils intended for one-time use, paper cups, and paper towels) must be:",
+      "type": "rule",
+      "plain": "Things made to be used once are stored in proper containers, handled so that they contaminate nothing, and used only once.",
+      "pair": {
+        "must": "The system must let a properly stored, unused article be used.",
+        "must_not": "A single-use article is never used a second time, or after it was stored or handled badly."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_d5_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_d5_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_d5_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.27(d)(5)",
+      "version": "v1",
+      "content_hash": "66998807cfe7",
+      "url": "https://provengmp.org/rules/111/27#111.27(d)(5)"
+    },
+    {
+      "id": "111.27(d)(6)",
+      "citation": "21 CFR 111.27(d)(6)",
+      "quote": "Cleaning compounds and sanitizing agents must be adequate for their intended use and safe under their conditions of use;",
+      "type": "rule",
+      "plain": "Cleaners and sanitizers for equipment work for the job and are safe as they are used. This uses the same proof as 111.15(c)(1).",
+      "pair": {
+        "must": "The system must let a suitable cleaner or sanitizer be used.",
+        "must_not": "A cleaner or sanitizer is never used when it is unsafe or does not work as used."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_15_c1_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_15_c1_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_15_c1_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.27(d)(6)",
+      "version": "v1",
+      "content_hash": "7468d9c60e33",
+      "url": "https://provengmp.org/rules/111/27#111.27(d)(6)"
+    },
+    {
+      "id": "111.27(d)(7)",
+      "citation": "21 CFR 111.27(d)(7)",
+      "quote": "You must store cleaned and sanitized portable equipment and utensils that have contact surfaces in a location and manner that protects them from contamination.",
+      "type": "rule",
+      "plain": "Clean equipment and utensils are stored so that they stay clean. If they were not protected, they are cleaned again before use.",
+      "pair": {
+        "must": "The system must let clean, protected equipment be used.",
+        "must_not": "Clean equipment is never used after being stored where it could be contaminated, until it is cleaned again."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartD.r111_27_d_must",
+        "must_not": "GmpRules.Part111.SubpartD.r111_27_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartD.r111_27_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.27(d)(7)",
+      "version": "v2",
+      "content_hash": "7d6e118e7c94",
+      "url": "https://provengmp.org/rules/111/27#111.27(d)(7)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

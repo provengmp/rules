@@ -1,0 +1,342 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.160",
+  "citation": "21 CFR 211.160",
+  "heading": "General requirements",
+  "part": "211",
+  "subpart": "I",
+  "url": "https://provengmp.org/rules/211/160",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.160",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The establishment of any specifications, standards, sampling plans, test procedures, or other laboratory control mechanisms required by this subpart, including any change in such specifications, standards, sampling plans, test procedures, or other laboratory control mechanisms, shall be drafted by the appropriate organizational unit and reviewed and approved by the quality control unit. The requirements in this subpart shall be followed and shall be documented at the time of performance. Any deviation from the written specifications, standards, sampling plans, test procedures, or other laboratory control mechanisms shall be recorded and justified.",
+    "(b) Laboratory controls shall include the establishment of scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity. Laboratory controls shall include:",
+    "(1) Determination of conformity to applicable written specifications for the acceptance of each lot within each shipment of components, drug product containers, closures, and labeling used in the manufacture, processing, packing, or holding of drug products. The specifications shall include a description of the sampling and testing procedures used. Samples shall be representative and adequately identified. Such procedures shall also require appropriate retesting of any component, drug product container, or closure that is subject to deterioration.",
+    "(2) Determination of conformance to written specifications and a description of sampling and testing procedures for in-process materials. Such samples shall be representative and properly identified.",
+    "(3) Determination of conformance to written descriptions of sampling procedures and appropriate specifications for drug products. Such samples shall be representative and properly identified.",
+    "(4) The calibration of instruments, apparatus, gauges, and recording devices at suitable intervals in accordance with an established written program containing specific directions, schedules, limits for accuracy and precision, and provisions for remedial action in the event accuracy and/or precision limits are not met. Instruments, apparatus, gauges, and recording devices not meeting established specifications shall not be used."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_100",
+    "GmpRules.Part211.S211_86",
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.Laboratory"
+  ],
+  "requirements": [
+    {
+      "id": "211.160(a)-1",
+      "citation": "21 CFR 211.160(a)",
+      "quote": "The establishment of any specifications, standards, sampling plans, test procedures, or other laboratory control mechanisms required by this subpart, including any change in such specifications, standards, sampling plans, test procedures, or other laboratory control mechanisms, shall be drafted by the appropriate organizational unit and reviewed and approved by the quality control unit.",
+      "type": "rule",
+      "plain": "A specification, sampling plan, or test procedure takes effect only after the department that owns it drafts it and the quality control unit reviews and approves it. As in 211.100(a), a change, however small, goes through the same approvals again (D0). The proof is shared with 211.100(a), so it also asks the drafting department to sign its own draft; 211.160(a) itself asks only that the department draft it, so that sign-off is a strict reading taken here (D0), beyond this section's words. The quality control unit's reviewer did not draft the document (follows the ProvenGMP baseline on independence, D8). A laboratory departure from an approved document is captured as a deviation under 211.160(a)-3.",
+      "pair": {
+        "must": "The system must let a laboratory document with its approvals take effect.",
+        "must_not": "No laboratory document and no change to one ever takes effect without the quality control unit's approval, and a change never rides on the old approval."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_100.r211_100_a_must",
+        "must_not": "GmpRules.Part211.S211_100.r211_100_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_100.r211_100_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_100.change_needs_new_approval",
+          "GmpRules.Part211.S211_100.change_takes_effect_when_approved"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.160(a)-1",
+      "version": "v3",
+      "content_hash": "ac853a4bdedd",
+      "url": "https://provengmp.org/rules/211/160#211.160(a)-1"
+    },
+    {
+      "id": "211.160(a)-2",
+      "citation": "21 CFR 211.160(a)",
+      "quote": "The requirements in this subpart shall be followed and shall be documented at the time of performance.",
+      "type": "rule",
+      "plain": "Laboratory work is done by the written procedure, and each step is written down when it is done. As in 211.100(b), the next step does not start until the last one is documented (D0). A departure from the procedure starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A laboratory step that has just been performed must be documented.",
+        "must_not": "Nobody starts the next laboratory step while the last one is not documented, and no work is done without its written procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_100.r211_100_b_document_must",
+        "must_not": "GmpRules.Part211.S211_100.r211_100_b_document_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_100.r211_100_b_document_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.r211_22_d_must",
+          "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+          "GmpRules.Part211.S211_22.r211_22_d_doNothingFails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.160(a)-2",
+      "version": "v3",
+      "content_hash": "67748a8bf442",
+      "url": "https://provengmp.org/rules/211/160#211.160(a)-2"
+    },
+    {
+      "id": "211.160(a)-3",
+      "citation": "21 CFR 211.160(a)",
+      "quote": "Any deviation from the written specifications, standards, sampling plans, test procedures, or other laboratory control mechanisms shall be recorded and justified.",
+      "type": "rule",
+      "plain": "Every departure in the laboratory is recorded as a deviation and justified in writing. The quality control unit does not release a batch while a deviation on it is open (follows the ProvenGMP baseline on open investigations).",
+      "pair": {
+        "must": "A departure must be recorded as a deviation, and an open deviation must be justified before it closes.",
+        "must_not": "No departure ever goes unrecorded, and no batch is released while a deviation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.departure_recorded_must",
+        "must_not": "GmpRules.Part211.S211_22.departure_starts_deviation",
+        "do_nothing_fails": "GmpRules.Part211.S211_100.departure_recorded_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.deviation_justified_must",
+          "GmpRules.Part211.S211_100.deviation_justified_doNothingFails",
+          "GmpRules.Part211.LotRelease.r211_192_anyOpenInvestigation_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.100(b)-3",
+          "211.192-2",
+          "211.192-4",
+          "211.180"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.160(a)-3",
+      "version": "v3",
+      "content_hash": "37fdfaee7abc",
+      "url": "https://provengmp.org/rules/211/160#211.160(a)-3"
+    },
+    {
+      "id": "211.160(b)-1",
+      "citation": "21 CFR 211.160(b)",
+      "quote": "Laboratory controls shall include the establishment of scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity.",
+      "type": "judgment",
+      "plain": "The specifications and tests make scientific sense: they would catch a bad lot. Whether they do is a scientific judgment, and no proof can settle it.",
+      "decider": "Quality control unit, with the laboratory",
+      "evidence": [
+        "The written reason for each limit and each test",
+        "Method validation data (211.165(e))",
+        "The statistics behind each sampling plan",
+        "Out-of-specification results, complaints, and stability failures that the tests missed"
+      ],
+      "settles_into": {
+        "firm_decides": "For each specification, the written reason for each limit and each test, the validated method, and the sampling plan with its statistics.",
+        "hard_rule": "No specification, test, or sampling plan is used for release unless {its written reason}, {method validation}, and {sampling statistics} are approved; a failure the tests missed reopens that specification.",
+        "signals": [
+          "complaints or stability failures the tests did not catch",
+          "specifications with no recorded reason"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.160(b)-1",
+      "version": "v2",
+      "content_hash": "0cbf7757a55b",
+      "url": "https://provengmp.org/rules/211/160#211.160(b)-1"
+    },
+    {
+      "id": "211.160(b)-2",
+      "citation": "21 CFR 211.160(b)",
+      "quote": "Laboratory controls shall include: (1) Determination of conformity to applicable written specifications for the acceptance of each lot within each shipment of components, drug product containers, closures, and labeling used in the manufacture, processing, packing, or holding of drug products.",
+      "type": "rule",
+      "plain": "The laboratory program has four parts: incoming lots, in-process materials, drug products, and instrument calibration. If one is missing, the program is not in effect. For incoming goods, each lot in each shipment is judged by itself against its written specification (see 211.84). Where a third-party laboratory does any of this work, it counts as part of the program only when the firm has qualified the lab, has a written quality agreement with it, and the quality control unit can see its raw data and records; the firm's quality control unit still owns every result (follows the ProvenGMP baseline on third-party labs, D7, and D4).",
+      "pair": {
+        "must": "The system must let a laboratory program with all four parts take effect.",
+        "must_not": "The laboratory program never takes effect with a part missing, and no incoming lot is released without being judged against its specification."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_160_b_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_160_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_160_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_84_a_mustNot",
+          "GmpRules.Part211.LotRelease.r211_84_e_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.160(b)-2",
+      "version": "v5",
+      "content_hash": "bd3c89bc745a",
+      "url": "https://provengmp.org/rules/211/160#211.160(b)-2"
+    },
+    {
+      "id": "211.160(b)(1)-spec",
+      "citation": "21 CFR 211.160(b)(1)",
+      "quote": "The specifications shall include a description of the sampling and testing procedures used.",
+      "type": "rule",
+      "plain": "A specification says more than the limits. It also says how the sample is taken and how the test is done.",
+      "pair": {
+        "must": "The system must let a specification with limits, sampling, and testing described be used.",
+        "must_not": "A specification is never used when it does not say how to sample or how to test."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_160_spec_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_160_spec_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_160_spec_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.160(b)(1)-spec",
+      "version": "v1",
+      "content_hash": "e381a6364885",
+      "url": "https://provengmp.org/rules/211/160#211.160(b)(1)-spec"
+    },
+    {
+      "id": "211.160(b)(1)-sample",
+      "citation": "21 CFR 211.160(b)(1)",
+      "quote": "Samples shall be representative and adequately identified.",
+      "type": "rule",
+      "plain": "A result counts only if its sample was taken by the approved plan and is labeled so that nobody can confuse it with another.",
+      "pair": {
+        "must": "The system must accept a result from an identified sample that was taken by the plan.",
+        "must_not": "A result is never accepted from a sample that is unidentified or was not taken by the plan."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_160_sample_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_160_sample_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_160_sample_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.160(b)(1)-sample",
+      "version": "v1",
+      "content_hash": "30c57f4aaa6b",
+      "url": "https://provengmp.org/rules/211/160#211.160(b)(1)-sample"
+    },
+    {
+      "id": "211.160(b)(1)-retest",
+      "citation": "21 CFR 211.160(b)(1)",
+      "quote": "Such procedures shall also require appropriate retesting of any component, drug product container, or closure that is subject to deterioration.",
+      "type": "rule",
+      "plain": "Materials that can go bad in storage are tested again before they are used. This uses the same proof as 211.87: once a retest is due, the material is no longer approved until it passes. A failing retest stands and opens an OOS investigation; a later passing result clears it only after the quality control unit invalidates the failure on a documented assignable cause, and every result stays on the record (follows the ProvenGMP baseline on retests, D3).",
+      "pair": {
+        "must": "The system must let material that has passed its retest be approved again.",
+        "must_not": "Material whose retest is due is never used before it passes."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_86.r211_87_must",
+        "must_not": "GmpRules.Part211.S211_86.r211_87_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_86.r211_87_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_86.due_material_is_not_approved",
+          "GmpRules.Part211.S211_86.failed_retest_stands"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.160(b)(1)-retest",
+      "version": "v3",
+      "content_hash": "9886881c3939",
+      "url": "https://provengmp.org/rules/211/160#211.160(b)(1)-retest"
+    },
+    {
+      "id": "211.160(b)(2)",
+      "citation": "21 CFR 211.160(b)(2)",
+      "quote": "Determination of conformance to written specifications and a description of sampling and testing procedures for in-process materials. Such samples shall be representative and properly identified.",
+      "type": "rule",
+      "plain": "Materials in the middle of production are sampled and tested by written specifications in the same way, with samples that are representative and identified.",
+      "pair": {
+        "must": "The system must accept a result from an identified in-process sample that was taken by the plan.",
+        "must_not": "An in-process result is never accepted from a sample that is unidentified or was not taken by the plan."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_160_sample_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_160_sample_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_160_sample_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Laboratory.r211_160_spec_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.160(b)(2)",
+      "version": "v1",
+      "content_hash": "8b4557361fbf",
+      "url": "https://provengmp.org/rules/211/160#211.160(b)(2)"
+    },
+    {
+      "id": "211.160(b)(3)",
+      "citation": "21 CFR 211.160(b)(3)",
+      "quote": "Determination of conformance to written descriptions of sampling procedures and appropriate specifications for drug products. Such samples shall be representative and properly identified.",
+      "type": "rule",
+      "plain": "Finished products are sampled and tested by written specifications, with samples that are representative and identified.",
+      "pair": {
+        "must": "The system must accept a result from an identified finished-product sample that was taken by the plan.",
+        "must_not": "A finished-product result is never accepted from a sample that is unidentified or was not taken by the plan."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_160_sample_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_160_sample_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_160_sample_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Laboratory.r211_160_spec_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.160(b)(3)",
+      "version": "v1",
+      "content_hash": "9aa25fbf9b3b",
+      "url": "https://provengmp.org/rules/211/160#211.160(b)(3)"
+    },
+    {
+      "id": "211.160(b)(4)-1",
+      "citation": "21 CFR 211.160(b)(4)",
+      "quote": "The calibration of instruments, apparatus, gauges, and recording devices at suitable intervals in accordance with an established written program containing specific directions, schedules, limits for accuracy and precision, and provisions for remedial action in the event accuracy and/or precision limits are not met.",
+      "type": "rule",
+      "plain": "Each instrument has a written calibration program with four things: how to calibrate it, when, the limits it has to meet, and what to do when it does not meet them.",
+      "pair": {
+        "must": "The system must let a calibration program with all four parts take effect.",
+        "must_not": "A calibration program never takes effect with one of the four missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_160_b4_program_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_160_b4_program_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_160_b4_program_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.160(b)(4)-1",
+      "version": "v1",
+      "content_hash": "cf116d313d97",
+      "url": "https://provengmp.org/rules/211/160#211.160(b)(4)-1"
+    },
+    {
+      "id": "211.160(b)(4)-2",
+      "citation": "21 CFR 211.160(b)(4)",
+      "quote": "Instruments, apparatus, gauges, and recording devices not meeting established specifications shall not be used.",
+      "type": "rule",
+      "plain": "An instrument that is out of its limits is not used. The strict reading taken here (D0) is that an instrument one day past its calibration date is not used either, because nobody knows any longer whether it meets its limits.",
+      "pair": {
+        "must": "The system must let an instrument that is within its limits and its calibration interval be used.",
+        "must_not": "An instrument is never in use while it is out of its limits or overdue for calibration."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_160_b4_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_160_b4_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_160_b4_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Laboratory.overdue_instrument_stops"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Allow a short grace period after the calibration due date.",
+          "risk": "The instrument has drifted, and results from the grace period release product that should have failed.",
+          "control": "Only through the firm's own documented change process: calibration history shows that the instrument does not drift in that time, the quality control unit approves each use, and results from the grace period are confirmed once the calibration passes."
+        }
+      ],
+      "key": "211.160(b)(4)-2",
+      "version": "v1",
+      "content_hash": "a2bec6d1f874",
+      "url": "https://provengmp.org/rules/211/160#211.160(b)(4)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

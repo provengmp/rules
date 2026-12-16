@@ -1,0 +1,49 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 700.23",
+  "citation": "21 CFR 700.23",
+  "heading": "Chlorofluorocarbon propellants",
+  "part": "700",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/700/23",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-700.23",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "The use of chlorofluorocarbons in cosmetics as propellants in self-pressurized containers is prohibited as provided in § 2.125 of this chapter."
+  ],
+  "lean_modules": [
+    "GmpRules.Part700.Specific"
+  ],
+  "requirements": [
+    {
+      "id": "700.23",
+      "citation": "21 CFR 700.23",
+      "quote": "The use of chlorofluorocarbons in cosmetics as propellants in self-pressurized containers is prohibited as provided in § 2.125 of this chapter.",
+      "type": "rule",
+      "plain": "A cosmetic in a self-pressurized (aerosol) container never uses a chlorofluorocarbon (CFC) as its propellant, so such a product is never released for shipment. 21 CFR 2.125 holds the details and its own narrow essential-use list; the strict reading here (D0) treats no cosmetic as an essential use.",
+      "pair": {
+        "must": "A self-pressurized cosmetic with a propellant that is not a chlorofluorocarbon must be releasable for shipment.",
+        "must_not": "A self-pressurized cosmetic with a chlorofluorocarbon propellant is never released for shipment."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_23_must",
+        "must_not": "GmpRules.Part700.r700_23_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_23_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "700.23",
+      "version": "v1",
+      "content_hash": "c9da2094d7f3",
+      "url": "https://provengmp.org/rules/700/23#700.23",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

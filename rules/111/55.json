@@ -1,0 +1,47 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.55",
+  "citation": "21 CFR 111.55",
+  "heading": "What are the requirements to implement a production and process control system?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/55",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.55",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must implement a system of production and process controls that covers all stages of manufacturing, packaging, labeling, and holding of the dietary supplement to ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.55",
+      "citation": "21 CFR 111.55",
+      "quote": "You must implement a system of production and process controls that covers all stages of manufacturing, packaging, labeling, and holding of the dietary supplement to ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record.",
+      "type": "rule",
+      "plain": "One control system covers the supplement from the first ingredient to the stored finished package: manufacturing, packaging, labeling, and holding. If a stage is left out, the system does not take effect.",
+      "pair": {
+        "must": "The system must let an approved control system that covers every stage take effect.",
+        "must_not": "A control system never takes effect with a stage left out."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_60_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_60_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_60_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.55",
+      "version": "v1",
+      "content_hash": "684145d3b2f4",
+      "url": "https://provengmp.org/rules/111/55#111.55"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

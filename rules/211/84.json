@@ -1,0 +1,548 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.84",
+  "citation": "21 CFR 211.84",
+  "heading": "Testing and approval or rejection of components, drug product containers, and closures",
+  "part": "211",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/211/84",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.84",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Each lot of components, drug product containers, and closures shall be withheld from use until the lot has been sampled, tested, or examined, as appropriate, and released for use by the quality control unit.",
+    "(b) Representative samples of each shipment of each lot shall be collected for testing or examination. The number of containers to be sampled, and the amount of material to be taken from each container, shall be based upon appropriate criteria such as statistical criteria for component variability, confidence levels, and degree of precision desired, the past quality history of the supplier, and the quantity needed for analysis and reserve where required by § 211.170.",
+    "(c) Samples shall be collected in accordance with the following procedures:",
+    "(1) The containers of components selected shall be cleaned when necessary in a manner to prevent introduction of contaminants into the component.",
+    "(2) The containers shall be opened, sampled, and resealed in a manner designed to prevent contamination of their contents and contamination of other components, drug product containers, or closures.",
+    "(3) Sterile equipment and aseptic sampling techniques shall be used when necessary.",
+    "(4) If it is necessary to sample a component from the top, middle, and bottom of its container, such sample subdivisions shall not be composited for testing.",
+    "(5) Sample containers shall be identified so that the following information can be determined: name of the material sampled, the lot number, the container from which the sample was taken, the date on which the sample was taken, and the name of the person who collected the sample.",
+    "(6) Containers from which samples have been taken shall be marked to show that samples have been removed from them.",
+    "(d) Samples shall be examined and tested as follows:",
+    "(1) At least one test shall be conducted to verify the identity of each component of a drug product. Specific identity tests, if they exist, shall be used.",
+    "(2) Each component shall be tested for conformity with all appropriate written specifications for purity, strength, and quality. In lieu of such testing by the manufacturer, a report of analysis may be accepted from the supplier of a component, provided that at least one specific identity test is conducted on such component by the manufacturer, and provided that the manufacturer establishes the reliability of the supplier's analyses through appropriate validation of the supplier's test results at appropriate intervals.",
+    "(3) Containers and closures shall be tested for conformity with all appropriate written specifications. In lieu of such testing by the manufacturer, a certificate of testing may be accepted from the supplier, provided that at least a visual identification is conducted on such containers/closures by the manufacturer and provided that the manufacturer establishes the reliability of the supplier's test results through appropriate validation of the supplier's test results at appropriate intervals.",
+    "(4) When appropriate, components shall be microscopically examined.",
+    "(5) Each lot of a component, drug product container, or closure that is liable to contamination with filth, insect infestation, or other extraneous adulterant shall be examined against established specifications for such contamination.",
+    "(6) Each lot of a component, drug product container, or closure with potential for microbiological contamination that is objectionable in view of its intended use shall be subjected to microbiological tests before use.",
+    "(e) Any lot of components, drug product containers, or closures that meets the appropriate written specifications of identity, strength, quality, and purity and related tests under paragraph (d) of this section may be approved and released for use. Any lot of such material that does not meet such specifications shall be rejected."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_84"
+  ],
+  "requirements": [
+    {
+      "id": "211.84(a)",
+      "citation": "21 CFR 211.84(a)",
+      "quote": "Each lot of components, drug product containers, and closures shall be withheld from use until the lot has been sampled, tested, or examined, as appropriate, and released for use by the quality control unit.",
+      "type": "rule",
+      "plain": "Each incoming lot of components, drug product containers and closures stays in quarantine until it has been sampled, tested or examined against its specification, and released by the quality control unit. What is 'appropriate' is set by 211.84(d), and both routes it names stay in the rule with the conditions it attaches (follows the ProvenGMP baseline on two routes, D9): a lab test; or, for containers and closures only, an examination (at least a visual identification by the manufacturer) together with a supplier's certificate of testing accepted under 211.84(d)(3), which needs the supplier's results validated at appropriate intervals. A component is always tested (211.84(d)(1)-(2)), even when a certificate is accepted. An examination with no accepted certificate, or of a component, counts for nothing toward release, whatever the firm's own specification says (the strict reading, D0). Release also waits while any investigation on the lot is open (follows the ProvenGMP baseline on open investigations, D1), and nobody releases a lot whose work they performed or supervised (D8). A test done by a third-party laboratory counts only when the firm has qualified the lab, has a written quality agreement with it, and the quality control unit can see its raw data (D7).",
+      "pair": {
+        "must": "Once an incoming lot meets every release condition, the quality control unit's release actually releases it.",
+        "must_not": "An incoming lot is never released before it is sampled and either tested or, for a container or closure lot only, examined with a supplier's certificate of testing accepted under 211.84(d)(3); an examination counts for nothing without that certificate or for a component, and a failing examination stands like a failing test. It is never released while any investigation on it is open, and never by anyone other than the quality control unit."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_84_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.examination_counts_only_when_named",
+          "GmpRules.Part211.LotRelease.component_never_released_on_examination",
+          "GmpRules.Part211.LotRelease.r211_84_a_openInvestigation_mustNot",
+          "GmpRules.Part211.LotRelease.never_released_unless_ready",
+          "GmpRules.Part211.LotRelease.lot_release_chain_consistent"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.84(a)",
+      "version": "v5",
+      "content_hash": "ea49407352ed",
+      "url": "https://provengmp.org/rules/211/84#211.84(a)"
+    },
+    {
+      "id": "211.84(b)-1",
+      "citation": "21 CFR 211.84(b)",
+      "quote": "Representative samples of each shipment of each lot shall be collected for testing or examination.",
+      "type": "rule",
+      "plain": "Every shipment of every lot is sampled before release.",
+      "pair": {
+        "must": "The system must let a sampled, tested, conforming lot be released.",
+        "must_not": "No lot is released without being sampled."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_84_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.84(b)-1",
+      "version": "v5",
+      "content_hash": "a42ca366406e",
+      "url": "https://provengmp.org/rules/211/84#211.84(b)-1"
+    },
+    {
+      "id": "211.84(b)-2",
+      "citation": "21 CFR 211.84(b)",
+      "quote": "The number of containers to be sampled, and the amount of material to be taken from each container, shall be based upon appropriate criteria such as statistical criteria for component variability, confidence levels, and degree of precision desired, the past quality history of the supplier, and the quantity needed for analysis and reserve where required by § 211.170.",
+      "type": "judgment",
+      "plain": "How many containers to sample, and how much to take, rests on a stated rationale: statistics, the supplier's track record, and the quantity needed for testing and reserve samples.",
+      "decider": "Quality control unit, in the sampling procedure",
+      "evidence": [
+        "Sampling plan with its statistical basis (for example ANSI/ASQ Z1.4, or a square-root-of-n-plus-one plan with a justification)",
+        "Supplier quality history",
+        "Quantity needed for all tests plus reserve under 211.170"
+      ],
+      "settles_into": {
+        "firm_decides": "The sampling plan for each kind of material: how many containers and how much from each, with its written statistical and supplier-history basis.",
+        "hard_rule": "No lot is sampled with fewer containers or less material than {its sampling plan} gives for {lot size and supplier status}, and the amount taken is at least {all tests plus the 211.170 reserve}.",
+        "signals": [
+          "failures found after release that sampling missed",
+          "retests that ran short of material",
+          "supplier quality changes not reflected in the plan"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.84(b)-2",
+      "version": "v2",
+      "content_hash": "82177c32a225",
+      "url": "https://provengmp.org/rules/211/84#211.84(b)-2"
+    },
+    {
+      "id": "211.84(c)",
+      "citation": "21 CFR 211.84(c)",
+      "quote": "Samples shall be collected in accordance with the following procedures:",
+      "type": "scope",
+      "plain": "Introduces the six sampling rules below; each is its own requirement.",
+      "status": "machine_checked",
+      "key": "211.84(c)",
+      "version": "v1",
+      "content_hash": "c3f157f91725",
+      "url": "https://provengmp.org/rules/211/84#211.84(c)"
+    },
+    {
+      "id": "211.84(c)(1)",
+      "citation": "21 CFR 211.84(c)(1)",
+      "quote": "The containers of components selected shall be cleaned when necessary in a manner to prevent introduction of contaminants into the component.",
+      "type": "judgment",
+      "plain": "Containers are cleaned before sampling when that is needed to keep dirt out of the material.",
+      "decider": "Quality control unit, in the sampling procedure",
+      "evidence": [
+        "Sampling procedure stating when and how containers are cleaned",
+        "Condition of containers on receipt"
+      ],
+      "settles_into": {
+        "firm_decides": "The container conditions that call for cleaning before sampling (for example, dust, debris, or a damaged outer layer) and the cleaning method for each.",
+        "hard_rule": "No container showing {a listed condition} is opened for sampling until it is cleaned by {its method}.",
+        "signals": [
+          "dirty containers found opened in the sampling area",
+          "foreign matter found in samples"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.84(c)(1)",
+      "version": "v2",
+      "content_hash": "e29fbacbb7c2",
+      "url": "https://provengmp.org/rules/211/84#211.84(c)(1)"
+    },
+    {
+      "id": "211.84(c)(2)",
+      "citation": "21 CFR 211.84(c)(2)",
+      "quote": "The containers shall be opened, sampled, and resealed in a manner designed to prevent contamination of their contents and contamination of other components, drug product containers, or closures.",
+      "type": "judgment",
+      "plain": "Opening, sampling and resealing are done in a way designed to prevent contamination.",
+      "decider": "Quality control unit, in the sampling procedure",
+      "evidence": [
+        "Sampling procedure and sampling-area design",
+        "Observation of sampling"
+      ],
+      "settles_into": {
+        "firm_decides": "Where each kind of material is sampled, the area's conditions, how containers are opened and resealed, and whether only one material may be open at a time.",
+        "hard_rule": "No container is opened outside {its named sampling area}, more than {the allowed number of materials} is never open at once, and no container leaves sampling until it is resealed by {its method}.",
+        "signals": [
+          "cross-contamination found between sampled materials",
+          "containers found poorly resealed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.84(c)(2)",
+      "version": "v2",
+      "content_hash": "3c391571b05e",
+      "url": "https://provengmp.org/rules/211/84#211.84(c)(2)"
+    },
+    {
+      "id": "211.84(c)(3)",
+      "citation": "21 CFR 211.84(c)(3)",
+      "quote": "Sterile equipment and aseptic sampling techniques shall be used when necessary.",
+      "type": "judgment",
+      "plain": "Sterile tools and aseptic technique are used when the material requires them.",
+      "decider": "Quality control unit",
+      "evidence": [
+        "Material specifications that call for microbial control",
+        "Sampling procedure for sterile or low-bioburden materials"
+      ],
+      "settles_into": {
+        "firm_decides": "The list of materials that need sterile equipment and aseptic sampling, taken from specifications that call for microbial control.",
+        "hard_rule": "No {listed material} is sampled except with {sterile equipment} by {the aseptic sampling procedure}.",
+        "signals": [
+          "microbial failures traced to sampling",
+          "listed materials sampled with non-sterile tools"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.84(c)(3)",
+      "version": "v2",
+      "content_hash": "efdca42495e1",
+      "url": "https://provengmp.org/rules/211/84#211.84(c)(3)"
+    },
+    {
+      "id": "211.84(c)(4)",
+      "citation": "21 CFR 211.84(c)(4)",
+      "quote": "If it is necessary to sample a component from the top, middle, and bottom of its container, such sample subdivisions shall not be composited for testing.",
+      "type": "rule",
+      "plain": "Top, middle and bottom samples are tested separately, never mixed together first.",
+      "pair": {
+        "must": "The subdivisions of a top-middle-bottom sample must each be tested on their own.",
+        "must_not": "Subdivisions of a top-middle-bottom sample are never composited."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_84.r211_84_c4_must",
+        "must_not": "GmpRules.Part211.S211_84.r211_84_c4_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_84.r211_84_c4_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.84(c)(4)",
+      "version": "v3",
+      "content_hash": "26daaf748038",
+      "url": "https://provengmp.org/rules/211/84#211.84(c)(4)"
+    },
+    {
+      "id": "211.84(c)(5)",
+      "citation": "21 CFR 211.84(c)(5)",
+      "quote": "Sample containers shall be identified so that the following information can be determined: name of the material sampled, the lot number, the container from which the sample was taken, the date on which the sample was taken, and the name of the person who collected the sample.",
+      "type": "rule",
+      "plain": "Every sample is labelled with the material, lot number, source container, date, and the person who took it, before it is tested.",
+      "pair": {
+        "must": "A fully labelled sample is accepted for testing.",
+        "must_not": "No sample is accepted for testing with any of the five items missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_84.r211_84_c5_must",
+        "must_not": "GmpRules.Part211.S211_84.r211_84_c5_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_84.r211_84_c5_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_84.r211_84_c5_missing_collector"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.84(c)(5)",
+      "version": "v1",
+      "content_hash": "14c4a5559611",
+      "url": "https://provengmp.org/rules/211/84#211.84(c)(5)"
+    },
+    {
+      "id": "211.84(c)(6)",
+      "citation": "21 CFR 211.84(c)(6)",
+      "quote": "Containers from which samples have been taken shall be marked to show that samples have been removed from them.",
+      "type": "rule",
+      "plain": "A container that was sampled is marked as sampled before it goes back to stock.",
+      "pair": {
+        "must": "A marked container goes back to stock.",
+        "must_not": "A sampled container never goes back to stock without its 'sampled' mark."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_84.r211_84_c6_must",
+        "must_not": "GmpRules.Part211.S211_84.r211_84_c6_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_84.r211_84_c6_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.84(c)(6)",
+      "version": "v1",
+      "content_hash": "decc9858054e",
+      "url": "https://provengmp.org/rules/211/84#211.84(c)(6)"
+    },
+    {
+      "id": "211.84(d)",
+      "citation": "21 CFR 211.84(d)",
+      "quote": "Samples shall be examined and tested as follows:",
+      "type": "scope",
+      "plain": "Introduces the six testing rules below; each is its own requirement.",
+      "status": "machine_checked",
+      "key": "211.84(d)",
+      "version": "v1",
+      "content_hash": "c4e51333ce44",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)"
+    },
+    {
+      "id": "211.84(d)(1)-1",
+      "citation": "21 CFR 211.84(d)(1)",
+      "quote": "At least one test shall be conducted to verify the identity of each component of a drug product.",
+      "type": "rule",
+      "plain": "Every component lot passes at least one identity test before release. A failed identity test is not the identity test: it opens an OOS investigation, and the lot still needs a passing one (follows the ProvenGMP baseline on retests, D3). Containers and closures are covered by (d)(3).",
+      "pair": {
+        "must": "A passing identity test result is recorded on the lot.",
+        "must_not": "No component lot is released without at least one passing identity test."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_d1_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_84_d1_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_d1_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.failed_identity_test_does_not_count"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.84(d)(1)-1",
+      "version": "v3",
+      "content_hash": "25162d3b6924",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)(1)-1"
+    },
+    {
+      "id": "211.84(d)(1)-2",
+      "citation": "21 CFR 211.84(d)(1)",
+      "quote": "Specific identity tests, if they exist, shall be used.",
+      "type": "judgment",
+      "plain": "When a specific identity test exists for a material (one that tells it apart from look-alikes), that is the test used.",
+      "decider": "Quality control unit, when setting the specification",
+      "evidence": [
+        "Compendial monographs and the method's specificity data"
+      ],
+      "settles_into": {
+        "firm_decides": "For each component, the identity test named in its specification, and the written reason when no specific test is used.",
+        "hard_rule": "No component's identity is accepted on {a non-specific test} when {a specific test} is listed for it in the monograph or in the firm's own review.",
+        "signals": [
+          "look-alike mix-ups that the identity test did not catch",
+          "specifications with no recorded specificity basis"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.84(d)(1)-2",
+      "version": "v2",
+      "content_hash": "87b71a0a5dbf",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)(1)-2"
+    },
+    {
+      "id": "211.84(d)(2)-1",
+      "citation": "21 CFR 211.84(d)(2)",
+      "quote": "Each component shall be tested for conformity with all appropriate written specifications for purity, strength, and quality.",
+      "type": "rule",
+      "plain": "A component is released only when it has been tested against every written specification for purity, strength and quality and conforms. A failing result stands and opens an OOS investigation: a passing retest can support release only after the quality control unit invalidates that failing result on a documented assignable cause, one result at a time, and the release record keeps every result and the written basis. Retesting into compliance and averaging are never a path to release (follows the ProvenGMP baseline on retests, D3). A test by a third-party laboratory counts only when the firm has qualified the lab, has a written quality agreement with it, and the quality control unit can see its raw data (D7).",
+      "pair": {
+        "must": "The system must let a component be released once it conforms, every failing result on it has been invalidated on a documented cause, and its record shows every result and the basis.",
+        "must_not": "A component whose latest result fails, or with a failing result that was never invalidated, is never released, however many passing retests follow."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_84_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.failed_retest_blocks_release",
+          "GmpRules.Part211.LotRelease.r211_165_oos_mustNot",
+          "GmpRules.Part211.LotRelease.r211_165_retest_mustNot",
+          "GmpRules.Part211.LotRelease.passing_retest_keeps_failure",
+          "GmpRules.Part211.LotRelease.one_invalidation_per_failure"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Release a component despite an OOS result that was not invalidated, after a full investigation (the rarer path FDA's OOS guidance describes).",
+          "risk": "A real failure is overridden and nonconforming material goes into product.",
+          "control": "Only through the firm's documented OOS procedure and change process, with a full written investigation and the quality control unit's signed justification kept with every result."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.84(d)(2)-1",
+      "version": "v4",
+      "content_hash": "f8d432febdbd",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)(2)-1"
+    },
+    {
+      "id": "211.84(d)(2)-2",
+      "citation": "21 CFR 211.84(d)(2)",
+      "quote": "In lieu of such testing by the manufacturer, a report of analysis may be accepted from the supplier of a component, provided that at least one specific identity test is conducted on such component by the manufacturer, and provided that the manufacturer establishes the reliability of the supplier's analyses through appropriate validation of the supplier's test results at appropriate intervals.",
+      "type": "rule",
+      "plain": "The regulation gives two routes, and both stay in the rule (follows the ProvenGMP baseline on two routes, D9): full testing under (d)(2)-1, or the supplier's report of analysis. The report route is valid only when you conduct at least one SPECIFIC identity test on the component yourself and you have validated the supplier's results at appropriate intervals, and that validation is current.",
+      "pair": {
+        "must": "With your own specific identity test done and a current supplier validation, the system must let the report of analysis be accepted.",
+        "must_not": "A report of analysis is never accepted in lieu of testing without your own specific identity test and a current validation of the supplier."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_84.r211_84_d2_must",
+        "must_not": "GmpRules.Part211.S211_84.r211_84_d2_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_84.r211_84_d2_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.84(d)(2)-2",
+      "version": "v4",
+      "content_hash": "35c1a6358ebd",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)(2)-2"
+    },
+    {
+      "id": "211.84(d)(3)",
+      "citation": "21 CFR 211.84(d)(3)",
+      "quote": "Containers and closures shall be tested for conformity with all appropriate written specifications.",
+      "type": "rule",
+      "plain": "Containers and closures are tested against all their written specifications and released only when they meet them. The only way around the manufacturer's own testing is the certificate route below (211.84(d)(3)-2): an accepted supplier certificate of testing, plus at least a visual identification by the manufacturer. An examination alone, with no test and no accepted certificate, never releases a container or closure lot.",
+      "pair": {
+        "must": "The system must let conforming containers and closures be released.",
+        "must_not": "Containers and closures that fail their specification are never released, and a container or closure lot is never released untested unless a supplier's certificate of testing was accepted for it and the manufacturer examined it."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_84_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_84_a_mustNot"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Release some low-risk containers or closures (for example, certain outer packaging) on the manufacturer's examination alone, with no test and no supplier certificate.",
+          "risk": "A container or closure that does not meet its specification (wrong material, dimensions, or coating) reaches the product, and nothing measured it.",
+          "control": "Only through the firm's own documented change process: a written risk assessment per material, quality control unit approval of the examination as the check in the specification, and periodic full testing to confirm the examination still catches the failures that matter."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.84(d)(3)",
+      "version": "v4",
+      "content_hash": "1f3dad5d09ae",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)(3)"
+    },
+    {
+      "id": "211.84(d)(3)-2",
+      "citation": "21 CFR 211.84(d)(3)",
+      "quote": "In lieu of such testing by the manufacturer, a certificate of testing may be accepted from the supplier, provided that at least a visual identification is conducted on such containers/closures by the manufacturer and provided that the manufacturer establishes the reliability of the supplier's test results through appropriate validation of the supplier's test results at appropriate intervals.",
+      "type": "rule",
+      "plain": "The same certificate route as for components, but your own check can be a visual identification.",
+      "pair": {
+        "must": "With a visual identification done and a current supplier validation, the system must let the certificate be accepted.",
+        "must_not": "A certificate is never accepted without your own visual identification and a current validation of the supplier."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_84.r211_84_d2_must",
+        "must_not": "GmpRules.Part211.S211_84.r211_84_d2_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_84.r211_84_d2_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.84(d)(3)-2",
+      "version": "v2",
+      "content_hash": "b8b82f321982",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)(3)-2"
+    },
+    {
+      "id": "211.84(d)(4)",
+      "citation": "21 CFR 211.84(d)(4)",
+      "quote": "When appropriate, components shall be microscopically examined.",
+      "type": "judgment",
+      "plain": "Components are examined under a microscope when that is the right check for them.",
+      "decider": "Quality control unit, in the specification",
+      "evidence": [
+        "Material type (for example, botanicals) and compendial requirements"
+      ],
+      "settles_into": {
+        "firm_decides": "The list of components that need microscopic examination, and what the examination looks for.",
+        "hard_rule": "No {listed component} lot is released without {a microscopic examination} that meets {its specification}.",
+        "signals": [
+          "foreign matter or adulteration found later in listed materials",
+          "botanicals released without examination"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.84(d)(4)",
+      "version": "v2",
+      "content_hash": "dd963607060c",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)(4)"
+    },
+    {
+      "id": "211.84(d)(5)",
+      "citation": "21 CFR 211.84(d)(5)",
+      "quote": "Each lot of a component, drug product container, or closure that is liable to contamination with filth, insect infestation, or other extraneous adulterant shall be examined against established specifications for such contamination.",
+      "type": "rule",
+      "plain": "A lot flagged as at risk of filth or insects is examined for it before use. Deciding which materials are at risk is a judgment; once flagged, the rule is hard.",
+      "pair": {
+        "must": "The system must let a flagged lot be used once it has been examined.",
+        "must_not": "A flagged lot is never used before it is examined."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_84.r211_84_d5_must",
+        "must_not": "GmpRules.Part211.S211_84.r211_84_d5_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_84.r211_84_d5_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.84(d)(5)",
+      "version": "v2",
+      "content_hash": "94de0d848a57",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)(5)"
+    },
+    {
+      "id": "211.84(d)(6)",
+      "citation": "21 CFR 211.84(d)(6)",
+      "quote": "Each lot of a component, drug product container, or closure with potential for microbiological contamination that is objectionable in view of its intended use shall be subjected to microbiological tests before use.",
+      "type": "rule",
+      "plain": "A lot flagged as at risk of objectionable microbes is tested for them before use.",
+      "pair": {
+        "must": "The system must let a flagged lot be used once it has been tested.",
+        "must_not": "A flagged lot is never used before its microbiological tests."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_84.r211_84_d5_must",
+        "must_not": "GmpRules.Part211.S211_84.r211_84_d5_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_84.r211_84_d5_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.84(d)(6)",
+      "version": "v2",
+      "content_hash": "6c93343bf25a",
+      "url": "https://provengmp.org/rules/211/84#211.84(d)(6)"
+    },
+    {
+      "id": "211.84(e)-1",
+      "citation": "21 CFR 211.84(e)",
+      "quote": "Any lot of components, drug product containers, or closures that meets the appropriate written specifications of identity, strength, quality, and purity and related tests under paragraph (d) of this section may be approved and released for use.",
+      "type": "rule",
+      "plain": "A conforming lot may be released. The regulation permits release; it does not force it.",
+      "pair": {
+        "must": "The system must let the quality control unit release a conforming lot.",
+        "must_not": "Only conforming lots are released."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.never_released_unless_ready",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.84(e)-1",
+      "version": "v3",
+      "content_hash": "30eabdc618ac",
+      "url": "https://provengmp.org/rules/211/84#211.84(e)-1"
+    },
+    {
+      "id": "211.84(e)-2",
+      "citation": "21 CFR 211.84(e)",
+      "quote": "Any lot of such material that does not meet such specifications shall be rejected.",
+      "type": "rule",
+      "plain": "A lot that fails its specification is rejected, not left sitting in quarantine.",
+      "pair": {
+        "must": "A failing lot in quarantine is rejected when the quality control unit rejects it.",
+        "must_not": "A failing lot is never released."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_e_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_84_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_e_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.84(e)-2",
+      "version": "v2",
+      "content_hash": "04b872388878",
+      "url": "https://provengmp.org/rules/211/84#211.84(e)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

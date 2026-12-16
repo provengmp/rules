@@ -1,0 +1,571 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.10",
+  "citation": "21 CFR 11.10",
+  "heading": "Controls for closed systems",
+  "part": "11",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/11/10",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.10",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "Persons who use closed systems to create, modify, maintain, or transmit electronic records shall employ procedures and controls designed to ensure the authenticity, integrity, and, when appropriate, the confidentiality of electronic records, and to ensure that the signer cannot readily repudiate the signed record as not genuine. Such procedures and controls shall include the following:",
+    "(a) Validation of systems to ensure accuracy, reliability, consistent intended performance, and the ability to discern invalid or altered records.",
+    "(b) The ability to generate accurate and complete copies of records in both human readable and electronic form suitable for inspection, review, and copying by the agency. Persons should contact the agency if there are any questions regarding the ability of the agency to perform such review and copying of the electronic records.",
+    "(c) Protection of records to enable their accurate and ready retrieval throughout the records retention period.",
+    "(d) Limiting system access to authorized individuals.",
+    "(e) Use of secure, computer-generated, time-stamped audit trails to independently record the date and time of operator entries and actions that create, modify, or delete electronic records. Record changes shall not obscure previously recorded information. Such audit trail documentation shall be retained for a period at least as long as that required for the subject electronic records and shall be available for agency review and copying.",
+    "(f) Use of operational system checks to enforce permitted sequencing of steps and events, as appropriate.",
+    "(g) Use of authority checks to ensure that only authorized individuals can use the system, electronically sign a record, access the operation or computer system input or output device, alter a record, or perform the operation at hand.",
+    "(h) Use of device (e.g., terminal) checks to determine, as appropriate, the validity of the source of data input or operational instruction.",
+    "(i) Determination that persons who develop, maintain, or use electronic record/electronic signature systems have the education, training, and experience to perform their assigned tasks.",
+    "(j) The establishment of, and adherence to, written policies that hold individuals accountable and responsible for actions initiated under their electronic signatures, in order to deter record and signature falsification.",
+    "(k) Use of appropriate controls over systems documentation including:",
+    "(1) Adequate controls over the distribution of, access to, and use of documentation for system operation and maintenance.",
+    "(2) Revision and change control procedures to maintain an audit trail that documents time-sequenced development and modification of systems documentation."
+  ],
+  "lean_modules": [
+    "GmpRules.Part11.S11_10"
+  ],
+  "requirements": [
+    {
+      "id": "11.10-1",
+      "citation": "21 CFR 11.10",
+      "quote": "Persons who use closed systems to create, modify, maintain, or transmit electronic records shall employ procedures and controls designed to ensure the authenticity, integrity, and, when appropriate, the confidentiality of electronic records, and to ensure that the signer cannot readily repudiate the signed record as not genuine.",
+      "type": "judgment",
+      "plain": "A firm that keeps required records on a closed system (one whose access it controls itself) has written procedures and technical controls that keep each record genuine and unaltered, keep it confidential where that matters, and make it impossible for a signer to plausibly deny a signature. Which controls achieve that for a given system is a judgment; the eleven controls in (a) to (k) below are the minimum the regulation names, and each is its own requirement.",
+      "decider": "The firm's quality unit (the quality control unit for drugs, quality control personnel for supplements), with the system owner, when the system is approved for use",
+      "evidence": [
+        "A list of the systems that hold required records or signatures, each classed as closed or open (11.3)",
+        "Each system's written procedures and the technical controls it relies on, mapped to (a) to (k)",
+        "A record of which records are confidential and how that is protected"
+      ],
+      "settles_into": {
+        "firm_decides": "For each system holding required records: the procedures and technical controls that protect authenticity, integrity and (where the firm marks records confidential) confidentiality, and how a signature is tied to its signer.",
+        "hard_rule": "No required record is created, changed, kept or sent on {a system} until {its listed procedures and controls, covering 11.10(a) to (k)} are approved and in place, and no record marked {confidential} is readable by anyone outside {its access list}.",
+        "signals": [
+          "records found altered with no explanation",
+          "a signer disputing a signature",
+          "confidential records seen by people outside the access list",
+          "systems found holding required records that are not on the list"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Start with the inventory: every system that holds a record a regulation requires, including spreadsheets, instrument software and cloud services. A control on a system that is not on the list protects nothing."
+        },
+        {
+          "pattern": "scope",
+          "text": "Classify each system as closed or open from who controls access, not from where it is hosted. A vendor-hosted system whose access the firm controls can still be closed; if the vendor controls access, 11.30 adds its extra measures."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10-1",
+      "version": "v1",
+      "content_hash": "945e662bc3e4",
+      "url": "https://provengmp.org/rules/11/10#11.10-1"
+    },
+    {
+      "id": "11.10-2",
+      "citation": "21 CFR 11.10",
+      "quote": "Such procedures and controls shall include the following:",
+      "type": "scope",
+      "plain": "Introduces the controls (a) to (k) below; each is its own requirement, and none may be left out.",
+      "status": "machine_checked",
+      "key": "11.10-2",
+      "version": "v1",
+      "content_hash": "574b4d451a14",
+      "url": "https://provengmp.org/rules/11/10#11.10-2"
+    },
+    {
+      "id": "11.10(a)",
+      "citation": "21 CFR 11.10(a)",
+      "quote": "Validation of systems to ensure accuracy, reliability, consistent intended performance, and the ability to discern invalid or altered records.",
+      "type": "rule",
+      "plain": "Every system that holds required records is validated before it is used. The regulation names validation without 'as appropriate', so the order is a hard rule: no system holds a required record until its validation is approved by the quality unit, showing its intended use is written down and that it records accurately, works reliably, performs consistently as intended, and can tell when a record is invalid or has been altered. Every change to the system is treated the same way: its impact on the validated state is assessed, the change is validated to the extent that assessment calls for, and the change goes live only once that validation is approved. How much testing a given system or change needs is the firm's judgment (11.10(a)-2); that validation comes first is not.",
+      "pair": {
+        "must": "A system whose validation is approved must be able to go into use for required records, and a change whose validation is approved must be able to go live.",
+        "must_not": "No system holds a required record before its validation is approved, and no change to a system goes live before the change is assessed, validated and its validation approved."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_a_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_a_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Include a test that tries to change a record outside the normal path and shows the system catches it. 'The ability to discern invalid or altered records' is the item most often left untested."
+        },
+        {
+          "pattern": "coverage",
+          "text": "Route every change through the same gate, including supplier updates and patches pushed to a hosted system: a change the firm did not assess is a change that went live unvalidated."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(a)",
+      "version": "v2",
+      "content_hash": "192350bd59b1",
+      "url": "https://provengmp.org/rules/11/10#11.10(a)"
+    },
+    {
+      "id": "11.10(a)-2",
+      "citation": "21 CFR 11.10(a)",
+      "quote": "Validation of systems to ensure accuracy, reliability, consistent intended performance, and the ability to discern invalid or altered records.",
+      "type": "judgment",
+      "plain": "How much validation a system needs, and how much revalidation a change needs, is a judgment the firm makes from the system's intended use and risk: which functions are tested, how deeply, and what evidence shows the system records accurately, works reliably and consistently as intended, and catches invalid or altered records. Whatever the extent, the validation is approved before the system or the change is used (11.10(a)).",
+      "decider": "The firm's quality unit, approving the validation plan and report",
+      "evidence": [
+        "Requirements or intended-use statement for the system",
+        "Validation plan, test records and report, approved before use",
+        "Tests showing the system detects invalid or altered records",
+        "Revalidation or impact assessments for each change"
+      ],
+      "settles_into": {
+        "firm_decides": "For each system: what validation it needs (from its intended use and risk), what the validation must show, who approves it, and which changes need how much revalidation.",
+        "hard_rule": "Every {system} is validated against {its approved validation plan, covering each function it uses for required records}, and every change is revalidated to {the extent its impact assessment sets} before 11.10(a)'s gate lets it go live.",
+        "signals": [
+          "errors found in records that validation testing should have caught",
+          "changes found live without an approved validation",
+          "altered records the system did not flag"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Validate the intended use, not the whole product: the tests that matter are the ones that exercise how your people actually create, change and sign your records."
+        }
+      ],
+      "variation_points": [
+        {
+          "change": "Rely on the supplier's validation package for a widely used commercial system, testing only the firm's configuration.",
+          "risk": "The supplier's tests do not match how the firm uses the system, and a configuration error goes unseen.",
+          "control": "Only through the firm's documented change process, with a supplier assessment, a documented review of the supplier's evidence, and the firm's own tests of every function it relies on for required records."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(a)-2",
+      "version": "v1",
+      "content_hash": "2cf9a5b6b95a",
+      "url": "https://provengmp.org/rules/11/10#11.10(a)-2"
+    },
+    {
+      "id": "11.10(b)",
+      "citation": "21 CFR 11.10(b)",
+      "quote": "The ability to generate accurate and complete copies of records in both human readable and electronic form suitable for inspection, review, and copying by the agency.",
+      "type": "rule",
+      "plain": "The system can produce, for the agency, an accurate and complete copy of any required record in both forms: one a person can read (display or printout) and one in electronic form. 'Accurate' means the copy has been checked against the record and matches it: every value, date, time and unit as recorded, with nothing rounded, shifted to another time zone or cut off. 'Complete' is read strictly (D0): every field of the record, its signature manifestations (11.50), and its audit trail. A copy that fails either test is not handed over as the record.",
+      "pair": {
+        "must": "When the agency asks, the system produces a copy of the record in both human-readable and electronic form, checked to match the record, with every field, the signature manifestations and the audit trail, and it is handed over.",
+        "must_not": "A copy is never handed over as the record unless it is in both forms, checked to match the record, and complete: every field, the signature manifestations and the audit trail."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_b_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_b_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Try it before an inspection: pick a record at random and produce both copies. Exports that drop the audit trail or the signer's meaning are the usual gap."
+        }
+      ],
+      "variation_points": [
+        {
+          "change": "Produce the audit trail separately, on request, rather than with every copy.",
+          "risk": "The agency, or the firm's own reviewer, sees a record without its history and misses a change.",
+          "control": "Only through the firm's documented change process, with a procedure that produces the audit trail for any copied record on request, and a tested way to link the two."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(b)",
+      "version": "v2",
+      "content_hash": "fba424fdab77",
+      "url": "https://provengmp.org/rules/11/10#11.10(b)"
+    },
+    {
+      "id": "11.10(c)",
+      "citation": "21 CFR 11.10(c)",
+      "quote": "Protection of records to enable their accurate and ready retrieval throughout the records retention period.",
+      "type": "rule",
+      "plain": "Records are protected so that, until the retention period the underlying regulation sets for them (for example 211.180) has ended, they can always be retrieved, accurately and in full, by a person authorized to read them (11.10(d)). Nothing is discarded before that period ends. The period is the firm's records rule's value, and the proof holds for any value.",
+      "pair": {
+        "must": "Throughout the retention period, an authorized person's request for the records retrieves them accurately and in full.",
+        "must_not": "Records are never discarded, or made unretrievable, before their retention period ends."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_c_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_c_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Prove retrieval on a schedule: restore a sample of old records from backup and archive and read them. A backup that has never been restored is not protection."
+        },
+        {
+          "pattern": "other",
+          "text": "Plan for the system outliving its software: when a system is retired, migrate or archive its records in a readable form, with their audit trails, before the old system goes."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(c)",
+      "version": "v2",
+      "content_hash": "d5bfe0f130a7",
+      "url": "https://provengmp.org/rules/11/10#11.10(c)"
+    },
+    {
+      "id": "11.10(d)",
+      "citation": "21 CFR 11.10(d)",
+      "quote": "Limiting system access to authorized individuals.",
+      "type": "rule",
+      "plain": "Only people the firm has authorized can get into the system, whatever they want to do there: read a record, copy it, or change it. An attempt by anyone else is refused: they see nothing, copy nothing, change no record, and leave no record under their name.",
+      "pair": {
+        "must": "An authorized person can get in and do their work on the records.",
+        "must_not": "Nobody who is not authorized ever gets into the system to read, copy or change a record."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_d_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_10.unauthorized_read_refused",
+          "GmpRules.Part11.S11_10.r11_10_d_noEntryByUnauthorized"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Review the access list on a schedule and on every departure or role change; an account left open for someone who left is the most common finding."
+        },
+        {
+          "pattern": "independence",
+          "text": "No shared or generic accounts for required records: an action is only attributable when the account belongs to one person."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(d)",
+      "version": "v2",
+      "content_hash": "27394aba9e3b",
+      "url": "https://provengmp.org/rules/11/10#11.10(d)"
+    },
+    {
+      "id": "11.10(e)-1",
+      "citation": "21 CFR 11.10(e)",
+      "quote": "Use of secure, computer-generated, time-stamped audit trails to independently record the date and time of operator entries and actions that create, modify, or delete electronic records.",
+      "type": "rule",
+      "plain": "Every action that creates, changes or deletes a required record writes an audit trail entry at the same moment: who did it, which record, what was done, the value before and after, and the date and time. The system writes the entry and takes the time from its own clock; the operator never types or edits it.",
+      "pair": {
+        "must": "When an authorized person creates, changes or deletes a record, the change is made and the audit trail gets an entry naming the person, the record, the action, the before and after values, and the system's date and time.",
+        "must_not": "No record is ever created, changed or deleted without its audit trail entry."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_e1_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_e1_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_e1_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_10.entry_time_from_system_clock"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Keep the clock out of users' hands: the system's time source is set and changed only by administrators who do not create or approve records."
+        },
+        {
+          "pattern": "frequency",
+          "text": "Review audit trails as part of record review (for example before batch release), not only during investigations. An audit trail no one reads deters nothing."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(e)-1",
+      "version": "v2",
+      "content_hash": "b4ee222c837a",
+      "url": "https://provengmp.org/rules/11/10#11.10(e)-1"
+    },
+    {
+      "id": "11.10(e)-2",
+      "citation": "21 CFR 11.10(e)",
+      "quote": "Record changes shall not obscure previously recorded information.",
+      "type": "rule",
+      "plain": "A change never hides what was there before. The earlier value stays in the audit trail beside the new one, and no audit trail entry is ever edited, reordered or removed: the trail only grows. The only exception is discarding the records and their trail together after the retention period ends.",
+      "pair": {
+        "must": "An authorized person can change a record, and the trail shows the old value next to the new one.",
+        "must_not": "No event ever edits, reorders or removes an earlier audit trail entry before the retention period ends."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_e1_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_e2_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_e1_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_10.trail_edit_refused",
+          "GmpRules.Part11.S11_10.modify_keeps_prior_value"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.10(e)-2",
+      "version": "v2",
+      "content_hash": "975e8b70a4ef",
+      "url": "https://provengmp.org/rules/11/10#11.10(e)-2"
+    },
+    {
+      "id": "11.10(e)-3",
+      "citation": "21 CFR 11.10(e)",
+      "quote": "Such audit trail documentation shall be retained for a period at least as long as that required for the subject electronic records and shall be available for agency review and copying.",
+      "type": "rule",
+      "plain": "The audit trail is kept at least as long as the records it describes must be kept, and until then an authorized person can produce and copy it for the agency. The model discards a record and its trail only together, after the record's retention period, so the trail can never go first.",
+      "pair": {
+        "must": "Throughout the retention period, the system must produce a full copy of the audit trail for the agency when an authorized person asks for it.",
+        "must_not": "Before the records' retention period ends, the audit trail is never shortened, rewritten or discarded."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_e3_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_e3_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_e3_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_10.r11_10_c_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.10(e)-3",
+      "version": "v2",
+      "content_hash": "cc14b5e33f6c",
+      "url": "https://provengmp.org/rules/11/10#11.10(e)-3"
+    },
+    {
+      "id": "11.10(f)",
+      "citation": "21 CFR 11.10(f)",
+      "quote": "Use of operational system checks to enforce permitted sequencing of steps and events, as appropriate.",
+      "type": "judgment",
+      "plain": "Where the order of steps matters (for example, a batch step recorded before the one it depends on, or a signature before the review it attests), the system enforces the permitted order. Which sequences the system must enforce is a judgment; once listed, the system refuses a step out of order.",
+      "decider": "The firm's quality unit, with the process owner, when the system is specified and validated",
+      "evidence": [
+        "The list of sequences the system enforces, from the process and the record's requirements",
+        "Validation tests showing an out-of-order step is refused"
+      ],
+      "settles_into": {
+        "firm_decides": "The steps and events whose order matters for each system, and the permitted order of each.",
+        "hard_rule": "The system never accepts {a listed step} before {the steps that must come first} are recorded.",
+        "signals": [
+          "records found with steps out of order",
+          "signatures dated before the work they attest",
+          "workarounds that enter steps after the fact"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "List the sequences from the paper process first: every place an SOP says 'after' or 'before' is a candidate for a system check."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(f)",
+      "version": "v1",
+      "content_hash": "2e0ab44b7102",
+      "url": "https://provengmp.org/rules/11/10#11.10(f)"
+    },
+    {
+      "id": "11.10(g)",
+      "citation": "21 CFR 11.10(g)",
+      "quote": "Use of authority checks to ensure that only authorized individuals can use the system, electronically sign a record, access the operation or computer system input or output device, alter a record, or perform the operation at hand.",
+      "type": "rule",
+      "plain": "Before a person does any of the five things the regulation names (use the system, sign a record electronically, use an input or output device, alter a record, or perform the operation at hand), the system checks who they are and that they hold authority for that specific action. Authority for one action never stands in for another (for example, permission to enter data is not permission to approve).",
+      "pair": {
+        "must": "A verified person who holds authority for an action can perform it.",
+        "must_not": "None of the five actions ever happens unless the person's identity is verified and they hold authority for that specific action."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_g_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_g_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_g_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_10.r11_10_g_everyAction",
+          "GmpRules.Part11.S11_10.Action.all_complete"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "The finer the roles, the stronger this rule: separate who may enter, who may change, who may review and who may approve, and give administrators no rights to create or approve records."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(g)",
+      "version": "v1",
+      "content_hash": "8b28296920c1",
+      "url": "https://provengmp.org/rules/11/10#11.10(g)"
+    },
+    {
+      "id": "11.10(h)",
+      "citation": "21 CFR 11.10(h)",
+      "quote": "Use of device (e.g., terminal) checks to determine, as appropriate, the validity of the source of data input or operational instruction.",
+      "type": "judgment",
+      "plain": "Where it matters where data or a command comes from (for example, only the instrument connected to the system may send results, or only terminals in the plant may start a step), the system checks the source and refuses input from any other. Which sources must be checked is a judgment.",
+      "decider": "The firm's quality unit, with the system owner, when the system is specified and validated",
+      "evidence": [
+        "The list of inputs and instructions whose source matters, and the permitted devices for each",
+        "Validation tests showing input from an unlisted device is refused"
+      ],
+      "settles_into": {
+        "firm_decides": "For each system, the data inputs and operational instructions that may come only from named devices, and those devices.",
+        "hard_rule": "The system never accepts {a listed input or instruction} from any device but {its permitted devices}.",
+        "signals": [
+          "data found entered from an unexpected device or location",
+          "instrument results entered by hand where a direct feed is listed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.10(h)",
+      "version": "v1",
+      "content_hash": "f97dbc60c25b",
+      "url": "https://provengmp.org/rules/11/10#11.10(h)"
+    },
+    {
+      "id": "11.10(i)",
+      "citation": "21 CFR 11.10(i)",
+      "quote": "Determination that persons who develop, maintain, or use electronic record/electronic signature systems have the education, training, and experience to perform their assigned tasks.",
+      "type": "rule",
+      "plain": "Nobody develops, maintains or uses the system for a task until the firm has determined, and recorded, that they have the education, training and experience for that task. What counts as enough for a task is the firm's judgment in its training program (as in 211.25); the gate itself is hard. It covers outside developers and support staff too.",
+      "pair": {
+        "must": "The system must accept a person for a task once their determination for that task is recorded.",
+        "must_not": "No one develops, maintains or uses the system for a task before a recorded determination of their education, training and experience for it."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_i_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_i_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_i_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Include the people outside the firm: a vendor's developers and support engineers who maintain the system need a determination too, usually through the supplier qualification and the quality agreement."
+        },
+        {
+          "pattern": "who_decides",
+          "text": "Tie the access grant to the training record, so access cannot be granted before the determination exists."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(i)",
+      "version": "v1",
+      "content_hash": "472a3493cc3a",
+      "url": "https://provengmp.org/rules/11/10#11.10(i)"
+    },
+    {
+      "id": "11.10(j)",
+      "citation": "21 CFR 11.10(j)",
+      "quote": "The establishment of, and adherence to, written policies that hold individuals accountable and responsible for actions initiated under their electronic signatures, in order to deter record and signature falsification.",
+      "type": "rule",
+      "plain": "The firm has an approved written policy that makes each person accountable for everything done under their electronic signature, and nobody receives or uses an electronic signature until they have acknowledged that policy. The strict reading (D0) requires the individual acknowledgment. Adherence means the policy is followed as written: following the ProvenGMP baseline on 'followed' (D6), a departure (for example, sharing a password) is not 'following' it; it starts a deviation, which is recorded and justified, and the firm acts on it.",
+      "pair": {
+        "must": "Once the policy is approved and a person has acknowledged it, the system must issue them an electronic signature and accept it.",
+        "must_not": "No one is issued, or signs with, an electronic signature before the written accountability policy is approved and they have acknowledged it."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_j_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_j_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_j_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the acknowledgment with the access grant; the 11.100(c) certification to FDA is a separate, firm-level letter and does not replace it."
+        }
+      ],
+      "variation_points": [
+        {
+          "change": "Communicate the policy through general training instead of an individual signed acknowledgment.",
+          "risk": "A person who misuses a signature can claim they never knew the rule, which weakens the deterrent the regulation is after.",
+          "control": "Only through the firm's documented change process, with a training record for every signer that names the policy and its version."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.10(j)",
+      "version": "v2",
+      "content_hash": "2ea5983207fa",
+      "url": "https://provengmp.org/rules/11/10#11.10(j)"
+    },
+    {
+      "id": "11.10(k)",
+      "citation": "21 CFR 11.10(k)",
+      "quote": "Use of appropriate controls over systems documentation including:",
+      "type": "judgment",
+      "plain": "The documentation for running and maintaining each system (manuals, configuration specifications, SOPs, validation documents) is controlled. Which controls are appropriate is a judgment; the two in (k)(1) and (k)(2) below are the minimum the regulation names.",
+      "decider": "The firm's quality unit, through its document control procedure",
+      "evidence": [
+        "A list of the systems documentation for each system",
+        "The document control procedure covering it"
+      ],
+      "settles_into": {
+        "firm_decides": "Which documents count as systems documentation for each system, and that they fall under the firm's document control procedure.",
+        "hard_rule": "No {listed systems document} is issued, used or changed outside {the document control procedure}.",
+        "signals": [
+          "uncontrolled copies of manuals or configuration documents in use",
+          "system settings that match no approved document"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.10(k)",
+      "version": "v1",
+      "content_hash": "e67bbb6d2109",
+      "url": "https://provengmp.org/rules/11/10#11.10(k)"
+    },
+    {
+      "id": "11.10(k)(1)",
+      "citation": "21 CFR 11.10(k)(1)",
+      "quote": "Adequate controls over the distribution of, access to, and use of documentation for system operation and maintenance.",
+      "type": "judgment",
+      "plain": "Only the current approved version of the operation and maintenance documentation is given out, only the people who need it can see it, and only that version is used. What is adequate is a judgment the firm writes into its document control procedure.",
+      "decider": "The firm's quality unit, through its document control procedure",
+      "evidence": [
+        "Distribution lists and access rights for systems documentation",
+        "Records of withdrawal of superseded versions"
+      ],
+      "settles_into": {
+        "firm_decides": "Who may receive, see and use each systems document, how it is distributed, and how superseded versions are withdrawn.",
+        "hard_rule": "No one outside {a document's distribution list} receives or opens it, and no {superseded version} remains where it can be used once {the new version} is issued.",
+        "signals": [
+          "superseded versions found in use",
+          "documents found with people not on the distribution list"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.10(k)(1)",
+      "version": "v1",
+      "content_hash": "2d6b5e6d5506",
+      "url": "https://provengmp.org/rules/11/10#11.10(k)(1)"
+    },
+    {
+      "id": "11.10(k)(2)",
+      "citation": "21 CFR 11.10(k)(2)",
+      "quote": "Revision and change control procedures to maintain an audit trail that documents time-sequenced development and modification of systems documentation.",
+      "type": "rule",
+      "plain": "Every revision of systems documentation goes through change control, and takes effect only with its change record: what changed, its approval, its date in sequence with the other revisions, and the earlier version kept. Together the change records form an audit trail of how the documentation developed.",
+      "pair": {
+        "must": "A revision with a complete change record takes effect.",
+        "must_not": "A revision of systems documentation never takes effect without its change record: what changed, its approval, its date in sequence, and the prior version kept."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_10.r11_10_k2_must",
+        "must_not": "GmpRules.Part11.S11_10.r11_10_k2_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_10.r11_10_k2_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "11.10(k)(2)",
+      "version": "v1",
+      "content_hash": "86fc5260f33c",
+      "url": "https://provengmp.org/rules/11/10#11.10(k)(2)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

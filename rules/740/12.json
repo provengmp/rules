@@ -1,0 +1,79 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 740.12",
+  "citation": "21 CFR 740.12",
+  "heading": "Feminine deodorant sprays",
+  "part": "740",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/740/12",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-740.12",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) For the purpose of this section, the term “feminine deodorant spray” means any spray deodorant product whose labeling represents or suggests that the product is for use in the female genital area or for use all over the body.",
+    "(b) The label of a feminine deodorant spray shall bear the following statement:",
+    "Caution—For external use only. Spray at least 8 inches from skin. Do not apply to broken, irritated, or itching skin. Persistent, unusual odor or discharge may indicate conditions for which a physician should be consulted. Discontinue use immediately if rash, irritation, or discomfort develops.",
+    "(c) Use of the word “hygiene” or “hygienic” or a similar word or words renders any such product misbranded under section 602(a) of the Federal Food, Drug, and Cosmetic Act. The use of any word or words which represent or suggest that such products have a medical usefulness renders such products misbranded under section 502(a) of the Act and illegal new drugs marketed in violation of section 505 of the Act.",
+    "The sentence “Spray at least 8 inches from skin” need not be included in the cautionary statement for products whose expelled contents do not contain a liquified gas propellant such as a halocarbon or hydrocarbon propellant."
+  ],
+  "lean_modules": [
+    "GmpRules.Part740.Warnings"
+  ],
+  "requirements": [
+    {
+      "id": "740.12(b)",
+      "citation": "21 CFR 740.12(b)",
+      "quote": "The label of a feminine deodorant spray shall bear the following statement:",
+      "type": "rule",
+      "plain": "A feminine deodorant spray is any spray deodorant whose labeling represents or suggests use in the female genital area or all over the body (740.12(a)). Its label carries the full caution: 'Caution—For external use only. Spray at least 8 inches from skin. Do not apply to broken, irritated, or itching skin. Persistent, unusual odor or discharge may indicate conditions for which a physician should be consulted. Discontinue use immediately if rash, irritation, or discomfort develops.' The 8-inch sentence may be left out only when the expelled contents contain no liquefied gas propellant.",
+      "pair": {
+        "must": "The system must let a feminine deodorant spray ship with the full caution (the 8-inch sentence left out only when there is no liquefied gas propellant).",
+        "must_not": "A feminine deodorant spray never ships without the caution, nor without the 8-inch sentence when its contents hold a liquefied gas propellant."
+      },
+      "lean": {
+        "must": "GmpRules.Part740.Warnings.r740_12_b_must",
+        "must_not": "GmpRules.Part740.Warnings.r740_12_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part740.Warnings.r740_12_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part740.Warnings.eight_inch_sentence_needed_with_propellant"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "740.12(b)",
+      "version": "v1",
+      "content_hash": "3d9f000de2d9",
+      "url": "https://provengmp.org/rules/740/12#740.12(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "740.12(c)",
+      "citation": "21 CFR 740.12(c)",
+      "quote": "Use of the word “hygiene” or “hygienic” or a similar word or words renders any such product misbranded under section 602(a) of the Federal Food, Drug, and Cosmetic Act.",
+      "type": "rule",
+      "plain": "A feminine deodorant spray's labeling never uses 'hygiene', 'hygienic', or similar words, and never uses words that represent or suggest medical usefulness; such words make it misbranded, and medical claims make it an unapproved new drug. The strict reading taken here (D0) treats any word a reader could take as a hygiene or medical claim as one.",
+      "pair": {
+        "must": "The system must let a feminine deodorant spray with no hygiene or medical words ship.",
+        "must_not": "A feminine deodorant spray never ships with 'hygiene', 'hygienic', a similar word, or a word suggesting medical usefulness in its labeling."
+      },
+      "lean": {
+        "must": "GmpRules.Part740.Warnings.r740_12_c_must",
+        "must_not": "GmpRules.Part740.Warnings.r740_12_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part740.Warnings.r740_12_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "740.12(c)",
+      "version": "v1",
+      "content_hash": "0615a414e0f7",
+      "url": "https://provengmp.org/rules/740/12#740.12(c)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

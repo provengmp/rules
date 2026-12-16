@@ -1,0 +1,58 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.475",
+  "citation": "21 CFR 111.475",
+  "heading": "Under this subpart M, what records must you make and keep?",
+  "part": "111",
+  "subpart": "M",
+  "url": "https://provengmp.org/rules/111/475",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.475",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep records required under this subpart M in accordance with subpart P of this part.",
+    "(b) You must make and keep the following records:",
+    "(1) Written procedures for holding and distributing operations; and",
+    "(2) Records of product distribution."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartL"
+  ],
+  "requirements": [
+    {
+      "id": "111.475",
+      "citation": "21 CFR 111.475(a)-(b)",
+      "quote": "You must make and keep records required under this subpart M in accordance with subpart P of this part. (b) You must make and keep the following records:",
+      "type": "rule",
+      "plain": "The firm makes and keeps two records for storage and shipping: (1) its written procedures for holding and distributing, and (2) the records of where each product went. Without the second a recall cannot find the product. The file is not complete with only one of them. Subpart P of Part 111 says for how long they are kept; the retention proof here works for any length of time.",
+      "pair": {
+        "must": "The system must accept the subpart's records as complete when both the written procedures and the distribution records are made, and must put every one of them into retention.",
+        "must_not": "The subpart's records are never accepted as complete while the procedures or the distribution records are missing, and none of them is thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.r111_475_must",
+        "must_not": "GmpRules.Part111.SubpartL.r111_475_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.r111_475_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartL.procedures_alone_are_not_enough",
+          "GmpRules.retention_must",
+          "GmpRules.retention_mustNot",
+          "GmpRules.retention_doNothingFails",
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.475",
+      "version": "v2",
+      "content_hash": "0f575a0a251a",
+      "url": "https://provengmp.org/rules/111/475#111.475"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

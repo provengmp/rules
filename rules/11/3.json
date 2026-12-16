@@ -1,0 +1,181 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.3",
+  "citation": "21 CFR 11.3",
+  "heading": "Definitions",
+  "part": "11",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/11/3",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.3",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "(a) The definitions and interpretations of terms contained in section 201 of the act apply to those terms when used in this part.",
+    "(b) The following definitions of terms also apply to this part:",
+    "(1) Act means the Federal Food, Drug, and Cosmetic Act (secs. 201-903 (21 U.S.C. 321-393)).",
+    "(2) Agency means the Food and Drug Administration.",
+    "(3) Biometrics means a method of verifying an individual's identity based on measurement of the individual's physical feature(s) or repeatable action(s) where those features and/or actions are both unique to that individual and measurable.",
+    "(4) Closed system means an environment in which system access is controlled by persons who are responsible for the content of electronic records that are on the system.",
+    "(5) Digital signature means an electronic signature based upon cryptographic methods of originator authentication, computed by using a set of rules and a set of parameters such that the identity of the signer and the integrity of the data can be verified.",
+    "(6) Electronic record means any combination of text, graphics, data, audio, pictorial, or other information representation in digital form that is created, modified, maintained, archived, retrieved, or distributed by a computer system.",
+    "(7) Electronic signature means a computer data compilation of any symbol or series of symbols executed, adopted, or authorized by an individual to be the legally binding equivalent of the individual's handwritten signature.",
+    "(8) Handwritten signature means the scripted name or legal mark of an individual handwritten by that individual and executed or adopted with the present intention to authenticate a writing in a permanent form. The act of signing with a writing or marking instrument such as a pen or stylus is preserved. The scripted name or legal mark, while conventionally applied to paper, may also be applied to other devices that capture the name or mark.",
+    "(9) Open system means an environment in which system access is not controlled by persons who are responsible for the content of electronic records that are on the system."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab11"
+  ],
+  "requirements": [
+    {
+      "id": "11.3(a)",
+      "citation": "21 CFR 11.3(a)",
+      "quote": "The definitions and interpretations of terms contained in section 201 of the act apply to those terms when used in this part.",
+      "type": "scope",
+      "plain": "Words that section 201 of the Federal Food, Drug, and Cosmetic Act defines (drug, food, cosmetic, dietary supplement, label, labeling, and so on) mean the same thing in Part 11. 11.3 holds no requirement of its own; it fixes the words Part 11's requirements use.",
+      "status": "machine_checked",
+      "key": "11.3(a)",
+      "version": "v1",
+      "content_hash": "62328815abfc",
+      "url": "https://provengmp.org/rules/11/3#11.3(a)"
+    },
+    {
+      "id": "11.3(b)",
+      "citation": "21 CFR 11.3(b)",
+      "quote": "The following definitions of terms also apply to this part:",
+      "type": "scope",
+      "plain": "The definitions below also apply. None of them appears in 21 CFR 210.3 (the drug definitions), so the differences are noted with each one. Part 11 applies to every industry in this rule set, so the same words serve drugs, dietary supplements and cosmetics wherever a required record or signature is electronic (food records under Part 117 are outside Part 11, 11.1(i)).",
+      "lean": {
+        "extra": [
+          "GmpRules.Vocab11.closed_or_open",
+          "GmpRules.Vocab11.not_both",
+          "GmpRules.Vocab11.outside_controller_makes_open",
+          "GmpRules.Vocab11.paper_is_not_electronic",
+          "GmpRules.Vocab11.digital_is_electronic",
+          "GmpRules.Vocab11.no_integrity_not_digital",
+          "GmpRules.Vocab11.shared_feature_not_biometric",
+          "GmpRules.Vocab11.stylus_on_device_counts",
+          "GmpRules.Vocab11.written_by_another_is_not"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.3(b)",
+      "version": "v1",
+      "content_hash": "59b13e4e7900",
+      "url": "https://provengmp.org/rules/11/3#11.3(b)"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Act",
+      "citation": "21 CFR 11.3(b)(1)",
+      "lean": null,
+      "plain": "The Federal Food, Drug, and Cosmetic Act.",
+      "differs_from_210_3": "210.3(b)(1) defines 'Act' the same way.",
+      "key": "11.3#Act",
+      "version": "v1",
+      "content_hash": "dc3495d81e37",
+      "url": "https://provengmp.org/rules/11/3#def-act"
+    },
+    {
+      "term": "Agency",
+      "citation": "21 CFR 11.3(b)(2)",
+      "lean": "GmpRules.Vocab11.IsAgency",
+      "plain": "The Food and Drug Administration. 'Submitted to the agency' and 'agency review' mean FDA.",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "11.3#Agency",
+      "version": "v1",
+      "content_hash": "f89e4583bfb1",
+      "url": "https://provengmp.org/rules/11/3#def-agency"
+    },
+    {
+      "term": "Biometrics",
+      "citation": "21 CFR 11.3(b)(3)",
+      "lean": "GmpRules.Vocab11.Feature.IsBiometric",
+      "plain": "Verifying who someone is by measuring a physical feature (a fingerprint, an iris) or a repeatable action (a signature's dynamics), where the feature or action is both unique to that person and measurable. A feature two people can share is not biometrics, so a signature built on it is not a biometric signature (11.200(b)).",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "11.3#Biometrics",
+      "version": "v1",
+      "content_hash": "18fcd400ea96",
+      "url": "https://provengmp.org/rules/11/3#def-biometrics"
+    },
+    {
+      "term": "Closed system",
+      "citation": "21 CFR 11.3(b)(4)",
+      "lean": "GmpRules.Vocab11.System.Closed",
+      "plain": "A system whose access is controlled by the people responsible for the content of the records on it. Strict reading used here: every party that controls access is also responsible for the content. If an outside party that is not responsible for the content (for example, a hosting provider that can grant access) controls access, the system is open and 11.30 applies, not only 11.10. Every system is exactly one of closed or open.",
+      "differs_from_210_3": "Not defined in 210.3. Closed or open turns on who controls access, not on whether the system is connected to the internet.",
+      "variation_points": [
+        {
+          "change": "Treat a system hosted by a vendor (a cloud or software-as-a-service system) as closed because the firm administers user accounts, even though the vendor's staff can also reach the system.",
+          "risk": "People outside the firm's control can read or change records without the firm's controls or audit trail, and the added open-system measures of 11.30 (such as encryption) are never applied.",
+          "control": "Only through the firm's own documented change process, with a written quality agreement that binds the vendor's access to the firm's procedures, vendor access logged and reviewed by the firm, and the firm's assessment kept on file."
+        }
+      ],
+      "key": "11.3#Closed system",
+      "version": "v2",
+      "content_hash": "cf105692a658",
+      "url": "https://provengmp.org/rules/11/3#def-closed-system"
+    },
+    {
+      "term": "Digital signature",
+      "citation": "21 CFR 11.3(b)(5)",
+      "lean": "GmpRules.Vocab11.DigitalSignature.Valid",
+      "plain": "An electronic signature computed with cryptography so that both the signer's identity and the integrity of the signed data can be verified. Every digital signature is an electronic signature, so every electronic-signature rule binds it too. A signature whose integrity cannot be verified is not a digital signature.",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "11.3#Digital signature",
+      "version": "v1",
+      "content_hash": "6abb2cd13203",
+      "url": "https://provengmp.org/rules/11/3#def-digital-signature"
+    },
+    {
+      "term": "Electronic record",
+      "citation": "21 CFR 11.3(b)(6)",
+      "lean": "GmpRules.Vocab11.Info.IsElectronicRecord",
+      "plain": "Any information in digital form (text, graphics, data, audio, pictures or anything else) that a computer system creates, modifies, maintains, archives, retrieves or distributes. A spreadsheet, an instrument's data file, a scanned image and an e-mail all count.",
+      "differs_from_210_3": "Not defined in 210.3, whose 'records' (211.180) are any form; 211.68(b) covers computer systems for drugs.",
+      "key": "11.3#Electronic record",
+      "version": "v1",
+      "content_hash": "240f024a52d3",
+      "url": "https://provengmp.org/rules/11/3#def-electronic-record"
+    },
+    {
+      "term": "Electronic signature",
+      "citation": "21 CFR 11.3(b)(7)",
+      "lean": "GmpRules.Vocab11.ESignature.Valid",
+      "plain": "Symbols in computer data that a person executes, adopts or authorizes to be the legally binding equivalent of their handwritten signature. A typed name, a user ID and password entered to sign, or a click with a confirmed login can each be one, when the person means it as their signature.",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "11.3#Electronic signature",
+      "version": "v1",
+      "content_hash": "0e7966afab2d",
+      "url": "https://provengmp.org/rules/11/3#def-electronic-signature"
+    },
+    {
+      "term": "Handwritten signature",
+      "citation": "21 CFR 11.3(b)(8)",
+      "lean": "GmpRules.Vocab11.HandMark.IsHandwrittenSignature",
+      "plain": "A person's own name or legal mark, handwritten by that person with the present intention to authenticate a writing in permanent form. It still counts when written with a stylus on a device that captures it; a name written by someone else never counts.",
+      "differs_from_210_3": "Not defined in 210.3, where 'signature' is left to its ordinary meaning.",
+      "key": "11.3#Handwritten signature",
+      "version": "v1",
+      "content_hash": "3f20da951ef9",
+      "url": "https://provengmp.org/rules/11/3#def-handwritten-signature"
+    },
+    {
+      "term": "Open system",
+      "citation": "21 CFR 11.3(b)(9)",
+      "lean": "GmpRules.Vocab11.System.Open",
+      "plain": "A system whose access is NOT controlled by the people responsible for the content of its records. Open systems need the closed-system controls of 11.10 plus the added measures of 11.30.",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "11.3#Open system",
+      "version": "v1",
+      "content_hash": "4e912b63e7ef",
+      "url": "https://provengmp.org/rules/11/3#def-open-system"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

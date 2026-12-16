@@ -1,0 +1,82 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 364b",
+  "citation": "21 U.S.C. 364b",
+  "heading": "Good manufacturing practice",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/364b",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) In general. The Secretary shall by regulation establish good manufacturing practices for facilities that are consistent, to the extent practicable, and appropriate, with national and international standards, in accordance with section 361 of this title. Any such regulations shall be intended to protect the public health and ensure that cosmetic products are not adulterated. Such regulations may allow for the Secretary to inspect records necessary to demonstrate compliance with good manufacturing practices prescribed by the Secretary under this paragraph during an inspection conducted under section 374 of this title.",
+    "(b) Considerations. In establishing regulations for good manufacturing practices under this section, the Secretary shall take into account the size and scope of the businesses engaged in the manufacture of cosmetics, and the risks to public health posed by such cosmetics, and provide sufficient flexibility to be practicable for all sizes and types of facilities to which such regulations will apply. Such regulations shall include simplified good manufacturing practice requirements for smaller businesses, as appropriate, to ensure that such regulations do not impose undue economic hardship for smaller businesses, and may include longer compliance times for smaller businesses. Before issuing regulations to implement subsection (a), the Secretary shall consult with cosmetics manufacturers, including smaller businesses, consumer organizations, and other experts selected by the Secretary.",
+    "(c) Timeframe. The Secretary shall publish a notice of proposed rulemaking not later than 2 years after December 29, 2022, and shall publish a final such rule not later than 3 years after December 29, 2022."
+  ],
+  "lean_modules": [
+    "GmpRules.Mocra.Vocab"
+  ],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s364b",
+  "requirements": [
+    {
+      "id": "usc.364b(a)",
+      "citation": "21 U.S.C. 364b(a)",
+      "quote": "The Secretary shall by regulation establish good manufacturing practices for facilities that are consistent, to the extent practicable, and appropriate, with national and international standards, in accordance with section 361 of this title. Any such regulations shall be intended to protect the public health and ensure that cosmetic products are not adulterated.",
+      "type": "scope",
+      "plain": "FDA must write good manufacturing practice regulations for cosmetic facilities, consistent as far as practicable and appropriate with national and international standards, meant to protect public health and keep cosmetic products from being adulterated. The rule may let FDA inspect the records that show compliance. Until FDA writes it, this binds FDA only; ProvenGMP's cosmetics topic baseline (ProvenGMP baseline) is the GMP a firm works to meanwhile: each topic is labeled 'expected in FDA's cosmetics GMP rule' (backed by an ISO 22716 clause number) or 'good industry practice'. A small business is exempt from this section (364h), but not from 361(a)-(e) or (g), 364a or 364d.",
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Work to the cosmetics topic baseline now (requirements/cosmetics/): the statute points FDA's rule toward national and international standards, so a firm working that way now will have less to change."
+        },
+        {
+          "pattern": "records",
+          "text": "Keep GMP records as if FDA could already ask for them: the coming rule may let FDA inspect them, and 364f already reaches records during a serious-harm investigation."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364b(a)",
+      "version": "v2",
+      "content_hash": "713079cb1765",
+      "url": "https://provengmp.org/rules/usc/364b#usc.364b(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364b(b)",
+      "citation": "21 U.S.C. 364b(b)",
+      "quote": "In establishing regulations for good manufacturing practices under this section, the Secretary shall take into account the size and scope of the businesses engaged in the manufacture of cosmetics, and the risks to public health posed by such cosmetics, and provide sufficient flexibility to be practicable for all sizes and types of facilities to which such regulations will apply. Such regulations shall include simplified good manufacturing practice requirements for smaller businesses, as appropriate, to ensure that such regulations do not impose undue economic hardship for smaller businesses, and may include longer compliance times for smaller businesses. Before issuing regulations to implement subsection (a), the Secretary shall consult with cosmetics manufacturers, including smaller businesses, consumer organizations, and other experts selected by the Secretary.",
+      "type": "scope",
+      "plain": "In writing the rule, FDA must weigh business size and scope and the public health risk of the products, keep the rule practicable for every size and type of facility, include simplified requirements for smaller businesses where appropriate (and may give them longer to comply), and consult manufacturers, consumer groups and experts first. It binds FDA. For a firm it means the coming rule may be lighter for small firms; ProvenGMP's baseline does not lighten for size (D0), and where the rule turns out lighter, the firm's choice to use the lighter version is a variation point taken through change control.",
+      "status": "machine_checked",
+      "key": "usc.364b(b)",
+      "version": "v1",
+      "content_hash": "48fa58e6dfed",
+      "url": "https://provengmp.org/rules/usc/364b#usc.364b(b)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364b(c)",
+      "citation": "21 U.S.C. 364b(c)",
+      "quote": "The Secretary shall publish a notice of proposed rulemaking not later than 2 years after December 29, 2022, and shall publish a final such rule not later than 3 years after December 29, 2022.",
+      "type": "scope",
+      "plain": "FDA's deadlines: a proposed rule by 2024-12-29 and a final rule by 2025-12-29. They bind FDA.",
+      "status": "machine_checked",
+      "key": "usc.364b(c)",
+      "version": "v1",
+      "content_hash": "1797448aed93",
+      "url": "https://provengmp.org/rules/usc/364b#usc.364b(c)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

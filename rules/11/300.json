@@ -1,0 +1,305 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.300",
+  "citation": "21 CFR 11.300",
+  "heading": "Controls for identification codes/passwords",
+  "part": "11",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/11/300",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.300",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "Persons who use electronic signatures based upon use of identification codes in combination with passwords shall employ controls to ensure their security and integrity. Such controls shall include:",
+    "(a) Maintaining the uniqueness of each combined identification code and password, such that no two individuals have the same combination of identification code and password.",
+    "(b) Ensuring that identification code and password issuances are periodically checked, recalled, or revised (e.g., to cover such events as password aging).",
+    "(c) Following loss management procedures to electronically deauthorize lost, stolen, missing, or otherwise potentially compromised tokens, cards, and other devices that bear or generate identification code or password information, and to issue temporary or permanent replacements using suitable, rigorous controls.",
+    "(d) Use of transaction safeguards to prevent unauthorized use of passwords and/or identification codes, and to detect and report in an immediate and urgent manner any attempts at their unauthorized use to the system security unit, and, as appropriate, to organizational management.",
+    "(e) Initial and periodic testing of devices, such as tokens or cards, that bear or generate identification code or password information to ensure that they function properly and have not been altered in an unauthorized manner."
+  ],
+  "lean_modules": [
+    "GmpRules.Part11.S11_300"
+  ],
+  "requirements": [
+    {
+      "id": "11.300-1",
+      "citation": "21 CFR 11.300",
+      "quote": "Persons who use electronic signatures based upon use of identification codes in combination with passwords shall employ controls to ensure their security and integrity. Such controls shall include:",
+      "type": "judgment",
+      "plain": "Anyone who signs electronically with an identification code plus a password has written controls that keep those signatures secure and intact. The controls always include the five in 11.300(a) to (e), each its own requirement below; 'shall include' makes those five a minimum, so the firm adds any further control its systems need.",
+      "decider": "The system owner, with the firm's IT security function and the quality unit approving the control set",
+      "evidence": [
+        "The written list of controls for each system that uses code-and-password signatures",
+        "A mapping of each control to 11.300(a) to (e), and the risks the extra controls address",
+        "Results of tests or audits showing each control works"
+      ],
+      "settles_into": {
+        "firm_decides": "For each system that uses code-and-password signatures, the complete set of security and integrity controls, at least 11.300(a) to (e) plus any the firm's risk assessment adds (for example lockout after failed attempts, minimum password length).",
+        "hard_rule": "No code-and-password signature is accepted in {system} unless every control in {its written control set} is in place and was last verified working within {the verification interval}.",
+        "signals": [
+          "any unauthorized signing found after the fact",
+          "security incidents or penetration-test findings on a signing system",
+          "a new system put into use with no control set written for it"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Write the control set per system, including cloud and supplier-hosted systems where the firm's people sign; a supplier's controls count only when the firm has checked them."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.300-1",
+      "version": "v1",
+      "content_hash": "c125ce97d985",
+      "url": "https://provengmp.org/rules/11/300#11.300-1"
+    },
+    {
+      "id": "11.300(a)",
+      "citation": "21 CFR 11.300(a)",
+      "quote": "(a) Maintaining the uniqueness of each combined identification code and password, such that no two individuals have the same combination of identification code and password.",
+      "type": "rule",
+      "plain": "No two people ever have the same identification code and password combination. The strict reading the model uses: each identification code belongs to one person for good. A code is never shared, and never reissued to someone else, even after its first owner leaves, so a signature in an old record can always be traced to exactly one person.",
+      "pair": {
+        "must": "The system must issue a person an identification code that was never issued to anyone else.",
+        "must_not": "No identification code is ever issued to a person when it was ever issued to someone else, so no two individuals ever share a code-and-password combination."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_300.r11_300_a_must",
+        "must_not": "GmpRules.Part11.S11_300.r11_300_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_300.r11_300_a_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Reissue the identification code of a person who has left to a new person (the code-and-password combination still differs).",
+          "risk": "Records signed by the first owner and the second carry the same code; anyone reading an old record or audit trail can attribute a signature to the wrong person.",
+          "control": "Only through the firm's documented change process, with every signature record also carrying the signer's full name and a unique internal person number, and a permanent register of who held each code and when."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.300(a)",
+      "version": "v1",
+      "content_hash": "99a3548080c1",
+      "url": "https://provengmp.org/rules/11/300#11.300(a)"
+    },
+    {
+      "id": "11.300(b)",
+      "citation": "21 CFR 11.300(b)",
+      "quote": "(b) Ensuring that identification code and password issuances are periodically checked, recalled, or revised (e.g., to cover such events as password aging).",
+      "type": "metric",
+      "plain": "Every code-and-password issuance is checked, recalled or revised on a schedule the firm sets. The measure is the days since each issuance was last checked or revised. The strict baseline: an issuance past the firm's interval cannot sign until it is checked or revised, and the check also confirms the person still needs the access (people who left or changed roles lose it).",
+      "measure": "Days since each identification code and password issuance was last checked, recalled or revised",
+      "threshold": "At most the interval the firm sets in its procedure; the regulation gives no number",
+      "lean": {
+        "threshold": "GmpRules.Part11.S11_300.IssuanceCurrent",
+        "extra": [
+          "GmpRules.Part11.S11_300.r11_300_b_mustNot",
+          "GmpRules.Part11.S11_300.r11_300_b_must",
+          "GmpRules.Part11.S11_300.r11_300_b_doNothingFails"
+        ]
+      },
+      "settles_into": {
+        "firm_decides": "The interval at which every issuance is checked, recalled or revised (password aging), and what the check covers (the person is still employed, still needs the access, and still holds the right role).",
+        "hard_rule": "No code-and-password signs once {days since its last check or revision} exceeds {the interval}; a person who left or changed role loses the issuance within {days} of the change.",
+        "signals": [
+          "accounts of people who left found still active",
+          "passwords older than the interval found in a check",
+          "people found holding access their role no longer needs"
+        ],
+        "lean": "GmpRules.Part11.S11_300.r11_300_b_mustNot"
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Tie the access check to staff changes as well as the calendar: a leaver's account checked only once a year can sign for months after they go."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.300(b)",
+      "version": "v1",
+      "content_hash": "ee72d97cd3ee",
+      "url": "https://provengmp.org/rules/11/300#11.300(b)"
+    },
+    {
+      "id": "11.300(c)-1",
+      "citation": "21 CFR 11.300(c)",
+      "quote": "(c) Following loss management procedures to electronically deauthorize lost, stolen, missing, or otherwise potentially compromised tokens, cards, and other devices that bear or generate identification code or password information",
+      "type": "rule",
+      "plain": "When a token, card or other device that carries or generates code or password information is lost, stolen, missing, or may be compromised, it is electronically deauthorized at once, following the written loss management procedure, and it can never sign again, even if it is found. The person gets a new device instead (11.300(c)-2). The procedure is followed as written; a departure from it is a deviation (follows the ProvenGMP baseline, that 'followed' does not include a deviation).",
+      "pair": {
+        "must": "The system must deauthorize a device as soon as it is reported lost, stolen, missing or potentially compromised.",
+        "must_not": "A device once reported lost, stolen, missing or potentially compromised is never authorized to sign again."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_300.r11_300_c_must",
+        "must_not": "GmpRules.Part11.S11_300.r11_300_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_300.r11_300_c_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Re-enable a device that was reported missing and then found, instead of replacing it.",
+          "risk": "A device that was out of the owner's control may have been copied or altered; re-enabling it brings a possibly compromised credential back into use.",
+          "control": "Only through the firm's documented change process, and only after the device passes the 11.300(e) test for unauthorized alteration and the security unit records why it is trusted."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.300(c)-1",
+      "version": "v2",
+      "content_hash": "c4d25c53594f",
+      "url": "https://provengmp.org/rules/11/300#11.300(c)-1"
+    },
+    {
+      "id": "11.300(c)-2",
+      "citation": "21 CFR 11.300(c)",
+      "quote": "and to issue temporary or permanent replacements using suitable, rigorous controls.",
+      "type": "judgment",
+      "plain": "A temporary or permanent replacement device is issued only under controls the firm writes down. The model's strict baseline: the person's identity is verified, the old device is already disabled, a named authority approves, and the issue is recorded, before the replacement can sign.",
+      "decider": "The system security unit, under the firm's loss management procedure",
+      "evidence": [
+        "The loss management procedure and its replacement steps",
+        "Replacement records: identity check, approval, the old device's deauthorization, the date",
+        "For temporary devices, their expiry and return records"
+      ],
+      "settles_into": {
+        "firm_decides": "The controls a replacement must pass: how identity is verified, who approves, how long a temporary replacement lasts, and how it is recorded and retrieved.",
+        "hard_rule": "No replacement device signs until {identity verified by the method set}, {the lost device deauthorized}, {approved by the named role} and {its issue recorded}; a temporary device stops working after {its expiry}.",
+        "signals": [
+          "replacements issued without a recorded identity check",
+          "temporary devices still active after their expiry",
+          "the same person reporting repeated losses"
+        ],
+        "lean": "GmpRules.Part11.S11_300.r11_300_c2_mustNot"
+      },
+      "pointers": [
+        {
+          "pattern": "independence",
+          "text": "Have someone other than the requester approve a replacement: a person able to approve their own replacement could obtain a second working device."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.300(c)-2",
+      "version": "v1",
+      "content_hash": "7877ccec1236",
+      "url": "https://provengmp.org/rules/11/300#11.300(c)-2"
+    },
+    {
+      "id": "11.300(d)-1",
+      "citation": "21 CFR 11.300(d)",
+      "quote": "(d) Use of transaction safeguards to prevent unauthorized use of passwords and/or identification codes, and to detect and report in an immediate and urgent manner any attempts at their unauthorized use to the system security unit",
+      "type": "rule",
+      "plain": "The signing system has safeguards that stop unauthorized use of passwords and identification codes, and that detect every attempt at unauthorized use and report it to the system security unit at once, as it happens, not in a later batch or a periodic report. An unauthorized attempt never produces a signature.",
+      "pair": {
+        "must": "The system must report every detected attempt at unauthorized use to the system security unit at the moment it happens.",
+        "must_not": "No attempt at unauthorized use ever produces a signature, and none ever goes unreported to the system security unit."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_300.r11_300_d_must",
+        "must_not": "GmpRules.Part11.S11_300.r11_300_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_300.r11_300_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_300.r11_300_d_noSignature"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Decide in writing what counts as an attempt (for example repeated failed passwords, a valid code used from an unusual place, a signing on a deauthorized device), so detection does not rest on someone noticing."
+        },
+        {
+          "pattern": "other",
+          "text": "When an attempt touches a GMP record, also open a deviation in the quality system: the security report protects the account, the deviation protects the record."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.300(d)-1",
+      "version": "v1",
+      "content_hash": "030dc8caaf27",
+      "url": "https://provengmp.org/rules/11/300#11.300(d)-1"
+    },
+    {
+      "id": "11.300(d)-2",
+      "citation": "21 CFR 11.300(d)",
+      "quote": "and, as appropriate, to organizational management.",
+      "type": "judgment",
+      "plain": "Attempts at unauthorized use are also reported to the firm's management when that is appropriate. The firm decides in writing which attempts go to management as well as to the security unit.",
+      "decider": "The system security unit, under the firm's written escalation criteria",
+      "evidence": [
+        "The written criteria for escalating an attempt to management",
+        "The log of attempts and which ones were escalated"
+      ],
+      "settles_into": {
+        "firm_decides": "Which attempts at unauthorized use are also reported to organizational management, to whom, and how fast.",
+        "hard_rule": "Every attempt that {meets the escalation criteria, for example repeated attempts or attempts on a quality-unit signature} is reported to {the named manager} within {time}.",
+        "signals": [
+          "an incident management learned of late or from outside",
+          "attempts on the same account repeating without escalation"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Set the escalation criteria in advance rather than leaving each case to the person on duty: a written trigger is checkable, a case-by-case call is not."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.300(d)-2",
+      "version": "v1",
+      "content_hash": "de26135f8aab",
+      "url": "https://provengmp.org/rules/11/300#11.300(d)-2"
+    },
+    {
+      "id": "11.300(e)-1",
+      "citation": "21 CFR 11.300(e)",
+      "quote": "(e) Initial and periodic testing of devices, such as tokens or cards, that bear or generate identification code or password information to ensure that they function properly and have not been altered in an unauthorized manner.",
+      "type": "rule",
+      "plain": "Every token, card or other device that carries or generates code or password information is tested before its first use and again at the firm's set interval, to show it works properly and has not been altered without authorization. A device that has not passed its initial test, is past its periodic test, or whose latest test showed it does not function properly or was altered, never signs.",
+      "pair": {
+        "must": "The system must accept a signing from a device that passed its initial test, whose latest test showed it functions properly and showed no alteration, and that is within its periodic test interval.",
+        "must_not": "No device ever signs before its initial test, after its periodic test falls due, or after a test showed it does not work properly or was altered."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_300.r11_300_e_must",
+        "must_not": "GmpRules.Part11.S11_300.r11_300_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_300.r11_300_e_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "11.300(e)-1",
+      "version": "v2",
+      "content_hash": "56e46b4e72bc",
+      "url": "https://provengmp.org/rules/11/300#11.300(e)-1"
+    },
+    {
+      "id": "11.300(e)-2",
+      "citation": "21 CFR 11.300(e)",
+      "quote": "periodic testing of devices",
+      "type": "metric",
+      "plain": "The periodic test of each device is measured as the days since its last test; the firm sets the interval, and a device past it cannot sign (11.300(e)-1).",
+      "measure": "Days since each device's last test",
+      "threshold": "At most the interval the firm sets; the regulation gives no number",
+      "lean": {
+        "threshold": "GmpRules.Part11.S11_300.DeviceTestCurrent"
+      },
+      "settles_into": {
+        "firm_decides": "The periodic test interval for each kind of device, and what the test checks (it works, and its casing, chip or software shows no tampering).",
+        "hard_rule": "No {kind of device} signs once {days since its last test} exceeds {the interval}.",
+        "signals": [
+          "devices failing tests",
+          "devices found past their test date in use",
+          "tampering found on any device"
+        ],
+        "lean": "GmpRules.Part11.S11_300.r11_300_e_mustNot"
+      },
+      "status": "machine_checked",
+      "key": "11.300(e)-2",
+      "version": "v2",
+      "content_hash": "b3ad91aee6cc",
+      "url": "https://provengmp.org/rules/11/300#11.300(e)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

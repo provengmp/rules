@@ -1,0 +1,109 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.23",
+  "citation": "21 CFR 111.23",
+  "heading": "Under this subpart C, what records must you make and keep?",
+  "part": "111",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/111/23",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.23",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep records required under this subpart C in accordance with subpart P of this part.",
+    "(b) You must make and keep records of the written procedures for cleaning the physical plant and for pest control.",
+    "(c) You must make and keep records that show that water, when used in a manner such that the water may become a component of the dietary supplement, meets the requirements of § 111.15(e)(2)."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "111.23(a)",
+      "citation": "21 CFR 111.23(a)",
+      "quote": "You must make and keep records required under this subpart C in accordance with subpart P of this part.",
+      "type": "rule",
+      "plain": "Records about the plant are made and then kept. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every required plant record must be put into retention.",
+        "must_not": "A plant record is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.23(a)",
+      "version": "v2",
+      "content_hash": "ccdaae5a0f41",
+      "url": "https://provengmp.org/rules/111/23#111.23(a)"
+    },
+    {
+      "id": "111.23(b)",
+      "citation": "21 CFR 111.23(b)",
+      "quote": "You must make and keep records of the written procedures for cleaning the physical plant and for pest control.",
+      "type": "rule",
+      "plain": "The written cleaning and pest control procedures are themselves records. The strict reading taken here (D0) is that old versions are kept too, so that anyone can see which one was in force on a given day.",
+      "pair": {
+        "must": "Every version of these procedures must be put into retention.",
+        "must_not": "A version of these procedures is never thrown away before its time is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.23(b)",
+      "version": "v2",
+      "content_hash": "641c9b037a2a",
+      "url": "https://provengmp.org/rules/111/23#111.23(b)"
+    },
+    {
+      "id": "111.23(c)",
+      "citation": "21 CFR 111.23(c)",
+      "quote": "You must make and keep records that show that water, when used in a manner such that the water may become a component of the dietary supplement, meets the requirements of § 111.15(e)(2).",
+      "type": "rule",
+      "plain": "Records show that water that may end up in the product meets the water rules. Without the record the water is not used, however good it may be. A city's yearly water report describes the water in the city's pipes, not the water at the firm's tap, and the text does not say which is enough. The strict reading taken here (D0), which goes beyond the regulation's words, is that the record is the firm's own test results for water taken at the points where it is used.",
+      "pair": {
+        "must": "The system must let water that meets the rules, with records that show it, touch the product.",
+        "must_not": "Water never touches product, components, or contact surfaces while no record shows that it meets the rules."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_15_e_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_15_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_15_e_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartC.unrecorded_water_not_used"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Rely on the public water supplier's reports instead of the firm's own tests at the points of use.",
+          "risk": "The firm's own pipes, tanks, or treatment change the water after it leaves the city's system, and no record shows it.",
+          "control": "Only through the firm's own documented change process: the supplier's current reports on file, a written check that nothing in the plant changes the water, and the firm's own tests whenever the plumbing or treatment changes."
+        }
+      ],
+      "key": "111.23(c)",
+      "version": "v2",
+      "content_hash": "e118336ac785",
+      "url": "https://provengmp.org/rules/111/23#111.23(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

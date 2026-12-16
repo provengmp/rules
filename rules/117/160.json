@@ -1,0 +1,161 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.160",
+  "citation": "21 CFR 117.160",
+  "heading": "Validation",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/160",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.160",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must validate that the preventive controls identified and implemented in accordance with § 117.135 are adequate to control the hazard as appropriate to the nature of the preventive control and its role in the facility's food safety system.",
+    "(b) The validation of the preventive controls:",
+    "(1) Must be performed (or overseen) by a preventive controls qualified individual:",
+    "(i)(A) Prior to implementation of the food safety plan; or",
+    "(B) When necessary to demonstrate the control measures can be implemented as designed:",
+    "(1) Within 90 calendar days after production of the applicable food first begins; or",
+    "(2) Within a reasonable timeframe, provided that the preventive controls qualified individual prepares (or oversees the preparation of) a written justification for a timeframe that exceeds 90 calendar days after production of the applicable food first begins;",
+    "(ii) Whenever a change to a control measure or combination of control measures could impact whether the control measure or combination of control measures, when properly implemented, will effectively control the hazards; and",
+    "(iii) Whenever a reanalysis of the food safety plan reveals the need to do so;",
+    "(2) Must include obtaining and evaluating scientific and technical evidence (or, when such evidence is not available or is inadequate, conducting studies) to determine whether the preventive controls, when properly implemented, will effectively control the hazards; and",
+    "(c) You do not need to validate:",
+    "(1) The food allergen controls in § 117.135(c)(2);",
+    "(2) The sanitation controls in § 117.135(c)(3);",
+    "(3) The recall plan in § 117.139;",
+    "(4) The supply-chain program in subpart G of this part; and",
+    "(5) Other preventive controls, if the preventive controls qualified individual prepares (or oversees the preparation of) a written justification that validation is not applicable based on factors such as the nature of the hazard, and the nature of the preventive control and its role in the facility's food safety system."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Management",
+    "GmpRules.Part117.Verification"
+  ],
+  "requirements": [
+    {
+      "id": "117.160(a)",
+      "citation": "21 CFR 117.160(a)",
+      "quote": "You must validate that the preventive controls identified and implemented in accordance with § 117.135 are adequate to control the hazard as appropriate to the nature of the preventive control and its role in the facility's food safety system.",
+      "type": "rule",
+      "plain": "Every preventive control is validated as adequate to control its hazard before the facility relies on it, unless 117.160(c) excuses it: food allergen controls, sanitation controls, the recall plan, the supply-chain program, or another control for which a PCQI has written why validation does not apply. The regulation gives a second route for timing (117.160(b)(1)(i)(B)): where the control has to run in production to show it works as designed, validation may finish within 90 calendar days after production of the food begins, or within a longer time a PCQI justifies in writing. Both routes are the regulation's own and stay in the rule (ProvenGMP baseline). Once the window ends, the unvalidated control may no longer be relied on. The same window, with the same conditions, applies to revalidation after a change (117.160(b)(1)-reval) and to reanalysis (117.170(b) and (c)), so the rules never disagree about a given day.",
+      "pair": {
+        "must": "A preventive control that is validated, excused under 117.160(c), or still inside its allowed window must be able to be relied on.",
+        "must_not": "No preventive control is ever relied on unless it is validated, excused under 117.160(c), or (where production is needed to show it works) still within 90 days of the start of production or the longer time a PCQI justified in writing."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_160_a_must",
+        "must_not": "GmpRules.Part117.Management.r117_160_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_160_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Management.no_window_without_design_demo",
+          "GmpRules.Part117.Management.day_91_outside_window"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Hold the food made inside the 90-day window under extra verification (for example finished product testing) until validation is complete, so that a failed validation does not reach the market."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.160(a)",
+      "version": "v3",
+      "content_hash": "c80c75e3b610",
+      "url": "https://provengmp.org/rules/117/160#117.160(a)"
+    },
+    {
+      "id": "117.160(b)(1)",
+      "citation": "21 CFR 117.160(b)(1)",
+      "quote": "Must be performed (or overseen) by a preventive controls qualified individual:",
+      "type": "rule",
+      "plain": "A PCQI performs or oversees every validation. A validation done by anyone else does not count, however good its evidence.",
+      "pair": {
+        "must": "A validation performed or overseen by a PCQI, on adequate evidence or studies, must be able to be accepted.",
+        "must_not": "No validation is ever accepted unless a PCQI performed or oversaw it."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_160_b_must",
+        "must_not": "GmpRules.Part117.Management.r117_160_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_160_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Management.not_pcqi_not_validated"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.160(b)(1)",
+      "version": "v1",
+      "content_hash": "01dc62ccda8b",
+      "url": "https://provengmp.org/rules/117/160#117.160(b)(1)"
+    },
+    {
+      "id": "117.160(b)(1)-reval",
+      "citation": "21 CFR 117.160(b)(1)(ii)-(iii)",
+      "quote": "Whenever a change to a control measure or combination of control measures could impact whether the control measure or combination of control measures, when properly implemented, will effectively control the hazards; and",
+      "type": "rule",
+      "plain": "A control is validated again whenever a change to it (or to a combination of controls) could affect whether it controls the hazard, and whenever a reanalysis of the food safety plan shows the need. Whether a change could affect it is the PCQI's call. The baseline: the changed control is not relied on until it is validated again. The regulation itself gives a change a second route (117.170(c)(2)), and it stays in the rule (ProvenGMP baseline): where the changed control has to run in production to show it can be implemented as designed, it may be relied on while it is validated, within 90 calendar days after production of the food under the change first begins, or within a longer time a PCQI justifies in writing, and not after that. A control that does not need a production run to be shown to work gets no window. This is the same window, with the same conditions, that 117.160(a) uses for a new control and 117.170(b) and (c) use for reanalysis, so on any given day all three rules give the same answer.",
+      "pair": {
+        "must": "A changed control that has been validated again, or that has to run in production to be shown to work and is still inside the regulation's window, must be able to be relied on.",
+        "must_not": "No control is ever relied on after a change that could affect it, or a reanalysis that calls for it, until it has been validated again, unless it has to run in production to be shown to work and it is still within 90 calendar days of the first production under the change or the longer time a PCQI justified in writing."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_160_b1_reval_must",
+        "must_not": "GmpRules.Part117.Management.r117_160_b1_reval_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_160_b1_reval_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Management.reval_no_window_without_demo",
+          "GmpRules.Part117.Verification.change_rules_agree"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Hold the food made under a changed control inside the window under extra verification (for example finished product testing) until revalidation is complete, so that a failed revalidation does not reach the market."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.160(b)(1)-reval",
+      "version": "v3",
+      "content_hash": "8fb1f87f60db",
+      "url": "https://provengmp.org/rules/117/160#117.160(b)(1)-reval"
+    },
+    {
+      "id": "117.160(b)(2)",
+      "citation": "21 CFR 117.160(b)(2)",
+      "quote": "Must include obtaining and evaluating scientific and technical evidence (or, when such evidence is not available or is inadequate, conducting studies) to determine whether the preventive controls, when properly implemented, will effectively control the hazards; and",
+      "type": "rule",
+      "plain": "A validation rests on scientific and technical evidence that the PCQI obtained and evaluated and found adequate; where such evidence does not exist or is not adequate, the firm conducts studies. A validation with neither does not count.",
+      "pair": {
+        "must": "A validation on adequate scientific and technical evidence, or on studies, by a PCQI must be able to be accepted.",
+        "must_not": "No validation is ever accepted without adequate scientific and technical evidence or, where that is missing or inadequate, studies."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_160_b_must",
+        "must_not": "GmpRules.Part117.Management.r117_160_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_160_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.160(b)(2)",
+      "version": "v1",
+      "content_hash": "e0cedec236f1",
+      "url": "https://provengmp.org/rules/117/160#117.160(b)(2)"
+    },
+    {
+      "id": "117.160(c)",
+      "citation": "21 CFR 117.160(c)",
+      "quote": "You do not need to validate:",
+      "type": "scope",
+      "plain": "Validation is not required for food allergen controls, sanitation controls, the recall plan, or the supply-chain program; nor for another preventive control when a PCQI prepares or oversees a written justification that validation does not apply, given the nature of the hazard and the control. These excuses are part of the 117.160(a) rule.",
+      "status": "machine_checked",
+      "key": "117.160(c)",
+      "version": "v1",
+      "content_hash": "462470a90499",
+      "url": "https://provengmp.org/rules/117/160#117.160(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

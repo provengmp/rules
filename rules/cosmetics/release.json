@@ -1,0 +1,379 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Finished product, release, storage, and shipping",
+  "citation": "ProvenGMP cosmetics baseline: Finished product, release, storage, and shipping",
+  "heading": "Finished product, release, storage, and shipping",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/release",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "release",
+    "iso_22716": [
+      "8"
+    ],
+    "parallels": [
+      "211.134",
+      "211.137",
+      "211.142",
+      "211.150",
+      "211.165",
+      "211.196",
+      "111.123",
+      "111.127",
+      "111.425",
+      "111.453",
+      "111.455",
+      "111.465",
+      "111.470"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Release"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.release-1",
+      "citation": "ProvenGMP cosmetics baseline: release of finished product",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "8"
+        ],
+        "parallels": [
+          "211.142(a)",
+          "211.165(a)-1",
+          "211.192-1",
+          "111.123(b)",
+          "111.127"
+        ]
+      },
+      "type": "rule",
+      "plain": "Each finished cosmetic batch stays in quarantine until it meets its written finished-product specification, its batch record has been reviewed, and the firm's quality function releases it. The quality function is the person or group the firm designates in writing to approve or reject finished batches; cosmetics law names no such unit, so the firm names its own. Production cannot release a batch, however ready it is.",
+      "pair": {
+        "must": "Once a batch meets its specification and its record has been reviewed, an independent member of the quality function must be able to release it.",
+        "must_not": "No batch is released before it meets its specification and its batch record has been reviewed, and never by anyone outside the quality function."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Release.release_must",
+        "must_not": "GmpRules.Cosmetics.Release.release_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Release.release_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Release.release_topic_consistent"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.release-1",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/release#cosmetics.release-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.release-2",
+      "citation": "ProvenGMP cosmetics baseline: open investigations hold release",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.192-2",
+          "111.123(b)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A batch is not released while any investigation on it is open: a failing result, a deviation, a complaint, or any other. Each investigation closes only with a complete written record. This carries the ProvenGMP baseline on open investigations (D1) over to cosmetics.",
+      "pair": {
+        "must": "An open investigation must be able to close with a complete written record, and the batch must then be releasable.",
+        "must_not": "No batch is ever released while an investigation on it is open, and a record that is not complete closes nothing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Release.closeInvestigation_must",
+        "must_not": "GmpRules.Cosmetics.Release.openInvestigation_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Release.closeInvestigation_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Release.incomplete_record_closes_nothing"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.release-2",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/release#cosmetics.release-2",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.release-3",
+      "citation": "ProvenGMP cosmetics baseline: shipping after release",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "8"
+        ],
+        "parallels": [
+          "211.142(a)-ship",
+          "211.150-1",
+          "111.453"
+        ]
+      },
+      "type": "rule",
+      "plain": "No batch ships until the quality function has released it. A released batch does not ship while an investigation on it is open, while a failing result on it stands, or while its product's safety substantiation is not confirmed in writing (cosmetics.release-9). A failing result on a released batch that has not shipped sends it back to quarantine: closing the investigation is not enough, the failing result must be invalidated or the batch reprocessed (cosmetics.release-4), and then it is released again. Until it ships, the quality function can still reject it. This carries the ProvenGMP baseline on shipping (D2), on open investigations (D1) and on retests (D3) over to cosmetics.",
+      "pair": {
+        "must": "A released batch with nothing open on it, no failing result standing, and its safety substantiation confirmed must be able to ship.",
+        "must_not": "No batch ships unless it was released, and none ships while an investigation on it is open, while a failing result on it stands, or without its safety substantiation confirmed in writing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Release.ship_must",
+        "must_not": "GmpRules.Cosmetics.Release.ship_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Release.ship_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Release.standing_failure_blocks_shipping",
+          "GmpRules.Cosmetics.Release.failure_after_release_returns_to_quarantine"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Ship an unreleased batch under quarantine to the firm's own or a contract warehouse before release.",
+          "risk": "Unreleased product reaches a retailer or consumer, or mixes with released stock, and a later rejection needs a recall.",
+          "control": "Only through the firm's documented change process: the shipment is marked as under quarantine, a written agreement makes the receiving site hold it, nothing goes to customers until release, and every such shipment is traceable."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.release-3",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/release#cosmetics.release-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.release-4",
+      "citation": "ProvenGMP cosmetics baseline: failing results",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.165(a)-1",
+          "211.84(d)(2)-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "A failing result on a finished batch stands and opens an investigation. A passing retest can support release only after an independent member of the quality function invalidates that failing result on a documented assignable cause, one result at a time, and every result stays on the record. Retesting until a result passes, and averaging a failure with retests, are never a path to release. The only other way forward for a batch with a failing result is reprocessing (cosmetics.out-of-specification-7, cosmetics.production-19): an independent member approves a written procedure for this batch after its failure record has closed with the decision 'reprocess' and nothing on the batch is open, and the reprocessed batch is judged on new results. Reprocessing never erases the earlier failures; they stay on the record. A failing result after reprocessing is a new failure, and a second reprocessing needs its own approval after that failure's investigation has closed. A batch the quality function rejected is never reprocessed or released (cosmetics.waste-3). This carries the ProvenGMP baseline on retests (D3) over to cosmetics.",
+      "pair": {
+        "must": "An independent member of the quality function must be able to invalidate a failing result when an assignable cause is documented, and to approve reprocessing a failed batch with nothing open on it.",
+        "must_not": "No batch with a failing result that was never invalidated is released, however many passing retests follow, unless it was reprocessed on an independent approval and passed on new results; no batch is reprocessed without that approval or while anything on it is open, and a rejected batch is never reprocessed or released."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Release.invalidate_must",
+        "must_not": "GmpRules.Cosmetics.Release.failure_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Release.invalidate_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Release.passing_retest_keeps_failure",
+          "GmpRules.Cosmetics.Release.reprocess_must",
+          "GmpRules.Cosmetics.Release.reprocess_mustNot",
+          "GmpRules.Cosmetics.Release.reprocess_doNothingFails",
+          "GmpRules.Cosmetics.Release.reprocess_keeps_failures",
+          "GmpRules.Cosmetics.Release.reject_is_final"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Release a batch despite a failing result that was not invalidated, after a full investigation shows it does not reflect the batch.",
+          "risk": "A real failure is overridden and a nonconforming product reaches consumers.",
+          "control": "Only through the firm's documented change process, with a written investigation, the quality function's signed justification, and every result kept on the record."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.release-4",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/release#cosmetics.release-4",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.release-5",
+      "citation": "ProvenGMP cosmetics baseline: independent release decisions",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.22(a)-1",
+          "111.12(b)"
+        ]
+      },
+      "type": "rule",
+      "plain": "No one releases or rejects a batch they made or supervised, and no one outside the quality function does. The quality function may be one designated person, but that person releases only batches they had no hand in making. This carries the ProvenGMP baseline on independence (D8) over to cosmetics.",
+      "pair": {
+        "must": "An independent member of the quality function must be able to reject a batch in quarantine (and to release a ready one, cosmetics.release-1).",
+        "must_not": "No release or rejection is ever made by someone who made or supervised that batch, or by someone outside the quality function."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Release.reject_must",
+        "must_not": "GmpRules.Cosmetics.Release.independence_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Release.reject_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "In a very small firm, one person both makes batches and releases them.",
+          "risk": "Nobody independent catches that person's own errors or the pressure to ship.",
+          "control": "Only through the firm's documented change process, with a written justification and a periodic review of release decisions by a qualified person not involved in production."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.release-5",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/release#cosmetics.release-5",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.release-6",
+      "citation": "ProvenGMP cosmetics baseline: storage of finished product",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "8"
+        ],
+        "parallels": [
+          "211.142(b)",
+          "111.455"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Finished products are stored under conditions of temperature, humidity and light that keep them within specification for their whole shelf life, and released, quarantined and rejected stock are kept apart so they cannot be confused.",
+      "decider": "The quality function, in the storage procedure",
+      "evidence": [
+        "Storage conditions on the label or in the product file, with the stability data behind them",
+        "Warehouse temperature and humidity records, and light protection for light-sensitive products",
+        "How released, quarantined and rejected stock are marked and separated"
+      ],
+      "settles_into": {
+        "firm_decides": "The storage conditions for each product, the monitoring frequency, the limits that trigger action, and how each stock status is marked and separated.",
+        "hard_rule": "Finished {product} is stored between {low} and {high} degrees and below {humidity} percent humidity, checked every {interval}; a reading outside the limits opens an investigation on every batch in that area, and stock of each status sits only in its marked {location}.",
+        "signals": [
+          "readings outside the limits",
+          "complaints about separated, discolored or degraded product",
+          "stability failures before the end of shelf life",
+          "a batch found in the wrong status area"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "A continuous logger with alarms closes the gap between checks that a daily reading leaves open."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.release-6",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/release#cosmetics.release-6",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.release-7",
+      "citation": "ProvenGMP cosmetics baseline: shipping conditions",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "8"
+        ],
+        "parallels": [
+          "111.470"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Product is protected on the way to the customer as well as in the warehouse: the transport conditions keep it within its storage conditions.",
+      "decider": "The quality function, with logistics",
+      "evidence": [
+        "The product's storage conditions and which products are sensitive to heat or freezing",
+        "Shipping lanes, seasons and packaging used",
+        "Any shipping studies or temperature records"
+      ],
+      "settles_into": {
+        "firm_decides": "Which products need protected shipping, the packaging or vehicle used for each, and the seasons or lanes where extra protection applies.",
+        "hard_rule": "{product} ships only in {packaging or vehicle}, and during {season or lane} only with {extra protection}.",
+        "signals": [
+          "complaints of product damaged by heat or cold on arrival",
+          "carrier temperature excursions"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.release-7",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/release#cosmetics.release-7",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.release-8",
+      "citation": "ProvenGMP cosmetics baseline: distribution records",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "8"
+        ],
+        "parallels": [
+          "211.196",
+          "211.150(b)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every shipment is recorded with the product, the batch number, the consignee, the date and the quantity, so that any batch can be traced to everyone who received it and recalled. No batch ships without that record.",
+      "pair": {
+        "must": "A released batch with nothing open on it must be able to ship with its distribution record.",
+        "must_not": "No batch is ever shown as shipped without a distribution record."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Release.ship_must",
+        "must_not": "GmpRules.Cosmetics.Release.record_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Release.ship_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Run a mock recall once a year: if a batch cannot be traced to every consignee within a day, the record is not doing its job."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.release-8",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/release#cosmetics.release-8",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.release-9",
+      "citation": "ProvenGMP cosmetics baseline: safety substantiation before shipping",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "usc.364d(a)",
+          "usc.364d(a)-2",
+          "usc.361(g)"
+        ]
+      },
+      "type": "rule",
+      "plain": "No batch ships unless the safety of the product, and of each ingredient in it, is substantiated: the firm's qualified safety assessor has confirmed the substantiation in writing and its supporting records are on file (usc.364d(a), usc.364d(a)-2). Without it the product is adulterated (usc.361(g)), and the 740.10 warning is never a way around it. A change to the formula or to an ingredient takes effect only once the substantiation for the changed product is confirmed in writing (cosmetics.change-control-1). A formula or ingredient change, new safety information about an ingredient, or a serious adverse event the assessment did not cover reopens the substantiation, and no further batch ships until it is confirmed again. An unsigned confirmation confirms nothing. This carries the ProvenGMP baseline on safety substantiation (D13) into the cosmetics shipping gate.",
+      "pair": {
+        "must": "A released batch with nothing open on it, no failing result standing, and its product's safety substantiation confirmed in writing must be able to ship.",
+        "must_not": "No batch ever ships while its product's safety substantiation is unconfirmed or reopened, and an unsigned confirmation confirms nothing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Release.ship_must",
+        "must_not": "GmpRules.Cosmetics.Release.substantiation_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Release.ship_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Release.unsigned_substantiation_confirms_nothing",
+          "GmpRules.Cosmetics.Release.reopened_substantiation_blocks_shipping",
+          "GmpRules.Cosmetics.ChangeControl.formula_change_needs_substantiation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.release-9",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/release#cosmetics.release-9",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

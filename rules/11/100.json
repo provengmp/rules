@@ -1,0 +1,184 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.100",
+  "citation": "21 CFR 11.100",
+  "heading": "General requirements",
+  "part": "11",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/11/100",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.100",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "(a) Each electronic signature shall be unique to one individual and shall not be reused by, or reassigned to, anyone else.",
+    "(b) Before an organization establishes, assigns, certifies, or otherwise sanctions an individual's electronic signature, or any element of such electronic signature, the organization shall verify the identity of the individual.",
+    "(c) Persons using electronic signatures shall, prior to or at the time of such use, certify to the agency that the electronic signatures in their system, used on or after August 20, 1997, are intended to be the legally binding equivalent of traditional handwritten signatures.",
+    "(1) The certification shall be signed with a traditional handwritten signature and submitted in electronic or paper form. Information on where to submit the certification can be found on FDA's web page on Letters of Non-Repudiation Agreement.",
+    "(2) Persons using electronic signatures shall, upon agency request, provide additional certification or testimony that a specific electronic signature is the legally binding equivalent of the signer's handwritten signature."
+  ],
+  "lean_modules": [
+    "GmpRules.Part11.S11_100"
+  ],
+  "requirements": [
+    {
+      "id": "11.100(a)",
+      "citation": "21 CFR 11.100(a)",
+      "quote": "Each electronic signature shall be unique to one individual and shall not be reused by, or reassigned to, anyone else.",
+      "type": "rule",
+      "plain": "Each electronic signature belongs to exactly one person. Once a signature, or any element of it such as a user ID, has been issued to someone, it is never reused by or reassigned to anyone else, ever: not when the person leaves, not when the signature is withdrawn, and not years later. The firm keeps a permanent register of every signature ID and who it was issued to, and withdrawing a signature keeps its entry. Shared or group signatures (one login used by a team) are never allowed.",
+      "pair": {
+        "must": "The system must be able to issue a person whose identity has been verified a signature that nobody else has ever held.",
+        "must_not": "No signature (or signature element) is ever issued to a person if anyone else has ever held it, including a withdrawn or retired one."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_100.r11_100_must",
+        "must_not": "GmpRules.Part11.S11_100.r11_100_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_100.r11_100_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_100.issue_needs_mayIssue"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the register of issued signature IDs for at least as long as any record signed with them is kept, and never delete a departed person's entry: deactivating the account is the right move, deleting it is what makes reuse possible."
+        },
+        {
+          "pattern": "coverage",
+          "text": "Apply the rule to every element that makes up a signature, including user IDs, tokens and biometric enrollments, and to every system that signs records, not only the main quality system."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.100(a)",
+      "version": "v1",
+      "content_hash": "0a0e4319becd",
+      "url": "https://provengmp.org/rules/11/100#11.100(a)"
+    },
+    {
+      "id": "11.100(b)",
+      "citation": "21 CFR 11.100(b)",
+      "quote": "Before an organization establishes, assigns, certifies, or otherwise sanctions an individual's electronic signature, or any element of such electronic signature, the organization shall verify the identity of the individual.",
+      "type": "rule",
+      "plain": "The organization verifies who a person is before it sets up, assigns, certifies, or otherwise approves that person's electronic signature or any part of it (for example, a user ID, a password, a token, or a biometric enrollment). No signature or element is issued first and checked later.",
+      "pair": {
+        "must": "The system must be able to issue a signature to a person whose identity has been verified.",
+        "must_not": "No signature or signature element is ever issued to a person whose identity the organization has not verified first."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_100.r11_100_must",
+        "must_not": "GmpRules.Part11.S11_100.r11_100_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_100.r11_100_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Record how each identity was verified (which document or which in-person check), by whom, and on what date, before the account is enabled, so the order of events can be shown."
+        },
+        {
+          "pattern": "independence",
+          "text": "Have someone other than the person receiving the signature confirm the identity, for example HR or a system administrator checking a photo ID."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.100(b)",
+      "version": "v1",
+      "content_hash": "da7a47c377c4",
+      "url": "https://provengmp.org/rules/11/100#11.100(b)"
+    },
+    {
+      "id": "11.100(c)",
+      "citation": "21 CFR 11.100(c)",
+      "quote": "Persons using electronic signatures shall, prior to or at the time of such use, certify to the agency that the electronic signatures in their system, used on or after August 20, 1997, are intended to be the legally binding equivalent of traditional handwritten signatures.",
+      "type": "rule",
+      "plain": "The firm certifies to FDA that the electronic signatures in its system are intended to be the legally binding equivalent of handwritten signatures, either before anyone uses them or at the time of the first use. The regulation names both timings, so both stay in the rule (D9). Neither is permission to sign records first and certify afterwards: a signature is used only once a complete certification is on file with FDA, or is submitted together with that use. One certification may cover all the firm's electronic signatures.",
+      "pair": {
+        "must": "Once a complete certification has been submitted to FDA, or when it is submitted at the time of the first use, the system must let its electronic signatures be used.",
+        "must_not": "No electronic signature in the system is ever used without a complete certification (stating legal equivalence, signed by hand, submitted) having gone to FDA before that use or at the time of it; certifying after use is never allowed."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_100.r11_100_c_must",
+        "must_not": "GmpRules.Part11.S11_100.r11_100_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_100.r11_100_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_100.r11_100_c1_must",
+          "GmpRules.Part11.S11_100.r11_100_c1_mustNot"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep a copy of the signed certification and the proof of submission in the system's validation file, so an inspector can see it was in place no later than the first signature."
+        },
+        {
+          "pattern": "scope",
+          "text": "Check that the certification names the organization as it now stands; after a merger, acquisition or name change, confirm whether a new certification is needed."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.100(c)",
+      "version": "v3",
+      "content_hash": "408976b7b932",
+      "url": "https://provengmp.org/rules/11/100#11.100(c)"
+    },
+    {
+      "id": "11.100(c)(1)",
+      "citation": "21 CFR 11.100(c)(1)",
+      "quote": "The certification shall be signed with a traditional handwritten signature and submitted in electronic or paper form.",
+      "type": "rule",
+      "plain": "The certification itself is signed by hand (never with an electronic signature) and is submitted to FDA either on paper or electronically, for example as a scan of the hand-signed letter. FDA's web page on Letters of Non-Repudiation Agreement says where to send it. A certification signed any other way does not count.",
+      "pair": {
+        "must": "A certification that states legal equivalence, is signed by hand, and is submitted must count, and the system must then let signatures be used.",
+        "must_not": "A certification that is not signed by hand, or not submitted, never counts, so signatures stay unusable."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_100.r11_100_c1_must",
+        "must_not": "GmpRules.Part11.S11_100.r11_100_c1_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_100.r11_100_c1_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_100.r11_100_c_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.100(c)(1)",
+      "version": "v3",
+      "content_hash": "44acf00d06ed",
+      "url": "https://provengmp.org/rules/11/100#11.100(c)(1)"
+    },
+    {
+      "id": "11.100(c)(2)",
+      "citation": "21 CFR 11.100(c)(2)",
+      "quote": "Persons using electronic signatures shall, upon agency request, provide additional certification or testimony that a specific electronic signature is the legally binding equivalent of the signer's handwritten signature.",
+      "type": "rule",
+      "plain": "When FDA asks about a specific electronic signature, the firm provides additional certification or testimony that it is the legally binding equivalent of the signer's handwritten signature. Answering is the duty: a firm that leaves FDA's request unanswered breaks the rule. No such request is closed or dropped without that answer, and once answered it can be closed.",
+      "pair": {
+        "must": "Once FDA has asked about a specific signature, the firm must provide the additional certification or testimony.",
+        "must_not": "No FDA request about a specific signature is ever closed without the additional certification or testimony having been provided."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_100.r11_100_c2_must",
+        "must_not": "GmpRules.Part11.S11_100.r11_100_c2_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_100.r11_100_c2_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_100.r11_100_c2_close_must"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Name in the procedure who answers such a request and who may give testimony, ideally the signer and someone who can speak for the system's controls."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.100(c)(2)",
+      "version": "v2",
+      "content_hash": "5fe901170977",
+      "url": "https://provengmp.org/rules/11/100#11.100(c)(2)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

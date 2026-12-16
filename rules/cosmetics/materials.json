@@ -1,0 +1,542 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Raw materials and packaging",
+  "citation": "ProvenGMP cosmetics baseline: Raw materials and packaging",
+  "heading": "Raw materials and packaging",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/materials",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "materials",
+    "iso_22716": [
+      "6"
+    ],
+    "parallels": [
+      "211.80",
+      "211.82",
+      "211.84",
+      "211.86",
+      "211.87",
+      "211.89",
+      "211.94",
+      "211.122",
+      "211.184",
+      "111.120",
+      "111.153",
+      "111.155",
+      "111.160",
+      "111.165",
+      "111.170",
+      "111.180"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Materials",
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.materials-1",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "111.70(b)",
+          "211.84(d)(2)-1",
+          "211.94(a)"
+        ]
+      },
+      "plain": "Every raw material and every packaging material has a written specification before it is bought: how to tell it is what it should be, the quality properties the product needs, and limits on microbes, heavy metals, and other contaminants. Packaging that touches the cosmetic is also shown not to react with it, shed into it, or absorb it. The quality function approves each specification. A material with no approved specification is not used.",
+      "pair": {
+        "must": "The system must let a material with a complete, approved specification be used.",
+        "must_not": "A material is never used while its specification lacks identity, quality properties, contaminant limits, the contact check for packaging, or approval."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.spec_must",
+        "must_not": "GmpRules.Cosmetics.Materials.spec_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.spec_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Materials.no_identity_spec_fails",
+          "GmpRules.Cosmetics.Materials.reactive_packaging_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.materials-1",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.materials-2",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "211.84(d)(2)-2",
+          "111.75(a)(2)"
+        ]
+      },
+      "plain": "Materials are bought only from suppliers the firm has assessed and approved, that are on its approved list, and that have a written quality agreement with the firm covering the specifications, notice of changes, and complaints.",
+      "pair": {
+        "must": "The system must let a material be ordered from a qualified supplier on the approved list with a quality agreement.",
+        "must_not": "A material is never ordered from a supplier that was not qualified, is not on the approved list, or has no quality agreement."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.supplier_must",
+        "must_not": "GmpRules.Cosmetics.Materials.supplier_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.supplier_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Rejected lots, late change notices, and complaints traced to a material are the signals that a supplier's approval needs another look."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.materials-2",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.materials-3",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "211.82(a)",
+          "111.155(c)",
+          "111.160(c)"
+        ]
+      },
+      "plain": "On arrival, each lot in each shipment is examined: the containers for damage, broken seals, and contamination, and the labels against the order. The lot gets its own receipt code, goes into quarantine at once, and its receipt is recorded.",
+      "pair": {
+        "must": "The system must let a lot that was examined, coded, quarantined, and recorded be accepted into the warehouse.",
+        "must_not": "A lot is never accepted without the container and label examination, its own receipt code, quarantine, and a receipt record."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.receipt_must",
+        "must_not": "GmpRules.Cosmetics.Materials.receipt_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.receipt_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.materials-3",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.materials-4",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "211.84(a)",
+          "111.120",
+          "111.153"
+        ]
+      },
+      "plain": "Each lot stays in quarantine until it has been sampled, tested or examined against its specification, and released by the quality function (the person or group the firm designates in writing, cosmetics.personnel-2). Nobody releases a lot they received, sampled, or tested (follows the ProvenGMP baseline on independence, applied to cosmetics). A lot is never released while any investigation on it is open, whether an out-of-specification result, a deviation, or a complaint (follows the ProvenGMP baseline).",
+      "pair": {
+        "must": "The system must let a member of the quality function who did not handle the lot release a sampled lot that meets its specification with no investigation open.",
+        "must_not": "A lot never leaves quarantine without sampling and passing results, by anyone outside the quality function, by someone who handled it, or while any investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.release_must",
+        "must_not": "GmpRules.Cosmetics.Materials.release_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.release_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Materials.open_investigation_holds",
+          "GmpRules.Cosmetics.Materials.no_self_release",
+          "GmpRules.Cosmetics.Materials.only_quality_releases"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "One person both receives and releases materials, in a very small firm.",
+          "risk": "Nobody independent looks at the lot; a person approves their own receiving mistakes.",
+          "control": "Only through the firm's documented change process, with a written justification and a periodic review of releases by a qualified person who does not receive or test materials (D8)."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.materials-4",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.materials-5",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "211.84(d)(1)-1",
+          "211.84(d)(2)-2",
+          "111.75(a)(2)"
+        ]
+      },
+      "plain": "Every lot of raw material gets at least one identity test, by the firm or a laboratory acting for it; a supplier's certificate never replaces it. For its other specifications there are two routes, and both are in the rule, each with its conditions (follows the ProvenGMP baseline): the firm's own tests, or the supplier's certificate of analysis, which counts only when the firm first confirmed that supplier's results with its own tests, the certificate gives methods, limits, and actual results for this lot, and the firm confirms the supplier's results again at its set interval. An outside laboratory counts only when the firm has qualified it, has a written quality agreement with it, and can see its raw data and records (follows the ProvenGMP baseline).",
+      "pair": {
+        "must": "The system must let a lot whose identity was tested and whose other specifications were met by own tests or a reliable certificate be released.",
+        "must_not": "A lot is never released without its own identity test, on a certificate that fails one of its conditions, or on an outside laboratory's result without D7's safeguards."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.release_must",
+        "must_not": "GmpRules.Cosmetics.Materials.release_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.release_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Materials.certificate_is_not_identity",
+          "GmpRules.Cosmetics.Materials.certificate_route_works",
+          "GmpRules.Cosmetics.Materials.unagreed_lab_fails"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Write down, for each supplier and material, how often the firm re-confirms the certificate with its own tests, and confirm again at once when the supplier changes site or process or a result disagrees."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.materials-5",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.materials-6",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.87-1",
+          "111.75(a)(2)"
+        ]
+      },
+      "plain": "A failing result on a material stands. A passing retest counts only after the quality function invalidates the failure on a documented assignable cause, and every result, passing or failing, stays on the record. Retesting until a pass appears, and averaging a failure with passes, are never a path to release (follows the ProvenGMP baseline on retests, applied to cosmetics).",
+      "pair": {
+        "must": "The system must let a lot be released when the only failure on its record was invalidated on a documented cause and the retest passed.",
+        "must_not": "A lot is never released while a failing result stands that was not invalidated on a documented cause by the quality function."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.release_must",
+        "must_not": "GmpRules.Cosmetics.Materials.release_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.release_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Materials.retest_does_not_clear",
+          "GmpRules.Part111.SubpartE.failing_result_stands",
+          "GmpRules.Part111.SubpartE.only_qc_invalidates",
+          "GmpRules.Part111.SubpartE.invalidated_failure_then_pass"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.materials-6",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-6",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.materials-7",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "111.75(f)(1)",
+          "111.75(f)(2)",
+          "211.122(a)-1"
+        ]
+      },
+      "plain": "Packaging materials and labels are used only after someone has examined them and reviewed the supplier's papers, and they meet their specifications. Both are always needed; a look alone or the papers alone are not enough.",
+      "pair": {
+        "must": "The system must let packaging that was examined, with its papers reviewed and its specifications met, be used.",
+        "must_not": "Packaging or labels are never used on the papers alone, on a look alone, or while a specification is not met."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.packaging_must",
+        "must_not": "GmpRules.Cosmetics.Materials.packaging_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.packaging_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Materials.papers_alone_fail",
+          "GmpRules.Cosmetics.Materials.look_alone_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.materials-7",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-7",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.materials-8",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "211.80(b)",
+          "211.80(d)-1",
+          "211.82(b)-1",
+          "111.155(d)"
+        ]
+      },
+      "plain": "Materials are stored off the floor, spaced so the area can be cleaned and inspected, closed and protected from contamination and from conditions that could harm them. Every container shows its receipt code and its status: quarantined, approved, or rejected.",
+      "pair": {
+        "must": "The system must let a container be stored that is off the floor, spaced, protected, and marked with its code and status.",
+        "must_not": "A container is never stored on the floor, crowded, unprotected, or without its code and status shown."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.storage_must",
+        "must_not": "GmpRules.Cosmetics.Materials.storage_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.storage_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Materials.unmarked_status_fails"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Show status only in a validated computer system, not on each container.",
+          "risk": "Someone takes a quarantined container that looks like an approved one.",
+          "control": "Only through the firm's own documented change process, with a validated system that blocks use of a lot not approved, and physical separation of rejected material."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.materials-8",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-8",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.materials-9",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.86-1",
+          "111.155(d)"
+        ]
+      },
+      "plain": "Approved stock is rotated so that the oldest approved lot is used first, measured by the date it was received (follows the ProvenGMP baseline). A temporary exception is allowed only when it is documented and approved.",
+      "pair": {
+        "must": "The system must let the oldest approved lot be used.",
+        "must_not": "A newer lot is never used while an older approved lot of the same material waits, unless a temporary exception is documented and approved."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.rotation_must",
+        "must_not": "GmpRules.Cosmetics.Materials.rotation_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.rotation_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Materials.newer_lot_first_fails"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Use the lot that expires first, instead of the lot received first.",
+          "risk": "A lot with a long shelf life sits until it degrades in ways its expiry date does not predict.",
+          "control": "Only through the firm's own documented change process, with reliable expiry or retest dates on every lot (D10)."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.materials-9",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-9",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.materials-10",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.87-1",
+          "211.87-2"
+        ]
+      },
+      "plain": "A lot stored past its retest date, or exposed to air, heat, moisture, or other conditions that could harm it, is retested and approved again before it is used. The retest date for each material is the firm's choice, and the rule holds for any date it sets.",
+      "pair": {
+        "must": "The system must let a lot within its retest date, or retested and approved again, be used.",
+        "must_not": "A lot past its retest date or exposed to harmful conditions is never used before it is retested and approved again."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.retest_must",
+        "must_not": "GmpRules.Cosmetics.Materials.retest_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.retest_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Materials.past_retest_date_blocks"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Retests that fail, and materials that change color, odor, or texture in storage, are the signals that a retest period is too long."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.materials-10",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-10",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.materials-11",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "211.89",
+          "111.170"
+        ]
+      },
+      "plain": "A rejected lot is marked as rejected on every container and held under a quarantine system that prevents its use until it is returned or destroyed, and what happened to it is recorded.",
+      "pair": {
+        "must": "The system must let a rejected lot be dispositioned once it is marked, segregated, and its disposition recorded.",
+        "must_not": "A rejected lot is never left unmarked, outside the quarantine system, or without a record of its disposition."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.rejected_must",
+        "must_not": "GmpRules.Cosmetics.Materials.rejected_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.rejected_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.materials-11",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-11",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.materials-12",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "211.184(a)-1",
+          "111.180(a)"
+        ]
+      },
+      "plain": "Each lot has a record: the material's name, the supplier, the supplier's lot number, the receipt code and date, the quantity, every test or examination result and its conclusion, and the disposition, with who decided it and when. The lot is not used until its record is complete up to release.",
+      "pair": {
+        "must": "The system must let a lot with a complete record be used.",
+        "must_not": "A lot is never used while any item of its record is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.record_must",
+        "must_not": "GmpRules.Cosmetics.Materials.record_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.record_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.materials-12",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-12",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.materials-13",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.122(d)-1",
+          "211.122(a)-1"
+        ]
+      },
+      "plain": "Labels and printed packaging for each product and version are stored apart from the others, each place with a suitable identification, and only authorized people can take them. Obsolete and outdated printed material is destroyed, so it cannot be used by mistake.",
+      "pair": {
+        "must": "The system must let labels held separately, identified, under limited access, with obsolete stock destroyed, be issued.",
+        "must_not": "Labels are never issued from stock that is mixed, unidentified, open to anyone, or still holding obsolete versions."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Materials.printed_must",
+        "must_not": "GmpRules.Cosmetics.Materials.printed_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Materials.printed_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.materials-13",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-13",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.materials-14",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "6"
+        ],
+        "parallels": [
+          "211.84(b)-1",
+          "111.80"
+        ]
+      },
+      "plain": "The firm decides how many containers of each lot to sample and how much to take, so that the sample represents the lot. A powder or an emulsion can separate in transit, so one scoop from the top of one drum does not represent the lot.",
+      "decider": "The quality function",
+      "evidence": [
+        "How variable the material is, and the supplier's history",
+        "How many containers the lot has",
+        "How much each test needs, and how much is kept in reserve"
+      ],
+      "settles_into": {
+        "firm_decides": "The sampling plan for each material: how many containers, from where in each container, and how much.",
+        "hard_rule": "From each lot of {material} with {n} containers, {k} containers are sampled at {locations}, taking {amount}; a lot sampled any other way is not released.",
+        "signals": [
+          "Results that differ between containers of one lot",
+          "Complaints traced to a lot that passed"
+        ]
+      },
+      "lean": {
+        "extra": [
+          "GmpRules.Cosmetics.Materials.release_mustNot"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Sample more containers from a new supplier or a variable material, and fewer only when the history shows the lot is uniform."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.materials-14",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/materials#cosmetics.materials-14",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

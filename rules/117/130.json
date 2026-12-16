@@ -1,0 +1,233 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.130",
+  "citation": "21 CFR 117.130",
+  "heading": "Hazard analysis",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/130",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.130",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Requirement for a hazard analysis. (1) You must conduct a hazard analysis to identify and evaluate, based on experience, illness data, scientific reports, and other information, known or reasonably foreseeable hazards for each type of food manufactured, processed, packed, or held at your facility to determine whether there are any hazards requiring a preventive control.",
+    "(2) The hazard analysis must be written regardless of its outcome.",
+    "(b) Hazard identification. The hazard identification must consider:",
+    "(1) Known or reasonably foreseeable hazards that include:",
+    "(i) Biological hazards, including microbiological hazards such as parasites, environmental pathogens, and other pathogens;",
+    "(ii) Chemical hazards, including radiological hazards, substances such as pesticide and drug residues, natural toxins, decomposition, unapproved food or color additives, and food allergens; and",
+    "(iii) Physical hazards (such as stones, glass, and metal fragments); and",
+    "(2) Known or reasonably foreseeable hazards that may be present in the food for any of the following reasons:",
+    "(i) The hazard occurs naturally;",
+    "(ii) The hazard may be unintentionally introduced; or",
+    "(iii) The hazard may be intentionally introduced for purposes of economic gain.",
+    "(c) Hazard evaluation. (1)(i) The hazard analysis must include an evaluation of the hazards identified in paragraph (b) of this section to assess the severity of the illness or injury if the hazard were to occur and the probability that the hazard will occur in the absence of preventive controls.",
+    "(ii) The hazard evaluation required by paragraph (c)(1)(i) of this section must include an evaluation of environmental pathogens whenever a ready-to-eat food is exposed to the environment prior to packaging and the packaged food does not receive a treatment or otherwise include a control measure (such as a formulation lethal to the pathogen) that would significantly minimize the pathogen.",
+    "(2) The hazard evaluation must consider the effect of the following on the safety of the finished food for the intended consumer:",
+    "(i) The formulation of the food;",
+    "(ii) The condition, function, and design of the facility and equipment;",
+    "(iii) Raw materials and other ingredients;",
+    "(iv) Transportation practices;",
+    "(v) Manufacturing/processing procedures;",
+    "(vi) Packaging activities and labeling activities;",
+    "(vii) Storage and distribution;",
+    "(viii) Intended or reasonably foreseeable use;",
+    "(ix) Sanitation, including employee hygiene; and",
+    "(x) Any other relevant factors, such as the temporal (e.g., weather-related) nature of some hazards (e.g., levels of some natural toxins)."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "117.130(a)(1)-1",
+      "citation": "21 CFR 117.130(a)(1)",
+      "quote": "You must conduct a hazard analysis to identify and evaluate, based on experience, illness data, scientific reports, and other information, known or reasonably foreseeable hazards for each type of food manufactured, processed, packed, or held at your facility to determine whether there are any hazards requiring a preventive control.",
+      "type": "rule",
+      "plain": "Every type of food the facility makes, processes, packs, or holds is covered by a hazard analysis, and the analysis for it is complete (written, with every kind of hazard identified and each one evaluated, as the rest of this section requires). A new product, a new recipe that changes the food's type, or a food only held at the site does not start until its analysis is done.",
+      "pair": {
+        "must": "A type of food covered by a complete hazard analysis must be able to be made, processed, packed, or held.",
+        "must_not": "No type of food is ever made, processed, packed, or held at the facility without a complete hazard analysis that covers it."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_130_a1_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_130_a1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_130_a1_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartC.uncovered_type_does_not_start"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Group foods into one \"type\" only when they share ingredients, process, and hazards; the finer the grouping, the less a new product can slip in under an analysis written for something else."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.130(a)(1)-1",
+      "version": "v1",
+      "content_hash": "c41b689a54f9",
+      "url": "https://provengmp.org/rules/117/130#117.130(a)(1)-1"
+    },
+    {
+      "id": "117.130(a)(1)-2",
+      "citation": "21 CFR 117.130(a)(1)",
+      "quote": "known or reasonably foreseeable hazards for each type of food manufactured, processed, packed, or held at your facility to determine whether there are any hazards requiring a preventive control",
+      "type": "judgment",
+      "plain": "Which hazards are known or reasonably foreseeable, how severe and how likely each is, and therefore which ones require a preventive control, is a judgment the PCQI makes from experience, illness data, scientific reports, and other information. The strict reading taken here (D0): every hazard that the evaluation does not rule out on written grounds is treated as requiring a preventive control.",
+      "decider": "The preventive controls qualified individual (PCQI) who prepares or oversees the food safety plan (117.126(a)(2))",
+      "evidence": [
+        "Outbreak and recall history for the food and its ingredients",
+        "Illness data and scientific reports for the hazards named",
+        "The facility's own history: complaints, test results, deviations, environmental monitoring",
+        "The written severity and probability evaluation for each hazard (117.130(c))"
+      ],
+      "settles_into": {
+        "firm_decides": "The written criteria (for example, a severity and probability scale and the combinations that require a control) by which the PCQI decides that a hazard requires a preventive control, and the sources the PCQI must consult.",
+        "hard_rule": "Every identified hazard whose {severity} and {probability without controls} meet {the firm's written criteria} is recorded as a hazard requiring a preventive control, and no hazard is ruled out without a written reason that cites {the required sources}.",
+        "signals": [
+          "a complaint, recall, or positive test for a hazard the analysis ruled out",
+          "an industry recall or outbreak involving the same food or ingredient",
+          "a new ingredient, supplier, or process step not yet in the analysis"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Feed complaints, environmental monitoring results, and industry recalls back into the analysis at each reanalysis (117.170), so that a ruled-out hazard is looked at again when the facts change."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.130(a)(1)-2",
+      "version": "v1",
+      "content_hash": "5d8d32308b14",
+      "url": "https://provengmp.org/rules/117/130#117.130(a)(1)-2"
+    },
+    {
+      "id": "117.130(a)(2)",
+      "citation": "21 CFR 117.130(a)(2)",
+      "quote": "The hazard analysis must be written regardless of its outcome.",
+      "type": "rule",
+      "plain": "The hazard analysis is written down, whatever it finds. An analysis that concludes there is no hazard requiring a preventive control is written just the same, with its reasons.",
+      "pair": {
+        "must": "A written hazard analysis must be able to be accepted, whatever its outcome.",
+        "must_not": "No hazard analysis is ever accepted unless it is written, including one that found no hazard requiring a preventive control."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_130_a2_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_130_a2_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_130_a2_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartC.written_regardless_of_outcome"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.130(a)(2)",
+      "version": "v1",
+      "content_hash": "5b82be8729f2",
+      "url": "https://provengmp.org/rules/117/130#117.130(a)(2)"
+    },
+    {
+      "id": "117.130(b)",
+      "citation": "21 CFR 117.130(b)",
+      "quote": "The hazard identification must consider:",
+      "type": "rule",
+      "plain": "For each type of food, the hazard identification considers, and the record shows it considered: biological hazards (including parasites, environmental pathogens, and other pathogens); chemical hazards (including radiological hazards, pesticide and drug residues, natural toxins, decomposition, unapproved food or color additives, and food allergens); and physical hazards (such as stones, glass, and metal). It also considers each way a hazard can be present: it occurs naturally, it is introduced by accident, or it is introduced on purpose for economic gain (economically motivated adulteration).",
+      "pair": {
+        "must": "An identification that considered all three kinds of hazard and all three ways in must be able to be accepted.",
+        "must_not": "No hazard identification is ever accepted that leaves out a kind of hazard (biological, chemical, physical) or a way in (natural, unintentional, economic gain)."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_130_b_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_130_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_130_b_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Work through the identification ingredient by ingredient and step by step, and write \"considered, none found\" where nothing applies, so a blank is never mistaken for a hazard that was looked at."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.130(b)",
+      "version": "v1",
+      "content_hash": "9928961b67b4",
+      "url": "https://provengmp.org/rules/117/130#117.130(b)"
+    },
+    {
+      "id": "117.130(c)(1)(i)",
+      "citation": "21 CFR 117.130(c)(1)(i)",
+      "quote": "The hazard analysis must include an evaluation of the hazards identified in paragraph (b) of this section to assess the severity of the illness or injury if the hazard were to occur and the probability that the hazard will occur in the absence of preventive controls.",
+      "type": "rule",
+      "plain": "Every identified hazard is evaluated for two things: how severe the illness or injury would be, and how likely it is to happen if there were no preventive controls. The probability is judged without the controls, so a hazard is never rated unlikely only because the plant already controls it.",
+      "pair": {
+        "must": "A hazard evaluated for both severity and probability without controls must be able to be recorded as evaluated.",
+        "must_not": "No identified hazard is ever recorded as evaluated without an assessment of both its severity and its probability in the absence of preventive controls."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_130_c1i_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_130_c1i_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_130_c1i_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.130(c)(1)(i)",
+      "version": "v1",
+      "content_hash": "3ac38784d672",
+      "url": "https://provengmp.org/rules/117/130#117.130(c)(1)(i)"
+    },
+    {
+      "id": "117.130(c)(1)(ii)",
+      "citation": "21 CFR 117.130(c)(1)(ii)",
+      "quote": "The hazard evaluation required by paragraph (c)(1)(i) of this section must include an evaluation of environmental pathogens whenever a ready-to-eat food is exposed to the environment prior to packaging and the packaged food does not receive a treatment or otherwise include a control measure (such as a formulation lethal to the pathogen) that would significantly minimize the pathogen.",
+      "type": "rule",
+      "plain": "When a ready-to-eat food is open to the plant environment before it is packaged, and nothing afterwards (a treatment, or a formulation that kills the pathogen) would significantly reduce a pathogen, the evaluation covers environmental pathogens such as Listeria monocytogenes and Salmonella.",
+      "pair": {
+        "must": "An evaluation that covers environmental pathogens for an exposed ready-to-eat food with no later kill step must be able to be accepted.",
+        "must_not": "No hazard evaluation is ever accepted for an exposed ready-to-eat food with no later control that significantly minimizes the pathogen, unless it evaluates environmental pathogens."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_130_c1ii_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_130_c1ii_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_130_c1ii_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.130(c)(1)(ii)",
+      "version": "v1",
+      "content_hash": "8fe4e63cd8f3",
+      "url": "https://provengmp.org/rules/117/130#117.130(c)(1)(ii)"
+    },
+    {
+      "id": "117.130(c)(2)",
+      "citation": "21 CFR 117.130(c)(2)",
+      "quote": "The hazard evaluation must consider the effect of the following on the safety of the finished food for the intended consumer:",
+      "type": "rule",
+      "plain": "The evaluation considers how each of these affects the safety of the finished food for the person who will eat it: the formulation; the condition, function, and design of the facility and equipment; raw materials and other ingredients; transportation; manufacturing and processing procedures; packaging and labeling; storage and distribution; intended or reasonably foreseeable use; sanitation, including employee hygiene; and any other relevant factor, such as hazards that vary with weather. For the last item, the strict reading taken here (D0) is that the record says which other factors were considered, or that none were found.",
+      "pair": {
+        "must": "An evaluation that considered all ten factors must be able to be accepted.",
+        "must_not": "No hazard evaluation is ever accepted that leaves any of the ten factors unconsidered."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_130_c2_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_130_c2_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_130_c2_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "\"Intended or reasonably foreseeable use\" includes misuse that can be foreseen, such as eating a raw cookie dough meant to be baked."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.130(c)(2)",
+      "version": "v1",
+      "content_hash": "538930fc36d5",
+      "url": "https://provengmp.org/rules/117/130#117.130(c)(2)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

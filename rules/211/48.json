@@ -1,0 +1,156 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.48",
+  "citation": "21 CFR 211.48",
+  "heading": "Plumbing",
+  "part": "211",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/211/48",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.48",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Potable water shall be supplied under continuous positive pressure in a plumbing system free of defects that could contribute contamination to any drug product. Potable water shall meet the standards prescribed in the Environmental Protection Agency's Primary Drinking Water Regulations set forth in 40 CFR part 141. Water not meeting such standards shall not be permitted in the potable water system.",
+    "(b) Drains shall be of adequate size and, where connected directly to a sewer, shall be provided with an air break or other mechanical device to prevent back-siphonage."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_48"
+  ],
+  "requirements": [
+    {
+      "id": "211.48(a)-1",
+      "citation": "21 CFR 211.48(a)",
+      "quote": "Potable water shall be supplied under continuous positive pressure in a plumbing system free of defects that could contribute contamination to any drug product.",
+      "type": "rule",
+      "plain": "Drinking-quality water is supplied only while the pipes are under positive pressure and no contaminating defect is open. Pressure matters because a pipe that loses it can draw dirty water in. The strict reading taken here (D0) is that supply stops at once when pressure is lost or a defect is found. It starts again only after the pressure is back, the defect is repaired, and a new test, on a sample taken after both, shows the water meets the standard. A sample taken while the pressure was still lost or the defect still open does not count.",
+      "pair": {
+        "must": "The system must let water be supplied when the pressure is positive, no defect is open, and the latest test meets the standard.",
+        "must_not": "Water is never supplied without positive pressure or through a system with an open defect, and after an interruption it is never supplied again on an old test result or on a test taken before the pressure was back and the defect repaired."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_48.r211_48_a_must",
+        "must_not": "GmpRules.Part211.S211_48.r211_48_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_48.r211_48_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_48.good_supply_is_sound",
+          "GmpRules.Part211.S211_48.pressure_loss_needs_new_test",
+          "GmpRules.Part211.S211_48.test_without_pressure_does_not_count"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "After a short, explained loss of pressure, flush the lines and put the water back in use before the new test result arrives.",
+          "risk": "Contaminated water is used in production for the days it takes to get a result.",
+          "control": "Only through the firm's own documented change process: a written procedure with the longest interruption it covers, a flush and an immediate on-site check, and every batch made with that water held until the test result passes."
+        }
+      ],
+      "key": "211.48(a)-1",
+      "version": "v2",
+      "content_hash": "d4c50007eddb",
+      "url": "https://provengmp.org/rules/211/48#211.48(a)-1"
+    },
+    {
+      "id": "211.48(a)-2",
+      "citation": "21 CFR 211.48(a)",
+      "quote": "Potable water shall meet the standards prescribed in the Environmental Protection Agency's Primary Drinking Water Regulations set forth in 40 CFR part 141.",
+      "type": "metric",
+      "plain": "The firm's potable water meets EPA's national drinking water limits. A contaminant that has a limit but no test result counts as not met, because nobody has shown it is met.",
+      "measure": "The firm's potable water test results, one for each contaminant with a limit in 40 CFR part 141",
+      "threshold": "Every result at or below the limit in 40 CFR part 141 for that contaminant (for example, arsenic 0.010 milligrams per liter and nitrate 10 milligrams per liter as nitrogen, both in 40 CFR 141.62)",
+      "lean": {
+        "meets": "GmpRules.Part211.S211_48.MeetsLimits",
+        "example": "GmpRules.Part211.S211_48.untested_is_not_met"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Rely on the water utility's own reports instead of testing water at the firm's points of use.",
+          "risk": "The utility tests its supply, not the firm's pipes. Contamination that starts inside the building is missed.",
+          "control": "Only through the firm's own documented change process: the utility's report is reviewed against 40 CFR part 141 every time it is issued, and the firm still tests its own points of use for microbes on a set schedule."
+        }
+      ],
+      "key": "211.48(a)-2",
+      "version": "v1",
+      "content_hash": "10463519487d",
+      "url": "https://provengmp.org/rules/211/48#211.48(a)-2"
+    },
+    {
+      "id": "211.48(a)-3",
+      "citation": "21 CFR 211.48(a)",
+      "quote": "Water not meeting such standards shall not be permitted in the potable water system.",
+      "type": "rule",
+      "plain": "Water that fails the standard is not allowed in the system. When a test fails, the supply is cut off at once. Water is supplied again only on a new passing result.",
+      "pair": {
+        "must": "The system must let water that meets the standard be supplied.",
+        "must_not": "Water that fails the standard, or that has not been tested since the last interruption, is never supplied."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_48.r211_48_a_must",
+        "must_not": "GmpRules.Part211.S211_48.r211_48_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_48.r211_48_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_48.failing_water_is_cut_off"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.48(a)-3",
+      "version": "v1",
+      "content_hash": "50305ca805e3",
+      "url": "https://provengmp.org/rules/211/48#211.48(a)-3"
+    },
+    {
+      "id": "211.48(b)-1",
+      "citation": "21 CFR 211.48(b)",
+      "quote": "Drains shall be of adequate size",
+      "type": "judgment",
+      "plain": "Drains are big enough to carry away the most water the area produces, without backing up or leaving standing water.",
+      "decider": "Quality control unit, with engineering",
+      "evidence": [
+        "Peak flow from washing and process discharge, compared with drain capacity",
+        "Records or observation of standing water and backups"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area, the peak discharge flow, the drain capacity that carries it, and what is done when a drain backs up.",
+        "hard_rule": "No {washing or process discharge} runs in {area} faster than {its drain's rated capacity}, and an area with a backed-up drain stops open-product work until the drain is cleared and the area cleaned.",
+        "signals": [
+          "standing water or backups",
+          "discharge flow above drain capacity"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.48(b)-1",
+      "version": "v2",
+      "content_hash": "8624b5250ce7",
+      "url": "https://provengmp.org/rules/211/48#211.48(b)-1"
+    },
+    {
+      "id": "211.48(b)-2",
+      "citation": "21 CFR 211.48(b)",
+      "quote": "where connected directly to a sewer, shall be provided with an air break or other mechanical device to prevent back-siphonage",
+      "type": "rule",
+      "plain": "A drain that runs straight to a sewer has an air break, or another mechanical device, so that sewage cannot be drawn back into the building. The device has to stay: if it is removed or fails, the drain is out of use until it is restored.",
+      "pair": {
+        "must": "The system must let a drain with its air break or device be used.",
+        "must_not": "A drain connected directly to a sewer is never in use without an air break or another mechanical device."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_48.r211_48_b_must",
+        "must_not": "GmpRules.Part211.S211_48.r211_48_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_48.r211_48_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.48(b)-2",
+      "version": "v1",
+      "content_hash": "2e958d80a758",
+      "url": "https://provengmp.org/rules/211/48#211.48(b)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

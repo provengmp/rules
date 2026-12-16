@@ -1,0 +1,72 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.93",
+  "citation": "21 CFR 117.93",
+  "heading": "Warehousing and distribution",
+  "part": "117",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/117/93",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.93",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Storage and transportation of food must be under conditions that will protect against allergen cross-contact and against biological, chemical (including radiological), and physical contamination of food, as well as against deterioration of the food and the container."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.93",
+      "citation": "21 CFR 117.93",
+      "quote": "Storage and transportation of food must be under conditions that will protect against allergen cross-contact and against biological, chemical (including radiological), and physical contamination of food, as well as against deterioration of the food and the container.",
+      "type": "judgment",
+      "plain": "Food is stored and moved only under conditions that protect it against five things: allergen cross-contact; biological, chemical (including radiological), and physical contamination; and deterioration of the food and of its container. The duty covers every warehouse and every trip, including third-party warehouses and carriers the firm uses. Which conditions protect a given food is a judgment the firm writes down; once written, the conditions are a hard rule.",
+      "decider": "The person the firm makes responsible for warehousing and distribution, with the food safety function's approval of the written conditions",
+      "evidence": [
+        "Each food's storage needs: temperature, humidity, light, and whether it can support pathogen growth",
+        "The allergens each food contains, and how allergen and non-allergen goods are separated in storage and in loads",
+        "Pest control, cleaning, and condition records for warehouses and vehicles",
+        "Temperature records for stored and shipped goods that need temperature control",
+        "Damage and deterioration found at receiving, in storage, and at the customer"
+      ],
+      "settles_into": {
+        "firm_decides": "For each food or food group: the storage and transport conditions (temperature range, humidity, segregation from allergens, chemicals and non-food goods, stacking and container protection), how they are monitored and how often, and what happens to food found outside them.",
+        "hard_rule": "{food} is stored and shipped only at {temperature range}, kept apart from {allergens, chemicals or other goods} by {segregation method}, checked every {interval}; food found outside these conditions is held and evaluated before it is released or discarded.",
+        "signals": [
+          "temperature excursions in storage or transit",
+          "allergen cross-contact found or suspected in a mixed load",
+          "pest activity in storage",
+          "damaged or deteriorated containers at receiving or at the customer",
+          "customer complaints about spoiled or damaged product"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Write the conditions into carrier and third-party warehouse agreements too: 117.93 follows the food, not the building."
+        },
+        {
+          "pattern": "signals",
+          "text": "Trend temperature excursions and damage claims by lane and by warehouse; a repeat on one lane says the conditions there need to change."
+        }
+      ],
+      "variation_points": [
+        {
+          "change": "Ship temperature-controlled food without a temperature record for each load, relying on the carrier's equipment settings.",
+          "risk": "An excursion in transit goes unseen and food that supports pathogen growth reaches customers.",
+          "control": "Only through the firm's documented change process, limited to short lanes with a documented history of no excursions, with the carrier's written commitment to the set point and periodic verified loads."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.93",
+      "version": "v1",
+      "content_hash": "19325940513c",
+      "url": "https://provengmp.org/rules/117/93#117.93"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,342 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.170",
+  "citation": "21 CFR 211.170",
+  "heading": "Reserve samples",
+  "part": "211",
+  "subpart": "I",
+  "url": "https://provengmp.org/rules/211/170",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.170",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) An appropriately identified reserve sample that is representative of each lot in each shipment of each active ingredient shall be retained. The reserve sample consists of at least twice the quantity necessary for all tests required to determine whether the active ingredient meets its established specifications, except for sterility and pyrogen testing. The retention time is as follows:",
+    "(1) For an active ingredient in a drug product other than those described in paragraphs (a) (2) and (3) of this section, the reserve sample shall be retained for 1 year after the expiration date of the last lot of the drug product containing the active ingredient.",
+    "(2) For an active ingredient in a radioactive drug product, except for nonradioactive reagent kits, the reserve sample shall be retained for:",
+    "(i) Three months after the expiration date of the last lot of the drug product containing the active ingredient if the expiration dating period of the drug product is 30 days or less; or",
+    "(ii) Six months after the expiration date of the last lot of the drug product containing the active ingredient if the expiration dating period of the drug product is more than 30 days.",
+    "(3) For an active ingredient in an OTC drug product that is exempt from bearing an expiration date under § 211.137, the reserve sample shall be retained for 3 years after distribution of the last lot of the drug product containing the active ingredient.",
+    "(b) An appropriately identified reserve sample that is representative of each lot or batch of drug product shall be retained and stored under conditions consistent with product labeling. The reserve sample shall be stored in the same immediate container-closure system in which the drug product is marketed or in one that has essentially the same characteristics. The reserve sample consists of at least twice the quantity necessary to perform all the required tests, except those for sterility and pyrogens. Except for those for drug products described in paragraph (b)(2) of this section, reserve samples from representative sample lots or batches selected by acceptable statistical procedures shall be examined visually at least once a year for evidence of deterioration unless visual examination would affect the integrity of the reserve sample. Any evidence of reserve sample deterioration shall be investigated in accordance with § 211.192. The results of the examination shall be recorded and maintained with other stability data on the drug product. The retention time is as follows:",
+    "(1) For a drug product other than those described in paragraphs (b) (2) and (3) of this section, the reserve sample shall be retained for 1 year after the expiration date of the drug product.",
+    "(2) For a radioactive drug product, except for nonradioactive reagent kits, the reserve sample shall be retained for:",
+    "(i) Three months after the expiration date of the drug product if the expiration dating period of the drug product is 30 days or less; or",
+    "(ii) Six months after the expiration date of the drug product if the expiration dating period of the drug product is more than 30 days.",
+    "(3) For an OTC drug product that is exempt for bearing an expiration date under § 211.137, the reserve sample must be retained for 3 years after the lot or batch of drug product is distributed."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.Laboratory",
+    "GmpRules.Part211.Trigger"
+  ],
+  "requirements": [
+    {
+      "id": "211.170(a)-1",
+      "citation": "21 CFR 211.170(a)",
+      "quote": "An appropriately identified reserve sample that is representative of each lot in each shipment of each active ingredient shall be retained.",
+      "type": "rule",
+      "plain": "From every lot of every active ingredient in every shipment, the firm puts away a sample that is labeled and represents the lot. The strict reading taken here (D0) is that the sample is put away before the lot is used.",
+      "pair": {
+        "must": "The system must let a lot of active ingredient with a proper reserve sample be used.",
+        "must_not": "A lot of active ingredient is never used without an identified, representative reserve sample of the right size."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_170_a_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_170_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_170_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.170(a)-1",
+      "version": "v1",
+      "content_hash": "02ed8bedcbe7",
+      "url": "https://provengmp.org/rules/211/170#211.170(a)-1"
+    },
+    {
+      "id": "211.170(a)-quantity",
+      "citation": "21 CFR 211.170(a) and (b)",
+      "quote": "The reserve sample consists of at least twice the quantity necessary for all tests required to determine whether the active ingredient meets its established specifications, except for sterility and pyrogen testing.",
+      "type": "metric",
+      "plain": "The sample is big enough to run every required test twice. Sterility and pyrogen tests are not counted. The same number applies to drug products in paragraph (b).",
+      "measure": "Quantity put away, compared with the quantity one full set of required tests uses",
+      "threshold": "At least 2 times",
+      "lean": {
+        "at_least": "GmpRules.Part211.Laboratory.TwiceNeeded",
+        "example": "GmpRules.Part211.Laboratory.one_short_of_twice"
+      },
+      "status": "machine_checked",
+      "key": "211.170(a)-quantity",
+      "version": "v1",
+      "content_hash": "3c36a7d778f8",
+      "url": "https://provengmp.org/rules/211/170#211.170(a)-quantity"
+    },
+    {
+      "id": "211.170(a)(1)",
+      "citation": "21 CFR 211.170(a)(1)",
+      "quote": "For an active ingredient in a drug product other than those described in paragraphs (a) (2) and (3) of this section, the reserve sample shall be retained for 1 year after the expiration date of the last lot of the drug product containing the active ingredient.",
+      "type": "rule",
+      "plain": "The active ingredient sample is kept until one year after the expiration date of the last product lot made with it. Each time another lot is made from it, the date moves later. It never moves earlier.",
+      "pair": {
+        "must": "The reserve sample must be put into retention.",
+        "must_not": "The reserve sample is never thrown away before one year after the last product lot's expiration date."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused",
+          "GmpRules.eleven_months_is_short"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.170(a)(1)",
+      "version": "v2",
+      "content_hash": "e6475527c72d",
+      "url": "https://provengmp.org/rules/211/170#211.170(a)(1)"
+    },
+    {
+      "id": "211.170(a)(2)",
+      "citation": "21 CFR 211.170(a)(2)",
+      "quote": "For an active ingredient in a radioactive drug product, except for nonradioactive reagent kits, the reserve sample shall be retained for:",
+      "type": "rule",
+      "plain": "Radioactive products have shorter times: three months after the last lot's expiration date if the product's dating period is 30 days or less, and six months if it is longer. Reagent kits that are not radioactive follow the ordinary one-year rule.",
+      "pair": {
+        "must": "The reserve sample must be put into retention.",
+        "must_not": "The reserve sample is never thrown away before its three or six months are over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.radioactive_thirty_days"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.170(a)(2)",
+      "version": "v2",
+      "content_hash": "0dc15e79d7e7",
+      "url": "https://provengmp.org/rules/211/170#211.170(a)(2)"
+    },
+    {
+      "id": "211.170(a)(3)",
+      "citation": "21 CFR 211.170(a)(3)",
+      "quote": "For an active ingredient in an OTC drug product that is exempt from bearing an expiration date under § 211.137, the reserve sample shall be retained for 3 years after distribution of the last lot of the drug product containing the active ingredient.",
+      "type": "rule",
+      "plain": "If the over-the-counter product has no expiration date, the active ingredient sample is kept for three years after the last product lot was distributed. The time starts when the last unit of the lot leaves (D0).",
+      "pair": {
+        "must": "The reserve sample must be put into retention.",
+        "must_not": "The reserve sample is never thrown away before three years after the last product lot was distributed."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused",
+          "GmpRules.kept_through_basis",
+          "GmpRules.undated_otc_three_years",
+          "GmpRules.undated_otc_35_months_is_short"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.170(a)(3)",
+      "version": "v2",
+      "content_hash": "d37585c7b363",
+      "url": "https://provengmp.org/rules/211/170#211.170(a)(3)"
+    },
+    {
+      "id": "211.170-times",
+      "citation": "21 CFR 211.170(a)(1)-(3) and (b)(1)-(3)",
+      "quote": "the reserve sample shall be retained for 1 year after the expiration date of the drug product",
+      "type": "metric",
+      "plain": "How long samples are kept: 12 months after expiry in the ordinary case; 3 or 6 months after expiry for radioactive products; and 36 months after distribution for over-the-counter products with no expiration date.",
+      "measure": "Months the sample is kept after the expiration date, or after distribution when there is no expiration date",
+      "threshold": "At least 12 months after expiry; 3 months (dating period of 30 days or less) or 6 months (more than 30 days) after expiry for radioactive products; 36 months after distribution for OTC products exempt from an expiration date",
+      "lean": {
+        "at_least": "GmpRules.KeptLongEnough",
+        "example": "GmpRules.eleven_months_is_short",
+        "extra": [
+          "GmpRules.undated_otc_35_months_is_short",
+          "GmpRules.radioactive_thirty_days"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.170-times",
+      "version": "v2",
+      "content_hash": "ae7ea5ad8c94",
+      "url": "https://provengmp.org/rules/211/170#211.170-times"
+    },
+    {
+      "id": "211.170(b)-1",
+      "citation": "21 CFR 211.170(b)",
+      "quote": "An appropriately identified reserve sample that is representative of each lot or batch of drug product shall be retained and stored under conditions consistent with product labeling. The reserve sample shall be stored in the same immediate container-closure system in which the drug product is marketed or in one that has essentially the same characteristics.",
+      "type": "rule",
+      "plain": "From every lot of finished product, the firm puts away a labeled sample that represents the lot, in the container the product is sold in, stored the way the label says. The strict reading taken here (D0) is that the sample is put away before the lot is released.",
+      "pair": {
+        "must": "The system must let a lot with a proper reserve sample go forward to release.",
+        "must_not": "A lot never goes forward to release without a reserve sample that is identified, representative, big enough, in the right container, and stored as the label says."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_170_b_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_170_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_170_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.170(b)-1",
+      "version": "v1",
+      "content_hash": "e11755bd4900",
+      "url": "https://provengmp.org/rules/211/170#211.170(b)-1"
+    },
+    {
+      "id": "211.170(b)-2",
+      "citation": "21 CFR 211.170(b)",
+      "quote": "reserve samples from representative sample lots or batches selected by acceptable statistical procedures shall be examined visually at least once a year for evidence of deterioration unless visual examination would affect the integrity of the reserve sample.",
+      "type": "rule",
+      "plain": "At least once a year someone looks at reserve samples from a statistically chosen set of lots for signs that the product is breaking down. The year's check is not signed off if it was late, not done, or not recorded. Samples that would be damaged by looking at them are left out, and so are radioactive products, which the text exempts.",
+      "pair": {
+        "must": "The system must let a yearly check that was done on time and recorded be signed off.",
+        "must_not": "The yearly check is never signed off when more than 12 months have passed, when nobody looked, or when the results were not recorded."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_170_b_yearly_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_170_b_yearly_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_170_b_yearly_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.170(b)-2",
+      "version": "v1",
+      "content_hash": "1241a9eb4363",
+      "url": "https://provengmp.org/rules/211/170#211.170(b)-2"
+    },
+    {
+      "id": "211.170(b)-3",
+      "citation": "21 CFR 211.170(b)",
+      "quote": "Any evidence of reserve sample deterioration shall be investigated in accordance with § 211.192.",
+      "type": "rule",
+      "plain": "A reserve sample that shows signs of breaking down opens an investigation in the same act, usually about product that is already with customers. The investigation follows 211.192 and is closed only with a complete written record: its conclusions, its follow-up, and the other batches that may be affected.",
+      "pair": {
+        "must": "Evidence of deterioration must open an investigation, and the system must let that investigation be closed with a complete written record, whether or not the batch has shipped.",
+        "must_not": "Evidence of deterioration is never left without an investigation opened for it, and the investigation is never closed without its conclusions, its follow-up, and the other batches that may be affected."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Trigger.trigger_must",
+        "must_not": "GmpRules.Part211.Trigger.trigger_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Trigger.trigger_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Trigger.r211_170_b_deterioration_opens",
+          "GmpRules.Part211.LotRelease.r211_192_investigate_must",
+          "GmpRules.Part211.LotRelease.r211_192_record_complete",
+          "GmpRules.Part211.LotRelease.r211_192_anyOpenInvestigation_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.170(b)-3",
+      "version": "v2",
+      "content_hash": "cb21d681ab6c",
+      "url": "https://provengmp.org/rules/211/170#211.170(b)-3"
+    },
+    {
+      "id": "211.170(b)-4",
+      "citation": "21 CFR 211.170(b)",
+      "quote": "The results of the examination shall be recorded and maintained with other stability data on the drug product.",
+      "type": "rule",
+      "plain": "The results of the yearly look are written down and filed with the product's stability data, so that anyone who reads one sees the other.",
+      "pair": {
+        "must": "The system must let a yearly check that was done on time and recorded be signed off.",
+        "must_not": "The yearly check is never signed off while its results are not recorded with the stability data."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_170_b_yearly_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_170_b_yearly_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_170_b_yearly_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.170(b)-4",
+      "version": "v1",
+      "content_hash": "38c32827739a",
+      "url": "https://provengmp.org/rules/211/170#211.170(b)-4"
+    },
+    {
+      "id": "211.170(b)(1)",
+      "citation": "21 CFR 211.170(b)(1)",
+      "quote": "For a drug product other than those described in paragraphs (b) (2) and (3) of this section, the reserve sample shall be retained for 1 year after the expiration date of the drug product.",
+      "type": "rule",
+      "plain": "The finished product sample is kept until one year after the product's expiration date.",
+      "pair": {
+        "must": "The reserve sample must be put into retention.",
+        "must_not": "The reserve sample is never thrown away before one year after the product's expiration date."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.eleven_months_is_short"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.170(b)(1)",
+      "version": "v2",
+      "content_hash": "bfcafcccc2e0",
+      "url": "https://provengmp.org/rules/211/170#211.170(b)(1)"
+    },
+    {
+      "id": "211.170(b)(2)",
+      "citation": "21 CFR 211.170(b)(2)",
+      "quote": "For a radioactive drug product, except for nonradioactive reagent kits, the reserve sample shall be retained for:",
+      "type": "rule",
+      "plain": "A radioactive product's sample is kept for three months after expiry if its dating period is 30 days or less, and six months if it is longer.",
+      "pair": {
+        "must": "The reserve sample must be put into retention.",
+        "must_not": "The reserve sample is never thrown away before its three or six months are over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.radioactive_thirty_days"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.170(b)(2)",
+      "version": "v2",
+      "content_hash": "da39c203bf29",
+      "url": "https://provengmp.org/rules/211/170#211.170(b)(2)"
+    },
+    {
+      "id": "211.170(b)(3)",
+      "citation": "21 CFR 211.170(b)(3)",
+      "quote": "For an OTC drug product that is exempt for bearing an expiration date under § 211.137, the reserve sample must be retained for 3 years after the lot or batch of drug product is distributed.",
+      "type": "rule",
+      "plain": "If the over-the-counter product has no expiration date, its sample is kept for three years after the lot was distributed. The time starts when the last unit of the lot leaves (D0).",
+      "pair": {
+        "must": "The reserve sample must be put into retention.",
+        "must_not": "The reserve sample is never thrown away before three years after the lot was distributed."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused",
+          "GmpRules.kept_through_basis",
+          "GmpRules.undated_otc_three_years",
+          "GmpRules.undated_otc_35_months_is_short"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.170(b)(3)",
+      "version": "v2",
+      "content_hash": "68d5f40f29ea",
+      "url": "https://provengmp.org/rules/211/170#211.170(b)(3)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

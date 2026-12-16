@@ -1,0 +1,71 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.287",
+  "citation": "21 CFR 117.287",
+  "heading": "Reinstatement of a qualified facility exemption that was withdrawn",
+  "part": "117",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/117/287",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.287",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) If the FDA Division Director in whose division your facility is located (or, in the case of a foreign facility, the Director of the Office of Compliance in the Center for Food Safety and Applied Nutrition) determines that a facility has adequately resolved any problems with the conditions and conduct that are material to the safety of the food manufactured, processed, packed, or held at the facility and that continued withdrawal of the exemption is not necessary to protect public health and prevent or mitigate a foodborne illness outbreak, the FDA Division Director in whose division your facility is located (or, in the case of a foreign facility, the Director of the Office of Compliance in the Center for Food Safety and Applied Nutrition) will, on his or her own initiative or on the request of a facility, reinstate the exemption.",
+    "(b) You may ask FDA to reinstate an exemption that has been withdrawn under the procedures of this subpart as follows:",
+    "(1) Submit a request, in writing, to the FDA Division Director in whose division your facility is located (or, in the case of a foreign facility, the Director of the Office of Compliance in the Center for Food Safety and Applied Nutrition); and",
+    "(2) Present data and information to demonstrate that you have adequately resolved any problems with the conditions and conduct that are material to the safety of the food manufactured, processed, packed, or held at your facility, such that continued withdrawal of the exemption is not necessary to protect public health and prevent or mitigate a foodborne illness outbreak.",
+    "(c) If your exemption was withdrawn under § 117.251(a)(1) and FDA later determines, after finishing the active investigation of a foodborne illness outbreak, that the outbreak is not directly linked to your facility, FDA will reinstate your exemption under § 117.5(a), and FDA will notify you in writing that your exempt status has been reinstated.",
+    "(d) If your exemption was withdrawn under both § 117.251(a)(1) and (2) and FDA later determines, after finishing the active investigation of a foodborne illness outbreak, that the outbreak is not directly linked to your facility, FDA will inform you of this finding, and you may ask FDA to reinstate your exemption under § 117.5(a) in accordance with the requirements of paragraph (b) of this section."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.287(a)",
+      "citation": "21 CFR 117.287(a)",
+      "quote": "If the FDA Division Director in whose division your facility is located (or, in the case of a foreign facility, the Director of the Office of Compliance in the Center for Food Safety and Applied Nutrition) determines that a facility has adequately resolved any problems with the conditions and conduct that are material to the safety of the food manufactured, processed, packed, or held at the facility and that continued withdrawal of the exemption is not necessary to protect public health and prevent or mitigate a foodborne illness outbreak, the FDA Division Director in whose division your facility is located (or, in the case of a foreign facility, the Director of the Office of Compliance in the Center for Food Safety and Applied Nutrition) will, on his or her own initiative or on the request of a facility, reinstate the exemption.",
+      "type": "scope",
+      "plain": "FDA reinstates a withdrawn exemption, on its own initiative or at the facility's request, when the responsible director finds that the facility has adequately resolved the problems material to food safety and that continued withdrawal is not needed to protect public health. It places no duty on the firm.",
+      "status": "machine_checked",
+      "key": "117.287(a)",
+      "version": "v1",
+      "content_hash": "6cb03d48309b",
+      "url": "https://provengmp.org/rules/117/287#117.287(a)"
+    },
+    {
+      "id": "117.287(b)",
+      "citation": "21 CFR 117.287(b)",
+      "quote": "You may ask FDA to reinstate an exemption that has been withdrawn under the procedures of this subpart as follows:",
+      "type": "scope",
+      "plain": "A facility asking for reinstatement sends a written request to the responsible FDA director, with data and information showing it has adequately resolved the problems material to food safety, so that continued withdrawal is not needed. Asking is the firm's choice, not a duty; if it asks, it follows this procedure.",
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Build the reinstatement request from the corrective action and verification records of Subpart C: they are the evidence that the problems are resolved."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.287(b)",
+      "version": "v1",
+      "content_hash": "c1450e069198",
+      "url": "https://provengmp.org/rules/117/287#117.287(b)"
+    },
+    {
+      "id": "117.287(c)",
+      "citation": "21 CFR 117.287(c)",
+      "quote": "If your exemption was withdrawn under § 117.251(a)(1) and FDA later determines, after finishing the active investigation of a foodborne illness outbreak, that the outbreak is not directly linked to your facility, FDA will reinstate your exemption under § 117.5(a), and FDA will notify you in writing that your exempt status has been reinstated.",
+      "type": "scope",
+      "plain": "If the exemption was withdrawn only because of an outbreak investigation, and the finished investigation shows the outbreak is not directly linked to the facility, FDA reinstates the exemption and tells the facility in writing. If it was withdrawn for both reasons, FDA tells the facility of the finding and the facility may ask for reinstatement under 117.287(b).",
+      "status": "machine_checked",
+      "key": "117.287(c)",
+      "version": "v1",
+      "content_hash": "e7a2dec64b47",
+      "url": "https://provengmp.org/rules/117/287#117.287(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

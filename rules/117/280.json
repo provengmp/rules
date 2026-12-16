@@ -1,0 +1,41 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.280",
+  "citation": "21 CFR 117.280",
+  "heading": "Revocation of an order to withdraw a qualified facility exemption",
+  "part": "117",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/117/280",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.280",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "An order to withdraw a qualified facility exemption is revoked if:",
+    "(a) You appeal the order and request an informal hearing, FDA grants the request for an informal hearing, and the presiding officer does not confirm the order within the 10-calendar days after the hearing, or issues a decision revoking the order within that time; or",
+    "(b) You appeal the order and request an informal hearing, FDA denies the request for an informal hearing, and FDA does not confirm the order within the 10-calendar days after the appeal is filed, or issues a decision revoking the order within that time; or",
+    "(c) You appeal the order without requesting an informal hearing, and FDA does not confirm the order within the 10-calendar days after the appeal is filed, or issues a decision revoking the order within that time."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "117.280",
+      "citation": "21 CFR 117.280",
+      "quote": "An order to withdraw a qualified facility exemption is revoked if:",
+      "type": "scope",
+      "plain": "A withdrawal order is revoked when the facility appealed and FDA did not confirm the order within 10 calendar days (after the hearing, if one was held; otherwise after the appeal was filed), or issued a decision revoking it within that time. A revoked order ends the 120-day compliance clock of 117.260 (modeled as `revoked` in the Lean for 117.260).",
+      "status": "machine_checked",
+      "key": "117.280",
+      "version": "v1",
+      "content_hash": "2661cc2fd82c",
+      "url": "https://provengmp.org/rules/117/280#117.280"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

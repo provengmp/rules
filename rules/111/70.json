@@ -1,0 +1,230 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.70",
+  "citation": "21 CFR 111.70",
+  "heading": "What specifications must you establish?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/70",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.70",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must establish a specification for any point, step, or stage in the manufacturing process where control is necessary to ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record.",
+    "(b) For each component that you use in the manufacture of a dietary supplement, you must establish component specifications as follows:",
+    "(1) You must establish an identity specification;",
+    "(2) You must establish component specifications that are necessary to ensure that specifications for the purity, strength and composition of dietary supplements manufactured using the components are met; and",
+    "(3) You must establish limits on those types of contamination that may adulterate or may lead to adulteration of the finished batch of the dietary supplement to ensure the quality of the dietary supplement.",
+    "(c) For the in-process production:",
+    "(1) You must establish in-process specifications for any point, step, or stage in the master manufacturing record where control is necessary to help ensure that specifications are met for the identity, purity, strength, and composition of the dietary supplements and, as necessary, for limits on those types of contamination that may adulterate or may lead to adulteration of the finished batch of the dietary supplement;",
+    "(2) You must provide adequate documentation of your basis for why meeting the in-process specifications, in combination with meeting component specifications, will help ensure that the specifications are met for the identity, purity, strength, and composition of the dietary supplements and for limits on those types of contamination that may adulterate or may lead to adulteration of the finished batch of the dietary supplement; and",
+    "(3) Quality control personnel must review and approve the documentation that you provide under paragraph (c)(2) of this section.",
+    "(d) You must establish specifications for dietary supplement labels (label specifications) and for packaging that may come in contact with dietary supplements (packaging specifications). Packaging that may come into contact with dietary supplements must be safe and suitable for its intended use and must not be reactive or absorptive or otherwise affect the safety or quality of the dietary supplement.",
+    "(e) For each dietary supplement that you manufacture you must establish product specifications for the identity, purity, strength, and composition of the finished batch of the dietary supplement, and for limits on those types of contamination that may adulterate, or that may lead to adulteration of, the finished batch of the dietary supplement to ensure the quality of the dietary supplement.",
+    "(f) If you receive a product from a supplier for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier), you must establish specifications to provide sufficient assurance that the product you receive is adequately identified and is consistent with your purchase order.",
+    "(g) You must establish specifications for the packaging and labeling of the finished packaged and labeled dietary supplements, including specifications that ensure that you used the specified packaging and that you applied the specified label."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.70(a)",
+      "citation": "21 CFR 111.70(a)",
+      "quote": "You must establish a specification for any point, step, or stage in the manufacturing process where control is necessary to ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record.",
+      "type": "rule",
+      "plain": "Wherever something could go wrong in making the supplement, there is a written specification that says what right looks like. Production does not begin while a required specification is missing (D0).",
+      "pair": {
+        "must": "The system must let production begin once every required specification is established.",
+        "must_not": "Production never begins while a point where control is necessary has no specification."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.70(a)",
+      "version": "v1",
+      "content_hash": "e6ca4bef724e",
+      "url": "https://provengmp.org/rules/111/70#111.70(a)"
+    },
+    {
+      "id": "111.70(b)",
+      "citation": "21 CFR 111.70(b)",
+      "quote": "For each component that you use in the manufacture of a dietary supplement, you must establish component specifications as follows: (1) You must establish an identity specification; (2) You must establish component specifications that are necessary to ensure that specifications for the purity, strength and composition of dietary supplements manufactured using the components are met; and (3) You must establish limits on those types of contamination that may adulterate or may lead to adulteration of the finished batch of the dietary supplement to ensure the quality of the dietary supplement.",
+      "type": "rule",
+      "plain": "Each component has three kinds of specification: what it is (identity); the specifications needed so that the supplements made from it meet their own purity, strength, and composition; and limits on the contamination that may adulterate the finished batch. A component with no identity specification stops production before it starts.",
+      "pair": {
+        "must": "The system must let production begin once every component has all three.",
+        "must_not": "Production never begins while a component has no identity specification, no other specifications, or no contamination limits."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.no_identity_spec_no_start"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.70(b)",
+      "version": "v2",
+      "content_hash": "682027cd1ecd",
+      "url": "https://provengmp.org/rules/111/70#111.70(b)"
+    },
+    {
+      "id": "111.70(c)(1)",
+      "citation": "21 CFR 111.70(c)(1)",
+      "quote": "You must establish in-process specifications for any point, step, or stage in the master manufacturing record where control is necessary to help ensure that specifications are met for the identity, purity, strength, and composition of the dietary supplements and, as necessary, for limits on those types of contamination that may adulterate or may lead to adulteration of the finished batch of the dietary supplement;",
+      "type": "rule",
+      "plain": "The steps in the middle of production have specifications too, such as mixing time, moisture, or tablet weight.",
+      "pair": {
+        "must": "The system must let production begin once every required specification is established.",
+        "must_not": "Production never begins while a required in-process specification is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.70(c)(1)",
+      "version": "v1",
+      "content_hash": "e02d912cb6e4",
+      "url": "https://provengmp.org/rules/111/70#111.70(c)(1)"
+    },
+    {
+      "id": "111.70(c)(2)",
+      "citation": "21 CFR 111.70(c)(2)-(3)",
+      "quote": "You must provide adequate documentation of your basis for why meeting the in-process specifications, in combination with meeting component specifications, will help ensure that the specifications are met for the identity, purity, strength, and composition of the dietary supplements and for limits on those types of contamination that may adulterate or may lead to adulteration of the finished batch of the dietary supplement; and (3) Quality control personnel must review and approve the documentation that you provide under paragraph (c)(2) of this section.",
+      "type": "rule",
+      "plain": "The firm writes down why good ingredients and good in-process results lead to a good finished product, and quality control personnel approve that explanation. Production does not begin without it.",
+      "pair": {
+        "must": "The system must let production begin once the explanation is written and approved.",
+        "must_not": "Production never begins while the explanation is missing or quality control personnel have not approved it."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.70(c)(2)",
+      "version": "v1",
+      "content_hash": "52af966a8bfc",
+      "url": "https://provengmp.org/rules/111/70#111.70(c)(2)"
+    },
+    {
+      "id": "111.70(d)-1",
+      "citation": "21 CFR 111.70(d)",
+      "quote": "You must establish specifications for dietary supplement labels (label specifications) and for packaging that may come in contact with dietary supplements (packaging specifications).",
+      "type": "rule",
+      "plain": "Labels have specifications, and so does any packaging that may touch the supplement.",
+      "pair": {
+        "must": "The system must let production begin once every required specification is established.",
+        "must_not": "Production never begins while the label or packaging specifications are missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.70(d)-1",
+      "version": "v1",
+      "content_hash": "f7e897e04a42",
+      "url": "https://provengmp.org/rules/111/70#111.70(d)-1"
+    },
+    {
+      "id": "111.70(d)-2",
+      "citation": "21 CFR 111.70(d)",
+      "quote": "Packaging that may come into contact with dietary supplements must be safe and suitable for its intended use and must not be reactive or absorptive or otherwise affect the safety or quality of the dietary supplement.",
+      "type": "rule",
+      "plain": "Packaging that may touch the supplement is safe and suitable for its use, does not react with it, does not soak any of it up, and does not otherwise affect the supplement's safety or quality.",
+      "pair": {
+        "must": "The system must let safe, suitable packaging be used.",
+        "must_not": "Packaging that is unsafe, unsuitable, reactive, or absorptive, or that otherwise affects the safety or quality of the supplement, never touches a supplement."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_d_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.70(d)-2",
+      "version": "v2",
+      "content_hash": "eb8a02d23265",
+      "url": "https://provengmp.org/rules/111/70#111.70(d)-2"
+    },
+    {
+      "id": "111.70(e)",
+      "citation": "21 CFR 111.70(e)",
+      "quote": "For each dietary supplement that you manufacture you must establish product specifications for the identity, purity, strength, and composition of the finished batch of the dietary supplement, and for limits on those types of contamination that may adulterate, or that may lead to adulteration of, the finished batch of the dietary supplement to ensure the quality of the dietary supplement.",
+      "type": "rule",
+      "plain": "Each finished supplement has specifications for what it is, how pure and strong it is, what it is made of, and how much contamination is allowed.",
+      "pair": {
+        "must": "The system must let production begin once every required specification is established.",
+        "must_not": "Production of a supplement never begins while its product specifications are missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.70(e)",
+      "version": "v1",
+      "content_hash": "337ead9146d2",
+      "url": "https://provengmp.org/rules/111/70#111.70(e)"
+    },
+    {
+      "id": "111.70(f)",
+      "citation": "21 CFR 111.70(f)",
+      "quote": "If you receive a product from a supplier for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier), you must establish specifications to provide sufficient assurance that the product you receive is adequately identified and is consistent with your purchase order.",
+      "type": "rule",
+      "plain": "A firm that packages or labels a product somebody else made has specifications that let it tell whether it received what it ordered.",
+      "pair": {
+        "must": "The system must let packaging begin once the specifications for the received product are established.",
+        "must_not": "A firm that receives product to package or label never begins while it has no specifications for that product."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.70(f)",
+      "version": "v1",
+      "content_hash": "bda86911532d",
+      "url": "https://provengmp.org/rules/111/70#111.70(f)"
+    },
+    {
+      "id": "111.70(g)",
+      "citation": "21 CFR 111.70(g)",
+      "quote": "You must establish specifications for the packaging and labeling of the finished packaged and labeled dietary supplements, including specifications that ensure that you used the specified packaging and that you applied the specified label.",
+      "type": "rule",
+      "plain": "There are specifications for the finished package, so that anyone can tell whether the right packaging and the right label were used.",
+      "pair": {
+        "must": "The system must let production begin once every required specification is established.",
+        "must_not": "Production never begins while the specifications for the finished package are missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.70(g)",
+      "version": "v1",
+      "content_hash": "3d47b84feee0",
+      "url": "https://provengmp.org/rules/111/70#111.70(g)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

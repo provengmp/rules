@@ -1,0 +1,61 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.87",
+  "citation": "21 CFR 111.87",
+  "heading": "Who conducts a material review and makes a disposition decision?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/87",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.87",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Quality control personnel must conduct all required material reviews and make all required disposition decisions."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.87",
+      "citation": "21 CFR 111.87",
+      "quote": "Quality control personnel must conduct all required material reviews and make all required disposition decisions.",
+      "type": "rule",
+      "plain": "When something goes wrong, only quality control personnel review the material and decide what happens to it. A decision by production, sales, or the owner changes nothing. Nobody reviews or decides about work they performed or supervised, even when they are quality control personnel (follows the ProvenGMP baseline on independence from production). They may come from outside the firm (follows the ProvenGMP baseline on the quality unit).",
+      "pair": {
+        "must": "Quality control personnel must reject what failed and was not corrected.",
+        "must_not": "A rejection or an approval by anyone outside quality control, or by anyone who performed or supervised the work, never changes what happens to the material."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_77_must",
+        "must_not": "GmpRules.Part111.SubpartE.only_qc_rejects",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_77_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.only_qc_approves_fix",
+          "GmpRules.Part111.SubpartE.production_cannot_decide",
+          "GmpRules.Part111.SubpartE.no_self_approved_fix",
+          "GmpRules.Part111.SubpartE.no_self_rejection",
+          "GmpRules.Part111.SubpartE.self_review_cannot_decide"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "One person does both production and quality control work, in a very small firm.",
+          "risk": "A person reviews and decides about their own mistakes.",
+          "control": "Only through the firm's documented change process, with a written justification and a periodic review of quality control's decisions by a qualified person not involved in production (D8; 111.12(b) still requires distinct and separate responsibilities)."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.87",
+      "version": "v3",
+      "content_hash": "a6f4d874c713",
+      "url": "https://provengmp.org/rules/111/87#111.87"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

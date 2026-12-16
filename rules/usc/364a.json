@@ -1,0 +1,422 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 364a",
+  "citation": "21 U.S.C. 364a",
+  "heading": "Adverse events",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/364a",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) Serious adverse event reporting requirements. The responsible person shall submit to the Secretary any report received of a serious adverse event associated with the use, in the United States, of a cosmetic product manufactured, packed, or distributed by such person.",
+    "(b) Submission of reports.",
+    "(1) Serious adverse event report. The responsible person shall submit to the Secretary a serious adverse event report accompanied by a copy of the label on or within the retail packaging of such cosmetic product no later than 15 business days after the report is received by the responsible person.",
+    "(2) New medical information. The responsible person shall submit to the Secretary any new and material medical information, related to a serious adverse event report submitted to the Secretary in accordance with paragraph (1), that is received by the responsible person within 1 year of the initial report to the Secretary, no later than 15 business days after such information is received by such responsible person.",
+    "(3) Consolidation of reports. The Secretary shall develop systems to enable responsible persons to submit a single report that includes duplicate reports of, or new medical information related to, a serious adverse event.",
+    "(c) Exemptions. The Secretary may establish by regulation an exemption to any of the requirements of this section if the Secretary determines that such exemption would have no significant adverse effect on public health.",
+    "(d) Contact information. The responsible person shall receive reports of adverse events through the domestic address, domestic telephone number, or electronic contact information included on the label in accordance with section 364e(a) of this title.",
+    "(e) Maintenance and inspection of adverse event records.",
+    "(1) Maintenance. The responsible person shall maintain records related to each report of an adverse event associated with the use, in the United States, of a cosmetic product manufactured or distributed by such person received by such person, for a period of 6 years, except that a responsible person that is considered a small business for the purposes of section 364h of this title, who does not engage in the manufacturing or processing of the cosmetic products described in subsection 364h(b) of this title, shall maintain such records for a period of 3 years.",
+    "(2) Inspection.",
+    "(A) In general. The responsible person shall permit an authorized person to have access to records required to be maintained under this section during an inspection pursuant to section 374 of this title.",
+    "(B) Authorized person. For purposes of this paragraph, the term “authorized person” means an officer or employee of the Department of Health and Human Services who has—",
+    "(i) appropriate credentials, as determined by the Secretary; and",
+    "(ii) been duly designated by the Secretary to have access to the records required under this section.",
+    "(f) Fragrance and flavor ingredients. If the Secretary has reasonable grounds to believe that an ingredient or combination of ingredients in a fragrance or flavor has caused or contributed to a serious adverse event required to be reported under this section, the Secretary may request in writing a list of such ingredients or categories of ingredients in the specific fragrances or flavors in the cosmetic product, from the responsible person. The responsible person shall ensure that the requested information is submitted to the Secretary within 30 days of such request. In response to a request under section 552 of title 5, information submitted to the Secretary under this subsection shall be withheld under section 552(b)(3) of title 5.",
+    "(g) Protected information. A serious adverse event report submitted to the Secretary under this section, including any new medical information submitted under subsection (b)(2), or an adverse event report, or any new information, voluntarily submitted to the Secretary shall be considered to be—",
+    "(1) a safety report under section 379v of this title and may be accompanied by a statement, which shall be a part of any report that is released for public disclosure, that denies that the report or the records constitute an admission that the product involved caused or contributed to the adverse event; and",
+    "(2) a record about an individual under section 552a of title 5 (commonly referred to as the “Privacy Act of 1974”) and a medical or similar file the disclosure of which would constitute a violation of section 552 of such title 5 (commonly referred to as the “Freedom of Information Act”), and shall not be publicly disclosed unless all personally identifiable information is redacted.",
+    "(h) Effect of section.",
+    "(1) In general. Nothing in this section shall affect the authority of the Secretary to provide adverse event reports and information to any health, food, or drug officer or employee of any State, territory, or political subdivision of a State or territory, under a memorandum of understanding between the Secretary and such State, territory, or political subdivision.",
+    "(2) Personally identifiable information. Notwithstanding any other provision of law, personally-identifiable information in adverse event reports provided by the Secretary to any health, food, or drug officer or employee of any State, territory, or political subdivision of a State or territory, shall not—",
+    "(A) be made publicly available pursuant to any State or other law requiring disclosure of information or records; or",
+    "(B) otherwise be disclosed or distributed to any party without the written consent of the Secretary and the person submitting such information to the Secretary.",
+    "(3) Use of reports. Nothing in this section shall permit a State, territory, or political subdivision of a State or territory, to use any safety report received from the Secretary in a manner inconsistent with this section.",
+    "(4) Rule of construction. The submission of any report in compliance with this section shall not be construed as an admission that the cosmetic product involved caused or contributed to the relevant adverse event."
+  ],
+  "lean_modules": [
+    "GmpRules.Mocra.Vocab",
+    "GmpRules.Mocra.Duties",
+    "GmpRules.Part211.FeedbackLoop"
+  ],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s364a",
+  "requirements": [
+    {
+      "id": "usc.364a(a)",
+      "citation": "21 U.S.C. 364a(a)",
+      "quote": "The responsible person shall submit to the Secretary any report received of a serious adverse event associated with the use, in the United States, of a cosmetic product manufactured, packed, or distributed by such person.",
+      "type": "rule",
+      "plain": "Every report the responsible person receives of a serious adverse event (364(5)) from use of one of its cosmetic products in the United States goes to FDA. 'Any report received' means every one, however it arrived (the label contact, a retailer, social media, a contract manufacturer) and whether or not the firm believes its product caused it. To make sure none is missed, every report received is first captured as a case in the firm's adverse event file, with an owner and a due date, as the quality feedback loop requires. Small businesses are not exempt (364h); a product that is also a drug is outside (364i(a)) and follows the drug reporting rules instead.",
+      "pair": {
+        "must": "The system must open a case for every serious adverse event report received, so that each one is submitted to FDA.",
+        "must_not": "No serious adverse event report received is ever left without a case, and so never left unsubmitted."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364a_a_must",
+        "must_not": "GmpRules.Mocra.Duties.r364a_a_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364a_a_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Event.serious",
+          "GmpRules.Mocra.small_business_reports_adverse_events",
+          "GmpRules.Mocra.drug_cosmetic_outside",
+          "GmpRules.Part211.FeedbackLoop.capture_must",
+          "GmpRules.Part211.FeedbackLoop.assign_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "usc.364a(b)(1)",
+          "usc.364a(d)",
+          "211.198(a)-1",
+          "cosmetics.complaints-recalls-1"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Capture every adverse event, serious or not, in one file, and decide seriousness inside the case: a report sorted as 'not serious' at the door is never looked at again."
+        },
+        {
+          "pattern": "records",
+          "text": "Record the day each report was received: the 15 business days start then, not when someone gets to it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364a(a)",
+      "version": "v1",
+      "content_hash": "c3c07d48819b",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(b)(1)",
+      "citation": "21 U.S.C. 364a(b)(1)",
+      "quote": "The responsible person shall submit to the Secretary a serious adverse event report accompanied by a copy of the label on or within the retail packaging of such cosmetic product no later than 15 business days after the report is received by the responsible person.",
+      "type": "rule",
+      "plain": "The serious adverse event report reaches FDA no later than 15 business days after the responsible person receives it, together with a copy of the label on or within the product's retail packaging. A report on day 16, or without the label copy, does not meet the duty. The case is not closed until both are done; a case still open near its deadline is escalated, as the quality feedback loop requires.",
+      "pair": {
+        "must": "The system must close a serious adverse event case once the report and the label copy reached FDA within 15 business days of receipt.",
+        "must_not": "A serious adverse event case never closes as reported unless FDA received the report, with the label copy, within 15 business days of receipt."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364a_b1_must",
+        "must_not": "GmpRules.Mocra.Duties.r364a_b1_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364a_b1_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.sixteen_business_days_is_late",
+          "GmpRules.Mocra.Duties.report_without_label_fails",
+          "GmpRules.Mocra.Duties.late_fails",
+          "GmpRules.Part211.FeedbackLoop.escalate_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "escalate",
+        "related": [
+          "usc.364a(a)",
+          "usc.364a(b)(2)",
+          "211.198(a)-3"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Set an internal deadline well inside the 15 business days (for example, 10) so a late medical record or a holiday does not push the report over."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364a(b)(1)",
+      "version": "v1",
+      "content_hash": "1781d4a8f70c",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(b)(1)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(b)(2)",
+      "citation": "21 U.S.C. 364a(b)(2)",
+      "quote": "The responsible person shall submit to the Secretary any new and material medical information, related to a serious adverse event report submitted to the Secretary in accordance with paragraph (1), that is received by the responsible person within 1 year of the initial report to the Secretary, no later than 15 business days after such information is received by such responsible person.",
+      "type": "rule",
+      "plain": "For one year after the initial report to FDA, any new and material medical information the responsible person receives about that event goes to FDA within 15 business days of receipt. So a reported case stays open for follow-up for that year. After the year the statute no longer requires it; a firm may still send it voluntarily, and 364a(g) protects a voluntary report the same way.",
+      "pair": {
+        "must": "The system must accept a follow-up as done once new material information received within the year reached FDA within 15 business days.",
+        "must_not": "New and material medical information received within a year of the initial report never goes unreported, or reported after 15 business days."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364a_b2_must",
+        "must_not": "GmpRules.Mocra.Duties.r364a_b2_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364a_b2_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "escalate",
+        "related": [
+          "usc.364a(b)(1)"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the case open with its one-year follow-up date on it, so information arriving in month eleven is not filed away as old news."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364a(b)(2)",
+      "version": "v1",
+      "content_hash": "97c412b2b76d",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(b)(2)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(b)(3)",
+      "citation": "21 U.S.C. 364a(b)(3)",
+      "quote": "The Secretary shall develop systems to enable responsible persons to submit a single report that includes duplicate reports of, or new medical information related to, a serious adverse event.",
+      "type": "scope",
+      "plain": "FDA's duty: a way for a responsible person to send one report that combines duplicate reports of an event, or new medical information on it. It binds FDA, not the firm.",
+      "status": "machine_checked",
+      "key": "usc.364a(b)(3)",
+      "version": "v1",
+      "content_hash": "beef2b9161c0",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(b)(3)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(d)",
+      "citation": "21 U.S.C. 364a(d)",
+      "quote": "The responsible person shall receive reports of adverse events through the domestic address, domestic telephone number, or electronic contact information included on the label in accordance with section 364e(a) of this title.",
+      "type": "rule",
+      "plain": "The contact on the label (a domestic address, a domestic phone number, or electronic contact such as a website) is one through which the responsible person actually receives adverse event reports. The strict reading (D0): it is watched every business day, and everything reported through it reaches the adverse event file. A label contact that goes to an unattended mailbox does not meet the duty.",
+      "pair": {
+        "must": "The system must accept a label contact that is on the label, watched, and routed to the adverse event file.",
+        "must_not": "A label never carries a contact that nobody watches, or whose reports do not reach the adverse event file."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364a_d_must",
+        "must_not": "GmpRules.Mocra.Duties.r364a_d_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364a_d_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.unmonitored_contact_fails"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "usc.364a(a)"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Test the label contact now and then with a dummy report and check it reaches the file: a broken web form fails silently."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364a(d)",
+      "version": "v1",
+      "content_hash": "1af386a2a0bb",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(d)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(e)(1)",
+      "citation": "21 U.S.C. 364a(e)(1)",
+      "quote": "The responsible person shall maintain records related to each report of an adverse event associated with the use, in the United States, of a cosmetic product manufactured or distributed by such person received by such person, for a period of 6 years, except that a responsible person that is considered a small business for the purposes of section 364h of this title, who does not engage in the manufacturing or processing of the cosmetic products described in subsection 364h(b) of this title, shall maintain such records for a period of 3 years.",
+      "type": "rule",
+      "plain": "Records of every adverse event report (serious or not) are kept for 6 years. A responsible person that is a small business under 364h, and that makes or processes none of the 364h(b) products (eye-area, injected, internal-use, or long-lasting appearance-altering products), keeps them for 3 years. No record is destroyed before its period has run. Exactly as written: the 3-year period is the statute's own exception, not a looser practice.",
+      "pair": {
+        "must": "The system must let an adverse event record be destroyed once it is 6 years old (3 for a qualifying small business).",
+        "must_not": "No adverse event record is ever destroyed before 6 years (3 for a qualifying small business)."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364a_e1_must",
+        "must_not": "GmpRules.Mocra.Duties.r364a_e1_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364a_e1_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.five_years_is_too_soon",
+          "GmpRules.Mocra.Duties.retention_matches",
+          "GmpRules.Mocra.high_risk_keeps_six"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "A small business may simply keep 6 years: sales grow, and a firm that stops qualifying mid-way would otherwise have destroyed records it now needs."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364a(e)(1)",
+      "version": "v1",
+      "content_hash": "02c8bc5f1517",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(e)(1)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(e)(2)(A)",
+      "citation": "21 U.S.C. 364a(e)(2)(A)",
+      "quote": "The responsible person shall permit an authorized person to have access to records required to be maintained under this section during an inspection pursuant to section 374 of this title.",
+      "type": "rule",
+      "plain": "During an FDA inspection, the responsible person gives an authorized person access to its adverse event records. An authorized person is an HHS officer or employee with appropriate credentials who has been designated to see these records (364a(e)(2)(B)). What the statute forbids is refusing such a person during an inspection. A request from someone else is outside this duty; who else inside the firm or its contractors may see the records is the firm's own privacy decision (see the pointer).",
+      "pair": {
+        "must": "The system must give an authorized person access to the adverse event records during an inspection.",
+        "must_not": "An authorized person's request during an inspection is never closed with access refused."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364a_e2_must",
+        "must_not": "GmpRules.Mocra.Duties.r364a_e2_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364a_e2_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.refusing_authorized_fails"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "The records hold personal medical information: check an inspector's credentials and designation (364a(e)(2)(B)) before opening them, and limit access inside the firm and its contractors to the people who need it, such as the safety assessor."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364a(e)(2)(A)",
+      "version": "v2",
+      "content_hash": "4cc074bbfee4",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(e)(2)(A)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(f)",
+      "citation": "21 U.S.C. 364a(f)",
+      "quote": "The responsible person shall ensure that the requested information is submitted to the Secretary within 30 days of such request.",
+      "type": "rule",
+      "plain": "When FDA, believing a fragrance or flavor ingredient caused or contributed to a serious adverse event, asks in writing for the list of ingredients (or categories) in that fragrance or flavor, the responsible person makes sure FDA has it within 30 days of the request. 'Ensure' means the duty stays with the responsible person even when the fragrance house holds the formula.",
+      "pair": {
+        "must": "The system must close the request once the list reached FDA within 30 days.",
+        "must_not": "A written FDA request for fragrance or flavor ingredients never goes unanswered past 30 days."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364a_f_must",
+        "must_not": "GmpRules.Mocra.Duties.r364a_f_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364a_f_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Agree in writing with each fragrance and flavor supplier that it will send FDA the ingredient list (directly, to keep its formula private) well inside 30 days of being asked."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364a(f)",
+      "version": "v1",
+      "content_hash": "3881a3a5118c",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(f)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(f)-2",
+      "citation": "21 U.S.C. 364a(f)",
+      "quote": "In response to a request under section 552 of title 5, information submitted to the Secretary under this subsection shall be withheld under section 552(b)(3) of title 5.",
+      "type": "scope",
+      "plain": "FDA withholds the fragrance and flavor information from Freedom of Information Act requests. It binds FDA.",
+      "status": "machine_checked",
+      "key": "usc.364a(f)-2",
+      "version": "v1",
+      "content_hash": "f4dc3d5d33b9",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(f)-2",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(g)",
+      "citation": "21 U.S.C. 364a(g)",
+      "quote": "A serious adverse event report submitted to the Secretary under this section, including any new medical information submitted under subsection (b)(2), or an adverse event report, or any new information, voluntarily submitted to the Secretary shall be considered to be— (1) a safety report under section 379v of this title and may be accompanied by a statement, which shall be a part of any report that is released for public disclosure, that denies that the report or the records constitute an admission that the product involved caused or contributed to the adverse event; and (2) a record about an individual under section 552a of title 5 (commonly referred to as the “Privacy Act of 1974”) and a medical or similar file the disclosure of which would constitute a violation of section 552 of such title 5 (commonly referred to as the “Freedom of Information Act”), and shall not be publicly disclosed unless all personally identifiable information is redacted.",
+      "type": "scope",
+      "plain": "How FDA treats the reports: each is a safety report, may carry the firm's statement that it is not an admission of causation (and the statement goes with any public release), and is a protected personal medical record, never released without removing personal identifying information. Voluntary reports get the same protection. It binds FDA, and it is why a firm need not fear reporting.",
+      "status": "machine_checked",
+      "key": "usc.364a(g)",
+      "version": "v1",
+      "content_hash": "b3482b1671b1",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(g)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(h)(1)",
+      "citation": "21 U.S.C. 364a(h)(1)",
+      "quote": "Nothing in this section shall affect the authority of the Secretary to provide adverse event reports and information to any health, food, or drug officer or employee of any State, territory, or political subdivision of a State or territory, under a memorandum of understanding between the Secretary and such State, territory, or political subdivision.",
+      "type": "scope",
+      "plain": "FDA may still share adverse event reports with state and local health officials under a memorandum of understanding.",
+      "status": "machine_checked",
+      "key": "usc.364a(h)(1)",
+      "version": "v1",
+      "content_hash": "a1cf04b0a9e1",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(h)(1)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(h)(2)",
+      "citation": "21 U.S.C. 364a(h)(2)",
+      "quote": "Notwithstanding any other provision of law, personally-identifiable information in adverse event reports provided by the Secretary to any health, food, or drug officer or employee of any State, territory, or political subdivision of a State or territory, shall not—",
+      "type": "scope",
+      "plain": "Personal identifying information FDA shares with state or local officials is not made public under state law, and is not passed on without the written consent of FDA and of the person who submitted it. It binds those officials, not the firm.",
+      "status": "machine_checked",
+      "key": "usc.364a(h)(2)",
+      "version": "v1",
+      "content_hash": "cc515cd7b27b",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(h)(2)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(h)(3)",
+      "citation": "21 U.S.C. 364a(h)(3)",
+      "quote": "Nothing in this section shall permit a State, territory, or political subdivision of a State or territory, to use any safety report received from the Secretary in a manner inconsistent with this section.",
+      "type": "scope",
+      "plain": "A state may not use a safety report it received from FDA in a way this section does not allow.",
+      "status": "machine_checked",
+      "key": "usc.364a(h)(3)",
+      "version": "v1",
+      "content_hash": "0f9b10e1fe79",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(h)(3)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364a(h)(4)",
+      "citation": "21 U.S.C. 364a(h)(4)",
+      "quote": "The submission of any report in compliance with this section shall not be construed as an admission that the cosmetic product involved caused or contributed to the relevant adverse event.",
+      "type": "scope",
+      "plain": "Sending a report is never an admission that the product caused the event. A firm reports and lets the investigation decide cause.",
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "Never hold back a report while arguing about cause: the statute says the report admits nothing."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364a(h)(4)",
+      "version": "v1",
+      "content_hash": "fbe9d9d37c59",
+      "url": "https://provengmp.org/rules/usc/364a#usc.364a(h)(4)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

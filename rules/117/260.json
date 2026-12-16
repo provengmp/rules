@@ -1,0 +1,89 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.260",
+  "citation": "21 CFR 117.260",
+  "heading": "Compliance with, or appeal of, an order to withdraw a qualified facility exemption",
+  "part": "117",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/117/260",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.260",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) If you receive an order under § 117.254 to withdraw a qualified facility exemption, you must either:",
+    "(1) Comply with applicable requirements of this part within 120 calendar days of the date of receipt of the order, or within a reasonable timeframe, agreed to by FDA, based on a written justification, submitted to FDA, for a timeframe that exceeds 120 calendar days from the date of receipt of the order; or",
+    "(2) Appeal the order within 15 calendar days of the date of receipt of the order in accordance with the requirements of § 117.264.",
+    "(b) Submission of an appeal, including submission of a request for an informal hearing, will not operate to delay or stay any administrative action, including enforcement action by FDA, unless the Commissioner of Food and Drugs, as a matter of discretion, determines that delay or a stay is in the public interest.",
+    "(c) If you appeal the order, and FDA confirms the order:",
+    "(1) You must comply with applicable requirements of this part within 120 calendar days of the date of receipt of the order, or within a reasonable timeframe, agreed to by FDA, based on a written justification, submitted to FDA, for a timeframe that exceeds 120 calendar days from the date of receipt of the order; and",
+    "(2) You are no longer subject to the modified requirements in § 117.201."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "117.260(a)",
+      "citation": "21 CFR 117.260(a)",
+      "quote": "If you receive an order under § 117.254 to withdraw a qualified facility exemption, you must either:",
+      "type": "rule",
+      "plain": "A facility that receives a withdrawal order either complies with the applicable requirements of Part 117 (Subparts C and G) within 120 calendar days of receiving it, or within a longer time FDA agreed to on the facility's written justification; or appeals within 15 calendar days of receiving it (117.264). Both are the regulation's own routes (ProvenGMP baseline). An appeal does not stop the 120-day clock (117.260(b)), so the strict reading taken here (D0) is that the facility prepares to comply from the day it receives the order, whether or not it appeals. Only a revocation of the order (117.280) ends the clock.",
+      "pair": {
+        "must": "A facility that complies within 120 days (or the agreed longer time), or whose order is revoked, must be able to keep operating.",
+        "must_not": "No facility ever keeps operating outside Subparts C and G after 120 calendar days from receipt of an order (or the longer time FDA agreed to) unless the order was revoked; an appeal alone never extends that time."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartE.r117_260_a1_must",
+        "must_not": "GmpRules.Part117.SubpartE.r117_260_a1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartE.r117_260_a1_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartE.agreed_extension_binds"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.260(a)",
+      "version": "v2",
+      "content_hash": "427873dfffdc",
+      "url": "https://provengmp.org/rules/117/260#117.260(a)"
+    },
+    {
+      "id": "117.260(b)",
+      "citation": "21 CFR 117.260(b)",
+      "quote": "Submission of an appeal, including submission of a request for an informal hearing, will not operate to delay or stay any administrative action, including enforcement action by FDA, unless the Commissioner of Food and Drugs, as a matter of discretion, determines that delay or a stay is in the public interest.",
+      "type": "scope",
+      "plain": "Appealing, or asking for a hearing, does not delay or stop any FDA action, including enforcement, unless the Commissioner decides a delay or stay is in the public interest. This is why the 117.260(a) rule keeps the 120-day clock running during an appeal.",
+      "status": "machine_checked",
+      "key": "117.260(b)",
+      "version": "v1",
+      "content_hash": "57fdec5c86b5",
+      "url": "https://provengmp.org/rules/117/260#117.260(b)"
+    },
+    {
+      "id": "117.260(c)(1)",
+      "citation": "21 CFR 117.260(c)(1)",
+      "quote": "You must comply with applicable requirements of this part within 120 calendar days of the date of receipt of the order, or within a reasonable timeframe, agreed to by FDA, based on a written justification, submitted to FDA, for a timeframe that exceeds 120 calendar days from the date of receipt of the order; and",
+      "type": "rule",
+      "plain": "If the facility appeals and FDA confirms the order, the facility complies with Part 117 within the same 120 calendar days counted from receipt of the order (not from the decision), or the longer time FDA agreed to. It is no longer subject to the modified requirements of 117.201.",
+      "pair": {
+        "must": "A facility whose order was confirmed and that complies within 120 days of receipt (or the agreed time) must be able to keep operating.",
+        "must_not": "No facility whose order was confirmed on appeal ever keeps operating outside Subparts C and G after 120 calendar days from receipt of the order, or the longer agreed time."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartE.r117_260_a1_must",
+        "must_not": "GmpRules.Part117.SubpartE.r117_260_a1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartE.r117_260_a1_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.260(c)(1)",
+      "version": "v1",
+      "content_hash": "e2aecd115add",
+      "url": "https://provengmp.org/rules/117/260#117.260(c)(1)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

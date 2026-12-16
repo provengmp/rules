@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.510",
+  "citation": "21 CFR 111.510",
+  "heading": "What requirements apply when a returned dietary supplement is received?",
+  "part": "111",
+  "subpart": "N",
+  "url": "https://provengmp.org/rules/111/510",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.510",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must identify and quarantine returned dietary supplements until quality control personnel conduct a material review and make a disposition decision."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartN"
+  ],
+  "requirements": [
+    {
+      "id": "111.510",
+      "citation": "21 CFR 111.510",
+      "quote": "You must identify and quarantine returned dietary supplements until quality control personnel conduct a material review and make a disposition decision.",
+      "type": "rule",
+      "plain": "Every returned product is marked as a return and put in quarantine when it arrives. Until quality control personnel have reviewed it and decided what happens to it, it is neither sold again nor destroyed, and a return that was never marked and quarantined never goes back on sale.",
+      "pair": {
+        "must": "The system must mark every return it receives and put it in quarantine.",
+        "must_not": "A return never goes back on sale unless it was marked and quarantined, reviewed by quality control personnel, and decided."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_510_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_520_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_510_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartN.unreviewed_return_waits",
+          "GmpRules.Part111.SubpartN.unmarked_return_never_restocked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.510",
+      "version": "v3",
+      "content_hash": "d1485a468526",
+      "url": "https://provengmp.org/rules/111/510#111.510"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

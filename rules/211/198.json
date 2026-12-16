@@ -1,0 +1,308 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.198",
+  "citation": "21 CFR 211.198",
+  "heading": "Complaint files",
+  "part": "211",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/211/198",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.198",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Written procedures describing the handling of all written and oral complaints regarding a drug product shall be established and followed. Such procedures shall include provisions for review by the quality control unit, of any complaint involving the possible failure of a drug product to meet any of its specifications and, for such drug products, a determination as to the need for an investigation in accordance with § 211.192. Such procedures shall include provisions for review to determine whether the complaint represents a serious and unexpected adverse drug experience which is required to be reported to the Food and Drug Administration in accordance with §§ 310.305 and 514.80 of this chapter.",
+    "(b) A written record of each complaint shall be maintained in a file designated for drug product complaints. The file regarding such drug product complaints shall be maintained at the establishment where the drug product involved was manufactured, processed, or packed, or such file may be maintained at another facility if the written records in such files are readily available for inspection at that other facility. Written records involving a drug product shall be maintained until at least 1 year after the expiration date of the drug product, or 1 year after the date that the complaint was received, whichever is longer. In the case of certain OTC drug products lacking expiration dating because they meet the criteria for exemption under § 211.137, such written records shall be maintained for 3 years after distribution of the drug product.",
+    "(1) The written record shall include the following information, where known: the name and strength of the drug product, lot number, name of complainant, nature of complaint, and reply to complainant.",
+    "(2) Where an investigation under § 211.192 is conducted, the written record shall include the findings of the investigation and followup. The record or copy of the record of the investigation shall be maintained at the establishment where the investigation occurred in accordance with § 211.180(c).",
+    "(3) Where an investigation under § 211.192 is not conducted, the written record shall include the reason that an investigation was found not to be necessary and the name of the responsible person making such a determination."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.Records",
+    "GmpRules.Part211.FeedbackLoop"
+  ],
+  "requirements": [
+    {
+      "id": "211.198(a)-1",
+      "citation": "21 CFR 211.198(a)",
+      "quote": "Written procedures describing the handling of all written and oral complaints regarding a drug product shall be established and followed.",
+      "type": "rule",
+      "plain": "Every complaint is handled by a written procedure, whether it came by letter or by telephone, and the procedure is followed as written. A departure starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A complaint handled by the written procedure is carried out and logged as followed.",
+        "must_not": "No complaint is handled without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation",
+          "GmpRules.Part211.FeedbackLoop.capture_must",
+          "GmpRules.Part211.FeedbackLoop.capture_doNothingFails",
+          "GmpRules.Part211.FeedbackLoop.assign_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.198(a)-2",
+          "211.192",
+          "211.180",
+          "211.204-1",
+          "211.100(b)-3"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.198(a)-1",
+      "version": "v4",
+      "content_hash": "7a8216fc144e",
+      "url": "https://provengmp.org/rules/211/198#211.198(a)-1"
+    },
+    {
+      "id": "211.198(a)-2",
+      "citation": "21 CFR 211.198(a)",
+      "quote": "Such procedures shall include provisions for review by the quality control unit, of any complaint involving the possible failure of a drug product to meet any of its specifications and, for such drug products, a determination as to the need for an investigation in accordance with § 211.192.",
+      "type": "rule",
+      "plain": "If a complaint suggests that the product may have failed a specification, the quality control unit reviews it and decides whether to investigate. The text does not say who sorts complaints into 'possible failure' or not; the strict reading taken here (D0) is that the quality control unit reviews every complaint, so one sorted wrongly by customer service still reaches it. The decision whether to investigate is made by the quality control unit, and the people who made or tested the batch do not make it alone (follows the ProvenGMP baseline: nobody approves or rejects work they performed or supervised). When the complaint is investigated, the quality control unit's written decision on it is made on the finished record: it can be written only once the investigation, root cause and corrective action are recorded, and anything recorded after it cancels it, so the unit decides again. An open complaint investigation blocks release of the batch (follows the ProvenGMP baseline on open investigations), and the complaint runs through the quality feedback loop: an owner and a due date, escalation when late, and the next product review.",
+      "pair": {
+        "must": "The system must let a complaint be closed once its record and the quality control unit's reviews are complete.",
+        "must_not": "No complaint is ever closed without the quality control unit's review, and no batch is released while a complaint investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_198_must",
+        "must_not": "GmpRules.Part211.Records.r211_198_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_198_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.failure_needs_qcu",
+          "GmpRules.Part211.Records.every_complaint_reaches_qcu",
+          "GmpRules.Part211.LotRelease.r211_192_anyOpenInvestigation_mustNot",
+          "GmpRules.Part211.FeedbackLoop.capture_must",
+          "GmpRules.Part211.FeedbackLoop.assign_mustNot",
+          "GmpRules.Part211.FeedbackLoop.close_mustNot",
+          "GmpRules.Part211.FeedbackLoop.decide_mustNot",
+          "GmpRules.Part211.FeedbackLoop.new_evidence_needs_new_decision",
+          "GmpRules.Part211.FeedbackLoop.hold_mustNot",
+          "GmpRules.Part211.FeedbackLoop.escalate_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "211.192",
+          "211.198(a)-1",
+          "211.198(b)(2)",
+          "211.198(b)(3)",
+          "211.180",
+          "211.204-5"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Let trained customer-service staff sort complaints, with only those marked 'possible failure' going to the quality control unit.",
+          "risk": "A complaint sorted wrongly never reaches the quality control unit, and a failing batch stays on the market.",
+          "control": "Only through the firm's own documented change process: written sorting criteria approved by the quality control unit, the unit reviewing a sample of the 'no failure' complaints at a set frequency, and every complaint still counted in the product review."
+        }
+      ],
+      "key": "211.198(a)-2",
+      "version": "v5",
+      "content_hash": "6fce31b9db83",
+      "url": "https://provengmp.org/rules/211/198#211.198(a)-2"
+    },
+    {
+      "id": "211.198(a)-3",
+      "citation": "21 CFR 211.198(a)",
+      "quote": "Such procedures shall include provisions for review to determine whether the complaint represents a serious and unexpected adverse drug experience which is required to be reported to the Food and Drug Administration in accordance with §§ 310.305 and 514.80 of this chapter.",
+      "type": "rule",
+      "plain": "Every complaint is also checked for one thing: was a patient seriously harmed in a way the label does not warn about? If so, it has to be reported to FDA under other rules, which have their own short deadlines.",
+      "pair": {
+        "must": "The system must let a complaint be closed once this check has been made.",
+        "must_not": "A complaint is never closed without a check for a serious and unexpected adverse drug experience."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_198_must",
+        "must_not": "GmpRules.Part211.Records.r211_198_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_198_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.198(a)-3",
+      "version": "v1",
+      "content_hash": "82fce88611f4",
+      "url": "https://provengmp.org/rules/211/198#211.198(a)-3"
+    },
+    {
+      "id": "211.198(b)-1",
+      "citation": "21 CFR 211.198(b)",
+      "quote": "A written record of each complaint shall be maintained in a file designated for drug product complaints. The file regarding such drug product complaints shall be maintained at the establishment where the drug product involved was manufactured, processed, or packed, or such file may be maintained at another facility if the written records in such files are readily available for inspection at that other facility.",
+      "type": "rule",
+      "plain": "Each complaint has a written record in a file designated for drug product complaints. The file is kept at the site that made, processed or packed the product, or at another facility where its written records are readily available for inspection at that facility.",
+      "pair": {
+        "must": "The system must let a complaint record be filed in the designated complaint file, at the making site or at another facility where it is readily available for inspection.",
+        "must_not": "A complaint record is never filed outside the designated complaint file, nor at another facility where it is not readily available for inspection."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_198_file_must",
+        "must_not": "GmpRules.Part211.Records.r211_198_file_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_198_file_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.other_facility_needs_availability"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.198(b)-1",
+      "version": "v3",
+      "content_hash": "7a849c64b173",
+      "url": "https://provengmp.org/rules/211/198#211.198(b)-1"
+    },
+    {
+      "id": "211.198(b)-2",
+      "citation": "21 CFR 211.198(b)",
+      "quote": "Written records involving a drug product shall be maintained until at least 1 year after the expiration date of the drug product, or 1 year after the date that the complaint was received, whichever is longer.",
+      "type": "rule",
+      "plain": "Complaint records are kept until one year after the product expires or one year after the complaint came in, whichever is later. A complaint that arrives after the expiration date gets its own full year.",
+      "pair": {
+        "must": "Every complaint record must be put into retention.",
+        "must_not": "A complaint record is never thrown away before the later of the two dates."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.late_complaint_runs_longer"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.198(b)-2",
+      "version": "v2",
+      "content_hash": "3391cb9b6908",
+      "url": "https://provengmp.org/rules/211/198#211.198(b)-2"
+    },
+    {
+      "id": "211.198(b)-3",
+      "citation": "21 CFR 211.198(b)",
+      "quote": "In the case of certain OTC drug products lacking expiration dating because they meet the criteria for exemption under § 211.137, such written records shall be maintained for 3 years after distribution of the drug product.",
+      "type": "rule",
+      "plain": "For an over-the-counter product with no expiration date, complaint records are kept for three years after the product was distributed. These words leave a gap: a complaint that arrives two years and eleven months after distribution would be kept for only one more month. The strict reading taken here (D0) closes it the way the sentence before does for other products: the record is kept until three years after distribution or one year after the complaint came in, whichever is later. The second date goes beyond the regulation's words.",
+      "pair": {
+        "must": "Every complaint record must be put into retention.",
+        "must_not": "Such a complaint record is never thrown away before three years after distribution, nor before one year after the complaint came in."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused",
+          "GmpRules.Part211.Records.otc_complaint_kept_long_enough"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Keep the record for exactly three years after distribution, as the words say, even for a complaint that came in late.",
+          "risk": "A late complaint's record is gone within months, before any trend it belongs to can be seen.",
+          "control": "Only through the firm's own documented change process, with the quality control unit confirming that every late complaint was included in a product review before its record is discarded."
+        }
+      ],
+      "key": "211.198(b)-3",
+      "version": "v2",
+      "content_hash": "42745641d1de",
+      "url": "https://provengmp.org/rules/211/198#211.198(b)-3"
+    },
+    {
+      "id": "211.198(b)(1)",
+      "citation": "21 CFR 211.198(b)(1)",
+      "quote": "The written record shall include the following information, where known: the name and strength of the drug product, lot number, name of complainant, nature of complaint, and reply to complainant.",
+      "type": "rule",
+      "plain": "The record shows the product, its strength, the lot number, who complained, what about, and what the firm answered, as far as these are known. The strict choice is to ask for what is missing, the lot number above all, and to record that the firm asked.",
+      "pair": {
+        "must": "The system must let a complaint with a complete record and its reviews be closed.",
+        "must_not": "A complaint is never closed while something the firm knows is missing from its record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_198_must",
+        "must_not": "GmpRules.Part211.Records.r211_198_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_198_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.198(b)(1)",
+      "version": "v1",
+      "content_hash": "2573b679e7b8",
+      "url": "https://provengmp.org/rules/211/198#211.198(b)(1)"
+    },
+    {
+      "id": "211.198(b)(2)",
+      "citation": "21 CFR 211.198(b)(2)",
+      "quote": "Where an investigation under § 211.192 is conducted, the written record shall include the findings of the investigation and followup. The record or copy of the record of the investigation shall be maintained at the establishment where the investigation occurred in accordance with § 211.180(c).",
+      "type": "rule",
+      "plain": "If the complaint was investigated, its record holds what was found and what was done about it, and the investigation record is kept where the investigation took place. The quality control unit's decision that closes it comes after the findings and follow-up are on the record; a decision written before them, or before a later finding, does not count, and the unit decides again.",
+      "pair": {
+        "must": "The system must let an investigated complaint be closed once its findings and follow-up are recorded.",
+        "must_not": "An investigated complaint is never closed without its findings and follow-up, nor on a decision written before them."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_198_must",
+        "must_not": "GmpRules.Part211.Records.r211_198_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_198_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.r211_180_c_mustNot",
+          "GmpRules.Part211.FeedbackLoop.close_mustNot",
+          "GmpRules.Part211.FeedbackLoop.no_root_cause_no_close",
+          "GmpRules.Part211.FeedbackLoop.decide_mustNot",
+          "GmpRules.Part211.FeedbackLoop.new_evidence_needs_new_decision"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.192",
+          "211.198(a)-2",
+          "211.180"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.198(b)(2)",
+      "version": "v4",
+      "content_hash": "217ab30b8543",
+      "url": "https://provengmp.org/rules/211/198#211.198(b)(2)"
+    },
+    {
+      "id": "211.198(b)(3)",
+      "citation": "21 CFR 211.198(b)(3)",
+      "quote": "Where an investigation under § 211.192 is not conducted, the written record shall include the reason that an investigation was found not to be necessary and the name of the responsible person making such a determination.",
+      "type": "rule",
+      "plain": "If nobody investigated, the record says why not and names the person who decided. 'Not needed' with no reason and no name does not close a complaint.",
+      "pair": {
+        "must": "The system must let a complaint that was not investigated be closed with a reason and a name.",
+        "must_not": "A complaint that was not investigated is never closed without the reason and the name of the person who decided."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_198_must",
+        "must_not": "GmpRules.Part211.Records.r211_198_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_198_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.no_reason_no_closing"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.198(b)(3)",
+      "version": "v1",
+      "content_hash": "a3e9ad6d7b99",
+      "url": "https://provengmp.org/rules/211/198#211.198(b)(3)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

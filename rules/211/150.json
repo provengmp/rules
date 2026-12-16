@@ -1,0 +1,135 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.150",
+  "citation": "21 CFR 211.150",
+  "heading": "Distribution procedures",
+  "part": "211",
+  "subpart": "H",
+  "url": "https://provengmp.org/rules/211/150",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.150",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Written procedures shall be established, and followed, describing the distribution of drug products. They shall include:",
+    "(a) A procedure whereby the oldest approved stock of a drug product is distributed first. Deviation from this requirement is permitted if such deviation is temporary and appropriate.",
+    "(b) A system by which the distribution of each lot of drug product can be readily determined to facilitate its recall if necessary."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_132",
+    "GmpRules.Part211.LotRelease"
+  ],
+  "requirements": [
+    {
+      "id": "211.150-1",
+      "citation": "21 CFR 211.150",
+      "quote": "Written procedures shall be established, and followed, describing the distribution of drug products.",
+      "type": "rule",
+      "plain": "Distribution runs under written procedures, and they are followed as written. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)). Nothing ships before the quality control unit releases it (follows the ProvenGMP baseline on 211.142(a)).",
+      "pair": {
+        "must": "A distribution activity done by its written procedure is carried out and logged as followed.",
+        "must_not": "No distribution activity is carried out without a written procedure, nothing is both 'followed' and a deviation, every departure starts the deviation procedure, and no unreleased lot ships."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation",
+          "GmpRules.Part211.LotRelease.unreleased_lot_cannot_ship"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.150-1",
+      "version": "v3",
+      "content_hash": "7b398407375d",
+      "url": "https://provengmp.org/rules/211/150#211.150-1"
+    },
+    {
+      "id": "211.150(a)",
+      "citation": "21 CFR 211.150(a)",
+      "quote": "They shall include: (a) A procedure whereby the oldest approved stock of a drug product is distributed first.",
+      "type": "rule",
+      "plain": "The oldest approved lot ships first. A newer lot waits until the older ones are gone. 'Oldest' is measured by age, the date the lot entered approved stock, not by expiry date; this follows the ProvenGMP baseline on the same question in 211.86, and shipping the lot that expires first is a variation point. As D10 sets for 211.86, the regulation's own allowance for a temporary and appropriate deviation stays in the rule: it is the judgment 211.150(a)-2, and the model for this requirement does not build it in.",
+      "pair": {
+        "must": "The system must let the oldest approved lot on hand ship.",
+        "must_not": "A lot never ships while an older approved lot of the same product is still on hand."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_150_a_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_150_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_150_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Ship the lot that expires first (first-expiry-first-out) instead of the lot that entered stock first.",
+          "risk": "A lot with a long dating period sits on the shelf for years and ages in ways the stability program did not see, while customers always receive the newest stock.",
+          "control": "Only through the firm's own documented change process (as the ProvenGMP baseline sets for 211.86): the order rule is written in the distribution procedure, the expiry date is in the stock system for every lot, and lots past a set age are reviewed by the quality control unit."
+        }
+      ],
+      "key": "211.150(a)",
+      "version": "v4",
+      "content_hash": "9ca964c84f36",
+      "url": "https://provengmp.org/rules/211/150#211.150(a)"
+    },
+    {
+      "id": "211.150(a)-2",
+      "citation": "21 CFR 211.150(a)",
+      "quote": "Deviation from this requirement is permitted if such deviation is temporary and appropriate.",
+      "type": "judgment",
+      "plain": "Shipping a newer lot ahead of an older approved lot is allowed now and then, for a good reason and for a limited time, for example a customer whose contract asks for a minimum time left before expiry, or an older lot that is on hold. It is still a deviation: it is recorded and justified before the newer lot ships, and it never becomes the normal way of working (follows the ProvenGMP baseline that 'followed' does not include a deviation). This allowance is the regulation's own and stays in the rule, as the ProvenGMP baseline sets for the same sentence in 211.86 (see 211.86-2). The model for 211.150(a) does not build this exception in.",
+      "decider": "Quality control unit, before the newer lot ships",
+      "evidence": [
+        "The written reason (for example, a customer's contractual minimum remaining shelf life, or the older lot being on hold or too small for the order)",
+        "The end date, or the event that ends it",
+        "The status and remaining life of the lot being passed over"
+      ],
+      "settles_into": {
+        "firm_decides": "The reasons that may justify shipping a newer lot first, the longest time such a deviation may last, and how many repeats for the same reason trigger a review of the distribution procedure.",
+        "hard_rule": "No newer lot ships ahead of an older approved lot of the same product without {a recorded deviation} giving {an allowed reason} and {an end date within the limit}, approved by the quality control unit before it ships.",
+        "signals": [
+          "repeat deviations for the same reason",
+          "passed-over lots reaching their expiry date in stock",
+          "customers who always receive the newest stock"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.150(a)-2",
+      "version": "v2",
+      "content_hash": "d7851b008b7e",
+      "url": "https://provengmp.org/rules/211/150#211.150(a)-2"
+    },
+    {
+      "id": "211.150(b)",
+      "citation": "21 CFR 211.150(b)",
+      "quote": "(b) A system by which the distribution of each lot of drug product can be readily determined to facilitate its recall if necessary.",
+      "type": "rule",
+      "plain": "For any lot, the firm can quickly list every customer who received it and how much. That works only if every shipment is recorded completely before it leaves, so a shipment with an incomplete record does not go out.",
+      "pair": {
+        "must": "The system must let a shipment with a complete distribution record go out.",
+        "must_not": "No shipment goes out with any part of its distribution record missing, above all the lot number."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_196_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_196_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_196_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_132.no_lot_number_no_shipment"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.150(b)",
+      "version": "v2",
+      "content_hash": "0a01c44837f4",
+      "url": "https://provengmp.org/rules/211/150#211.150(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

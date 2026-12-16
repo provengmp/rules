@@ -1,0 +1,60 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.196",
+  "citation": "21 CFR 211.196",
+  "heading": "Distribution records",
+  "part": "211",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/211/196",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.196",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Distribution records shall contain the name and strength of the product and description of the dosage form, name and address of the consignee, date and quantity shipped, and lot or control number of the drug product."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_132",
+    "GmpRules.Part211.LotRelease"
+  ],
+  "requirements": [
+    {
+      "id": "211.196",
+      "citation": "21 CFR 211.196",
+      "quote": "Distribution records shall contain the name and strength of the product and description of the dosage form, name and address of the consignee, date and quantity shipped, and lot or control number of the drug product.",
+      "type": "rule",
+      "plain": "The record of every shipment shows what it was (name, strength, dosage form), who received it (name and address), when, how much, and the lot number. The strict reading taken here (D0) is that the record is complete before the shipment leaves. A complete record never stands in for release: no lot ships until the quality control unit has released it (follows the ProvenGMP baseline).",
+      "pair": {
+        "must": "The system must let a shipment of a released lot with a complete record go out.",
+        "must_not": "No shipment goes out with any of these facts missing from its record, and no lot ships that the quality control unit has not released."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_196_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_196_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_196_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_132.no_lot_number_no_shipment",
+          "GmpRules.Part211.S211_132.unreleased_lot_no_shipment",
+          "GmpRules.Part211.LotRelease.unreleased_lot_cannot_ship"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Ship an unreleased lot 'under quarantine' to another site of the firm or a contract warehouse, before the quality control unit releases it.",
+          "risk": "The lot is distributed to customers by mistake before anyone has decided it is fit, and a later failure means a recall.",
+          "control": "Only through the firm's own documented change process (as the ProvenGMP baseline sets out): a shipment record, a quality agreement that holds the lot at the receiving site, no distribution to customers until release, and recall traceability (211.150(b))."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.196",
+      "version": "v3",
+      "content_hash": "6155713a742e",
+      "url": "https://provengmp.org/rules/211/196#211.196"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

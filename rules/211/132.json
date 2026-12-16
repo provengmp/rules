@@ -1,0 +1,219 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.132",
+  "citation": "21 CFR 211.132",
+  "heading": "Tamper-evident packaging requirements for over-the-counter (OTC) human drug products",
+  "part": "211",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/211/132",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.132",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) General. The Food and Drug Administration has the authority under the Federal Food, Drug, and Cosmetic Act (the act) to establish a uniform national requirement for tamper-evident packaging of OTC drug products that will improve the security of OTC drug packaging and help assure the safety and effectiveness of OTC drug products. An OTC drug product (except a dermatological, dentifrice, insulin, or lozenge product) for retail sale that is not packaged in a tamper-resistant package or that is not properly labeled under this section is adulterated under section 501 of the act or misbranded under section 502 of the act, or both.",
+    "(b) Requirements for tamper-evident package. (1) Each manufacturer and packer who packages an OTC drug product (except a dermatological, dentifrice, insulin, or lozenge product) for retail sale shall package the product in a tamper-evident package, if this product is accessible to the public while held for sale. A tamper-evident package is one having one or more indicators or barriers to entry which, if breached or missing, can reasonably be expected to provide visible evidence to consumers that tampering has occurred. To reduce the likelihood of successful tampering and to increase the likelihood that consumers will discover if a product has been tampered with, the package is required to be distinctive by design or by the use of one or more indicators or barriers to entry that employ an identifying characteristic (e.g., a pattern, name, registered trademark, logo, or picture). For purposes of this section, the term “distinctive by design” means the packaging cannot be duplicated with commonly available materials or through commonly available processes. A tamper-evident package may involve an immediate-container and closure system or secondary-container or carton system or any combination of systems intended to provide a visual indication of package integrity. The tamper-evident feature shall be designed to and shall remain intact when handled in a reasonable manner during manufacture, distribution, and retail display.",
+    "(2) In addition to the tamper-evident packaging feature described in paragraph (b)(1) of this section, any two-piece, hard gelatin capsule covered by this section must be sealed using an acceptable tamper-evident technology.",
+    "(c) Labeling. (1) In order to alert consumers to the specific tamper-evident feature(s) used, each retail package of an OTC drug product covered by this section (except ammonia inhalant in crushable glass ampules or aerosol products that depend upon the power of a liquefied or compressed gas to expel the contents from the container) is required to bear a statement that:",
+    "(i) Identifies all tamper-evident feature(s) and any capsule sealing technologies used to comply with paragraph (b) of this section;",
+    "(ii) Is prominently placed on the package; and",
+    "(iii) Is so placed that it will be unaffected if the tamper-evident feature of the package is breached or missing.",
+    "(2) If the tamper-evident feature chosen to meet the requirements in paragraph (b) of this section uses an identifying characteristic, that characteristic is required to be referred to in the labeling statement. For example, the labeling statement on a bottle with a shrink band could say “For your protection, this bottle has an imprinted seal around the neck.”",
+    "(d) Request for exemptions from packaging and labeling requirements. A manufacturer or packer may request an exemption from the packaging and labeling requirements of this section. A request for an exemption is required to be submitted in the form of a citizen petition under § 10.30 of this chapter and should be clearly identified on the envelope as a “Request for Exemption from the Tamper-Evident Packaging Rule.” The petition is required to contain the following:",
+    "(1) The name of the drug product or, if the petition seeks an exemption for a drug class, the name of the drug class, and a list of products within that class.",
+    "(2) The reasons that the drug product's compliance with the tamper-evident packaging or labeling requirements of this section is unnecessary or cannot be achieved.",
+    "(3) A description of alternative steps that are available, or that the petitioner has already taken, to reduce the likelihood that the product or drug class will be the subject of malicious adulteration.",
+    "(4) Other information justifying an exemption.",
+    "(e) OTC drug products subject to approved new drug applications. Holders of approved new drug applications for OTC drug products are required under § 314.70 of this chapter to provide the agency with notification of changes in packaging and labeling to comply with the requirements of this section. Changes in packaging and labeling required by this regulation may be made before FDA approval, as provided under § 314.70(c) of this chapter. Manufacturing changes by which capsules are to be sealed require prior FDA approval under § 314.70(b) of this chapter.",
+    "(f) Poison Prevention Packaging Act of 1970. This section does not affect any requirements for “special packaging” as defined under § 310.3(l) of this chapter and required under the Poison Prevention Packaging Act of 1970."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_132"
+  ],
+  "requirements": [
+    {
+      "id": "211.132(a)",
+      "citation": "21 CFR 211.132(a)",
+      "quote": "An OTC drug product (except a dermatological, dentifrice, insulin, or lozenge product) for retail sale that is not packaged in a tamper-resistant package or that is not properly labeled under this section is adulterated under section 501 of the act or misbranded under section 502 of the act, or both.",
+      "type": "scope",
+      "plain": "This section covers medicines sold without a prescription in stores. Skin products, toothpaste-type products, insulin, and lozenges are outside it. A covered product without the right package or label breaks the law even if the medicine inside is perfect.",
+      "status": "machine_checked",
+      "key": "211.132(a)",
+      "version": "v1",
+      "content_hash": "9cdb64f1acbe",
+      "url": "https://provengmp.org/rules/211/132#211.132(a)"
+    },
+    {
+      "id": "211.132(b)(1)-1",
+      "citation": "21 CFR 211.132(b)(1)",
+      "quote": "Each manufacturer and packer who packages an OTC drug product (except a dermatological, dentifrice, insulin, or lozenge product) for retail sale shall package the product in a tamper-evident package, if this product is accessible to the public while held for sale.",
+      "type": "rule",
+      "plain": "A covered product that is accessible to the public while held for sale goes to retail only in a package that shows if someone has opened it, and the package is distinctive, so that a tamperer cannot easily replace the seal. The regulation's own words limit the duty to a product the public can reach while it is held for sale, and under the ProvenGMP baseline (made for the cosmetics twin of this rule, 700.25(b), and applying here because the text is the same) the rule keeps that limit: whether the product is accessible to the public is an input to the gate, and a product held for sale only behind a pharmacy counter passes without a tamper-evident package and without change control (behind_the_counter_outside_b; the same product on an open shelf fails). The limit belongs to (b)(1) only: two-piece hard gelatin capsules are still sealed under 211.132(b)(2) wherever the product is held.",
+      "pair": {
+        "must": "The system must let a product in a distinctive, tamper-evident package go to retail, and a covered product the public cannot reach while it is held for sale go to retail without one (with any two-piece hard capsules still sealed).",
+        "must_not": "A covered product that is accessible to the public while held for sale never goes to retail without a distinctive, tamper-evident package."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_132_b_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_132_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_132_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_132.behind_the_counter_outside_b"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "The manufacturer rarely controls which shelf a store uses. A firm that relies on 'not accessible to the public' does well to know, in writing, where each customer holds the product for sale: a product that reaches an open shelf is back inside the duty."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.132(b)(1)-1",
+      "version": "v4",
+      "content_hash": "b01c20bde677",
+      "url": "https://provengmp.org/rules/211/132#211.132(b)(1)-1"
+    },
+    {
+      "id": "211.132(b)(1)-2",
+      "citation": "21 CFR 211.132(b)(1)",
+      "quote": "The tamper-evident feature shall be designed to and shall remain intact when handled in a reasonable manner during manufacture, distribution, and retail display.",
+      "type": "judgment",
+      "plain": "The seal survives normal handling. If seals often break by themselves, people learn to ignore a broken seal, and it no longer protects anyone.",
+      "decider": "Packaging engineering, with the approval of the quality control unit",
+      "evidence": [
+        "Shipping and handling tests on the sealed package",
+        "Seal inspection results from the packaging line",
+        "Complaints and returns about broken or missing seals"
+      ],
+      "settles_into": {
+        "firm_decides": "The shipping and handling tests the sealed package must pass, the seal inspection on the line, and the most broken-seal complaints or returns allowed before the design is reviewed.",
+        "hard_rule": "No package design is used unless {its seal} passed {the shipping and handling tests}, and a broken-seal rate above {the limit} opens a design review.",
+        "signals": [
+          "broken or missing seal complaints and returns",
+          "seal failures at line inspection"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.132(b)(1)-2",
+      "version": "v2",
+      "content_hash": "a6c7a7318d6e",
+      "url": "https://provengmp.org/rules/211/132#211.132(b)(1)-2"
+    },
+    {
+      "id": "211.132(b)(2)",
+      "citation": "21 CFR 211.132(b)(2)",
+      "quote": "In addition to the tamper-evident packaging feature described in paragraph (b)(1) of this section, any two-piece, hard gelatin capsule covered by this section must be sealed using an acceptable tamper-evident technology.",
+      "type": "rule",
+      "plain": "A two-piece hard capsule can be pulled apart and refilled, so the capsule itself is sealed too. A sealed bottle alone is not enough. The 'accessible to the public while held for sale' limit is written into (b)(1) only; (b)(2) covers 'any two-piece, hard gelatin capsule covered by this section', and the section (211.132(a)) covers every OTC product for retail sale outside the four excepted kinds. So, on the strict reading (D0), with the ProvenGMP baseline applied only where the text states the limit, every covered capsule is sealed even when the product is held behind a pharmacy counter (capsule_seal_applies_behind_the_counter).",
+      "pair": {
+        "must": "The system must let sealed capsules go to retail: in a tamper-evident package where the public can reach the product while it is held for sale, and also where it cannot.",
+        "must_not": "A covered two-piece hard capsule never goes to retail unsealed, whether or not the product is accessible to the public while held for sale."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_132_b_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_132_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_132_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_132.capsule_needs_its_own_seal",
+          "GmpRules.Part211.S211_132.capsule_seal_applies_behind_the_counter"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Leave the capsules unsealed in a product held for sale only behind a pharmacy counter, reading (b)(1)'s accessibility limit into (b)(2).",
+          "risk": "The product later reaches an open shelf, or a capsule is opened and refilled anywhere in the chain, and nothing shows it.",
+          "control": "Only through the firm's own documented change process: a written legal and quality assessment of the reading, written evidence of where every customer holds the product, and a return to sealing the moment any customer puts it within the public's reach."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.132(b)(2)",
+      "version": "v4",
+      "content_hash": "65c2d77cef9c",
+      "url": "https://provengmp.org/rules/211/132#211.132(b)(2)"
+    },
+    {
+      "id": "211.132(c)",
+      "citation": "21 CFR 211.132(c)",
+      "quote": "each retail package of an OTC drug product covered by this section (except ammonia inhalant in crushable glass ampules or aerosol products that depend upon the power of a liquefied or compressed gas to expel the contents from the container) is required to bear a statement that:",
+      "type": "rule",
+      "plain": "The package tells the buyer what to check. The statement names every tamper-evident feature and any capsule seal, is easy to see, and can still be read when the seal is broken or gone. If the feature uses a logo, name, pattern, or picture, the statement says so. The section's own exceptions are ammonia inhalant in crushable glass ampules and pressurized aerosol products. A covered product the public cannot reach while it is held for sale and that carries no tamper-evident feature at all has nothing to announce (D14, because (b)(1)'s limit means it needs no package feature); any package that does carry a feature carries the statement, and that includes a behind-the-counter product whose capsules are sealed under (b)(2) (statement_follows_the_feature).",
+      "pair": {
+        "must": "The system must let a package with a complete statement go to retail, and a covered package the public cannot reach while it is held for sale that carries no tamper-evident feature go to retail without one.",
+        "must_not": "A covered package (other than crushable ammonia ampules and pressurized aerosols) that is accessible to the public while held for sale, or that carries any tamper-evident feature or capsule seal, never goes to retail with the statement missing, incomplete, hard to see, or printed where it is lost with the seal."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_132_c_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_132_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_132_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_132.statement_on_the_seal_fails",
+          "GmpRules.Part211.S211_132.statement_follows_the_feature"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.132(c)",
+      "version": "v3",
+      "content_hash": "8ad635891e9e",
+      "url": "https://provengmp.org/rules/211/132#211.132(c)"
+    },
+    {
+      "id": "211.132(d)",
+      "citation": "21 CFR 211.132(d)",
+      "quote": "A request for an exemption is required to be submitted in the form of a citizen petition under § 10.30 of this chapter",
+      "type": "rule",
+      "plain": "A firm that wants an exemption asks FDA for it in a citizen petition that contains all four things the section requires: (1) the product named (or the class and a list of its products), (2) the reasons the product cannot or need not comply, (3) the alternative steps that protect the public, and (4) any other information justifying the exemption. The section does not say that asking is enough: until FDA grants the exemption, the product follows the rule.",
+      "pair": {
+        "must": "The system must let a complete petition be submitted.",
+        "must_not": "A request never goes to FDA in another form or with a required part missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_132_d_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_132_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_132_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.132(d)",
+      "version": "v2",
+      "content_hash": "8fd3772d9737",
+      "url": "https://provengmp.org/rules/211/132#211.132(d)"
+    },
+    {
+      "id": "211.132(e)",
+      "citation": "21 CFR 211.132(e)",
+      "quote": "Manufacturing changes by which capsules are to be sealed require prior FDA approval under § 314.70(b) of this chapter.",
+      "type": "rule",
+      "plain": "If the product has an approved new drug application, FDA approves a change in how its capsules are sealed before the change is made. Packaging and labeling changes that this section requires may be made sooner, with notice to FDA.",
+      "pair": {
+        "must": "The system must let an approved capsule-sealing change go ahead.",
+        "must_not": "The sealing of capsules under an approved application is never changed before FDA approves it."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_132_e_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_132_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_132_e_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.132(e)",
+      "version": "v1",
+      "content_hash": "9d52ec48e757",
+      "url": "https://provengmp.org/rules/211/132#211.132(e)"
+    },
+    {
+      "id": "211.132(f)",
+      "citation": "21 CFR 211.132(f)",
+      "quote": "This section does not affect any requirements for “special packaging” as defined under § 310.3(l) of this chapter and required under the Poison Prevention Packaging Act of 1970.",
+      "type": "scope",
+      "plain": "Child-resistant packaging is a separate law. A tamper-evident seal does not replace a child-resistant cap, and the cap does not replace the seal.",
+      "status": "machine_checked",
+      "key": "211.132(f)",
+      "version": "v1",
+      "content_hash": "b111a93ad61c",
+      "url": "https://provengmp.org/rules/211/132#211.132(f)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.63",
+  "citation": "21 CFR 211.63",
+  "heading": "Equipment design, size, and location",
+  "part": "211",
+  "subpart": "D",
+  "url": "https://provengmp.org/rules/211/63",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.63",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Equipment used in the manufacture, processing, packing, or holding of a drug product shall be of appropriate design, adequate size, and suitably located to facilitate operations for its intended use and for its cleaning and maintenance."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "211.63",
+      "citation": "21 CFR 211.63",
+      "quote": "Equipment used in the manufacture, processing, packing, or holding of a drug product shall be of appropriate design, adequate size, and suitably located to facilitate operations for its intended use and for its cleaning and maintenance.",
+      "type": "judgment",
+      "plain": "Each piece of equipment is the right design and size for the job, and stands where people can run it, clean it, and maintain it. The strict reading taken here (D0) is that this is decided and documented before the equipment makes product, and decided again when its use, batch size, or location changes.",
+      "decider": "Quality control unit, with engineering and production",
+      "evidence": [
+        "The written intended use: products, batch sizes, and process steps",
+        "Equipment qualification showing it performs across that range",
+        "Working capacity compared with the smallest and largest batch",
+        "Access for cleaning and maintenance in its installed position"
+      ],
+      "settles_into": {
+        "firm_decides": "For each piece of equipment, its written intended use (products, batch-size range, process steps), the qualification that shows it fits, and its installed location.",
+        "hard_rule": "No equipment makes {product} unless {its intended-use record} covers that product and batch size, {its qualification} is approved, and a change in use, batch size, or location is assessed before the next batch.",
+        "signals": [
+          "batches outside the qualified size range",
+          "cleaning or maintenance findings caused by poor access",
+          "equipment-related deviations"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.63",
+      "version": "v2",
+      "content_hash": "6e95aae61958",
+      "url": "https://provengmp.org/rules/211/63#211.63"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

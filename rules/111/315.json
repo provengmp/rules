@@ -1,0 +1,62 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.315",
+  "citation": "21 CFR 111.315",
+  "heading": "What are the requirements for laboratory control processes?",
+  "part": "111",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/111/315",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.315",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must establish and follow laboratory control processes that are reviewed and approved by quality control personnel, including the following:",
+    "(a) Use of criteria for establishing appropriate specifications;",
+    "(b) Use of sampling plans for obtaining representative samples, in accordance with subpart E of this part, of:",
+    "(1) Components, packaging, and labels;",
+    "(2) In-process materials;",
+    "(3) Finished batches of dietary supplements;",
+    "(4) Product that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier); and",
+    "(5) Packaged and labeled dietary supplements.",
+    "(c) Use of criteria for selecting appropriate examination and testing methods;",
+    "(d) Use of criteria for selecting standard reference materials used in performing tests and examinations; and",
+    "(e) Use of test methods and examinations in accordance with established criteria."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartJ",
+    "GmpRules.Part211.S211_22"
+  ],
+  "requirements": [
+    {
+      "id": "111.315",
+      "citation": "21 CFR 111.315",
+      "quote": "You must establish and follow laboratory control processes that are reviewed and approved by quality control personnel, including the following:",
+      "type": "rule",
+      "plain": "The laboratory has approved rules for how specifications are set, how samples are taken, how methods and reference materials are chosen, and how tests are done. Quality control personnel approve those rules before they are used. The laboratory then follows them as written. A departure is not 'following' them: it starts the deviation procedure, where it is recorded and justified (follows the ProvenGMP baseline: 'followed' does not include a deviation).",
+      "pair": {
+        "must": "The system must let complete, approved laboratory processes take effect, and laboratory work done by them is carried out and logged as followed.",
+        "must_not": "Laboratory processes never take effect with one of the five parts missing or without approval; nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartJ.r111_315_must",
+        "must_not": "GmpRules.Part111.SubpartJ.r111_315_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartJ.r111_315_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.315",
+      "version": "v3",
+      "content_hash": "810945795440",
+      "url": "https://provengmp.org/rules/111/315#111.315"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

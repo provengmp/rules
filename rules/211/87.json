@@ -1,0 +1,85 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.87",
+  "citation": "21 CFR 211.87",
+  "heading": "Retesting of approved components, drug product containers, and closures",
+  "part": "211",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/211/87",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.87",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Components, drug product containers, and closures shall be retested or reexamined, as appropriate, for identity, strength, quality, and purity and approved or rejected by the quality control unit in accordance with § 211.84 as necessary, e.g., after storage for long periods or after exposure to air, heat or other conditions that might adversely affect the component, drug product container, or closure."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_86"
+  ],
+  "requirements": [
+    {
+      "id": "211.87-1",
+      "citation": "21 CFR 211.87",
+      "quote": "Components, drug product containers, and closures shall be retested or reexamined, as appropriate, for identity, strength, quality, and purity and approved or rejected by the quality control unit in accordance with § 211.84 as necessary, e.g., after storage for long periods or after exposure to air, heat or other conditions that might adversely affect the component, drug product container, or closure.",
+      "type": "rule",
+      "plain": "Approval does not last forever. When approved material reaches its retest date, or is exposed to air, heat, or another condition that could harm it, its approval ends at once. It is used again only after it passes a new test and the quality control unit approves it again. A failing retest stands, and a later pass does not clear it (follows the ProvenGMP baseline on retests; invalidating a failure takes a documented assignable cause, as in 211.165(a)). The quality control unit member who approves the material again did not perform or supervise the retest (follows the ProvenGMP baseline on independence, D8).",
+      "pair": {
+        "must": "The system must let the quality control unit approve the material again after a passing retest.",
+        "must_not": "Material whose approval has ended is never approved again without a passing retest, with a failing retest standing, or by anyone other than the quality control unit."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_86.r211_87_must",
+        "must_not": "GmpRules.Part211.S211_86.r211_87_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_86.r211_87_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_86.due_material_is_not_approved",
+          "GmpRules.Part211.S211_86.failed_retest_stands",
+          "GmpRules.Part211.S211_86.only_qcu_reapproves"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.87-1",
+      "version": "v3",
+      "content_hash": "25a6278d6310",
+      "url": "https://provengmp.org/rules/211/87#211.87-1"
+    },
+    {
+      "id": "211.87-2",
+      "citation": "21 CFR 211.87",
+      "quote": "as necessary, e.g., after storage for long periods or after exposure to air, heat or other conditions that might adversely affect the component, drug product container, or closure",
+      "type": "judgment",
+      "plain": "Someone decides when retesting is needed: how long each material may be stored, and which exposures could harm it.",
+      "decider": "Quality control unit",
+      "evidence": [
+        "Stability data and the supplier's retest or expiry date",
+        "The firm's own retest history for that material",
+        "Temperature and humidity records, and reports of damaged or opened containers"
+      ],
+      "settles_into": {
+        "firm_decides": "For each material, its retest interval from approval, the exposures (heat, air, humidity, damage, opening) that trigger a retest, and the most times its date may be extended.",
+        "hard_rule": "No {material} lot is used after {its retest date}, or after {a listed exposure}, until it is retested and approved again, and never after {its extension limit}.",
+        "signals": [
+          "retests that fail",
+          "lots found in use past their retest date",
+          "storage-condition excursions"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Once each material has a retest date, 'long periods' becomes a date the system can block on, as the open question says."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.87-2",
+      "version": "v2",
+      "content_hash": "646cfffcfaa2",
+      "url": "https://provengmp.org/rules/211/87#211.87-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

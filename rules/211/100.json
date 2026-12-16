@@ -1,0 +1,224 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.100",
+  "citation": "21 CFR 211.100",
+  "heading": "Written procedures; deviations",
+  "part": "211",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/211/100",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.100",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) There shall be written procedures for production and process control designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess. Such procedures shall include all requirements in this subpart. These written procedures, including any changes, shall be drafted, reviewed, and approved by the appropriate organizational units and reviewed and approved by the quality control unit.",
+    "(b) Written production and process control procedures shall be followed in the execution of the various production and process control functions and shall be documented at the time of performance. Any deviation from the written procedures shall be recorded and justified."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_100",
+    "GmpRules.Part211.FeedbackLoop"
+  ],
+  "requirements": [
+    {
+      "id": "211.100(a)-1",
+      "citation": "21 CFR 211.100(a)",
+      "quote": "There shall be written procedures for production and process control designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess.",
+      "type": "judgment",
+      "plain": "Production and process control run under written procedures, and the procedures are good enough that following them reliably gives the right product. That procedures exist is a yes-or-no question. That they are 'designed to assure' the result is the judgment.",
+      "decider": "Quality control unit, with production",
+      "evidence": [
+        "Process validation: batches made by these procedures that met every specification",
+        "Which process steps and settings affect quality, and how each is controlled",
+        "Trends in yields, test results, deviations, and complaints since validation"
+      ],
+      "settles_into": {
+        "firm_decides": "For each product, the critical steps and settings with their control in the procedure, the validation that shows the procedure works, and the trend limits that send it back for review.",
+        "hard_rule": "No product is made by {a procedure} whose {process validation} is not approved, and a trend past {its review limit} opens a review before {the next batch or a set number of batches}.",
+        "signals": [
+          "yield or test-result trends drifting",
+          "repeat deviations at the same step",
+          "complaints about the same attribute"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.100(a)-1",
+      "version": "v2",
+      "content_hash": "ed9d1abd5899",
+      "url": "https://provengmp.org/rules/211/100#211.100(a)-1"
+    },
+    {
+      "id": "211.100(a)-2",
+      "citation": "21 CFR 211.100(a)",
+      "quote": "Such procedures shall include all requirements in this subpart.",
+      "type": "rule",
+      "plain": "The firm's production procedures cover every subject in Subpart F: adding components (211.101), yield (211.103), equipment identification (211.105), in-process testing (211.110), time limits (211.111), control of microbes (211.113), and reprocessing (211.115). A set of procedures with a subject missing is not put into use. A firm that never reprocesses says so in writing.",
+      "pair": {
+        "must": "The system must let a set of procedures that covers every Subpart F subject go into use.",
+        "must_not": "A set of production procedures never goes into use with a Subpart F subject missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_100.r211_100_a_subpart_must",
+        "must_not": "GmpRules.Part211.S211_100.r211_100_a_subpart_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_100.r211_100_a_subpart_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.100(a)-2",
+      "version": "v1",
+      "content_hash": "e144d106c805",
+      "url": "https://provengmp.org/rules/211/100#211.100(a)-2"
+    },
+    {
+      "id": "211.100(a)-3",
+      "citation": "21 CFR 211.100(a)",
+      "quote": "These written procedures, including any changes, shall be drafted, reviewed, and approved by the appropriate organizational units and reviewed and approved by the quality control unit.",
+      "type": "rule",
+      "plain": "A procedure takes effect only after the department that owns it has drafted, reviewed, and approved it and the quality control unit has reviewed and approved it. 'Including any changes' is read strictly (D0): every change, however small, goes through both approvals again. The changed version is not used until then. The quality control unit's approval is given by someone who did not draft the procedure or the change (follows the ProvenGMP baseline: nobody approves work they performed or supervised).",
+      "pair": {
+        "must": "The system must let a procedure approved by its own department and by the quality control unit take effect.",
+        "must_not": "No procedure and no change to one ever takes effect without both approvals, and a change never rides on the old approval."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_100.r211_100_a_must",
+        "must_not": "GmpRules.Part211.S211_100.r211_100_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_100.r211_100_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_100.change_needs_new_approval",
+          "GmpRules.Part211.S211_100.change_takes_effect_when_approved"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Let purely editorial changes (a typing error, a new logo) take effect without the full approval route.",
+          "risk": "A change called editorial alters what people do: a misplaced decimal point looks like a typing error.",
+          "control": "Only through the firm's own documented change process: a written, narrow list of what counts as editorial, the quality control unit agreeing each time that the change is on the list, and the change still appearing in the document's history."
+        }
+      ],
+      "key": "211.100(a)-3",
+      "version": "v3",
+      "content_hash": "1dd3f6551034",
+      "url": "https://provengmp.org/rules/211/100#211.100(a)-3"
+    },
+    {
+      "id": "211.100(b)-1",
+      "citation": "21 CFR 211.100(b)",
+      "quote": "Written production and process control procedures shall be followed in the execution of the various production and process control functions",
+      "type": "rule",
+      "plain": "Production is done the way the procedure says, in its original intent. A departure is not 'following' the procedure, even when it is recorded: it starts the separate deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A production step done by its written procedure is carried out and logged as followed.",
+        "must_not": "No production step is done without a written procedure, and nothing is both 'followed' and a deviation."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_is_not_followed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.100(b)-1",
+      "version": "v2",
+      "content_hash": "8db857a02dd9",
+      "url": "https://provengmp.org/rules/211/100#211.100(b)-1"
+    },
+    {
+      "id": "211.100(b)-2",
+      "citation": "21 CFR 211.100(b)",
+      "quote": "shall be documented at the time of performance",
+      "type": "rule",
+      "plain": "Each step is written down when it is done. The strict reading taken here (D0) is that the next step does not start until the last one is documented. Records are never filled in from memory at the end of the shift, and never filled in ahead of time.",
+      "pair": {
+        "must": "A step that has just been performed must be documented.",
+        "must_not": "Nobody starts the next step while the last one is still not documented, and nothing is ever written down for a step that has not been performed."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_100.r211_100_b_document_must",
+        "must_not": "GmpRules.Part211.S211_100.r211_100_b_document_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_100.r211_100_b_document_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_100.no_entry_ahead_of_work"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Let a short group of quick, linked steps be documented together when the group is finished.",
+          "risk": "A missed step or a wrong value in the middle of the group is not noticed, or is remembered wrongly.",
+          "control": "Only through the firm's own documented change process: the batch record names the groups, every critical step stays outside them, and a person other than the operator can see the work while it is done."
+        }
+      ],
+      "key": "211.100(b)-2",
+      "version": "v2",
+      "content_hash": "200a1f6bb2a5",
+      "url": "https://provengmp.org/rules/211/100#211.100(b)-2"
+    },
+    {
+      "id": "211.100(b)-3",
+      "citation": "21 CFR 211.100(b)",
+      "quote": "Any deviation from the written procedures shall be recorded and justified.",
+      "type": "rule",
+      "plain": "Every departure from a procedure is recorded as a deviation and then justified, which means a written explanation of why it happened and why the product is, or is not, still acceptable. The sentence does not say who decides that a deviation is justified; the strict reading taken here (D0) is the quality control unit, because it answers for the batch (211.22(a)). The justification is a written decision by the quality control unit, and a deviation never closes without it. The unit decides on the finished record: where the deviation is investigated, the decision can be written only once the investigation, root cause and corrective action are recorded, and anything recorded after the decision cancels it, so the unit decides again. A justification that says only 'no impact on the product' gives a conclusion and leaves out the reason. The deviation record enters the quality feedback loop: it gets an owner and a due date when it is recorded, is escalated to the quality control unit if it is still open after its due date, and is included in the next product review (211.180(e)). The quality control unit does not release a batch while a deviation on it is open (follows the ProvenGMP baseline on open investigations).",
+      "pair": {
+        "must": "A departure must be recorded as a deviation, and a deviation must be closable once the quality control unit has written its justification.",
+        "must_not": "No departure ever goes unrecorded, no deviation closes without a written justification by the quality control unit made on the finished record (never before the investigation, root cause and corrective action it rests on), and no batch is released while a deviation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.departure_recorded_must",
+        "must_not": "GmpRules.Part211.S211_22.departure_starts_deviation",
+        "do_nothing_fails": "GmpRules.Part211.S211_100.departure_recorded_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.deviation_justified_must",
+          "GmpRules.Part211.S211_100.deviation_justified_doNothingFails",
+          "GmpRules.Part211.FeedbackLoop.close_mustNot",
+          "GmpRules.Part211.FeedbackLoop.close_must",
+          "GmpRules.Part211.FeedbackLoop.close_doNothingFails",
+          "GmpRules.Part211.FeedbackLoop.production_decision_does_not_close",
+          "GmpRules.Part211.FeedbackLoop.decide_mustNot",
+          "GmpRules.Part211.FeedbackLoop.decide_must",
+          "GmpRules.Part211.FeedbackLoop.decide_doNothingFails",
+          "GmpRules.Part211.FeedbackLoop.new_evidence_needs_new_decision",
+          "GmpRules.Part211.FeedbackLoop.hold_mustNot",
+          "GmpRules.Part211.FeedbackLoop.hold_must",
+          "GmpRules.Part211.FeedbackLoop.hold_doNothingFails",
+          "GmpRules.Part211.FeedbackLoop.assign_mustNot",
+          "GmpRules.Part211.FeedbackLoop.escalate_mustNot",
+          "GmpRules.Part211.LotRelease.r211_192_anyOpenInvestigation_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.192",
+          "211.22",
+          "211.160",
+          "211.180",
+          "211.198",
+          "211.204"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Let a named production or department manager decide that a minor deviation is justified, with the quality control unit seeing the record afterwards.",
+          "risk": "A deviation that affects quality is judged minor by the people who caused it, and the batch moves on before the quality control unit sees it.",
+          "control": "Only through the firm's own documented change process: a written, narrow definition of 'minor', the quality control unit reviewing every such record before the batch is released, and every minor deviation still counted in the product review."
+        }
+      ],
+      "key": "211.100(b)-3",
+      "version": "v5",
+      "content_hash": "37bbe04f4ea9",
+      "url": "https://provengmp.org/rules/211/100#211.100(b)-3"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

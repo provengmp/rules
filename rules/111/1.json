@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.1",
+  "citation": "21 CFR 111.1",
+  "heading": "Who is subject to this part?",
+  "part": "111",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/111/1",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.1",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Except as provided by paragraph (b) of this section, you are subject to this part if you manufacture, package, label, or hold a dietary supplement, including:",
+    "(1) A dietary supplement you manufacture but that is packaged or labeled by another person; and",
+    "(2) A dietary supplement imported or offered for import in any State or territory of the United States, the District of Columbia, or the Commonwealth of Puerto Rico.",
+    "(b) The requirements pertaining to holding dietary supplements do not apply to you if you are holding those dietary supplements at a retail establishment for the sole purpose of direct retail sale to individual consumers. A retail establishment does not include a warehouse or other storage facility for a retailer or a warehouse or other storage facility that sells directly to individual consumers."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "111.1(a)",
+      "citation": "21 CFR 111.1(a)",
+      "quote": "Except as provided by paragraph (b) of this section, you are subject to this part if you manufacture, package, label, or hold a dietary supplement, including:",
+      "type": "scope",
+      "plain": "Part 111 covers every firm that makes, packages, labels, or stores a dietary supplement. A firm that makes the supplement and lets someone else package it is covered, and so is a supplement imported into the United States.",
+      "status": "machine_checked",
+      "key": "111.1(a)",
+      "version": "v1",
+      "content_hash": "6ec6c929feaa",
+      "url": "https://provengmp.org/rules/111/1#111.1(a)"
+    },
+    {
+      "id": "111.1(b)",
+      "citation": "21 CFR 111.1(b)",
+      "quote": "The requirements pertaining to holding dietary supplements do not apply to you if you are holding those dietary supplements at a retail establishment for the sole purpose of direct retail sale to individual consumers. A retail establishment does not include a warehouse or other storage facility for a retailer or a warehouse or other storage facility that sells directly to individual consumers.",
+      "type": "scope",
+      "plain": "A retail store that holds supplements for the sole purpose of selling them directly to individual shoppers is outside the holding rules. If it holds them for any other purpose as well (for example, repackaging, relabeling, or supplying other stores), the exemption does not apply. A warehouse is not a store, even when it belongs to a retailer or ships orders directly to people at home.",
+      "status": "machine_checked",
+      "key": "111.1(b)",
+      "version": "v2",
+      "content_hash": "c0318e930426",
+      "url": "https://provengmp.org/rules/111/1#111.1(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

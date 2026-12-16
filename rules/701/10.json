@@ -1,0 +1,143 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 701.10",
+  "citation": "21 CFR 701.10",
+  "heading": "Principal display panel",
+  "part": "701",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/701/10",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-701.10",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "The term principal display panel as it applies to cosmetics in package form and as used in this part, means the part of a label that is most likely to be displayed, presented, shown, or examined under customary conditions of display for retail sale. The principal display panel shall be large enough to accommodate all the mandatory label information required to be placed thereon by this part with clarity and conspicuousness and without obscuring designs, vignettes, or crowding. Where packages bear alternate principal display panels, information required to be placed on the principal display panel shall be duplicated on each principal display panel. For the purpose of obtaining uniform type size in declaring the quantity of contents of all packages of substantially the same size, the term “area of the principal display panel” means the area of the side or surface that bears the principal display panel, which area shall be:",
+    "(a) In the case of a rectangular package where one entire side properly can be considered to be the principal display panel side, the product of the height times the width of that side;",
+    "(b) In the case of a cylindrical or nearly cylindrical container, 40 percent of the product of the height of the container times the circumference; and",
+    "(c) In the case of any other shape of container, 40 percent of the total surface of the container: Provided, however, That where such container presents an obvious “principal display panel” such as the top of a triangular or circular package, the area shall consist of the entire top surface.",
+    "In determining the area of the principal display panel, exclude tops, bottoms, flanges at the tops and bottoms of cans, and shoulders and necks of bottles or jars. In the case of cylindrical or nearly cylindrical containers, information required by this part to appear on the principal display panel shall appear within that 40 percent of the circumference which is most likely to be displayed, presented, shown, or examined under customary conditions of display for retail sale."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab700",
+    "GmpRules.Part701.Labeling"
+  ],
+  "requirements": [
+    {
+      "id": "701.10-1",
+      "citation": "21 CFR 701.10",
+      "quote": "The principal display panel shall be large enough to accommodate all the mandatory label information required to be placed thereon by this part with clarity and conspicuousness and without obscuring designs, vignettes, or crowding.",
+      "type": "judgment",
+      "plain": "The principal display panel is the part of the label most likely to be shown when the product is on sale. It is big enough to carry all the information this part requires on it, clearly and visibly, with no design covering it and no crowding. Whether it is big enough is a judgment made on the actual package.",
+      "decider": "The person the firm names to approve labeling before use",
+      "evidence": [
+        "An actual-size proof of the principal display panel with every required item on it",
+        "The panel as displayed under customary conditions of retail sale"
+      ],
+      "settles_into": {
+        "firm_decides": "The minimum clear space and type size the firm requires for each package size, so that every required item fits on the principal display panel without crowding.",
+        "hard_rule": "No label is used until {labeling approver} has recorded that every item required on the principal display panel fits it at {the firm's minimum type size and clear space} with no design over it.",
+        "signals": [
+          "A redesign that shrinks the panel or adds artwork to it"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.10-1",
+      "version": "v1",
+      "content_hash": "4ff47ca028ee",
+      "url": "https://provengmp.org/rules/701/10#701.10-1",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.10-2",
+      "citation": "21 CFR 701.10",
+      "quote": "Where packages bear alternate principal display panels, information required to be placed on the principal display panel shall be duplicated on each principal display panel.",
+      "type": "rule",
+      "plain": "Everything required on the principal display panel is on it. If the package has more than one panel that could be the one displayed, all of that information is repeated on each of them.",
+      "pair": {
+        "must": "The system must let a package ship when the required information is on its principal display panel, and on every alternate one.",
+        "must_not": "A package with alternate principal display panels never ships while one of them lacks the required information."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_10_dup_must",
+        "must_not": "GmpRules.Part701.r701_10_dup_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_10_dup_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.10-2",
+      "version": "v1",
+      "content_hash": "aff62db47404",
+      "url": "https://provengmp.org/rules/701/10#701.10-2",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.10-area",
+      "citation": "21 CFR 701.10(a)-(c)",
+      "quote": "For the purpose of obtaining uniform type size in declaring the quantity of contents of all packages of substantially the same size, the term “area of the principal display panel” means the area of the side or surface that bears the principal display panel, which area shall be:",
+      "type": "metric",
+      "plain": "The area of the principal display panel is measured one fixed way, so that packages of about the same size use the same type size for the net quantity: a rectangular side is height times width; a cylinder is 40 percent of height times circumference; any other shape is 40 percent of the total surface, unless it has an obvious display panel such as a top, which then counts in full. Tops, bottoms, can flanges, and the shoulders and necks of bottles and jars are left out.",
+      "measure": "Area of the principal display panel, in square inches",
+      "threshold": "Exactly as 701.10(a) to (c) compute it: height × width; 40 percent of height × circumference; 40 percent of the total surface; or the whole obvious top",
+      "lean": {
+        "definition": "GmpRules.Part701.pdpAreaHundredths",
+        "example": "GmpRules.Part701.cylinder_example",
+        "example2": "GmpRules.Part701.rectangle_example"
+      },
+      "status": "machine_checked",
+      "key": "701.10-area",
+      "version": "v1",
+      "content_hash": "979962ee4b94",
+      "url": "https://provengmp.org/rules/701/10#701.10-area",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.10(c)-top",
+      "citation": "21 CFR 701.10(c)",
+      "quote": "Provided, however, That where such container presents an obvious “principal display panel” such as the top of a triangular or circular package, the area shall consist of the entire top surface.",
+      "type": "metric",
+      "plain": "For a container of another shape that has an obvious display panel, such as the top of a triangular or round package, the area of the principal display panel is the whole of that top, not 40 percent of the total surface.",
+      "measure": "Area of the obvious top panel, in square inches",
+      "threshold": "The entire top surface",
+      "lean": {
+        "definition": "GmpRules.Part701.pdpAreaHundredths"
+      },
+      "status": "machine_checked",
+      "key": "701.10(c)-top",
+      "version": "v1",
+      "content_hash": "1e43844b37b8",
+      "url": "https://provengmp.org/rules/701/10#701.10(c)-top",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.10-cylinder",
+      "citation": "21 CFR 701.10",
+      "quote": "In the case of cylindrical or nearly cylindrical containers, information required by this part to appear on the principal display panel shall appear within that 40 percent of the circumference which is most likely to be displayed, presented, shown, or examined under customary conditions of display for retail sale.",
+      "type": "rule",
+      "plain": "On a round container, everything required on the principal display panel sits within the 40 percent of the way around that is most likely to face the shopper. None of it wraps around to the back.",
+      "pair": {
+        "must": "The system must let a round container ship when the required information lies within its displayed 40 percent.",
+        "must_not": "A round container never ships with required panel information outside the 40 percent of its circumference most likely to be displayed."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_10_40_must",
+        "must_not": "GmpRules.Part701.r701_10_40_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_10_40_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.10-cylinder",
+      "version": "v1",
+      "content_hash": "9d57cdb276ba",
+      "url": "https://provengmp.org/rules/701/10#701.10-cylinder",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

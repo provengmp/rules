@@ -1,0 +1,214 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 700.13",
+  "citation": "21 CFR 700.13",
+  "heading": "Use of mercury compounds in cosmetics including use as skinbleaching agents in cosmetic preparations also regarded as drugs",
+  "part": "700",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/700/13",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-700.13",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Mercury-containing cosmetic preparations have been represented for many years as skin-bleaching agents or as preparations to remove or prevent freckles and/or brown spots (so-called age spots). Preparations intended for such use are regarded as drugs as well as cosmetics. In addition to such use as skin-bleaching agents, mercury compounds have also been widely used as preservatives in cosmetics such as hand and body creams and lotions; hair shampoos, hair sets and rinses, hair straighteners, hair coloring, and other preparations; bath oils, bubble bath, and other bath preparations; makeup; antiperspirants and deodorants; and eye-area cosmetics.",
+    "(b) The toxicity of mercury compounds is extensively documented in scientific literature. It is well known that mercury compounds are readily absorbed through the unbroken skin as well as through the lungs by inhalation and by intestinal absorption after ingestion. Mercury is absorbed from topical application and is accumulated in the body, giving rise to numerous adverse effects. Mercury is a potent allergen and sensitizer, and skin irritation is common after topical application. Cosmetic preparations containing mercury compounds are often applied with regularity and frequency for prolonged periods. Such chronic use of mercury-containing skin-bleaching preparations has resulted in the accumulation of mercury in the body and the occurrence of severe reactions. Recently it has also been determined that microorganisms in the environment can convert various forms of mercury into highly toxic methyl mercury which has been found in the food supply and is now considered to be a serious environmental problem.",
+    "(c) The effectiveness of mercury-containing preparations as skin-bleaching agents is questionable. The Food and Drug Administration has not been provided with well controlled studies to document the effectiveness of these preparations. Although mercurial preservatives are recognized as highly effective, less toxic and satisfactory substitutes are available except in the case of certain eye-area cosmetics.",
+    "(d) Because of the known hazards of mercury, its questionable efficacy as a skin-bleaching agent, and the availability of effective and less toxic nonmercurial preservatives, there is no justification for the use of mercury in skin-bleaching preparations or its use as a preservative in cosmetics, with the exception of eye-area cosmetics for which no other effective and safe nonmercurial preservative is available. The continued use of mercurial preservatives in such eye-area cosmetics is warranted because mercury compounds are exceptionally effective in preventing Pseudomonas contamination of cosmetics and Pseudomonas infection of the eye can cause serious injury, including blindness. Therefore:",
+    "(1) The Food and Drug Administration withdraws the opinion expressed in trade correspondence TC-9 (issued May 13, 1939) and concludes that any product containing mercury as a skin-bleaching agent and offered for sale as skin-bleaching, beauty, or facial preparation is misbranded within the meaning of sections 502(a), 502(f)(1) and (2), and 502(j), and may be a new drug without approval in violation of section 505 of the Federal Food, Drug, and Cosmetic Act. Any such preparation shipped within the jurisdiction of the Act after January 5, 1973 will be the subject of regulatory action.",
+    "(2) The Food and Drug Administration withdraws the opinion expressed in trade correspondence TC-412 (issued Feb. 11, 1944) and will regard as adulterated within the meaning of section 601(a) of the Act any cosmetic containing mercury unless the cosmetic meets the conditions of paragraph (d)(2) (i) or (ii) of this section.",
+    "(i) It is a cosmetic containing no more than a trace amount of mercury and such trace amount is unavoidable under conditions of good manufacturing practice and is less than 1 part per million (0.0001 percent), calculated as the metal; or",
+    "(ii) It is a cosmetic intended for use only in the area of the eye, it contains no more than 65 parts per million (0.0065 percent) of mercury, calculated as the metal, as a preservative, and there is no effective and safe nonmercurial substitute preservative available for use in such cosmetic."
+  ],
+  "lean_modules": [
+    "GmpRules.Part700.General"
+  ],
+  "requirements": [
+    {
+      "id": "700.13(d)(1)",
+      "citation": "21 CFR 700.13(d)(1)",
+      "quote": "any product containing mercury as a skin-bleaching agent and offered for sale as skin-bleaching, beauty, or facial preparation is misbranded within the meaning of sections 502(a), 502(f)(1) and (2), and 502(j), and may be a new drug without approval in violation of section 505 of the Federal Food, Drug, and Cosmetic Act",
+      "type": "rule",
+      "plain": "A product with mercury in it as a skin-bleaching agent is misbranded and may be an unapproved new drug, so it is never released for shipment. 700.13(d) states that there is 'no justification for the use of mercury in skin-bleaching preparations', so the strict reading (D0) blocks mercury used as a bleaching agent whatever the label claims; the words 'offered for sale as skin-bleaching, beauty, or facial preparation' do not open a route for the same product sold under another name.",
+      "pair": {
+        "must": "A product with no mercury used as a skin-bleaching agent must be releasable for shipment (subject to the other Part 700 rules).",
+        "must_not": "A product containing mercury as a skin-bleaching agent is never released for shipment."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_13_d1_must",
+        "must_not": "GmpRules.Part700.r700_13_d1_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_13_d1_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "700.13(d)(1)",
+      "version": "v1",
+      "content_hash": "600f1a6f3b94",
+      "url": "https://provengmp.org/rules/700/13#700.13(d)(1)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.13(d)(1)-date",
+      "citation": "21 CFR 700.13(d)(1)",
+      "quote": "Any such preparation shipped within the jurisdiction of the Act after January 5, 1973 will be the subject of regulatory action.",
+      "type": "scope",
+      "plain": "FDA acts against any mercury skin-bleaching preparation shipped after January 5, 1973. The date is long past, so 700.13(d)(1) applies to every shipment today.",
+      "status": "machine_checked",
+      "key": "700.13(d)(1)-date",
+      "version": "v1",
+      "content_hash": "8c112521c0a1",
+      "url": "https://provengmp.org/rules/700/13#700.13(d)(1)-date",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.13(d)(2)",
+      "citation": "21 CFR 700.13(d)(2)",
+      "quote": "will regard as adulterated within the meaning of section 601(a) of the Act any cosmetic containing mercury unless the cosmetic meets the conditions of paragraph (d)(2) (i) or (ii) of this section",
+      "type": "rule",
+      "plain": "A cosmetic containing any mercury is adulterated, and so never released for shipment, unless it meets one of the regulation's two routes: (i) an unavoidable trace below 1 part per million, or (ii) an eye-area-only product with no more than 65 parts per million of mercury used as a preservative, where no effective and safe nonmercurial preservative is available. Both routes are part of the rule, each with all of its conditions (this follows the ProvenGMP baseline: when the regulation itself offers two routes, both stay in the rule). A mercury preservative in a lotion, a shampoo or any product not used only around the eye is never allowed above a trace.",
+      "pair": {
+        "must": "A cosmetic with no mercury, or one that meets every condition of route (i) or of route (ii), must be releasable for shipment.",
+        "must_not": "A cosmetic containing mercury that meets neither route in full is never released for shipment."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_13_d2_must",
+        "must_not": "GmpRules.Part700.r700_13_d2_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_13_d2_doNothingFails",
+        "extra": [
+          "GmpRules.Part700.non_eye_preservative_blocks",
+          "GmpRules.Part700.avoidable_trace_blocks",
+          "GmpRules.Part700.all_sections_consistent"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "700.13(d)(2)",
+      "version": "v2",
+      "content_hash": "6a4ef03e3d18",
+      "url": "https://provengmp.org/rules/700/13#700.13(d)(2)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.13(d)(2)(i)",
+      "citation": "21 CFR 700.13(d)(2)(i)",
+      "quote": "is less than 1 part per million (0.0001 percent), calculated as the metal",
+      "type": "metric",
+      "plain": "For route (i), the total mercury, calculated as the metal, is LESS than 1 part per million. Exactly 1 ppm fails.",
+      "measure": "Total mercury in the finished cosmetic, calculated as the metal, in parts per million",
+      "threshold": "Less than 1 ppm (0.0001 percent)",
+      "lean": {
+        "below": "GmpRules.Part700.BelowOnePpm",
+        "example": "GmpRules.Part700.one_ppm_is_not_a_trace"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the test result and the method's detection limit with the batch record: a 'not detected' only shows less than 1 ppm when the method can see below 1 ppm."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "700.13(d)(2)(i)",
+      "version": "v1",
+      "content_hash": "debcfbd7661b",
+      "url": "https://provengmp.org/rules/700/13#700.13(d)(2)(i)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.13(d)(2)(i)-unavoidable",
+      "citation": "21 CFR 700.13(d)(2)(i)",
+      "quote": "It is a cosmetic containing no more than a trace amount of mercury and such trace amount is unavoidable under conditions of good manufacturing practice",
+      "type": "judgment",
+      "plain": "Route (i) is open only when the trace of mercury could not have been avoided by good manufacturing practice (for example, mercury naturally present in a mineral pigment at the lowest level available). A trace that a better raw material or cleaner process would remove does not qualify, even below 1 ppm.",
+      "decider": "The firm's person responsible for product safety and raw material approval",
+      "evidence": [
+        "The source of the mercury (which raw material carries it, and why)",
+        "The supplier's specification and test results for mercury in that raw material",
+        "What other grades or suppliers were looked at, and their mercury levels",
+        "Finished-product test results for mercury, calculated as the metal"
+      ],
+      "settles_into": {
+        "firm_decides": "For each raw material that can carry mercury, the highest mercury level it accepts in that raw material, the suppliers and grades approved, and how often the finished product is tested for mercury.",
+        "hard_rule": "A raw material with more than {raw material mercury limit} ppm mercury is never used, only {approved suppliers and grades} are used, and every {testing frequency} the finished product is tested and shows less than 1 ppm mercury, calculated as the metal.",
+        "signals": [
+          "A finished-product mercury result rising toward 1 ppm",
+          "A supplier changing the source or grade of a pigment or clay"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Write down who may call a trace 'unavoidable', and the reasons, before the product ships; the word is FDA's condition, not a description."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "700.13(d)(2)(i)-unavoidable",
+      "version": "v1",
+      "content_hash": "242ce4825e2b",
+      "url": "https://provengmp.org/rules/700/13#700.13(d)(2)(i)-unavoidable",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.13(d)(2)(ii)",
+      "citation": "21 CFR 700.13(d)(2)(ii)",
+      "quote": "It is a cosmetic intended for use only in the area of the eye, it contains no more than 65 parts per million (0.0065 percent) of mercury, calculated as the metal, as a preservative",
+      "type": "metric",
+      "plain": "For route (ii), the product is intended for use only around the eye, the mercury is there as a preservative, and the total mercury, calculated as the metal, is NO MORE than 65 parts per million. 65 ppm itself passes; anything above fails.",
+      "measure": "Total mercury in the finished eye-area cosmetic, calculated as the metal, in parts per million",
+      "threshold": "No more than 65 ppm (0.0065 percent), and only in a product intended for use only in the area of the eye, with mercury used as a preservative",
+      "lean": {
+        "at_most": "GmpRules.Part700.AtMost65Ppm",
+        "example": "GmpRules.Part700.eye_limit_is_65_ppm",
+        "lines": "GmpRules.Part700.mercury_lines_exact"
+      },
+      "status": "machine_checked",
+      "key": "700.13(d)(2)(ii)",
+      "version": "v1",
+      "content_hash": "d6b959415abe",
+      "url": "https://provengmp.org/rules/700/13#700.13(d)(2)(ii)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.13(d)(2)(ii)-substitute",
+      "citation": "21 CFR 700.13(d)(2)(ii)",
+      "quote": "there is no effective and safe nonmercurial substitute preservative available for use in such cosmetic",
+      "type": "judgment",
+      "plain": "Route (ii) is open only while no effective and safe preservative without mercury is available for that particular eye-area product. As soon as one is, the mercury preservative is no longer allowed. The decision is made for each product and looked at again whenever preservative options change.",
+      "decider": "The firm's person responsible for product safety, with its microbiologist",
+      "evidence": [
+        "Preservative-efficacy (challenge) test results for the nonmercurial preservatives tried, including against Pseudomonas",
+        "Safety data for those preservatives in an eye-area product",
+        "A dated search of available preservatives, and the reasons each was rejected"
+      ],
+      "settles_into": {
+        "firm_decides": "Which nonmercurial preservatives it must test before keeping a mercury preservative, what challenge-test result counts as 'effective', and how often it repeats the search.",
+        "hard_rule": "A mercury preservative stays in {product} only while every preservative on {list to test} has failed the challenge test at {acceptance criterion}, and the search is repeated at least every {review interval}; otherwise the product is reformulated before its next batch ships.",
+        "signals": [
+          "A competitor or supplier offers a mercury-free version of a similar eye-area product",
+          "A new preservative is accepted for eye-area use"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "This condition can stop being true without anything changing in your plant; schedule the search for substitutes, do not wait for a complaint."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "700.13(d)(2)(ii)-substitute",
+      "version": "v1",
+      "content_hash": "2defa59b6bfa",
+      "url": "https://provengmp.org/rules/700/13#700.13(d)(2)(ii)-substitute",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

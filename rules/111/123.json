@@ -1,0 +1,103 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.123",
+  "citation": "21 CFR 111.123",
+  "heading": "What quality control operations are required for the master manufacturing record, the batch production record, and manufacturing operations?",
+  "part": "111",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/111/123",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.123",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Quality control operations for the master manufacturing record, the batch production record, and manufacturing operations must include:",
+    "(1) Reviewing and approving all master manufacturing records and all modifications to the master manufacturing records;",
+    "(2) Reviewing and approving all batch production-related records;",
+    "(3) Reviewing all monitoring required under subpart E;",
+    "(4) Conducting any required material review and making any required disposition decision;",
+    "(5) Approving or rejecting any reprocessing;",
+    "(6) Determining whether all in-process specifications established in accordance with § 111.70(c) are met;",
+    "(7) Determining whether each finished batch conforms to product specifications established in accordance with § 111.70(e); and",
+    "(8) Approving and releasing, or rejecting, each finished batch for distribution, including any reprocessed finished batch.",
+    "(b) Quality control personnel must not approve and release for distribution:",
+    "(1) Any batch of dietary supplement for which any component in the batch does not meet its identity specification;",
+    "(2) Any batch of dietary supplement, including any reprocessed batch, that does not meet all product specifications established in accordance with § 111.70(e);",
+    "(3) Any batch of dietary supplement, including any reprocessed batch, that has not been manufactured, packaged, labeled, and held under conditions to prevent adulteration under section 402(a)(1), (a)(2), (a)(3), and (a)(4) of the act; and",
+    "(4) Any product received from a supplier for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier) for which sufficient assurance is not provided to adequately identify the product and to determine that the product is consistent with your purchase order."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.123(a)",
+      "citation": "21 CFR 111.123(a)",
+      "quote": "Quality control operations for the master manufacturing record, the batch production record, and manufacturing operations must include:",
+      "type": "rule",
+      "plain": "Before a batch is released, quality control personnel approve its master record and batch record, review the monitoring, finish every material review, approve or reject any reprocessing, and determine that the in-process and product specifications are met (for a batch outside a sound statistical sampling plan's subset, on the plan rather than on results of its own, 111.75(c), D9). Then they release it or reject it. Any open material review, OOS investigation, or other investigation on the batch holds it (follows the ProvenGMP baseline on open investigations). Nobody approves, releases, or rejects a batch they made or supervised (follows the ProvenGMP baseline on independence from production).",
+      "pair": {
+        "must": "The system must let quality control personnel who did not make or supervise the batch release it when all of this is done.",
+        "must_not": "No batch is ever released by anyone outside quality control, by someone who made or supervised it, while any investigation on it is open, or with one of these steps not done."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.r111_123_must",
+        "must_not": "GmpRules.Part111.SubpartF.r111_123_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.r111_123_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartF.only_qc_releases",
+          "GmpRules.Part111.SubpartF.no_self_release",
+          "GmpRules.Part111.SubpartF.open_review_bars_batch",
+          "GmpRules.Part111.SubpartF.undecided_reprocessing_bars_batch"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "One person does both production and quality control work, in a very small firm.",
+          "risk": "Nobody independent looks at the batch; a person approves their own mistakes.",
+          "control": "Only through the firm's documented change process, with a written justification and a periodic review of quality control's work by a qualified person not involved in production (D8; 111.12(b) still requires distinct and separate responsibilities)."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.123(a)",
+      "version": "v4",
+      "content_hash": "65d0f5e44ba3",
+      "url": "https://provengmp.org/rules/111/123#111.123(a)"
+    },
+    {
+      "id": "111.123(b)",
+      "citation": "21 CFR 111.123(b)",
+      "quote": "Quality control personnel must not approve and release for distribution:",
+      "type": "rule",
+      "plain": "Four things bar a batch, and no approval can overcome them: a component that is not what it should be; any product specification that is not met; conditions that did not prevent adulteration; and, for product bought from someone else, not being sure that it is what was ordered. Reprocessed batches have the same bars. A failing product result stands: a passing retest counts only after quality control personnel invalidate the failure on a documented assignable cause, and every result stays on the record (follows the ProvenGMP baseline on retests). Whether the product specifications are met is shown by one of the two routes of 111.75(c), both part of the rule (D9): a batch that must be tested (every batch is, or the sound statistical sampling plan selected it) needs passing product results of its own; a batch the plan did not select counts as meeting them on the plan, with no result of its own, as long as no failing result stands on its record.",
+      "pair": {
+        "must": "The system must let quality control personnel release a batch that none of the four bars applies to, including a batch outside the statistically sampled subset that has no product result of its own.",
+        "must_not": "A batch with any one of the four, a batch the plan selected (or any batch, when every batch is tested) with no passing product result of its own, or any batch with a failing result nobody invalidated on a documented cause, is never released, whoever asks."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.r111_123_must",
+        "must_not": "GmpRules.Part111.SubpartF.r111_123_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.r111_123_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartF.wrong_identity_bars_batch",
+          "GmpRules.Part111.SubpartF.failed_spec_bars_batch",
+          "GmpRules.Part111.SubpartF.failing_result_bars_batch",
+          "GmpRules.Part111.SubpartE.passing_retest_keeps_failure",
+          "GmpRules.Part111.SubpartF.unsampled_batch_releasable",
+          "GmpRules.Part111.SubpartF.unsampled_batch_needs_plan",
+          "GmpRules.Part111.SubpartF.sampled_batch_needs_own_result"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.123(b)",
+      "version": "v4",
+      "content_hash": "334ffcbd7b24",
+      "url": "https://provengmp.org/rules/111/123#111.123(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

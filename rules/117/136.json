@@ -1,0 +1,111 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.136",
+  "citation": "21 CFR 117.136",
+  "heading": "Circumstances in which the owner, operator, or agent in charge of a manufacturing/processing facility is not required to implement a preventive control",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/136",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.136",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Circumstances. If you are a manufacturer/processor, you are not required to implement a preventive control when you identify a hazard requiring a preventive control (identified hazard) and any of the following circumstances apply:",
+    "(1) You determine and document that the type of food (e.g., raw agricultural commodities such as cocoa beans, coffee beans, and grains) could not be consumed without application of an appropriate control.",
+    "(2) You rely on your customer who is subject to the requirements for hazard analysis and risk-based preventive controls in this subpart to ensure that the identified hazard will be significantly minimized or prevented and you:",
+    "(i) Disclose in documents accompanying the food, in accordance with the practice of the trade, that the food is “not processed to control [identified hazard]”; and",
+    "(ii) Annually obtain from your customer written assurance, subject to the requirements of § 117.137, that the customer has established and is following procedures (identified in the written assurance) that will significantly minimize or prevent the identified hazard.",
+    "(3) You rely on your customer who is not subject to the requirements for hazard analysis and risk-based preventive controls in this subpart to provide assurance it is manufacturing, processing, or preparing the food in accordance with applicable food safety requirements and you:",
+    "(i) Disclose in documents accompanying the food, in accordance with the practice of the trade, that the food is “not processed to control [identified hazard]”; and",
+    "(ii) Annually obtain from your customer written assurance that it is manufacturing, processing, or preparing the food in accordance with applicable food safety requirements.",
+    "(4) You rely on your customer to provide assurance that the food will be processed to control the identified hazard by an entity in the distribution chain subsequent to the customer and you:",
+    "(i) Disclose in documents accompanying the food, in accordance with the practice of the trade, that the food is “not processed to control [identified hazard]”; and",
+    "(ii) Annually obtain from your customer written assurance, subject to the requirements of § 117.137, that your customer:",
+    "(A) Will disclose in documents accompanying the food, in accordance with the practice of the trade, that the food is “not processed to control [identified hazard]”; and",
+    "(B) Will only sell to another entity that agrees, in writing, it will:",
+    "(1) Follow procedures (identified in a written assurance) that will significantly minimize or prevent the identified hazard (if the entity is subject to the requirements for hazard analysis and risk-based preventive controls in this subpart) or manufacture, process, or prepare the food in accordance with applicable food safety requirements (if the entity is not subject to the requirements for hazard analysis and risk-based preventive controls in this subpart); or",
+    "(2) Obtain a similar written assurance from the entity's customer, subject to the requirements of § 117.137, as in paragraphs (a)(4)(ii)(A) and (B) of this section, as appropriate; or",
+    "(5) You have established, documented, and implemented a system that ensures control, at a subsequent distribution step, of the hazards in the food you distribute and you document the implementation of that system.",
+    "(b) Records. You must document any circumstance, specified in paragraph (a) of this section, that applies to you, including:",
+    "(1) A determination, in accordance with paragraph (a) of this section, that the type of food could not be consumed without application of an appropriate control;",
+    "(2) The annual written assurance from your customer in accordance with paragraph (a)(2) of this section;",
+    "(3) The annual written assurance from your customer in accordance with paragraph (a)(3) of this section;",
+    "(4) The annual written assurance from your customer in accordance with paragraph (a)(4) of this section; and",
+    "(5) Your system, in accordance with paragraph (a)(5) of this section, that ensures control, at a subsequent distribution step, of the hazards in the food you distribute."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "117.136(a)",
+      "citation": "21 CFR 117.136(a)",
+      "quote": "If you are a manufacturer/processor, you are not required to implement a preventive control when you identify a hazard requiring a preventive control (identified hazard) and any of the following circumstances apply:",
+      "type": "rule",
+      "plain": "A manufacturer/processor (not a facility that only packs or holds) may leave a hazard requiring a preventive control without its own control only in one of five circumstances, each with all of its conditions. (1) It has determined and documented that the food (for example cocoa beans, coffee beans, or grains) could not be consumed without an appropriate control. (2) Its customer is subject to Subpart C and controls the hazard: every shipment's documents say the food is \"not processed to control [identified hazard]\", and the customer gives a written assurance, renewed each year and subject to 117.137, naming the procedures that significantly minimize or prevent the hazard. (3) Its customer is not subject to Subpart C: the same disclosure, and a written assurance each year that the customer makes, processes, or prepares the food under the food safety requirements that apply to it. (4) A later entity controls the hazard: the same disclosure, and a written assurance each year, subject to 117.137, that the customer will pass the disclosure on and will sell only to an entity that agrees in writing to control the hazard, or to follow the food safety requirements, or to get a similar assurance from its own customer. (5) The firm has established, documented, and implemented a system that ensures control at a later distribution step, and documents that it carries the system out. All five routes are the regulation's own and all stay in the rule (the ProvenGMP baseline on routes the regulation itself offers). The strict readings taken here (D0): \"annually\" means the latest assurance is no more than 365 days old for every shipment that relies on it, and the first assurance is in hand before the first such shipment.",
+      "pair": {
+        "must": "A manufacturer/processor's food whose identified hazard is left uncontrolled under one of the five circumstances, with all of that circumstance's conditions met and documented, must be able to be made and shipped.",
+        "must_not": "No identified hazard is ever left without a preventive control unless the facility is a manufacturer/processor of the food and one of the five circumstances applies with every one of its conditions, including the disclosure on every shipment and an assurance no more than a year old where the route needs one. A facility that only packs or holds the food never relies on these circumstances."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_136_a_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_136_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_136_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartC.packer_or_holder_cannot_rely",
+          "GmpRules.Part117.SubpartC.stale_assurance_fails",
+          "GmpRules.Part117.SubpartC.no_disclosure_fails"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Treat \"annually\" as once per calendar year rather than within 365 days of the last assurance.",
+          "risk": "An assurance obtained in January one year and December the next leaves nearly two years between them, during which the customer's procedures may have changed without notice.",
+          "control": "Only through the firm's own documented change process, with a tracked renewal date for each customer and a hold on shipments relying on an assurance that is overdue under the firm's own rule."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep a list of every customer relied on under 117.136, the route, the hazard, the date of the latest assurance, and its renewal date; check it before each shipment."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.136(a)",
+      "version": "v3",
+      "content_hash": "5c09eca57b10",
+      "url": "https://provengmp.org/rules/117/136#117.136(a)"
+    },
+    {
+      "id": "117.136(b)",
+      "citation": "21 CFR 117.136(b)",
+      "quote": "You must document any circumstance, specified in paragraph (a) of this section, that applies to you, including:",
+      "type": "rule",
+      "plain": "Each circumstance the firm relies on is on record: the determination that the food could not be consumed without a control (route 1); the customer's annual written assurance (routes 2, 3, and 4); or the firm's own system that ensures control at a later distribution step (route 5). A circumstance with no record is treated as not applying, so the hazard needs its own preventive control.",
+      "pair": {
+        "must": "A circumstance with its record on file must be able to be relied on.",
+        "must_not": "No circumstance is ever relied on without its record: the documented determination, the annual written assurance, or the documented system."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_136_a_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_136_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_136_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartC.undocumented_determination_fails",
+          "GmpRules.Part117.SubpartC.undocumented_system_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.136(b)",
+      "version": "v2",
+      "content_hash": "82bd5cbff727",
+      "url": "https://provengmp.org/rules/117/136#117.136(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

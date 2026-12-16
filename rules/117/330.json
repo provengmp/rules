@@ -1,0 +1,55 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.330",
+  "citation": "21 CFR 117.330",
+  "heading": "Use of existing records",
+  "part": "117",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/117/330",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.330",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Existing records (e.g., records that are kept to comply with other Federal, State, or local regulations, or for any other reason) do not need to be duplicated if they contain all of the required information and satisfy the requirements of this subpart. Existing records may be supplemented as necessary to include all of the required information and satisfy the requirements of this subpart.",
+    "(b) The information required by this part does not need to be kept in one set of records. If existing records contain some of the required information, any new information required by this part may be kept either separately or combined with the existing records."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.330(a)",
+      "citation": "21 CFR 117.330(a)",
+      "quote": "Existing records (e.g., records that are kept to comply with other Federal, State, or local regulations, or for any other reason) do not need to be duplicated if they contain all of the required information and satisfy the requirements of this subpart.",
+      "type": "scope",
+      "plain": "A record the firm already keeps for another reason (another regulation, or its own) can serve as a Part 117 record without being copied, if it holds all the required information and meets Subpart F. It may be supplemented to fill gaps.",
+      "status": "machine_checked",
+      "key": "117.330(a)",
+      "version": "v1",
+      "content_hash": "6dac441a482b",
+      "url": "https://provengmp.org/rules/117/330#117.330(a)"
+    },
+    {
+      "id": "117.330(b)",
+      "citation": "21 CFR 117.330(b)",
+      "quote": "The information required by this part does not need to be kept in one set of records.",
+      "type": "scope",
+      "plain": "Part 117 information may be spread across several sets of records; new information may be kept separately or added to existing records.",
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep an index of where each required record lives, so that the 24-hour retrieval rule (117.315(c)) and prompt review (117.320) can be met."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.330(b)",
+      "version": "v1",
+      "content_hash": "72e90b626aaf",
+      "url": "https://provengmp.org/rules/117/330#117.330(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

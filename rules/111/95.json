@@ -1,0 +1,86 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.95",
+  "citation": "21 CFR 111.95",
+  "heading": "Under this subpart E, what records must you make and keep?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/95",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.95",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep records required under this subpart E in accordance with subpart P of this part.",
+    "(b) Under this subpart E, you must make and keep the following records:",
+    "(1) The specifications established;",
+    "(2) Documentation of your qualification of a supplier for the purpose of relying on the supplier's certificate of analysis;",
+    "(3) Documentation for why meeting in-process specifications, in combination with meeting component specifications, helps ensure that the dietary supplement meets the specifications for identity, purity, strength, and composition; and for limits on those types of contamination that may adulterate or may lead to adulteration of the finished batch of the dietary supplement; and",
+    "(4) Documentation for why the results of appropriate tests or examinations for the product specifications selected under § 111.75(c)(1) ensure that the dietary supplement meets all product specifications;",
+    "(5) Documentation for why any component and in-process testing, examination, or monitoring, and any other information, will ensure that a product specification that is exempted under § 111.75(d) is met without verification through periodic testing of the finished batch, including documentation that the selected specifications tested or examined under § 111.75 (c)(1) are not able to verify that the production and process control system is producing a dietary supplement that meets the exempted product specification and there is no scientifically valid method for testing or examining such exempted product specification at the finished batch stage.",
+    "(6) Documentation of FDA's response to a petition submitted under § 111.75(a)(1)(ii) providing for an exemption from the provisions of § 111.75(a)(1)(i)."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.95(a)",
+      "citation": "21 CFR 111.95(a)",
+      "quote": "You must make and keep records required under this subpart E in accordance with subpart P of this part.",
+      "type": "rule",
+      "plain": "Records of the control system are made and then kept. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every required control system record must be put into retention.",
+        "must_not": "A control system record is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.95(a)",
+      "version": "v2",
+      "content_hash": "a0d564df0f2c",
+      "url": "https://provengmp.org/rules/111/95#111.95(a)"
+    },
+    {
+      "id": "111.95(b)",
+      "citation": "21 CFR 111.95(b)",
+      "quote": "Under this subpart E, you must make and keep the following records:",
+      "type": "rule",
+      "plain": "Six kinds of records are made and kept: the specifications; how each supplier whose certificate of analysis is relied on was qualified; why the in-process specifications are enough; why the chosen finished batch tests are enough; why an exempted specification is still met; and FDA's answer to any petition about identity testing. The record set is complete only when every record that applies exists, and each is then kept for the time Subpart P sets. Most of them answer the question 'why', which is the first thing an inspector asks.",
+      "pair": {
+        "must": "The system must let the record set count as complete once every record that applies has been made, and every one of them must be put into retention.",
+        "must_not": "The record set never counts as complete while one record that applies is missing, and none of these records is ever thrown away before its time is over."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_95_b_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_95_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_95_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.petition_answer_kept",
+          "GmpRules.Part111.SubpartE.certificate_needs_qualification_record",
+          "GmpRules.retention_must",
+          "GmpRules.retention_mustNot",
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.95(b)",
+      "version": "v2",
+      "content_hash": "f627bbe90f0e",
+      "url": "https://provengmp.org/rules/111/95#111.95(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

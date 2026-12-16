@@ -1,0 +1,219 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.110",
+  "citation": "21 CFR 211.110",
+  "heading": "Sampling and testing of in-process materials and drug products",
+  "part": "211",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/211/110",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.110",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) To assure batch uniformity and integrity of drug products, written procedures shall be established and followed that describe the in-process controls, and tests, or examinations to be conducted on appropriate samples of in-process materials of each batch. Such control procedures shall be established to monitor the output and to validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product. Such control procedures shall include, but are not limited to, the following, where appropriate:",
+    "(1) Tablet or capsule weight variation;",
+    "(2) Disintegration time;",
+    "(3) Adequacy of mixing to assure uniformity and homogeneity;",
+    "(4) Dissolution time and rate;",
+    "(5) Clarity, completeness, or pH of solutions.",
+    "(6) Bioburden testing.",
+    "(b) Valid in-process specifications for such characteristics shall be consistent with drug product final specifications and shall be derived from previous acceptable process average and process variability estimates where possible and determined by the application of suitable statistical procedures where appropriate. Examination and testing of samples shall assure that the drug product and in-process material conform to specifications.",
+    "(c) In-process materials shall be tested for identity, strength, quality, and purity as appropriate, and approved or rejected by the quality control unit, during the production process, e.g., at commencement or completion of significant phases or after storage for long periods.",
+    "(d) Rejected in-process materials shall be identified and controlled under a quarantine system designed to prevent their use in manufacturing or processing operations for which they are unsuitable."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_86",
+    "GmpRules.Part211.S211_110"
+  ],
+  "requirements": [
+    {
+      "id": "211.110(a)-1",
+      "citation": "21 CFR 211.110(a)",
+      "quote": "To assure batch uniformity and integrity of drug products, written procedures shall be established and followed that describe the in-process controls, and tests, or examinations to be conducted on appropriate samples of in-process materials of each batch.",
+      "type": "rule",
+      "plain": "Written procedures say which controls, tests, and examinations are done on samples during production, for every batch, and they are followed as written. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "An in-process test done by its written procedure is carried out and logged as followed.",
+        "must_not": "No in-process test is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.110(a)-1",
+      "version": "v2",
+      "content_hash": "15f83b5a3fa4",
+      "url": "https://provengmp.org/rules/211/110#211.110(a)-1"
+    },
+    {
+      "id": "211.110(a)-2",
+      "citation": "21 CFR 211.110(a)",
+      "quote": "Such control procedures shall be established to monitor the output and to validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product.",
+      "type": "judgment",
+      "plain": "The firm works out which process steps can make the product vary, shows that each of them works reliably, and keeps watching its results batch after batch.",
+      "decider": "Quality control unit, with production and process engineering",
+      "evidence": [
+        "A written assessment of which steps and settings cause variation",
+        "Process validation results for those steps",
+        "Trend charts of in-process results across batches, and what was done about shifts"
+      ],
+      "settles_into": {
+        "firm_decides": "The list of process steps that can cause variation, the in-process result watched for each, its trend rules, and the validation that shows each step performs.",
+        "hard_rule": "No batch is run through {a listed step} unless {its validation} is approved, and a result that breaks {a trend rule} opens an investigation before the step's results are used to release the batch.",
+        "signals": [
+          "in-process trend shifts",
+          "out-of-limit in-process results",
+          "steps found causing variation that were not on the list"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.110(a)-2",
+      "version": "v2",
+      "content_hash": "574c9a7b17d6",
+      "url": "https://provengmp.org/rules/211/110#211.110(a)-2"
+    },
+    {
+      "id": "211.110(a)-3",
+      "citation": "21 CFR 211.110(a)(1)-(6)",
+      "quote": "Such control procedures shall include, but are not limited to, the following, where appropriate:",
+      "type": "rule",
+      "plain": "The text lists six controls: tablet or capsule weight variation; disintegration time; adequacy of mixing; dissolution time and rate; clarity, completeness, or pH of solutions; and bioburden testing. 'Where appropriate' is read strictly (D0): the procedure for each product settles all six, either by controlling the item or by saying in writing why it does not apply. It never stays silent on one.",
+      "pair": {
+        "must": "The system must let a procedure that settles all six listed controls take effect.",
+        "must_not": "A product's in-process control procedure never takes effect while it says nothing about one of the six."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_110.r211_110_a_must",
+        "must_not": "GmpRules.Part211.S211_110.r211_110_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_110.r211_110_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.110(a)-3",
+      "version": "v1",
+      "content_hash": "262969bab750",
+      "url": "https://provengmp.org/rules/211/110#211.110(a)-3"
+    },
+    {
+      "id": "211.110(b)-1",
+      "citation": "21 CFR 211.110(b)",
+      "quote": "Valid in-process specifications for such characteristics shall be consistent with drug product final specifications and shall be derived from previous acceptable process average and process variability estimates where possible and determined by the application of suitable statistical procedures where appropriate.",
+      "type": "judgment",
+      "plain": "In-process limits come from how good batches have actually behaved, set with sound statistics, and they are tight enough that material passing them can be expected to pass the final specification.",
+      "decider": "Quality control unit, with a statistician",
+      "evidence": [
+        "Averages and variation from earlier acceptable batches",
+        "The statistical method used to set each limit, and why it suits the data",
+        "Batches that passed in-process limits and failed the final specification, if any"
+      ],
+      "settles_into": {
+        "firm_decides": "For each in-process characteristic, its limits, the batch data and statistical method behind them, and, for a new product, the starting limits and the batch count at which they are recalculated.",
+        "hard_rule": "No in-process limit is used unless {its statistical basis} is recorded and it is no wider than what supports {the final specification}; limits are recalculated after {the stated number of batches}.",
+        "signals": [
+          "batches that pass in-process limits and fail the final specification",
+          "limits not recalculated on schedule"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.110(b)-1",
+      "version": "v2",
+      "content_hash": "f980a3efbb0c",
+      "url": "https://provengmp.org/rules/211/110#211.110(b)-1"
+    },
+    {
+      "id": "211.110(b)-2",
+      "citation": "21 CFR 211.110(b)",
+      "quote": "Examination and testing of samples shall assure that the drug product and in-process material conform to specifications.",
+      "type": "rule",
+      "plain": "In-process material is approved only when its tests show that it conforms. A failing result stands and opens an investigation. A later pass does not clear it: the quality control unit must first invalidate the failure on a documented assignable cause (follows the ProvenGMP baseline on retests and open investigations).",
+      "pair": {
+        "must": "The system must let conforming in-process material be approved by the quality control unit.",
+        "must_not": "In-process material is never approved untested, failing, with a failing result still standing, or with an investigation open."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_110.r211_110_b_must",
+        "must_not": "GmpRules.Part211.S211_110.r211_110_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_110.r211_110_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.110(b)-2",
+      "version": "v2",
+      "content_hash": "2035fcbe04fa",
+      "url": "https://provengmp.org/rules/211/110#211.110(b)-2"
+    },
+    {
+      "id": "211.110(c)",
+      "citation": "21 CFR 211.110(c)",
+      "quote": "In-process materials shall be tested for identity, strength, quality, and purity as appropriate, and approved or rejected by the quality control unit, during the production process, e.g., at commencement or completion of significant phases or after storage for long periods.",
+      "type": "rule",
+      "plain": "At each significant phase, the material is tested and the quality control unit approves or rejects it before it goes further. Production does not approve its own material. The strict reading taken here (D0) is that the batch waits for that approval at every significant phase.",
+      "pair": {
+        "must": "The system must let in-process material that the quality control unit approved go into the next phase.",
+        "must_not": "In-process material never goes into the next phase without the quality control unit's approval, and approval by production does not count."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_110.r211_110_c_must",
+        "must_not": "GmpRules.Part211.S211_110.r211_110_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_110.r211_110_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_110.production_cannot_approve"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Let trained production staff run routine in-process checks and move the batch on when the results are inside limits the quality control unit approved in advance.",
+          "risk": "The people under pressure to finish the batch decide that it may continue, and borderline results are waved through.",
+          "control": "Only through the firm's own documented change process: the quality control unit approves the limits and the methods, any result outside them stops the batch until the unit decides, and the unit reviews every in-process result before the batch is released (211.192)."
+        }
+      ],
+      "key": "211.110(c)",
+      "version": "v1",
+      "content_hash": "90e8b94944bb",
+      "url": "https://provengmp.org/rules/211/110#211.110(c)"
+    },
+    {
+      "id": "211.110(d)",
+      "citation": "21 CFR 211.110(d)",
+      "quote": "Rejected in-process materials shall be identified and controlled under a quarantine system designed to prevent their use in manufacturing or processing operations for which they are unsuitable.",
+      "type": "rule",
+      "plain": "Rejected in-process material is marked and controlled under a quarantine system so that it is never used. The regulation asks for 'a quarantine system designed to prevent their use'; the strict reading taken here (D0), as for 211.89, is a physical one: the material moves to a locked area in the same act as the rejection (a system that controls it only by computer status is a variation point). Rejected means not used at all. Reprocessing a batch is a separate path that needs the quality control unit's approval (211.115).",
+      "pair": {
+        "must": "The system must let rejected in-process material that is marked and locked up be destroyed.",
+        "must_not": "Rejected in-process material is never used, never left unmarked, and never kept outside the locked area."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_86.r211_89_must",
+        "must_not": "GmpRules.Part211.S211_86.r211_89_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_86.r211_89_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_86.rejected_material_cannot_be_used"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Control rejected in-process material by status in a validated computer system (a system-based quarantine) instead of moving it to a locked area.",
+          "risk": "A status error, a system outage, or a manual override lets rejected material be used, because nothing physical stands in the way.",
+          "control": "Only through the firm's own documented change process: the system is validated (211.68) to block use of rejected material, status changes are limited to the quality control unit, rejected containers are still labeled as rejected, and the block is challenged periodically."
+        }
+      ],
+      "key": "211.110(d)",
+      "version": "v2",
+      "content_hash": "1a4215a42d42",
+      "url": "https://provengmp.org/rules/211/110#211.110(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,273 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.4",
+  "citation": "21 CFR 117.4",
+  "heading": "Qualifications of individuals who manufacture, process, pack, or hold food",
+  "part": "117",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/117/4",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.4",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Applicability. (1) The management of an establishment must ensure that all individuals who manufacture, process, pack, or hold food subject to subparts B and F of this part are qualified to perform their assigned duties.",
+    "(2) The owner, operator, or agent in charge of a facility must ensure that all individuals who manufacture, process, pack, or hold food subject to subpart C, D, E, F, or G of this part are qualified to perform their assigned duties.",
+    "(b) Qualifications of all individuals engaged in manufacturing, processing, packing, or holding food. Each individual engaged in manufacturing, processing, packing, or holding food (including temporary and seasonal personnel) or in the supervision thereof must:",
+    "(1) Be a qualified individual as that term is defined in § 117.3—i.e., have the education, training, or experience (or a combination thereof) necessary to manufacture, process, pack, or hold clean and safe food as appropriate to the individual's assigned duties; and",
+    "(2) Receive training in the principles of food hygiene and food safety, including the importance of employee health and personal hygiene, as appropriate to the food, the facility and the individual's assigned duties.",
+    "(c) Additional qualifications of supervisory personnel. Responsibility for ensuring compliance by individuals with the requirements of this part must be clearly assigned to supervisory personnel who have the education, training, or experience (or a combination thereof) necessary to supervise the production of clean and safe food.",
+    "(d) Records. Records that document training required by paragraph (b)(2) of this section must be established and maintained."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartA"
+  ],
+  "requirements": [
+    {
+      "id": "117.4(a)(1)",
+      "citation": "21 CFR 117.4(a)(1)",
+      "quote": "The management of an establishment must ensure that all individuals who manufacture, process, pack, or hold food subject to subparts B and F of this part are qualified to perform their assigned duties.",
+      "type": "rule",
+      "plain": "Management makes sure that everyone who manufactures, processes, packs, or holds food under the food GMP (Subpart B) and its records rules (Subpart F) is qualified for the duties they are given. The model reads \"ensure\" strictly (D0): no one starts a duty until their qualification, their food hygiene and food safety training, the record of that training, and a responsible supervisor are all on file. Qualifying after the person has started is not ensuring.",
+      "pair": {
+        "must": "A person whose qualification, training, training record, and responsible supervisor are all on file must be able to start the duty.",
+        "must_not": "No one manufactures, processes, packs, or holds food under Subparts B and F before every item of that checklist is on file."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartA.r117_4_must",
+        "must_not": "GmpRules.Part117.SubpartA.r117_4_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartA.r117_4_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartA.unqualified_blocked"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Let a new or seasonal worker start a low-risk duty under direct supervision before their training is complete and recorded.",
+          "risk": "An untrained person handles exposed food, and a hygiene or health lapse contaminates it before anyone notices.",
+          "control": "Only through the firm's documented change process: a written list of the duties allowed, a named supervisor present the whole time, no exposed food contact, and training completed and recorded within a stated number of days."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.4(a)(1)",
+      "version": "v1",
+      "content_hash": "e75ec0ed3fb5",
+      "url": "https://provengmp.org/rules/117/4#117.4(a)(1)"
+    },
+    {
+      "id": "117.4(a)(2)",
+      "citation": "21 CFR 117.4(a)(2)",
+      "quote": "The owner, operator, or agent in charge of a facility must ensure that all individuals who manufacture, process, pack, or hold food subject to subpart C, D, E, F, or G of this part are qualified to perform their assigned duties.",
+      "type": "rule",
+      "plain": "In a facility under the preventive-controls subparts (C, D, E, F, or G), the owner, operator, or agent in charge carries the same duty: no one does food work under those subparts until the same checklist is on file. The duty is the owner's, operator's, or agent's personally; it can be delegated in practice but not handed away.",
+      "pair": {
+        "must": "A person with every checklist item on file must be able to start work under Subparts C to G.",
+        "must_not": "No one does food work under Subparts C, D, E, F, or G before every item of the checklist is on file."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartA.r117_4_must",
+        "must_not": "GmpRules.Part117.SubpartA.r117_4_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartA.r117_4_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.4(a)(2)",
+      "version": "v1",
+      "content_hash": "473aba07eaf9",
+      "url": "https://provengmp.org/rules/117/4#117.4(a)(2)"
+    },
+    {
+      "id": "117.4(b)",
+      "citation": "21 CFR 117.4(b)",
+      "quote": "Each individual engaged in manufacturing, processing, packing, or holding food (including temporary and seasonal personnel) or in the supervision thereof must:",
+      "type": "scope",
+      "plain": "The two duties that follow, being qualified and being trained, apply to every person who does food work or supervises it: permanent, temporary, and seasonal staff alike. The checklist in the model has no field that could exempt a temporary worker.",
+      "status": "machine_checked",
+      "key": "117.4(b)",
+      "version": "v1",
+      "content_hash": "f2eeddd697ec",
+      "url": "https://provengmp.org/rules/117/4#117.4(b)"
+    },
+    {
+      "id": "117.4(b)(1)",
+      "citation": "21 CFR 117.4(b)(1)",
+      "quote": "Be a qualified individual as that term is defined in § 117.3—i.e., have the education, training, or experience (or a combination thereof) necessary to manufacture, process, pack, or hold clean and safe food as appropriate to the individual's assigned duties; and",
+      "type": "judgment",
+      "plain": "Each person has the education, training, or experience (or a mix) that their assigned duties need for clean and safe food. What is \"necessary\" and \"appropriate\" is a judgment made for each duty, before the person starts it.",
+      "decider": "Management of the establishment (or the facility's owner, operator, or agent in charge), through the supervisor who assigns the duty",
+      "evidence": [
+        "A written description of each duty and the knowledge or skill it needs",
+        "Each person's education, training, and experience on file against the duties they are assigned"
+      ],
+      "settles_into": {
+        "firm_decides": "For each food duty, the education, training, or experience that qualifies a person for it, and who signs that a person meets it.",
+        "hard_rule": "No one performs {duty} until their record shows {the firm's qualification criteria for that duty} and {the qualifying supervisor} has signed that they meet them.",
+        "signals": [
+          "errors or contamination events traced to a person's lack of knowledge or skill",
+          "people found doing duties they have no qualification record for",
+          "a new or changed duty with no criteria written"
+        ]
+      },
+      "lean": {
+        "extra": [
+          "GmpRules.Part117.SubpartA.unqualified_blocked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.4(b)(1)",
+      "version": "v1",
+      "content_hash": "fa92222640c7",
+      "url": "https://provengmp.org/rules/117/4#117.4(b)(1)"
+    },
+    {
+      "id": "117.4(b)(2)-1",
+      "citation": "21 CFR 117.4(b)(2)",
+      "quote": "Receive training in the principles of food hygiene and food safety, including the importance of employee health and personal hygiene,",
+      "type": "rule",
+      "plain": "Each person who does food work, or supervises it, is trained in the principles of food hygiene and of food safety, and that training covers why employee health and personal hygiene matter. All of it comes before the person starts (D0): a training plan for later does not meet the rule.",
+      "pair": {
+        "must": "A person trained in food hygiene, food safety, and employee health and personal hygiene (with the other checklist items on file) must be able to start food work.",
+        "must_not": "No one starts food work without training in food hygiene and food safety that covers employee health and personal hygiene."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartA.r117_4_must",
+        "must_not": "GmpRules.Part117.SubpartA.r117_4_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartA.r117_4_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartA.untrained_blocked"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Train temporary, seasonal, and agency staff, maintenance contractors who work in food areas, and supervisors, not only the line staff."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.4(b)(2)-1",
+      "version": "v1",
+      "content_hash": "75bf8c5d1f5a",
+      "url": "https://provengmp.org/rules/117/4#117.4(b)(2)-1"
+    },
+    {
+      "id": "117.4(b)(2)-2",
+      "citation": "21 CFR 117.4(b)(2)",
+      "quote": "as appropriate to the food, the facility and the individual's assigned duties.",
+      "type": "judgment",
+      "plain": "The training fits the food made, the facility, and the person's duties: someone handling exposed ready-to-eat food needs more than someone driving a forklift of sealed cases.",
+      "decider": "Management, with the person responsible for food safety training",
+      "evidence": [
+        "The foods handled and their hazards (allergens, pathogens, foreign material)",
+        "The facility's layout and zones",
+        "Each person's duties"
+      ],
+      "settles_into": {
+        "firm_decides": "The training content for each duty or area, and how often it is refreshed.",
+        "hard_rule": "Each person assigned to {duty or area} completes {training content} before starting and again every {interval}.",
+        "signals": [
+          "hygiene or allergen errors by trained staff",
+          "audit observations of practices the training should have prevented"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.4(b)(2)-2",
+      "version": "v1",
+      "content_hash": "f39d915ab98b",
+      "url": "https://provengmp.org/rules/117/4#117.4(b)(2)-2"
+    },
+    {
+      "id": "117.4(c)-1",
+      "citation": "21 CFR 117.4(c)",
+      "quote": "Responsibility for ensuring compliance by individuals with the requirements of this part must be clearly assigned to supervisory personnel",
+      "type": "rule",
+      "plain": "For every person doing food work, a named supervisor is clearly responsible, in writing, for making sure that person follows Part 117. No one works in a gap where no supervisor is responsible.",
+      "pair": {
+        "must": "A person whose responsible supervisor is named (with the other checklist items on file) must be able to start food work.",
+        "must_not": "No one does food work without a supervisor clearly assigned responsibility for their compliance."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartA.r117_4_must",
+        "must_not": "GmpRules.Part117.SubpartA.r117_4_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartA.r117_4_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartA.unsupervised_blocked"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Name a responsible supervisor for night, weekend, and holiday shifts too; those are the shifts where the gap usually opens."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.4(c)-1",
+      "version": "v1",
+      "content_hash": "09856af985ad",
+      "url": "https://provengmp.org/rules/117/4#117.4(c)-1"
+    },
+    {
+      "id": "117.4(c)-2",
+      "citation": "21 CFR 117.4(c)",
+      "quote": "who have the education, training, or experience (or a combination thereof) necessary to supervise the production of clean and safe food.",
+      "type": "judgment",
+      "plain": "The supervisors given that responsibility have the education, training, or experience needed to supervise the production of clean and safe food. A supervisor must be qualified to supervise, not only to do the work.",
+      "decider": "Management of the establishment",
+      "evidence": [
+        "Each supervisor's education, training, and experience",
+        "The operations and foods they supervise"
+      ],
+      "settles_into": {
+        "firm_decides": "What qualifies a person to supervise each area or operation.",
+        "hard_rule": "No one is assigned responsibility for {area or operation} until their record shows {the firm's supervisory criteria} and {management approver} has signed it.",
+        "signals": [
+          "repeated compliance lapses on one supervisor's shift",
+          "supervisors unable to answer basic food safety questions in audits"
+        ]
+      },
+      "lean": {
+        "extra": [
+          "GmpRules.Part117.SubpartA.unsupervised_blocked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.4(c)-2",
+      "version": "v1",
+      "content_hash": "9c14e821b02e",
+      "url": "https://provengmp.org/rules/117/4#117.4(c)-2"
+    },
+    {
+      "id": "117.4(d)",
+      "citation": "21 CFR 117.4(d)",
+      "quote": "Records that document training required by paragraph (b)(2) of this section must be established and maintained.",
+      "type": "rule",
+      "plain": "Every food hygiene and food safety training is recorded, and the record is kept (Subpart F sets how). Training with no record counts as no training: the person does not start until the record exists.",
+      "pair": {
+        "must": "A person whose training is recorded (with the other checklist items on file) must be able to start food work.",
+        "must_not": "No one is counted as trained, or starts food work, without a record documenting the training."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartA.r117_4_must",
+        "must_not": "GmpRules.Part117.SubpartA.r117_4_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartA.r117_4_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartA.unrecorded_training_blocked"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Record the date, the content or course version, the trainer, and the trainee's signature, so a change to the training can be traced to who has and has not had the new version."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.4(d)",
+      "version": "v1",
+      "content_hash": "f4cda1ad0682",
+      "url": "https://provengmp.org/rules/117/4#117.4(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,83 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.65",
+  "citation": "21 CFR 211.65",
+  "heading": "Equipment construction",
+  "part": "211",
+  "subpart": "D",
+  "url": "https://provengmp.org/rules/211/65",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.65",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Equipment shall be constructed so that surfaces that contact components, in-process materials, or drug products shall not be reactive, additive, or absorptive so as to alter the safety, identity, strength, quality, or purity of the drug product beyond the official or other established requirements.",
+    "(b) Any substances required for operation, such as lubricants or coolants, shall not come into contact with components, drug product containers, closures, in-process materials, or drug products so as to alter the safety, identity, strength, quality, or purity of the drug product beyond the official or other established requirements."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_65"
+  ],
+  "requirements": [
+    {
+      "id": "211.65(a)",
+      "citation": "21 CFR 211.65(a)",
+      "quote": "Equipment shall be constructed so that surfaces that contact components, in-process materials, or drug products shall not be reactive, additive, or absorptive so as to alter the safety, identity, strength, quality, or purity of the drug product beyond the official or other established requirements.",
+      "type": "rule",
+      "plain": "A surface that touches the material does not react with it, shed into it, or soak it up beyond the established requirements. Equipment is used only when this has been shown for its product-contact surfaces, against requirements that are already written down. Surfaces wear, so a worn gasket or a corroded blade takes the equipment out of use.",
+      "pair": {
+        "must": "The system must let equipment with product-contact surfaces shown to be within the requirements be used.",
+        "must_not": "Equipment is never in use while a product-contact surface is reactive, additive, or absorptive beyond the established requirements, or has not been shown to be within them."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_65.r211_65_a_must",
+        "must_not": "GmpRules.Part211.S211_65.r211_65_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_65.r211_65_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_65.shedding_surface_stops_use"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.65(a)",
+      "version": "v1",
+      "content_hash": "6d4c5d437fe4",
+      "url": "https://provengmp.org/rules/211/65#211.65(a)"
+    },
+    {
+      "id": "211.65(b)",
+      "citation": "21 CFR 211.65(b)",
+      "quote": "Any substances required for operation, such as lubricants or coolants, shall not come into contact with components, drug product containers, closures, in-process materials, or drug products so as to alter the safety, identity, strength, quality, or purity of the drug product beyond the official or other established requirements.",
+      "type": "rule",
+      "plain": "Lubricants, coolants, and similar substances stay out of the materials and the product. The text forbids contact that alters the product beyond established requirements. The strict reading taken here (D0) is no contact at all, because a leak is rarely measured while it is happening. A leak takes the equipment out of use.",
+      "pair": {
+        "must": "The system must let equipment be used while its lubricants and coolants are kept apart from the material.",
+        "must_not": "Equipment is never in use while a lubricant, coolant, or other operating substance is reaching the materials or the product."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_65.r211_65_b_must",
+        "must_not": "GmpRules.Part211.S211_65.r211_65_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_65.r211_65_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_65.leak_stops_use"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Allow trace, incidental contact with a food-grade lubricant (for example, on tablet press punches) within a written limit.",
+          "risk": "The amount drifts up unnoticed as seals wear, and black specks or residue reach patients.",
+          "control": "Only through the firm's own documented change process: a written limit with a safety basis, a food-grade or better lubricant named in the procedure, routine checks for it in the product, and quality control unit approval."
+        }
+      ],
+      "key": "211.65(b)",
+      "version": "v1",
+      "content_hash": "05cb54359859",
+      "url": "https://provengmp.org/rules/211/65#211.65(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

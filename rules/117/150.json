@@ -1,0 +1,275 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.150",
+  "citation": "21 CFR 117.150",
+  "heading": "Corrective actions and corrections",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/150",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.150",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Corrective action procedures. As appropriate to the nature of the hazard and the nature of the preventive control, except as provided by paragraph (c) of this section:",
+    "(1) You must establish and implement written corrective action procedures that must be taken if preventive controls are not properly implemented, including procedures to address, as appropriate:",
+    "(i) The presence of a pathogen or appropriate indicator organism in a ready-to-eat product detected as a result of product testing conducted in accordance with § 117.165(a)(2); and",
+    "(ii) The presence of an environmental pathogen or appropriate indicator organism detected through the environmental monitoring conducted in accordance with § 117.165(a)(3).",
+    "(2) The corrective action procedures must describe the steps to be taken to ensure that:",
+    "(i) Appropriate action is taken to identify and correct a problem that has occurred with implementation of a preventive control;",
+    "(ii) Appropriate action is taken, when necessary, to reduce the likelihood that the problem will recur;",
+    "(iii) All affected food is evaluated for safety; and",
+    "(iv) All affected food is prevented from entering into commerce, if you cannot ensure that the affected food is not adulterated under section 402 of the Federal Food, Drug, and Cosmetic Act or misbranded under section 403(w) of the Federal Food, Drug, and Cosmetic Act.",
+    "(b) Corrective action in the event of an unanticipated food safety problem. (1) Except as provided by paragraph (c) of this section, you are subject to the requirements of paragraphs (b)(2) of this section if any of the following circumstances apply:",
+    "(i) A preventive control is not properly implemented and a corrective action procedure has not been established;",
+    "(ii) A preventive control, combination of preventive controls, or the food safety plan as a whole is found to be ineffective; or",
+    "(iii) A review of records in accordance with § 117.165(a)(4) finds that the records are not complete, the activities conducted did not occur in accordance with the food safety plan, or appropriate decisions were not made about corrective actions.",
+    "(2) If any of the circumstances listed in paragraph (b)(1) of this section apply, you must:",
+    "(i) Take corrective action to identify and correct the problem, reduce the likelihood that the problem will recur, evaluate all affected food for safety, and, as necessary, prevent affected food from entering commerce as would be done following a corrective action procedure under paragraphs (a)(2)(i) through (iv) of this section; and",
+    "(ii) When appropriate, reanalyze the food safety plan in accordance with § 117.170 to determine whether modification of the food safety plan is required.",
+    "(c) Corrections. You do not need to comply with the requirements of paragraphs (a) and (b) of this section if:",
+    "(1) You take action, in a timely manner, to identify and correct conditions and practices that are not consistent with the food allergen controls in § 117.135(c)(2)(i) or the sanitation controls in § 117.135(c)(3)(i) or (ii); or",
+    "(2) You take action, in a timely manner, to identify and correct a minor and isolated problem that does not directly impact product safety.",
+    "(d) Records. All corrective actions (and, when appropriate, corrections) taken in accordance with this section must be documented in records. These records are subject to verification in accordance with § 117.155(a)(3) and records review in accordance with § 117.165(a)(4)(i)."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Management",
+    "GmpRules.Part117.QualityLoop",
+    "GmpRules.Part117.Verification"
+  ],
+  "requirements": [
+    {
+      "id": "117.150(a)(1)",
+      "citation": "21 CFR 117.150(a)(1)",
+      "quote": "You must establish and implement written corrective action procedures that must be taken if preventive controls are not properly implemented, including procedures to address, as appropriate:",
+      "type": "rule",
+      "plain": "The facility has written corrective action procedures, and follows them, for when a preventive control is not properly carried out. They cover two named cases where they arise: a pathogen or indicator organism found in a ready-to-eat product by product testing (117.165(a)(2)), and an environmental pathogen or indicator organism found by environmental monitoring (117.165(a)(3)). The strict reading taken here (D0): where a facility does neither kind of testing, its procedures say so and why, rather than leave the case out. Following the ProvenGMP baseline, every corrective action these procedures start also runs on the shared feedback-loop model with the food decider (the PCQI for anything the food safety plan covers, otherwise the supervisor assigned under 117.4(c)): when it is captured it gets an owner and a due date at once, and no captured record is ever left without them.",
+      "pair": {
+        "must": "A facility with written, implemented corrective action procedures that cover both named cases (or record why one does not apply) must be able to put them in force.",
+        "must_not": "No set of corrective action procedures is ever put in force unless it is written and implemented and covers the product-testing and environmental-monitoring cases or records in writing why one does not apply."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_150_a1_must",
+        "must_not": "GmpRules.Part117.Management.r117_150_a1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_150_a1_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.QualityLoop.r117_loop_capture_must",
+          "GmpRules.Part117.QualityLoop.r117_loop_assign_mustNot",
+          "GmpRules.Part117.QualityLoop.r117_loop_capture_doNothingFails"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "117.150(a)(2)",
+          "117.150(d)",
+          "117.165",
+          "211.192",
+          "111.113"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.150(a)(1)",
+      "version": "v3",
+      "content_hash": "52694391ac93",
+      "url": "https://provengmp.org/rules/117/150#117.150(a)(1)"
+    },
+    {
+      "id": "117.150(a)(2)",
+      "citation": "21 CFR 117.150(a)(2)",
+      "quote": "The corrective action procedures must describe the steps to be taken to ensure that:",
+      "type": "rule",
+      "plain": "Each corrective action procedure describes steps that make sure: (i) the problem with the preventive control is identified and corrected; (ii) action is taken, when necessary, to make it less likely to happen again; (iii) all affected food is evaluated for safety; and (iv) all affected food is kept out of commerce unless the firm can make sure it is not adulterated (section 402) or misbranded for an undeclared allergen (section 403(w)). The strict reading taken here (D0): each corrective action records whether action against recurrence is necessary, and why. Following the ProvenGMP baseline, each corrective action record closes only on a written decision by the food decider: the PCQI for anything the food safety plan covers, otherwise the supervisor assigned under 117.4(c); where the problem needs investigating, the investigation, its root cause and the corrective action are on the record first. Where Part 117 asks for less than Part 211, the food rule follows Part 117: a correction under 117.150(c) needs only to be recorded and decided, with no investigation.",
+      "pair": {
+        "must": "A procedure that describes the steps for all four outcomes must be able to be adopted.",
+        "must_not": "No corrective action procedure is ever adopted that leaves out any of the four: identify and correct, reduce recurrence, evaluate all affected food, and keep unsafe food out of commerce."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_150_a2_must",
+        "must_not": "GmpRules.Part117.Management.r117_150_a2_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_150_a2_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.QualityLoop.r117_loop_close_mustNot",
+          "GmpRules.Part117.QualityLoop.r117_loop_close_must",
+          "GmpRules.Part117.QualityLoop.r117_loop_close_doNothingFails",
+          "GmpRules.Part117.QualityLoop.pcqi_decides_planned",
+          "GmpRules.Part117.QualityLoop.supervisor_decides_unplanned",
+          "GmpRules.Part117.QualityLoop.supervisor_cannot_close_planned",
+          "GmpRules.Part117.QualityLoop.correction_needs_no_investigation"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "117.150(a)(1)",
+          "117.150(a)(2)-hold",
+          "117.170",
+          "211.192",
+          "111.113"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.150(a)(2)",
+      "version": "v3",
+      "content_hash": "b68ef15c2c55",
+      "url": "https://provengmp.org/rules/117/150#117.150(a)(2)"
+    },
+    {
+      "id": "117.150(a)(2)-hold",
+      "citation": "21 CFR 117.150(a)(2)(iv)",
+      "quote": "All affected food is prevented from entering into commerce, if you cannot ensure that the affected food is not adulterated under section 402 of the Federal Food, Drug, and Cosmetic Act or misbranded under section 403(w) of the Federal Food, Drug, and Cosmetic Act.",
+      "type": "rule",
+      "plain": "Food affected by a preventive control failure stays out of commerce until it has been evaluated for safety and the evaluation shows it is not adulterated or misbranded for an undeclared allergen. The strict reading taken here (D0): the food is held from the moment the failure is found, not only once someone has decided it is unsafe. Following the ProvenGMP baseline, this hold is Part 117's own and is not replaced by the drug rule that holds a lot while any record about it is open (D1): food that is evaluated and shown safe may enter commerce before the rest of the corrective action record closes, because Part 117 asks no more.",
+      "pair": {
+        "must": "Affected food that was evaluated and shown safe must be able to enter commerce.",
+        "must_not": "No food affected by a preventive control failure ever enters commerce unless it was evaluated and the evaluation shows it is not adulterated or misbranded."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_150_hold_must",
+        "must_not": "GmpRules.Part117.Management.r117_150_hold_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_150_hold_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "117.150(a)(2)",
+          "117.150(b)(2)",
+          "211.192",
+          "111.113"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.150(a)(2)-hold",
+      "version": "v3",
+      "content_hash": "6082ef0fdf7f",
+      "url": "https://provengmp.org/rules/117/150#117.150(a)(2)-hold"
+    },
+    {
+      "id": "117.150(b)(2)",
+      "citation": "21 CFR 117.150(b)(2)",
+      "quote": "If any of the circumstances listed in paragraph (b)(1) of this section apply, you must:",
+      "type": "rule",
+      "plain": "An unanticipated food safety problem gets the same treatment as a planned corrective action. It arises when a preventive control is not properly carried out and no corrective action procedure exists for it; when a control, a combination of controls, or the whole plan is found ineffective; or when a records review (117.165(a)(4)) finds incomplete records, activities that did not follow the plan, or poor corrective action decisions. The firm identifies and corrects the problem, reduces the chance of it happening again, evaluates all affected food for safety, and keeps affected food out of commerce as necessary. When appropriate, it reanalyzes the food safety plan (117.170). The strict reading taken here (D0): the record of every such problem states whether reanalysis is needed and why, and the reanalysis is done before the record closes when it is needed. Following the ProvenGMP baseline, the problem's record runs on the shared feedback-loop model with the food decider: it closes only on a written decision by the PCQI (or, for a matter the food safety plan does not cover, the supervisor assigned under 117.4(c)), with its investigation, root cause and corrective action recorded (always, even if the record was first raised as needing no investigation), and a record still open after its due date is escalated to that decider.",
+      "pair": {
+        "must": "An unanticipated problem whose record shows all five steps done, with its investigation, root cause, corrective action and the food decider's written decision, must be able to be closed.",
+        "must_not": "No unanticipated food safety problem is ever closed without identifying and correcting it, reducing recurrence, evaluating all affected food, keeping unsafe food out of commerce, a written decision on reanalysis, its investigation, root cause and corrective action on the record, and a written decision by the food decider (the PCQI for a problem the food safety plan covers)."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.QualityLoop.r117_150_b2_loop_must",
+        "must_not": "GmpRules.Part117.QualityLoop.r117_150_b2_loop_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.QualityLoop.r117_150_b2_loop_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.QualityLoop.unanticipated_needs_investigation",
+          "GmpRules.Part117.Management.r117_150_b2_must",
+          "GmpRules.Part117.Management.r117_150_b2_mustNot",
+          "GmpRules.Part117.Management.r117_150_b2_doNothingFails",
+          "GmpRules.Part117.QualityLoop.r117_loop_escalate_mustNot",
+          "GmpRules.Part117.QualityLoop.r117_loop_escalate_must",
+          "GmpRules.Part117.QualityLoop.r117_loop_escalate_doNothingFails"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "escalate",
+        "related": [
+          "117.150(a)(2)",
+          "117.165",
+          "117.170",
+          "211.192"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.150(b)(2)",
+      "version": "v4",
+      "content_hash": "696651ca815e",
+      "url": "https://provengmp.org/rules/117/150#117.150(b)(2)"
+    },
+    {
+      "id": "117.150(c)",
+      "citation": "21 CFR 117.150(c)",
+      "quote": "You do not need to comply with the requirements of paragraphs (a) and (b) of this section if:",
+      "type": "judgment",
+      "plain": "The full corrective action steps are not needed for a correction: prompt action to fix a condition or practice that breaks the allergen cross-contact controls (117.135(c)(2)(i)) or the sanitation controls (117.135(c)(3)(i) or (ii)), or prompt action to fix a minor and isolated problem that does not directly affect product safety. Whether a problem is minor and isolated, and whether the action was timely, are judgments. The strict reading taken here (D0): anything that may have reached food, or that has happened before, is not minor and isolated, and gets a corrective action. Following the ProvenGMP baseline, the decider is the PCQI for anything the food safety plan covers, otherwise the supervisory personnel assigned under 117.4(c); no one else may close a plan-covered matter as a correction.",
+      "decider": "The food decider of the ProvenGMP baseline: the preventive controls qualified individual (PCQI) for a problem the food safety plan covers, otherwise the supervisory personnel assigned under 117.4(c)",
+      "evidence": [
+        "What happened, when it was found, and when it was fixed",
+        "Whether any food was exposed or affected",
+        "Whether the same problem appears in earlier records"
+      ],
+      "settles_into": {
+        "firm_decides": "What counts as a minor and isolated problem, and the longest time each kind of correction may take to count as timely. Every correction is recorded (117.150(d)); which ones are recorded is not the firm's choice under this baseline.",
+        "hard_rule": "A problem is handled as a correction only if it is either {a condition or practice not consistent with the food allergen controls (117.135(c)(2)(i)) or the sanitation controls (117.135(c)(3)(i) or (ii))}, fixed within {time for allergen and sanitation corrections}, or {it meets the firm's written criteria for minor and isolated and does not directly impact product safety}, fixed within {time for minor and isolated problems}; every correction is recorded; any other problem gets a corrective action under 117.150(a) or (b).",
+        "signals": [
+          "the same correction recorded again and again",
+          "a correction later linked to a complaint or a positive test"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Trend corrections as well as corrective actions: a correction that keeps recurring is no longer isolated."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.150(c)",
+      "version": "v4",
+      "content_hash": "971139fd470f",
+      "url": "https://provengmp.org/rules/117/150#117.150(c)"
+    },
+    {
+      "id": "117.150(d)",
+      "citation": "21 CFR 117.150(d)",
+      "quote": "All corrective actions (and, when appropriate, corrections) taken in accordance with this section must be documented in records.",
+      "type": "rule",
+      "plain": "Every corrective action is documented in a record, which is then verified (117.155(a)(3)) and reviewed (117.165(a)(4)(i)). The regulation asks for corrections to be documented \"when appropriate\"; the strict reading taken here (D0) is that every correction is documented too, so that recurring corrections can be seen. Every corrective action record, whether still open or already closed, is reviewed by or under a PCQI within 7 working days after it is created, or within the longer time a PCQI justified in writing (117.165(a)(4)(i)). Following the ProvenGMP baseline, every closed corrective action record also reaches the next periodic review on the shared feedback-loop model (the reanalysis of 117.170 and any review the firm adds), at the period the firm sets; that periodic review never replaces the 7-working-day limit.",
+      "pair": {
+        "must": "A corrective action or correction that is documented must be able to count as taken.",
+        "must_not": "No corrective action or correction ever counts as taken unless it is documented."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_150_d_must",
+        "must_not": "GmpRules.Part117.Management.r117_150_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_150_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Verification.r117_165_a4i_mustNot",
+          "GmpRules.Part117.Verification.r117_165_a4i_must",
+          "GmpRules.Part117.Verification.r117_165_a4i_doNothingFails",
+          "GmpRules.Part117.Verification.review_clock_ignores_open",
+          "GmpRules.Part117.QualityLoop.r117_loop_review_must",
+          "GmpRules.Part117.QualityLoop.r117_loop_review_mustNot",
+          "GmpRules.Part117.QualityLoop.r117_loop_review_doNothingFails"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Leave routine corrections of allergen or sanitation conditions undocumented, as \"when appropriate\" permits.",
+          "risk": "A recurring sanitation or allergen problem never shows up in the records, so nobody sees the pattern.",
+          "control": "Only through the firm's own documented change process, with written criteria for which corrections are recorded and a periodic review of the unrecorded ones (for example by supervisor observation)."
+        }
+      ],
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "117.150(a)(1)",
+          "117.155",
+          "117.165",
+          "211.180(e)-1"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.150(d)",
+      "version": "v4",
+      "content_hash": "2b8f86e451c0",
+      "url": "https://provengmp.org/rules/117/150#117.150(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

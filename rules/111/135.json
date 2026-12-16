@@ -1,0 +1,60 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.135",
+  "citation": "21 CFR 111.135",
+  "heading": "What quality control operations are required for product complaints?",
+  "part": "111",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/111/135",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.135",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Quality control operations for product complaints must include reviewing and approving decisions about whether to investigate a product complaint and reviewing and approving the findings and followup action of any investigation performed."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.135",
+      "citation": "21 CFR 111.135",
+      "quote": "Quality control operations for product complaints must include reviewing and approving decisions about whether to investigate a product complaint and reviewing and approving the findings and followup action of any investigation performed.",
+      "type": "rule",
+      "plain": "Quality control personnel approve two things about a complaint: the decision to investigate it or not, and the findings and followup of the investigation. A decision not to investigate needs their approval just as much as a decision to investigate.",
+      "pair": {
+        "must": "The system must let a complaint decision that quality control personnel reviewed and approved take effect.",
+        "must_not": "No decision about a complaint, and no finding, ever takes effect without their review and approval."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.qcItem_must",
+        "must_not": "GmpRules.Part111.SubpartF.qcItem_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.qcItem_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartF.unreviewed_approval_fails"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "111.560",
+          "111.570",
+          "111.113(a)",
+          "211.198"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.135",
+      "version": "v2",
+      "content_hash": "30c80b11e23b",
+      "url": "https://provengmp.org/rules/111/135#111.135"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

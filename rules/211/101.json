@@ -1,0 +1,239 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.101",
+  "citation": "21 CFR 211.101",
+  "heading": "Charge-in of components",
+  "part": "211",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/211/101",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.101",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Written production and control procedures shall include the following, which are designed to assure that the drug products produced have the identity, strength, quality, and purity they purport or are represented to possess:",
+    "(a) The batch shall be formulated with the intent to provide not less than 100 percent of the labeled or established amount of active ingredient.",
+    "(b) Components for drug product manufacturing shall be weighed, measured, or subdivided as appropriate. If a component is removed from the original container to another, the new container shall be identified with the following information:",
+    "(1) Component name or item code;",
+    "(2) Receiving or control number;",
+    "(3) Weight or measure in new container;",
+    "(4) Batch for which component was dispensed, including its product name, strength, and lot number.",
+    "(c) Weighing, measuring, or subdividing operations for components shall be adequately supervised. Each container of component dispensed to manufacturing shall be examined by a second person to assure that:",
+    "(1) The component was released by the quality control unit;",
+    "(2) The weight or measure is correct as stated in the batch production records;",
+    "(3) The containers are properly identified. If the weighing, measuring, or subdividing operations are performed by automated equipment under § 211.68, only one person is needed to assure paragraphs (c)(1), (c)(2), and (c)(3) of this section.",
+    "(d) Each component shall either be added to the batch by one person and verified by a second person or, if the components are added by automated equipment under § 211.68, only verified by one person."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.TwoPerson",
+    "GmpRules.Part211.S211_101"
+  ],
+  "requirements": [
+    {
+      "id": "211.101-intro",
+      "citation": "21 CFR 211.101",
+      "quote": "Written production and control procedures shall include the following, which are designed to assure that the drug products produced have the identity, strength, quality, and purity they purport or are represented to possess:",
+      "type": "rule",
+      "plain": "The written procedures for adding components to a batch cover four things: (a) formulating to the full labeled amount, (b) identifying every container a component is moved into, (c) supervising the weighing and having a second person check it, and (d) having a second person verify what goes into the batch.",
+      "pair": {
+        "must": "The system must let procedures that cover all four take effect.",
+        "must_not": "The procedures for adding components never take effect with one of the four missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_101.r211_101_must",
+        "must_not": "GmpRules.Part211.S211_101.r211_101_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_101.r211_101_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.101-intro",
+      "version": "v1",
+      "content_hash": "b6ea4045c226",
+      "url": "https://provengmp.org/rules/211/101#211.101-intro"
+    },
+    {
+      "id": "211.101(a)",
+      "citation": "21 CFR 211.101(a)",
+      "quote": "The batch shall be formulated with the intent to provide not less than 100 percent of the labeled or established amount of active ingredient.",
+      "type": "rule",
+      "plain": "The formula aims for at least the full labeled amount of active ingredient. A firm never plans to deliver 99 percent because 99 percent would pass the test. The range in the specification allows for variation in the process. It does not lower the target.",
+      "pair": {
+        "must": "The system must let a formula that aims for 100 percent or more of the labeled amount be used.",
+        "must_not": "A batch is never made to a formula that aims for less than 100 percent of the labeled or established amount."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_101.r211_101_a_must",
+        "must_not": "GmpRules.Part211.S211_101.r211_101_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_101.r211_101_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_101.just_under_label_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.101(a)",
+      "version": "v1",
+      "content_hash": "a853534541a1",
+      "url": "https://provengmp.org/rules/211/101#211.101(a)"
+    },
+    {
+      "id": "211.101(a)-metric",
+      "citation": "21 CFR 211.101(a)",
+      "quote": "not less than 100 percent of the labeled or established amount of active ingredient",
+      "type": "metric",
+      "plain": "The planned amount of active ingredient divided by the labeled amount is at least 100 percent. It is worked out from the potency of the actual component lot, so a lot that is 97 percent pure needs more weight.",
+      "measure": "Planned amount of active ingredient in the batch formula, as a percentage of the labeled or established amount",
+      "threshold": "At least 100 percent",
+      "lean": {
+        "at_least": "GmpRules.Part211.S211_101.AtLeastFullLabel",
+        "example": "GmpRules.Part211.S211_101.just_under_label_fails"
+      },
+      "status": "machine_checked",
+      "key": "211.101(a)-metric",
+      "version": "v1",
+      "content_hash": "36ad9eda63b4",
+      "url": "https://provengmp.org/rules/211/101#211.101(a)-metric"
+    },
+    {
+      "id": "211.101(b)-1",
+      "citation": "21 CFR 211.101(b)",
+      "quote": "Components for drug product manufacturing shall be weighed, measured, or subdivided as appropriate.",
+      "type": "judgment",
+      "plain": "Each component is weighed, measured by volume, or divided up, whichever suits the material and the accuracy the batch needs.",
+      "decider": "Quality control unit, with production, in the master production record",
+      "evidence": [
+        "The master record's stated method for each component",
+        "The accuracy and range of the scale or meter, compared with the amount being measured",
+        "Calibration records (211.68)"
+      ],
+      "settles_into": {
+        "firm_decides": "For each component in the master record, whether it is weighed, measured, or subdivided, the tolerance, and the instrument range that meets that tolerance.",
+        "hard_rule": "No component is dispensed by {a method} other than the master record's, or on {an instrument} whose range or accuracy does not cover {the amount and tolerance}, or whose calibration is out of date.",
+        "signals": [
+          "dispensing errors outside tolerance",
+          "amounts measured near the bottom of an instrument's range",
+          "calibration failures"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.101(b)-1",
+      "version": "v2",
+      "content_hash": "65d7266f31ad",
+      "url": "https://provengmp.org/rules/211/101#211.101(b)-1"
+    },
+    {
+      "id": "211.101(b)-2",
+      "citation": "21 CFR 211.101(b)(1)-(4)",
+      "quote": "If a component is removed from the original container to another, the new container shall be identified with the following information:",
+      "type": "rule",
+      "plain": "A component moved to a new container takes its identity along: its name or item code; its receiving or control number; the weight or measure in the new container; and the batch it was dispensed for, by product name, strength, and lot number. A container missing any of these does not go to manufacturing.",
+      "pair": {
+        "must": "The system must let a fully identified container go to manufacturing.",
+        "must_not": "A container a component was moved into never goes to manufacturing with any of the information missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_101.r211_101_b_must",
+        "must_not": "GmpRules.Part211.S211_101.r211_101_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_101.r211_101_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.101(b)-2",
+      "version": "v1",
+      "content_hash": "dc2086ae1f2a",
+      "url": "https://provengmp.org/rules/211/101#211.101(b)-2"
+    },
+    {
+      "id": "211.101(c)-1",
+      "citation": "21 CFR 211.101(c)",
+      "quote": "Weighing, measuring, or subdividing operations for components shall be adequately supervised.",
+      "type": "judgment",
+      "plain": "Someone responsible oversees the weighing area closely enough to notice and stop a mistake.",
+      "decider": "Production supervisor, with the quality control unit",
+      "evidence": [
+        "The ratio of supervisors to dispensing operators on each shift",
+        "Observation of dispensing",
+        "Dispensing errors, and who found them"
+      ],
+      "settles_into": {
+        "firm_decides": "The most dispensing operators one supervisor may oversee at once, and what the supervisor checks during dispensing.",
+        "hard_rule": "No dispensing goes on with more than {operators per supervisor}, or with no named supervisor present for the shift.",
+        "signals": [
+          "dispensing errors found late or by someone other than the supervisor",
+          "shifts without a named supervisor"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "211.101(c)(1)-(3) adds a second-person check on every dispensed container; supervision here covers the work as it happens."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.101(c)-1",
+      "version": "v2",
+      "content_hash": "16d35df15ff8",
+      "url": "https://provengmp.org/rules/211/101#211.101(c)-1"
+    },
+    {
+      "id": "211.101(c)-2",
+      "citation": "21 CFR 211.101(c)(1)-(3)",
+      "quote": "Each container of component dispensed to manufacturing shall be examined by a second person to assure that:",
+      "type": "rule",
+      "plain": "A second person, never the one who dispensed it, examines each container and confirms three things: the quality control unit released the component, the weight or measure matches the batch record, and the container is properly identified. When automated equipment that meets 211.68 does the dispensing, one person makes the same examination. The release being confirmed is the quality control unit's, given by someone who did not perform or supervise the work on that lot (follows the ProvenGMP baseline: nobody approves or rejects work they performed or supervised).",
+      "pair": {
+        "must": "The system must let a container be used once a second person has confirmed all three points.",
+        "must_not": "A container is never used if the person who dispensed it checked their own work, if nobody checked, or if any of the three points was not confirmed."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_101.r211_101_c_must",
+        "must_not": "GmpRules.Part211.S211_101.r211_101_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_101.r211_101_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.TwoPerson.no_self_check",
+          "GmpRules.Part211.S211_101.unreleased_component_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.101(c)-2",
+      "version": "v3",
+      "content_hash": "1368e0cb3fd2",
+      "url": "https://provengmp.org/rules/211/101#211.101(c)-2"
+    },
+    {
+      "id": "211.101(d)",
+      "citation": "21 CFR 211.101(d)",
+      "quote": "Each component shall either be added to the batch by one person and verified by a second person or, if the components are added by automated equipment under § 211.68, only verified by one person.",
+      "type": "rule",
+      "plain": "One person adds the component, and a different person verifies it. When automated equipment that meets 211.68 adds it, one person verifies. Nobody verifies their own addition. The text does not say the second person must be present during the addition; the strict reading taken here (D0) is that they are, because after a powder is in the mixer nobody can verify that it was the right one.",
+      "pair": {
+        "must": "The system must accept an addition made by one person and verified by another, or made by conforming equipment and verified by one person.",
+        "must_not": "An addition is never accepted when nobody verified it, when a person verified their own work, or when the equipment does not meet 211.68."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.TwoPerson.twoPerson_must",
+        "must_not": "GmpRules.Part211.TwoPerson.twoPerson_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.TwoPerson.twoPerson_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.TwoPerson.no_self_check",
+          "GmpRules.Part211.TwoPerson.machine_needs_211_68",
+          "GmpRules.Part211.TwoPerson.machine_needs_a_person"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Let the second person verify the addition afterwards, from the labeled empty containers, the scale printouts and the batch record, instead of watching it.",
+          "risk": "A wrong component that went into the mixer cannot be caught afterwards; the empty containers and printouts do not prove what was poured.",
+          "control": "Only through the firm's own documented change process: barcode or weight checks that tie each container to the addition at the moment it happens, and the quality control unit approving which additions may be verified this way."
+        }
+      ],
+      "key": "211.101(d)",
+      "version": "v2",
+      "content_hash": "ade669e76929",
+      "url": "https://provengmp.org/rules/211/101#211.101(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

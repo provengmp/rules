@@ -1,0 +1,52 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.80",
+  "citation": "21 CFR 111.80",
+  "heading": "What representative samples must you collect?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/80",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.80",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "The representative samples that you must collect include:",
+    "(a) Representative samples of each unique lot of components, packaging, and labels that you use to determine whether the components, packaging, and labels meet specifications established in accordance with § 111.70(b) and (d), and as applicable, § 111.70(a) (and, when you receive components, packaging, or labels from a supplier, representative samples of each unique shipment, and of each unique lot within each unique shipment);",
+    "(b) Representative samples of in-process materials for each manufactured batch at points, steps, or stages, in the manufacturing process as specified in the master manufacturing record where control is necessary to ensure the identity, purity, strength, and composition of dietary supplements to determine whether the in-process materials meet specifications established in accordance with § 111.70(c), and as applicable, § 111.70(a);",
+    "(c) Representative samples of a subset of finished batches of each dietary supplement that you manufacture, which you identify through a sound statistical sampling plan (or otherwise every finished batch), before releasing for distribution to verify that the finished batch of dietary supplement meets product specifications established in accordance with § 111.70(e), and as applicable, § 111.70(a);",
+    "(d) Representative samples of each unique shipment, and of each unique lot within each unique shipment, of product that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier) to determine whether the received product meets specifications established in accordance with § 111.70(f), and as applicable, § 111.70(a); and",
+    "(e) Representative samples of each lot of packaged and labeled dietary supplements to determine whether the packaging and labeling of the finished packaged and labeled dietary supplements meet specifications established in accordance with § 111.70(g), and as applicable, § 111.70(a)."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.80",
+      "citation": "21 CFR 111.80(a)-(e)",
+      "quote": "The representative samples that you must collect include:",
+      "type": "rule",
+      "plain": "Samples are collected at five points: each lot in each shipment of components, packaging, and labels; in-process materials for each batch; finished batches, either every one or the subset that a sound statistical sampling plan picks, matching the route the firm uses under 111.75(c) (both routes are the regulation's own, so both stay in the rule, following the ProvenGMP baseline); product received from someone else for packaging; and each lot of finished packages.",
+      "pair": {
+        "must": "The system must let a batch with all its samples collected go forward.",
+        "must_not": "A batch never goes forward with one of its required samples not collected."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_80_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_80_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_80_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.80",
+      "version": "v3",
+      "content_hash": "2a3a50ed8dd6",
+      "url": "https://provengmp.org/rules/111/80#111.80"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

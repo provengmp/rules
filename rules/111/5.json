@@ -1,0 +1,36 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.5",
+  "citation": "21 CFR 111.5",
+  "heading": "Do other statutory provisions and regulations apply?",
+  "part": "111",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/111/5",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.5",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "In addition to this part, you must comply with other applicable statutory provisions and regulations under the act related to dietary supplements. For importers of dietary supplements and dietary supplement components, the regulation on foreign supplier verification programs can be found in subpart L of part 1 of this chapter."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "111.5",
+      "citation": "21 CFR 111.5",
+      "quote": "In addition to this part, you must comply with other applicable statutory provisions and regulations under the act related to dietary supplements.",
+      "type": "scope",
+      "plain": "Part 111 is not the only law for supplements. Others cover labels, health claims, new ingredients, facility registration, and reports of serious harm. Importers also have to check their foreign suppliers (21 CFR Part 1, Subpart L). Those rules are outside this rule set, so passing every check here does not show that a firm meets all of them.",
+      "status": "machine_checked",
+      "key": "111.5",
+      "version": "v1",
+      "content_hash": "463a6daab999",
+      "url": "https://provengmp.org/rules/111/5#111.5"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

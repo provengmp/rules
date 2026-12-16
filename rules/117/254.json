@@ -1,0 +1,69 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.254",
+  "citation": "21 CFR 117.254",
+  "heading": "Issuance of an order to withdraw a qualified facility exemption",
+  "part": "117",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/117/254",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.254",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) An FDA Division Director in whose division the qualified facility is located (or, in the case of a foreign facility, the Director of the Office of Compliance in the Center for Food Safety and Applied Nutrition), or an FDA official senior to either such Director, must approve an order to withdraw the exemption before the order is issued.",
+    "(b) Any officer or qualified employee of FDA may issue an order to withdraw the exemption after it has been approved in accordance with paragraph (a) of this section.",
+    "(c) FDA must issue an order to withdraw the exemption to the owner, operator, or agent in charge of the facility.",
+    "(d) FDA must issue an order to withdraw the exemption in writing, signed and dated by the officer or qualified employee of FDA who is issuing the order."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.254(a)",
+      "citation": "21 CFR 117.254(a)",
+      "quote": "An FDA Division Director in whose division the qualified facility is located (or, in the case of a foreign facility, the Director of the Office of Compliance in the Center for Food Safety and Applied Nutrition), or an FDA official senior to either such Director, must approve an order to withdraw the exemption before the order is issued.",
+      "type": "scope",
+      "plain": "A withdrawal order is approved before it is issued by the FDA Division Director for the facility's area (for a foreign facility, the Director of CFSAN's Office of Compliance) or a more senior FDA official. This binds FDA, not the firm; an order without that approval is open to challenge on appeal.",
+      "status": "machine_checked",
+      "key": "117.254(a)",
+      "version": "v1",
+      "content_hash": "9488134adff2",
+      "url": "https://provengmp.org/rules/117/254#117.254(a)"
+    },
+    {
+      "id": "117.254(c)",
+      "citation": "21 CFR 117.254(c)",
+      "quote": "FDA must issue an order to withdraw the exemption to the owner, operator, or agent in charge of the facility.",
+      "type": "scope",
+      "plain": "The order is addressed to the owner, operator, or agent in charge of the facility. Any FDA officer or qualified employee may issue it once it is approved. This binds FDA, not the firm.",
+      "status": "machine_checked",
+      "key": "117.254(c)",
+      "version": "v1",
+      "content_hash": "b19c22277f0c",
+      "url": "https://provengmp.org/rules/117/254#117.254(c)"
+    },
+    {
+      "id": "117.254(d)",
+      "citation": "21 CFR 117.254(d)",
+      "quote": "FDA must issue an order to withdraw the exemption in writing, signed and dated by the officer or qualified employee of FDA who is issuing the order.",
+      "type": "scope",
+      "plain": "The order is in writing, signed and dated by the FDA officer or employee who issues it. This binds FDA, not the firm.",
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Record the date the order was received: the 15-day appeal window and the 120-day compliance clock both run from that date."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.254(d)",
+      "version": "v1",
+      "content_hash": "f824b3dec15f",
+      "url": "https://provengmp.org/rules/117/254#117.254(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

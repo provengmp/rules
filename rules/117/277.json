@@ -1,0 +1,63 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.277",
+  "citation": "21 CFR 117.277",
+  "heading": "Timeframe for issuing a decision on an appeal",
+  "part": "117",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/117/277",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.277",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) If you appeal the order without requesting a hearing, the presiding officer must issue a written report that includes a final decision confirming or revoking the withdrawal by the 10th calendar day after the appeal is filed.",
+    "(b) If you appeal the order and request an informal hearing:",
+    "(1) If FDA grants the request for a hearing and the hearing is held, the presiding officer must provide a 2-calendar day opportunity for the hearing participants to review and submit comments on the report of the hearing under § 117.270(c)(4), and must issue a final decision within 10-calendar days after the hearing is held; or",
+    "(2) If FDA denies the request for a hearing, the presiding officer must issue a final decision on the appeal confirming or revoking the withdrawal within 10 calendar days after the date the appeal is filed."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.277(a)",
+      "citation": "21 CFR 117.277(a)",
+      "quote": "If you appeal the order without requesting a hearing, the presiding officer must issue a written report that includes a final decision confirming or revoking the withdrawal by the 10th calendar day after the appeal is filed.",
+      "type": "scope",
+      "plain": "For an appeal without a hearing request, the presiding officer issues a written report with a final decision, confirming or revoking the withdrawal, by the 10th calendar day after the appeal is filed. If none comes in time, the order is revoked (117.280(c)). This binds FDA, not the firm.",
+      "status": "machine_checked",
+      "key": "117.277(a)",
+      "version": "v1",
+      "content_hash": "c6832693f75e",
+      "url": "https://provengmp.org/rules/117/277#117.277(a)"
+    },
+    {
+      "id": "117.277(b)(1)",
+      "citation": "21 CFR 117.277(b)(1)",
+      "quote": "If FDA grants the request for a hearing and the hearing is held, the presiding officer must provide a 2-calendar day opportunity for the hearing participants to review and submit comments on the report of the hearing under § 117.270(c)(4), and must issue a final decision within 10-calendar days after the hearing is held; or",
+      "type": "scope",
+      "plain": "After a hearing, the presiding officer gives the participants 2 calendar days to comment on the report, and issues a final decision within 10 calendar days after the hearing. If none comes in time, the order is revoked (117.280(a)). This binds FDA, not the firm.",
+      "status": "machine_checked",
+      "key": "117.277(b)(1)",
+      "version": "v1",
+      "content_hash": "c21227b6f569",
+      "url": "https://provengmp.org/rules/117/277#117.277(b)(1)"
+    },
+    {
+      "id": "117.277(b)(2)",
+      "citation": "21 CFR 117.277(b)(2)",
+      "quote": "If FDA denies the request for a hearing, the presiding officer must issue a final decision on the appeal confirming or revoking the withdrawal within 10 calendar days after the date the appeal is filed.",
+      "type": "scope",
+      "plain": "When the hearing request is denied, the final decision on the appeal comes within 10 calendar days after the appeal was filed. If none comes in time, the order is revoked (117.280(b)). This binds FDA, not the firm.",
+      "status": "machine_checked",
+      "key": "117.277(b)(2)",
+      "version": "v1",
+      "content_hash": "a1a0f1290a79",
+      "url": "https://provengmp.org/rules/117/277#117.277(b)(2)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

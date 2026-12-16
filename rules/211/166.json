@@ -1,0 +1,241 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.166",
+  "citation": "21 CFR 211.166",
+  "heading": "Stability testing",
+  "part": "211",
+  "subpart": "I",
+  "url": "https://provengmp.org/rules/211/166",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.166",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) There shall be a written testing program designed to assess the stability characteristics of drug products. The results of such stability testing shall be used in determining appropriate storage conditions and expiration dates. The written program shall be followed and shall include:",
+    "(1) Sample size and test intervals based on statistical criteria for each attribute examined to assure valid estimates of stability;",
+    "(2) Storage conditions for samples retained for testing;",
+    "(3) Reliable, meaningful, and specific test methods;",
+    "(4) Testing of the drug product in the same container-closure system as that in which the drug product is marketed;",
+    "(5) Testing of drug products for reconstitution at the time of dispensing (as directed in the labeling) as well as after they are reconstituted.",
+    "(b) An adequate number of batches of each drug product shall be tested to determine an appropriate expiration date and a record of such data shall be maintained. Accelerated studies, combined with basic stability information on the components, drug products, and container-closure system, may be used to support tentative expiration dates provided full shelf life studies are not available and are being conducted. Where data from accelerated studies are used to project a tentative expiration date that is beyond a date supported by actual shelf life studies, there must be stability studies conducted, including drug product testing at appropriate intervals, until the tentative expiration date is verified or the appropriate expiration date determined.",
+    "(c) For homeopathic drug products, the requirements of this section are as follows:",
+    "(1) There shall be a written assessment of stability based at least on testing or examination of the drug product for compatibility of the ingredients, and based on marketing experience with the drug product to indicate that there is no degradation of the product for the normal or expected period of use.",
+    "(2) Evaluation of stability shall be based on the same container-closure system in which the drug product is being marketed.",
+    "(d) Allergenic extracts that are labeled “No U.S. Standard of Potency” are exempt from the requirements of this section."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_132",
+    "GmpRules.Part211.Laboratory",
+    "GmpRules.Part211.S211_166"
+  ],
+  "requirements": [
+    {
+      "id": "211.166(a)-1",
+      "citation": "21 CFR 211.166(a)",
+      "quote": "There shall be a written testing program designed to assess the stability characteristics of drug products.",
+      "type": "rule",
+      "plain": "A written program tests how each product holds up over time. It has five parts: sample sizes and test times based on statistics; storage conditions; reliable and specific test methods; testing in the same container the product is sold in; and, for products that are mixed when dispensed, testing before and after mixing.",
+      "pair": {
+        "must": "The system must let a stability program with all five parts take effect.",
+        "must_not": "A stability program never takes effect with one of the five parts missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_166_a_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_166_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_166_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.166(a)-1",
+      "version": "v1",
+      "content_hash": "589740fa4cd0",
+      "url": "https://provengmp.org/rules/211/166#211.166(a)-1"
+    },
+    {
+      "id": "211.166(a)-2",
+      "citation": "21 CFR 211.166(a)",
+      "quote": "The results of such stability testing shall be used in determining appropriate storage conditions and expiration dates.",
+      "type": "rule",
+      "plain": "The storage statement and the expiration date on the label come from the stability results. This uses the same proof as 211.137: a label whose date does not rest on the studies is not used.",
+      "pair": {
+        "must": "The system must let a product whose date and storage statement rest on stability results be labeled for sale.",
+        "must_not": "A product is never labeled with a date or storage statement that the stability results do not support."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_137_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_137_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_137_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_132.unsupported_date_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.166(a)-2",
+      "version": "v1",
+      "content_hash": "f303218b9439",
+      "url": "https://provengmp.org/rules/211/166#211.166(a)-2"
+    },
+    {
+      "id": "211.166(a)-3",
+      "citation": "21 CFR 211.166(a)",
+      "quote": "The written program shall be followed and shall include:",
+      "type": "rule",
+      "plain": "The stability program is followed as written: samples are pulled on time and tested as planned. A departure, such as a late pull, is not 'following' the program: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Stability work done by the written program is carried out and logged as followed.",
+        "must_not": "No stability work is done outside a written program, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation",
+          "GmpRules.Part211.Laboratory.r211_166_a_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.166(a)-3",
+      "version": "v2",
+      "content_hash": "af8c52b3f49a",
+      "url": "https://provengmp.org/rules/211/166#211.166(a)-3"
+    },
+    {
+      "id": "211.166(b)-1",
+      "citation": "21 CFR 211.166(b)",
+      "quote": "An adequate number of batches of each drug product shall be tested to determine an appropriate expiration date",
+      "type": "judgment",
+      "plain": "Enough batches are tested to trust the date. The regulation gives no number, so the quality control unit decides how many are enough and writes down why. Keeping the data is a separate hard rule, 211.166(b)-record.",
+      "decider": "Quality control unit",
+      "evidence": [
+        "The number of batches tested, their size, and how much they differ from one another",
+        "The statistical analysis behind the expiration date",
+        "The complete stability data, on file",
+        "Batches added after a change in the formula, process, site, or package"
+      ],
+      "status": "machine_checked",
+      "settles_into": {
+        "firm_decides": "How many batches of each product (and of which sizes and packages) the stability program tests before an expiration date is assigned, and which changes bring new batches into the program.",
+        "hard_rule": "No expiration date is assigned to {product} until at least {n} batches have been tested under the stability program and their data are on record; after a change to {formula, process, site, or package}, at least {m} new batches are added.",
+        "signals": [
+          "Stability failures or out-of-trend results on marketed batches before their expiration date",
+          "Expiration dates that have to be shortened after launch"
+        ]
+      },
+      "key": "211.166(b)-1",
+      "version": "v2",
+      "content_hash": "1be437839cc5",
+      "url": "https://provengmp.org/rules/211/166#211.166(b)-1"
+    },
+    {
+      "id": "211.166(b)-record",
+      "citation": "21 CFR 211.166(b)",
+      "quote": "a record of such data shall be maintained",
+      "type": "rule",
+      "plain": "The stability data behind every expiration date are kept on record. The strict reading taken here (D0) is that a date is never assigned on data that are not yet on record, and never before the firm's own set number of batches has been tested.",
+      "pair": {
+        "must": "The system must let an expiration date be assigned when the data from the firm's set number of batches are on record.",
+        "must_not": "An expiration date is never assigned while its stability data are not on record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_166.r211_166_b_record_must",
+        "must_not": "GmpRules.Part211.S211_166.r211_166_b_record_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_166.r211_166_b_record_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_166.unrecorded_data_fail",
+          "GmpRules.Part211.S211_166.too_few_batches_fail"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.166(b)-record",
+      "version": "v1",
+      "content_hash": "bb123d43d944",
+      "url": "https://provengmp.org/rules/211/166#211.166(b)-record"
+    },
+    {
+      "id": "211.166(b)-2",
+      "citation": "21 CFR 211.166(b)",
+      "quote": "Where data from accelerated studies are used to project a tentative expiration date that is beyond a date supported by actual shelf life studies, there must be stability studies conducted, including drug product testing at appropriate intervals, until the tentative expiration date is verified or the appropriate expiration date determined.",
+      "type": "rule",
+      "plain": "A short test under harsh conditions can support a tentative date that is longer than the real-time data, but only while real-time studies keep running to check it. If those studies stop, the tentative date can no longer be used.",
+      "pair": {
+        "must": "The system must let an expiration date be used when real-time data cover it, or when accelerated data support it and real-time studies are still running.",
+        "must_not": "An expiration date beyond the real-time data is never in use without both accelerated data and continuing real-time studies."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_166_b_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_166_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_166_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Laboratory.abandoned_study_ends_the_date"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.166(b)-2",
+      "version": "v1",
+      "content_hash": "3a661ec84902",
+      "url": "https://provengmp.org/rules/211/166#211.166(b)-2"
+    },
+    {
+      "id": "211.166(c)(1)",
+      "citation": "21 CFR 211.166(c)(1)",
+      "quote": "There shall be a written assessment of stability based at least on testing or examination of the drug product for compatibility of the ingredients, and based on marketing experience with the drug product to indicate that there is no degradation of the product for the normal or expected period of use.",
+      "type": "rule",
+      "plain": "Homeopathic products have a lighter rule: a written assessment based on two things, a check that the ingredients are compatible and experience from the market that shows no breakdown. Both are needed.",
+      "pair": {
+        "must": "The system must let a homeopathic product with a complete written assessment be marketed.",
+        "must_not": "A homeopathic product is never marketed with its assessment missing, or with only one of the two bases."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_166_c_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_166_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_166_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.166(c)(1)",
+      "version": "v1",
+      "content_hash": "b9b393d0e9b6",
+      "url": "https://provengmp.org/rules/211/166#211.166(c)(1)"
+    },
+    {
+      "id": "211.166(c)(2)",
+      "citation": "21 CFR 211.166(c)(2)",
+      "quote": "Evaluation of stability shall be based on the same container-closure system in which the drug product is being marketed.",
+      "type": "rule",
+      "plain": "The assessment of a homeopathic product is based on the same container and closure that the product is sold in.",
+      "pair": {
+        "must": "The system must let a homeopathic product assessed in its marketed container be marketed.",
+        "must_not": "A homeopathic product is never marketed on an assessment made in a different container."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_166_c_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_166_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_166_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.166(c)(2)",
+      "version": "v1",
+      "content_hash": "b4f489b1f089",
+      "url": "https://provengmp.org/rules/211/166#211.166(c)(2)"
+    },
+    {
+      "id": "211.166(d)",
+      "citation": "21 CFR 211.166(d)",
+      "quote": "Allergenic extracts that are labeled “No U.S. Standard of Potency” are exempt from the requirements of this section.",
+      "type": "scope",
+      "plain": "Allergenic extracts with that exact statement on the label are exempt from this section.",
+      "status": "machine_checked",
+      "key": "211.166(d)",
+      "version": "v1",
+      "content_hash": "9583b0900c25",
+      "url": "https://provengmp.org/rules/211/166#211.166(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

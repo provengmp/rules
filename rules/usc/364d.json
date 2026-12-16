@@ -1,0 +1,172 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 364d",
+  "citation": "21 U.S.C. 364d",
+  "heading": "Safety substantiation",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/364d",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) Substantiation of safety. A responsible person for a cosmetic product shall ensure, and maintain records supporting, that there is adequate substantiation of safety of such cosmetic product.",
+    "(b) Coal-tar hair dye. Subsection (a) shall not apply to coal-tar hair dye that otherwise complies with the requirements of section 361(a) of this title. A responsible person for a coal-tar hair dye shall maintain records related to the safety of such product.",
+    "(c) Definitions. For purposes of this section:",
+    "(1) Adequate substantiation of safety. The term “adequate substantiation of safety” means tests or studies, research, analyses, or other evidence or information that is considered, among experts qualified by scientific training and experience to evaluate the safety of cosmetic products and their ingredients, sufficient to support a reasonable certainty that a cosmetic product is safe.",
+    "(2) Safe. The term “safe” means that the cosmetic product, including any ingredient thereof, is not injurious to users under the conditions of use prescribed in the labeling thereof, or under such conditions of use as are customary or usual. The Secretary shall not consider a cosmetic ingredient or cosmetic product injurious to users solely because it can cause minor and transient reactions or minor and transient skin irritations in some users. In determining for purposes of this section whether a cosmetic product is safe, the Secretary may consider, as appropriate and available, the cumulative or other relevant exposure to the cosmetic product, including any ingredient thereof."
+  ],
+  "lean_modules": [
+    "GmpRules.Mocra.Vocab",
+    "GmpRules.Mocra.Duties"
+  ],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s364d",
+  "requirements": [
+    {
+      "id": "usc.364d(a)",
+      "citation": "21 U.S.C. 364d(a)",
+      "quote": "A responsible person for a cosmetic product shall ensure, and maintain records supporting, that there is adequate substantiation of safety of such cosmetic product.",
+      "type": "judgment",
+      "plain": "The responsible person makes sure every cosmetic product it puts its name on has adequate substantiation of safety. 'Adequate' is defined in 364d(c)(1): tests or studies, research, analyses, or other evidence that experts qualified by scientific training and experience to evaluate cosmetic safety would consider sufficient to support a reasonable certainty that the product is safe. 'Safe' (364d(c)(2)) covers the product AND each ingredient, under labeled or customary use; minor and transient reactions in some users do not by themselves make a product unsafe. Whether the evidence is adequate is a judgment for a qualified expert. Following the ProvenGMP baseline, the strict consequence: no cosmetic product ships until that judgment is made and signed, because without it the product is adulterated (21 U.S.C. 361(g), usc.361(g)) and the 740.10 warning never makes it lawful. Small businesses are not exempt.",
+      "decider": "The firm's qualified safety assessor: a person qualified by scientific training and experience to evaluate the safety of cosmetic products and their ingredients (364d(c)(1))",
+      "evidence": [
+        "Safety data for each ingredient: published data, expert panel reviews, supplier data, testing",
+        "Safety testing or assessment of the finished product as formulated (for example skin irritation and sensitization, microbiological and preservative efficacy, stability)",
+        "Exposure: how much, how often, on what part of the body, by whom (children, eye area), and cumulative exposure across products",
+        "Adverse event records for the product and its ingredients (usc.364a(e)(1))"
+      ],
+      "settles_into": {
+        "firm_decides": "What data and review count as adequate substantiation for each ingredient and for the finished product, who is qualified to sign the safety assessment, and what event (a formula change, new ingredient data, a serious adverse event) reopens it.",
+        "hard_rule": "No cosmetic product ships until {the qualified safety assessor} has signed a safety assessment covering the finished product and every ingredient, built on {the firm's required data}, and no product ships after {a reopening event} until the assessment is signed again.",
+        "signals": [
+          "Serious adverse event reports the safety assessment did not anticipate",
+          "New published information or regulatory action questioning an ingredient",
+          "A formula, supplier or manufacturing change that the assessment did not cover"
+        ],
+        "lean": "GmpRules.Mocra.Duties.r364d_a_settled_mustNot"
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Substantiate each ingredient AND the finished product: ingredients that are safe alone can still irritate together, and the finished formula is what the consumer uses."
+        },
+        {
+          "pattern": "independence",
+          "text": "Have the safety assessment signed by someone who did not develop the formula (an outside toxicologist works): the person who wants the product launched is a weak check on its safety."
+        },
+        {
+          "pattern": "other",
+          "text": "FDA's MoCRA guidance and the published reviews of independent ingredient expert panels can inform the assessment; they are not binding and do not replace the firm's own signed judgment."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364d(a)",
+      "version": "v2",
+      "content_hash": "77465e7a89f0",
+      "url": "https://provengmp.org/rules/usc/364d#usc.364d(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364d(a)-2",
+      "citation": "21 U.S.C. 364d(a)",
+      "quote": "A responsible person for a cosmetic product shall ensure, and maintain records supporting, that there is adequate substantiation of safety of such cosmetic product.",
+      "type": "rule",
+      "plain": "The responsible person keeps the records that support the substantiation: the signed safety assessment and the data it rests on. A product ships only when those records are on file and can be produced. The statute sets no retention period; the strict reading (D0): kept for as long as the product is marketed and for as long after as any unit may be in use, and never less than the 6 years adverse event records are kept (usc.364a(e)(1)), because an adverse event investigation will need them.",
+      "pair": {
+        "must": "The system must let a product ship when its signed substantiation covers the product and every ingredient and its supporting records are on file.",
+        "must_not": "No cosmetic product ever ships while its substantiation is unsigned, incomplete, or missing its supporting records."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364d_a_must",
+        "must_not": "GmpRules.Mocra.Duties.r364d_a_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364d_a_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.no_records_no_ship",
+          "GmpRules.Mocra.Duties.ingredients_alone_fail",
+          "GmpRules.Mocra.small_business_substantiates"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the substantiation file where it can be produced quickly: 364f lets FDA copy safety substantiation data when it believes a product may cause serious harm."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364d(a)-2",
+      "version": "v1",
+      "content_hash": "f243be46c2ff",
+      "url": "https://provengmp.org/rules/usc/364d#usc.364d(a)-2",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364d(b)",
+      "citation": "21 U.S.C. 364d(b)",
+      "quote": "Subsection (a) shall not apply to coal-tar hair dye that otherwise complies with the requirements of section 361(a) of this title.",
+      "type": "scope",
+      "plain": "A coal-tar hair dye that meets 361(a)'s caution legend and patch-test directions is outside 364d(a). Following D13 and D0, the model still requires it to be substantiated before it ships, because 361(g) has no such exception (usc.361(g)); and it keeps its safety records under usc.364d(b)-2. An eyelash or eyebrow dye is never a 'hair dye' (usc.361(a)-2).",
+      "status": "machine_checked",
+      "key": "usc.364d(b)",
+      "version": "v1",
+      "content_hash": "7c57b1851272",
+      "url": "https://provengmp.org/rules/usc/364d#usc.364d(b)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364d(b)-2",
+      "citation": "21 U.S.C. 364d(b)",
+      "quote": "A responsible person for a coal-tar hair dye shall maintain records related to the safety of such product.",
+      "type": "rule",
+      "plain": "The responsible person for a coal-tar hair dye keeps records of its safety, whatever the 364d(b) exception says about substantiation. A coal-tar hair dye ships only with those records on file.",
+      "pair": {
+        "must": "The system must let a coal-tar hair dye ship when its safety records are on file.",
+        "must_not": "No coal-tar hair dye ever ships without its safety records on file."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364d_b_must",
+        "must_not": "GmpRules.Mocra.Duties.r364d_b_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364d_b_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.r361_g_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "usc.364d(b)-2",
+      "version": "v1",
+      "content_hash": "e7d586382d20",
+      "url": "https://provengmp.org/rules/usc/364d#usc.364d(b)-2",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364d(c)(2)",
+      "citation": "21 U.S.C. 364d(c)(2)",
+      "quote": "The Secretary shall not consider a cosmetic ingredient or cosmetic product injurious to users solely because it can cause minor and transient reactions or minor and transient skin irritations in some users.",
+      "type": "scope",
+      "plain": "FDA does not treat a product or ingredient as injurious only because it can cause minor, short-lived reactions or skin irritation in some users; it may weigh cumulative exposure. It binds FDA, and it tells the safety assessor where the bar is: minor transient reactions in some users do not by themselves make a product unsafe, but anything more than that does.",
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Track the minor reactions in adverse event records anyway: a rise in 'minor' reports is often the first sign of a formula or supplier problem."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364d(c)(2)",
+      "version": "v1",
+      "content_hash": "c9e4e61425b8",
+      "url": "https://provengmp.org/rules/usc/364d#usc.364d(c)(2)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,87 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 740.1",
+  "citation": "21 CFR 740.1",
+  "heading": "Establishment of warning statements",
+  "part": "740",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/740/1",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-740.1",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The label of a cosmetic product shall bear a warning statement whenever necessary or appropriate to prevent a health hazard that may be associated with the product.",
+    "(b) The Commissioner of Food and Drugs, either on his own initiative or on behalf of any interested person who has submitted a petition, may publish a proposal to establish or amend, under subpart B of this part, a regulation prescribing a warning for a cosmetic. Any such petition shall include an adequate factual basis to support the petition, shall be in the form set forth in part 10 of this chapter, and will be published for comment if it contains reasonable grounds for the proposed regulation."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab700",
+    "GmpRules.Part740.Warnings"
+  ],
+  "requirements": [
+    {
+      "id": "740.1(a)",
+      "citation": "21 CFR 740.1(a)",
+      "quote": "The label of a cosmetic product shall bear a warning statement whenever necessary or appropriate to prevent a health hazard that may be associated with the product.",
+      "type": "judgment",
+      "plain": "Beyond the warnings Part 740 spells out, the label of a finished cosmetic carries a warning whenever one is needed to prevent a health hazard the product may pose. Whether a warning is 'necessary or appropriate' is the firm's judgment. Once the firm has decided that a product needs a warning, the product never ships without it on the label.",
+      "decider": "The firm's qualified safety assessor, with the person responsible for labeling",
+      "evidence": [
+        "The safety assessment of the product and its ingredients",
+        "Adverse event and complaint reports for the product and similar products",
+        "How the product is used and misused, including by children",
+        "Warnings FDA requires for similar products elsewhere in Part 740"
+      ],
+      "settles_into": {
+        "firm_decides": "For each product, whether a health hazard needs a warning, and the exact words of that warning, recorded in the product's labeling file before it ships.",
+        "hard_rule": "A product that the {safety assessor} has recorded as needing a warning never ships unless its label carries {the recorded warning text}, printed as 740.2 requires.",
+        "signals": [
+          "Adverse event or complaint reports of a hazard the label does not warn about",
+          "A competitor's or FDA's warning for a similar product that this label lacks"
+        ],
+        "lean": "GmpRules.Part740.Warnings.r740_1_settled"
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Review the warning decision every time an adverse event or complaint reports a hazard the label does not mention; that report is the clearest sign the decision needs to change."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "740.1(a)",
+      "version": "v1",
+      "content_hash": "ce803676cdab",
+      "url": "https://provengmp.org/rules/740/1#740.1(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "740.1(b)",
+      "citation": "21 CFR 740.1(b)",
+      "quote": "Any such petition shall include an adequate factual basis to support the petition, shall be in the form set forth in part 10 of this chapter, and will be published for comment if it contains reasonable grounds for the proposed regulation.",
+      "type": "judgment",
+      "plain": "Anyone may petition FDA to require or change a cosmetic warning. The petition includes enough facts to support it and follows the form in 21 CFR part 10. Whether the factual basis is 'adequate' is FDA's judgment; the firm decides who prepares and checks any petition it files.",
+      "decider": "FDA (the Commissioner), on the petition; inside the firm, the person who signs the petition",
+      "evidence": [
+        "The facts and data in the petition",
+        "Whether it follows the form of 21 CFR part 10"
+      ],
+      "settles_into": {
+        "firm_decides": "Who prepares and who checks a warning petition the firm files, and what factual support the firm requires before filing.",
+        "hard_rule": "No warning petition leaves the firm unless {the checker} has confirmed it follows 21 CFR part 10 and contains {the firm's required factual support}."
+      },
+      "status": "machine_checked",
+      "key": "740.1(b)",
+      "version": "v1",
+      "content_hash": "7f97ef6c3897",
+      "url": "https://provengmp.org/rules/740/1#740.1(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

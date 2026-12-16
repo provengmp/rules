@@ -1,0 +1,96 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.605",
+  "citation": "21 CFR 111.605",
+  "heading": "What requirements apply to the records that you make and keep?",
+  "part": "111",
+  "subpart": "P",
+  "url": "https://provengmp.org/rules/111/605",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.605",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must keep written records required by this part for 1 year past the shelf life date, if shelf life dating is used, or 2 years beyond the date of distribution of the last batch of dietary supplements associated with those records.",
+    "(b) Records must be kept as original records, as true copies (such as photocopies, microfilm, microfiche, or other accurate reproductions of the original records), or as electronic records.",
+    "(c) All electronic records must comply with part 11 of this chapter."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartE",
+    "GmpRules.Part111.SubpartN"
+  ],
+  "requirements": [
+    {
+      "id": "111.605(a)",
+      "citation": "21 CFR 111.605(a)",
+      "quote": "You must keep written records required by this part for 1 year past the shelf life date, if shelf life dating is used, or 2 years beyond the date of distribution of the last batch of dietary supplements associated with those records.",
+      "type": "rule",
+      "plain": "Every record this part requires is kept for one year past the shelf life date. If the product has no such date, it is kept for two years after the last related batch was distributed. Each later batch moves that date.",
+      "pair": {
+        "must": "Every required record must be put into retention.",
+        "must_not": "A required record is never thrown away before its time is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.605(a)",
+      "version": "v2",
+      "content_hash": "69132e2c91c7",
+      "url": "https://provengmp.org/rules/111/605#111.605(a)"
+    },
+    {
+      "id": "111.605(a)-time",
+      "citation": "21 CFR 111.605(a)",
+      "quote": "1 year past the shelf life date, if shelf life dating is used, or 2 years beyond the date of distribution of the last batch",
+      "type": "metric",
+      "plain": "The minimum is 12 months past the shelf life date, or 24 months after the last distribution when there is no shelf life date.",
+      "measure": "Months a record is kept after the shelf life date, or after the last distribution when no date is used",
+      "threshold": "At least 12 months past the shelf life date; at least 24 months after the last distribution",
+      "lean": {
+        "at_least": "GmpRules.Part111.SubpartE.KeptLongEnough",
+        "example": "GmpRules.Part111.SubpartE.one_year_after_shipping_is_short"
+      },
+      "status": "machine_checked",
+      "key": "111.605(a)-time",
+      "version": "v1",
+      "content_hash": "5aeb747e1e7a",
+      "url": "https://provengmp.org/rules/111/605#111.605(a)-time"
+    },
+    {
+      "id": "111.605(b)",
+      "citation": "21 CFR 111.605(b)-(c)",
+      "quote": "Records must be kept as original records, as true copies (such as photocopies, microfilm, microfiche, or other accurate reproductions of the original records), or as electronic records. (c) All electronic records must comply with part 11 of this chapter.",
+      "type": "rule",
+      "plain": "A record is kept as the original, as an accurate copy, or electronically. Every electronic record complies with Part 11, FDA's rule for electronic records and signatures. A spreadsheet that anybody can change without a trace does not count.",
+      "pair": {
+        "must": "The system must let an original, an accurate copy, or a Part 11 electronic record be accepted.",
+        "must_not": "An inaccurate copy, or an electronic record that does not comply with Part 11, is never accepted as the required record."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_605_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_605_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_605_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartN.electronic_needs_part11"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.605(b)",
+      "version": "v1",
+      "content_hash": "7456601c7426",
+      "url": "https://provengmp.org/rules/111/605#111.605(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

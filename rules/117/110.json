@@ -1,0 +1,104 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.110",
+  "citation": "21 CFR 117.110",
+  "heading": "Defect action levels",
+  "part": "117",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/117/110",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.110",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The manufacturer, processor, packer, and holder of food must at all times utilize quality control operations that reduce natural or unavoidable defects to the lowest level currently feasible.",
+    "(b) The mixing of a food containing defects at levels that render that food adulterated with another lot of food is not permitted and renders the final food adulterated, regardless of the defect level of the final food. For examples of defect action levels that may render food adulterated, see the Defect Levels Handbook, which is accessible athttp://www.fda.gov/pchfrule and athttp://www.fda.gov."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Holding"
+  ],
+  "requirements": [
+    {
+      "id": "117.110(a)",
+      "citation": "21 CFR 117.110(a)",
+      "quote": "The manufacturer, processor, packer, and holder of food must at all times utilize quality control operations that reduce natural or unavoidable defects to the lowest level currently feasible.",
+      "type": "judgment",
+      "plain": "Every manufacturer, processor, packer and holder of food runs quality control operations, all the time, that bring natural or unavoidable defects (insect fragments, mold, pits, stems, and the like) down to the lowest level currently feasible. A defect action level is not a target: food just under it does not meet this duty if a lower level is feasible. In Part 117 a quality control operation is a written procedure (117.3), not a unit of people.",
+      "decider": "The person the firm makes responsible for food quality and safety, approving the written quality control operations",
+      "evidence": [
+        "The natural or unavoidable defects each raw material and food can carry",
+        "The sorting, cleaning, inspection and supplier controls in use, and the defect levels they achieve",
+        "What equipment and practices are currently available in the industry to reduce each defect further",
+        "Defect results for incoming material and finished food over time"
+      ],
+      "settles_into": {
+        "firm_decides": "For each food: the defects to control, the quality control operations that reduce them (supplier specifications, sorting, cleaning, inspection), the in-house limit for each defect (set at the lowest level currently feasible, never at the defect action level), and how often the operations are reviewed against what is currently feasible.",
+        "hard_rule": "{food} is released only when {defect} is at or below {in-house limit}, measured by {method} on {sampling plan}; the in-house limit and the operations behind it are reviewed every {interval} against what is currently feasible.",
+        "signals": [
+          "defect results drifting toward the defect action level",
+          "consumer complaints about foreign material, insects or mold",
+          "a supplier's lots repeatedly near the limit",
+          "new sorting or cleaning technology adopted elsewhere in the industry"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "\"Currently feasible\" moves as technology improves, so a limit set once and never reviewed stops meeting this duty."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.110(a)",
+      "version": "v1",
+      "content_hash": "d5b30631c8a6",
+      "url": "https://provengmp.org/rules/117/110#117.110(a)"
+    },
+    {
+      "id": "117.110(b)",
+      "citation": "21 CFR 117.110(b)",
+      "quote": "The mixing of a food containing defects at levels that render that food adulterated with another lot of food is not permitted and renders the final food adulterated, regardless of the defect level of the final food.",
+      "type": "rule",
+      "plain": "A lot whose defects make it adulterated is never blended with another lot to bring the defect level down. If such a blend is made anyway, the whole blend is adulterated, however low its final defect level is. Blending cannot cure a defect.",
+      "pair": {
+        "must": "Two lots that are not adulterated by their defects must be able to be blended.",
+        "must_not": "No lot whose defects render it adulterated is ever blended with another lot, and any blend that contains one is adulterated whatever its final defect level."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Holding.r117_110_b_must",
+        "must_not": "GmpRules.Part117.Holding.r117_110_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Holding.r117_110_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Holding.blend_adulterated_regardless"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep a lot's defect results with it through every blending step, so a lot found over the level can be traced into every blend it reached."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.110(b)",
+      "version": "v1",
+      "content_hash": "200d9d3ee1fe",
+      "url": "https://provengmp.org/rules/117/110#117.110(b)"
+    },
+    {
+      "id": "117.110(b)-handbook",
+      "citation": "21 CFR 117.110(b)",
+      "quote": "For examples of defect action levels that may render food adulterated, see the Defect Levels Handbook, which is accessible athttp://www.fda.gov/pchfrule and athttp://www.fda.gov.",
+      "type": "scope",
+      "plain": "FDA's Defect Levels Handbook gives examples of defect action levels at which food may be adulterated. They are examples, not a safe harbor: food under a listed level can still be adulterated, and 117.110(a) still asks for the lowest level currently feasible.",
+      "status": "machine_checked",
+      "key": "117.110(b)-handbook",
+      "version": "v1",
+      "content_hash": "b5b9a7bb06c5",
+      "url": "https://provengmp.org/rules/117/110#117.110(b)-handbook"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

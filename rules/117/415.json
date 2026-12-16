@@ -1,0 +1,103 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.415",
+  "citation": "21 CFR 117.415",
+  "heading": "Responsibilities of the receiving facility",
+  "part": "117",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/117/415",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.415",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a)(1) The receiving facility must approve suppliers.",
+    "(2) Except as provided by paragraphs (a)(3) and (4) of this section, the receiving facility must determine and conduct appropriate supplier verification activities, and satisfy all documentation requirements of this subpart.",
+    "(3) An entity other than the receiving facility may do any of the following, provided that the receiving facility reviews and assesses the entity's applicable documentation, and documents that review and assessment:",
+    "(i) Establish written procedures for receiving raw materials and other ingredients by the entity;",
+    "(ii) Document that written procedures for receiving raw materials and other ingredients are being followed by the entity; and",
+    "(iii) Determine, conduct, or both determine and conduct the appropriate supplier verification activities, with appropriate documentation.",
+    "(4) The supplier may conduct and document sampling and testing of raw materials and other ingredients, for the hazard controlled by the supplier, as a supplier verification activity for a particular lot of product and provide such documentation to the receiving facility, provided that the receiving facility reviews and assesses that documentation, and documents that review and assessment.",
+    "(b) For the purposes of this subpart, a receiving facility may not accept any of the following as a supplier verification activity:",
+    "(1) A determination by its supplier of the appropriate supplier verification activities for that supplier;",
+    "(2) An audit conducted by its supplier;",
+    "(3) A review by its supplier of that supplier's own relevant food safety records; or",
+    "(4) The conduct by its supplier of other appropriate supplier verification activities for that supplier within the meaning of § 117.410(b)(4).",
+    "(c) The requirements of this section do not prohibit a receiving facility from relying on an audit provided by its supplier when the audit of the supplier was conducted by a third-party qualified auditor in accordance with §§ 117.430(f) and 117.435."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SupplyChain"
+  ],
+  "requirements": [
+    {
+      "id": "117.415(a)(1)",
+      "citation": "21 CFR 117.415(a)(1)",
+      "quote": "The receiving facility must approve suppliers.",
+      "type": "rule",
+      "plain": "The receiving facility itself approves its suppliers. A broker, distributor, or other entity may help, but cannot give the approval.",
+      "pair": {
+        "must": "A supplier the receiving facility approved, on the 117.410(d) factors and documented before receipt, must be able to supply.",
+        "must_not": "No supplier's material is ever received on an approval given by anyone other than the receiving facility."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_420_a_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_420_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_420_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.415(a)(1)",
+      "version": "v1",
+      "content_hash": "7e8dd1c35e24",
+      "url": "https://provengmp.org/rules/117/415#117.415(a)(1)"
+    },
+    {
+      "id": "117.415(a)(2)",
+      "citation": "21 CFR 117.415(a)(2)",
+      "quote": "Except as provided by paragraphs (a)(3) and (4) of this section, the receiving facility must determine and conduct appropriate supplier verification activities, and satisfy all documentation requirements of this subpart.",
+      "type": "rule",
+      "plain": "The receiving facility determines and carries out supplier verification and meets every documentation rule of Subpart G. Two exceptions, each the regulation's own (D9): another entity may write and follow receiving procedures and determine or conduct verification, if the receiving facility reviews and assesses its documentation and documents that review; and the supplier may sample and test a lot for the hazard it controls, if the receiving facility reviews and assesses that documentation and documents that review. A supplier never verifies itself: its own choice of verification, its own audit, its own record review, or its other self-checks do not count (117.415(b)). An audit the supplier provides counts only when a third-party qualified auditor conducted it in accordance with 117.430(f) (no financial conflict of interest influencing the result, and payment not tied to the result) and 117.435 (the scope of an onsite audit) (117.415(c)), and only once the receiving facility has reviewed and assessed the audit and documented that review and assessment (117.475(c)(18)(iv)(B)). A report the supplier hands over is not verification until then.",
+      "pair": {
+        "must": "Verification by the receiving facility, by another entity or the supplier's lot testing with the facility's documented review, or by a third-party qualified auditor meeting 117.430(f) and 117.435 whose audit the facility reviewed, assessed, and documented, must be able to count.",
+        "must_not": "No supplier verification activity ever counts if the supplier did it on itself (other than lot testing the facility reviewed), if another entity did it without the receiving facility's documented review and assessment, or if it is a supplier-provided audit that was not done by a qualified third-party auditor under 117.430(f) and 117.435 or that the receiving facility has not reviewed, assessed, and documented."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_415_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_415_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_415_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SupplyChain.supplier_self_audit_never_counts",
+          "GmpRules.Part117.SupplyChain.unreviewed_third_party_audit_fails",
+          "GmpRules.Part117.SupplyChain.conflicted_third_party_audit_fails"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "independence",
+          "text": "Check who paid for and chose the auditor behind any audit a supplier sends; 117.430(f) bars financial conflicts that could influence the result."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.415(a)(2)",
+      "version": "v2",
+      "content_hash": "e532b4c57c14",
+      "url": "https://provengmp.org/rules/117/415#117.415(a)(2)"
+    },
+    {
+      "id": "117.415(b)",
+      "citation": "21 CFR 117.415(b)",
+      "quote": "For the purposes of this subpart, a receiving facility may not accept any of the following as a supplier verification activity:",
+      "type": "scope",
+      "plain": "A receiving facility may not accept, as supplier verification: the supplier's own choice of verification activities for itself; an audit the supplier did of itself; the supplier's review of its own records; or other self-verification by the supplier. This is part of the 117.415(a)(2) rule.",
+      "status": "machine_checked",
+      "key": "117.415(b)",
+      "version": "v1",
+      "content_hash": "f8c910447ff2",
+      "url": "https://provengmp.org/rules/117/415#117.415(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

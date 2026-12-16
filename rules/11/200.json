@@ -1,0 +1,206 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.200",
+  "citation": "21 CFR 11.200",
+  "heading": "Electronic signature components and controls",
+  "part": "11",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/11/200",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.200",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "(a) Electronic signatures that are not based upon biometrics shall:",
+    "(1) Employ at least two distinct identification components such as an identification code and password.",
+    "(i) When an individual executes a series of signings during a single, continuous period of controlled system access, the first signing shall be executed using all electronic signature components; subsequent signings shall be executed using at least one electronic signature component that is only executable by, and designed to be used only by, the individual.",
+    "(ii) When an individual executes one or more signings not performed during a single, continuous period of controlled system access, each signing shall be executed using all of the electronic signature components.",
+    "(2) Be used only by their genuine owners; and",
+    "(3) Be administered and executed to ensure that attempted use of an individual's electronic signature by anyone other than its genuine owner requires collaboration of two or more individuals.",
+    "(b) Electronic signatures based upon biometrics shall be designed to ensure that they cannot be used by anyone other than their genuine owners."
+  ],
+  "lean_modules": [
+    "GmpRules.Part11.S11_200"
+  ],
+  "requirements": [
+    {
+      "id": "11.200(a)(1)",
+      "citation": "21 CFR 11.200(a)(1)",
+      "quote": "(a) Electronic signatures that are not based upon biometrics shall: (1) Employ at least two distinct identification components such as an identification code and password.",
+      "type": "rule",
+      "plain": "Every electronic signature that is not biometric is made of at least two distinct identification components, such as an identification code and a password. A signature scheme with only one component (a password alone, a badge alone, a PIN alone) is never put into use. Two components count as distinct only when neither can be worked out from the other.",
+      "pair": {
+        "must": "The system must accept into use a non-biometric signature scheme that has at least two distinct components.",
+        "must_not": "No non-biometric electronic signature scheme is ever put into use with fewer than two distinct identification components."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_200.r11_200_a1_must",
+        "must_not": "GmpRules.Part11.S11_200.r11_200_a1_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_200.r11_200_a1_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "List every place a person signs electronically (batch record approval, laboratory review, document approval, change control), not only the main ERP or LIMS: each one needs its own two-component check."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.200(a)(1)",
+      "version": "v1",
+      "content_hash": "7015da78373a",
+      "url": "https://provengmp.org/rules/11/200#11.200(a)(1)"
+    },
+    {
+      "id": "11.200(a)(1)(i)",
+      "citation": "21 CFR 11.200(a)(1)(i)",
+      "quote": "(i) When an individual executes a series of signings during a single, continuous period of controlled system access, the first signing shall be executed using all electronic signature components; subsequent signings shall be executed using at least one electronic signature component that is only executable by, and designed to be used only by, the individual.",
+      "type": "rule",
+      "plain": "Within one continuous period of controlled system access, the first signing uses every component (the identification code and the password). Each later signing in that same period uses at least the private component, the one only the signer can execute (the password). A signing is never accepted on the strength of the open session alone. The strict reading: the moment the period of controlled access ends (the person logs out, the session times out, or the screen locks), the next signing counts as the first of a new period and needs every component again.",
+      "pair": {
+        "must": "The system must accept a signing in a continuous session from the signature's owner when the first signing used all components and each later one used at least the password.",
+        "must_not": "No first signing in a continuous session is executed without all components, and no later signing in it is executed without at least the private component."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_200.r11_200_sign_must",
+        "must_not": "GmpRules.Part11.S11_200.r11_200_a1i_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_200.r11_200_sign_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_200.ok_firstUsesAll",
+          "GmpRules.Part11.S11_200.ok_sessionUsesPrivate"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "The shorter the inactivity timeout, the stronger this rule: a session left open for hours lets a password-only signing happen far from the moment the person proved who they are."
+        },
+        {
+          "pattern": "signals",
+          "text": "Watch for signings recorded at a workstation while its user was elsewhere, long sessions with many password-only signings, and unattended logged-in workstations: each says the session boundary is set too loosely."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.200(a)(1)(i)",
+      "version": "v1",
+      "content_hash": "98b4058b59a8",
+      "url": "https://provengmp.org/rules/11/200#11.200(a)(1)(i)"
+    },
+    {
+      "id": "11.200(a)(1)(ii)",
+      "citation": "21 CFR 11.200(a)(1)(ii)",
+      "quote": "(ii) When an individual executes one or more signings not performed during a single, continuous period of controlled system access, each signing shall be executed using all of the electronic signature components.",
+      "type": "rule",
+      "plain": "Every signing that is not part of one continuous period of controlled system access uses all of the signature's components (the identification code and the password), every time.",
+      "pair": {
+        "must": "The system must accept a signing outside a continuous session from the signature's owner when every component is entered.",
+        "must_not": "No signing outside a continuous session is ever executed without all of the signature's components."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_200.r11_200_sign_must",
+        "must_not": "GmpRules.Part11.S11_200.r11_200_a1ii_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_200.r11_200_sign_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_200.ok_outsideUsesAll"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.200(a)(1)(ii)",
+      "version": "v1",
+      "content_hash": "a6c9b6bdfa66",
+      "url": "https://provengmp.org/rules/11/200#11.200(a)(1)(ii)"
+    },
+    {
+      "id": "11.200(a)(2)",
+      "citation": "21 CFR 11.200(a)(2)",
+      "quote": "(2) Be used only by their genuine owners; and",
+      "type": "rule",
+      "plain": "A non-biometric electronic signature is used only by the person it belongs to. Nobody signs with another person's signature, even with that person's permission, even to help a colleague who is away, and even when the colleague would have signed the same thing.",
+      "pair": {
+        "must": "The system must accept a signing executed by the signature's genuine owner with the components it needs.",
+        "must_not": "No electronic signature is ever executed by anyone other than its genuine owner."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_200.r11_200_sign_must",
+        "must_not": "GmpRules.Part11.S11_200.r11_200_a2_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_200.r11_200_sign_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_200.ok_byOwner"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Have each person sign a statement that they will never let anyone else use their signature and will report at once any suspected use by another; it makes the duty personal and gives the firm a record to act on."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.200(a)(2)",
+      "version": "v1",
+      "content_hash": "53c00833d102",
+      "url": "https://provengmp.org/rules/11/200#11.200(a)(2)"
+    },
+    {
+      "id": "11.200(a)(3)",
+      "citation": "21 CFR 11.200(a)(3)",
+      "quote": "(3) Be administered and executed to ensure that attempted use of an individual's electronic signature by anyone other than its genuine owner requires collaboration of two or more individuals.",
+      "type": "rule",
+      "plain": "Signatures are administered so that nobody but the owner can ever sign alone. The private component (the password) is known only to its owner: it is never handed to anyone else, and a reset generates a new one that only the owner receives. Then anyone else who tried to use the signature would need the owner, or a second person, to help.",
+      "pair": {
+        "must": "The system must deliver a new password to the signature's owner when one is issued or reset.",
+        "must_not": "The password never becomes known to anyone but its owner, so no one other than the owner ever holds every component of the signature."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_200.r11_200_a3_must",
+        "must_not": "GmpRules.Part11.S11_200.r11_200_a3_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_200.r11_200_a3_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_200.r11_200_a3_noLoneImpostor"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "An administrator sets a temporary password that the administrator knows, for the owner to use once.",
+          "risk": "Until the owner changes it, the administrator holds every component and can sign alone as the owner, which is exactly what this rule forbids.",
+          "control": "Only through the firm's documented change process, with the temporary password valid for one login only and forced to change at that login before any signing, its issue recorded in the audit trail, and the owner told to report any signing they did not make."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.200(a)(3)",
+      "version": "v1",
+      "content_hash": "c7f68dba006f",
+      "url": "https://provengmp.org/rules/11/200#11.200(a)(3)"
+    },
+    {
+      "id": "11.200(b)",
+      "citation": "21 CFR 11.200(b)",
+      "quote": "Electronic signatures based upon biometrics shall be designed to ensure that they cannot be used by anyone other than their genuine owners.",
+      "type": "rule",
+      "plain": "A biometric signature (fingerprint, iris, face, voice) is designed so that only its owner can sign with it: a biometric presented by anyone else is never accepted as the owner's signature.",
+      "pair": {
+        "must": "The system must accept a biometric signing presented by the signature's genuine owner.",
+        "must_not": "No biometric signature is ever executed by anyone other than its genuine owner."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_200.r11_200_b_must",
+        "must_not": "GmpRules.Part11.S11_200.r11_200_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_200.r11_200_b_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "Ask the supplier for the device's false-acceptance rate and its defence against copies (a lifted fingerprint, a photo of a face), and test both before use: the design is what this rule is about."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.200(b)",
+      "version": "v1",
+      "content_hash": "b17d5c02cbf8",
+      "url": "https://provengmp.org/rules/11/200#11.200(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

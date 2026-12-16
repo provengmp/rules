@@ -1,0 +1,122 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 700.35",
+  "citation": "21 CFR 700.35",
+  "heading": "Cosmetics containing sunscreen ingredients",
+  "part": "700",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/700/35",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-700.35",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) A product that includes the term “sunscreen” in its labeling or in any other way represents or suggests that it is intended to prevent, cure, treat, or mitigate disease or to affect a structure or function of the body comes within the definition of a drug in section 201(g)(1) of the act. Sunscreen active ingredients affect the structure or function of the body by absorbing, reflecting, or scattering the harmful, burning rays of the sun, thereby altering the normal physiological response to solar radiation. These ingredients also help to prevent diseases such as sunburn and may reduce the chance of premature skin aging, skin cancer, and other harmful effects due to the sun when used in conjunction with limiting sun exposure and wearing protective clothing. When consumers see the term “sunscreen” or similar sun protection terminology in the labeling of a product, they expect the product to protect them in some way from the harmful effects of the sun, irrespective of other labeling statements. Consequently, the use of the term “sunscreen” or similar sun protection terminology in a product's labeling generally causes the product to be subject to regulation as a drug. However, sunscreen ingredients may also be used in some products for nontherapeutic, nonphysiologic uses (e.g., as a color additive or to protect the color of the product). To avoid consumer misunderstanding, if a cosmetic product contains a sunscreen ingredient and uses the term “sunscreen” or similar sun protection terminology anywhere in its labeling, the term must be qualified by describing the cosmetic benefit provided by the sunscreen ingredient.",
+    "(b) The qualifying information required under paragraph (a) of this section shall appear prominently and conspicuously at least once in the labeling in conjunction with the term “sunscreen” or other similar sun protection terminology used in the labeling. For example: “Contains a sunscreen—to protect product color.”"
+  ],
+  "lean_modules": [
+    "GmpRules.Part700.Specific"
+  ],
+  "requirements": [
+    {
+      "id": "700.35(a)-scope",
+      "citation": "21 CFR 700.35(a)",
+      "quote": "Consequently, the use of the term “sunscreen” or similar sun protection terminology in a product's labeling generally causes the product to be subject to regulation as a drug.",
+      "type": "scope",
+      "plain": "A product that says 'sunscreen' (or similar sun-protection words), or otherwise claims to protect against the sun, is generally a drug, and the drug rules apply to it as well. The cosmetic rule below covers the narrow case of a sunscreen ingredient used only for a cosmetic purpose, such as protecting the product's color.",
+      "status": "machine_checked",
+      "key": "700.35(a)-scope",
+      "version": "v1",
+      "content_hash": "57b34361ecb3",
+      "url": "https://provengmp.org/rules/700/35#700.35(a)-scope",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.35(a)",
+      "citation": "21 CFR 700.35(a)",
+      "quote": "To avoid consumer misunderstanding, if a cosmetic product contains a sunscreen ingredient and uses the term “sunscreen” or similar sun protection terminology anywhere in its labeling, the term must be qualified by describing the cosmetic benefit provided by the sunscreen ingredient.",
+      "type": "rule",
+      "plain": "When a cosmetic contains a sunscreen ingredient and its labeling uses 'sunscreen' or similar sun-protection words anywhere, the labeling says what cosmetic benefit the ingredient gives (for example, 'to protect product color'). Without that qualifier the labeling is never approved.",
+      "pair": {
+        "must": "Labeling that qualifies the term with the cosmetic benefit, next to the term, must be approvable.",
+        "must_not": "Labeling of a cosmetic with a sunscreen ingredient never uses 'sunscreen' or similar words without stating the cosmetic benefit."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_35_must",
+        "must_not": "GmpRules.Part700.r700_35_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_35_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "700.35(a)",
+      "version": "v1",
+      "content_hash": "dee7593e7d67",
+      "url": "https://provengmp.org/rules/700/35#700.35(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.35(b)-1",
+      "citation": "21 CFR 700.35(b)",
+      "quote": "The qualifying information required under paragraph (a) of this section shall appear prominently and conspicuously at least once in the labeling in conjunction with the term “sunscreen” or other similar sun protection terminology used in the labeling.",
+      "type": "rule",
+      "plain": "The qualifier appears at least once right with the word 'sunscreen' (or the similar words), not only elsewhere on the package. The strict reading (D0) of 'in conjunction with' is the same sentence or phrase as the term, on the same panel, as in FDA's example 'Contains a sunscreen—to protect product color.' A benefit stated only on another panel fails (qualifier_far_away_fails).",
+      "pair": {
+        "must": "Labeling with the qualifier placed with the term at least once must be approvable.",
+        "must_not": "Labeling whose only statement of the cosmetic benefit is away from the term is never approved."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_35_must",
+        "must_not": "GmpRules.Part700.r700_35_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_35_doNothingFails",
+        "extra": [
+          "GmpRules.Part700.qualifier_far_away_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "700.35(b)-1",
+      "version": "v1",
+      "content_hash": "0ebb2c597f7d",
+      "url": "https://provengmp.org/rules/700/35#700.35(b)-1",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.35(b)-2",
+      "citation": "21 CFR 700.35(b)",
+      "quote": "shall appear prominently and conspicuously",
+      "type": "judgment",
+      "plain": "The qualifier is prominent and conspicuous: a consumer who sees the word 'sunscreen' also sees, without searching, that it is there for a cosmetic purpose.",
+      "decider": "The firm's person who approves labeling",
+      "evidence": [
+        "The label proof, showing the qualifier's type size, contrast and position next to the term",
+        "The type size and position of the term 'sunscreen' itself"
+      ],
+      "settles_into": {
+        "firm_decides": "The minimum type size and contrast of the qualifier compared with the term, and its position.",
+        "hard_rule": "The qualifier is printed in type at least {minimum share} of the size of the term, in the same color contrast, and within {placement} of it, on every label that uses the term.",
+        "signals": [
+          "A complaint or inquiry from a consumer who bought the product for sun protection"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "Tie the qualifier's size to the term's size: when the term grows on a new design, the qualifier grows with it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "700.35(b)-2",
+      "version": "v1",
+      "content_hash": "8e5f9250e339",
+      "url": "https://provengmp.org/rules/700/35#700.35(b)-2",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

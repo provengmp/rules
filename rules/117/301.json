@@ -1,0 +1,50 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.301",
+  "citation": "21 CFR 117.301",
+  "heading": "Records subject to the requirements of this subpart",
+  "part": "117",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/117/301",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.301",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Except as provided by paragraphs (b) and (c) of this section, all records required by this part are subject to all requirements of this subpart.",
+    "(b) The requirements of § 117.310 apply only to the written food safety plan.",
+    "(c) The requirements of § 117.305(b), (d), (e), and (f) do not apply to the records required by § 117.201."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.301(a)",
+      "citation": "21 CFR 117.301(a)",
+      "quote": "Except as provided by paragraphs (b) and (c) of this section, all records required by this part are subject to all requirements of this subpart.",
+      "type": "scope",
+      "plain": "Every record Part 117 requires follows every rule in Subpart F, with two exceptions: the signing rule of 117.310 applies only to the food safety plan, and a qualified facility's 117.201 records are free of 117.305(b), (d), (e), and (f) (actual values, made at the time, detail, and the identifying information).",
+      "status": "machine_checked",
+      "key": "117.301(a)",
+      "version": "v1",
+      "content_hash": "c5ebe463b085",
+      "url": "https://provengmp.org/rules/117/301#117.301(a)"
+    },
+    {
+      "id": "117.301(c)",
+      "citation": "21 CFR 117.301(c)",
+      "quote": "The requirements of § 117.305(b), (d), (e), and (f) do not apply to the records required by § 117.201.",
+      "type": "scope",
+      "plain": "A qualified facility's records behind its attestations still have to be originals, true copies, or electronic records, and accurate, indelible, and legible (117.305(a) and (c)), but not the other items of 117.305.",
+      "status": "machine_checked",
+      "key": "117.301(c)",
+      "version": "v1",
+      "content_hash": "127e41594959",
+      "url": "https://provengmp.org/rules/117/301#117.301(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

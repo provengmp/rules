@@ -1,0 +1,67 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.7",
+  "citation": "21 CFR 117.7",
+  "heading": "Applicability of subparts C, D, and G of this part to a facility solely engaged in the storage of unexposed packaged food",
+  "part": "117",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/117/7",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.7",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Applicability of subparts C and G. Subparts C and G of this part do not apply to a facility solely engaged in the storage of unexposed packaged food.",
+    "(b) Applicability of subpart D. A facility solely engaged in the storage of unexposed packaged food, including unexposed packaged food that requires time/temperature control to significantly minimize or prevent the growth of, or toxin production by, pathogens is subject to the modified requirements in § 117.206 for any unexposed packaged food that requires time/temperature control to significantly minimize or prevent the growth of, or toxin production by, pathogens."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartA"
+  ],
+  "requirements": [
+    {
+      "id": "117.7(a)",
+      "citation": "21 CFR 117.7(a)",
+      "quote": "Subparts C and G of this part do not apply to a facility solely engaged in the storage of unexposed packaged food.",
+      "type": "scope",
+      "plain": "A facility that does nothing but store food that is packaged and never exposed is outside the preventive-controls (C) and supply-chain (G) subparts. The model reads \"solely\" strictly: one other activity on site (repacking, relabeling, opening cases to pick loose product) puts the facility back under C and G. Subpart B still applies.",
+      "lean": {
+        "extra": [
+          "GmpRules.Part117.SubpartA.subpartsCGApply"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Write down the basis for claiming this exemption and recheck it whenever a new activity starts on site; a single repack or rework station ends it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.7(a)",
+      "version": "v1",
+      "content_hash": "1f0a242f701d",
+      "url": "https://provengmp.org/rules/117/7#117.7(a)"
+    },
+    {
+      "id": "117.7(b)",
+      "citation": "21 CFR 117.7(b)",
+      "quote": "A facility solely engaged in the storage of unexposed packaged food, including unexposed packaged food that requires time/temperature control to significantly minimize or prevent the growth of, or toxin production by, pathogens is subject to the modified requirements in § 117.206 for any unexposed packaged food that requires time/temperature control to significantly minimize or prevent the growth of, or toxin production by, pathogens.",
+      "type": "scope",
+      "plain": "If such a storage facility holds any packaged food that needs time and temperature control for safety (for example chilled ready-to-eat foods), the modified requirements of 117.206 apply to that food: temperature controls, monitoring, corrective action, verification, and records. The rule set states those duties at 117.206.",
+      "lean": {
+        "extra": [
+          "GmpRules.Part117.SubpartA.modified117_206Applies"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.7(b)",
+      "version": "v1",
+      "content_hash": "1d7c04421b99",
+      "url": "https://provengmp.org/rules/117/7#117.7(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

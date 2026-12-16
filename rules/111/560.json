@@ -1,0 +1,124 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.560",
+  "citation": "21 CFR 111.560",
+  "heading": "What requirements apply to the review and investigation of a product complaint?",
+  "part": "111",
+  "subpart": "O",
+  "url": "https://provengmp.org/rules/111/560",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.560",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) A qualified person must:",
+    "(1) Review all product complaints to determine whether the product complaint involves a possible failure of a dietary supplement to meet any of its specifications, or any other requirements of this part 111, including those specifications and other requirements that, if not met, may result in a risk of illness or injury; and",
+    "(2) Investigate any product complaint that involves a possible failure of a dietary supplement to meet any of its specifications, or any other requirements of this part, including those specifications and other requirements that, if not met, may result in a risk of illness or injury.",
+    "(b) Quality control personnel must review and approve decisions about whether to investigate a product complaint and review and approve the findings and followup action of any investigation performed.",
+    "(c) The review and investigation of the product complaint by a qualified person, and the review by quality control personnel about whether to investigate a product complaint, and the findings and followup action of any investigation performed, must extend to all relevant batches and records."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartN"
+  ],
+  "requirements": [
+    {
+      "id": "111.560(a)",
+      "citation": "21 CFR 111.560(a)",
+      "quote": "A qualified person must:",
+      "type": "rule",
+      "plain": "A qualified person reviews every complaint. If it may mean that the product failed a specification or a requirement, that person investigates it. A possible failure is enough; proof is not needed to start. ProvenGMP's strict reading (D0), beyond the regulation's words: a complaint that reports an illness or injury (\"it made me feel sick\") always counts as a possible failure and is always investigated, until the batch has been looked at.",
+      "pair": {
+        "must": "The system must let a complaint that was reviewed, investigated where needed, and approved be closed.",
+        "must_not": "A complaint is never closed without the review, and never without an investigation when a failure is possible or the complaint reports an illness or injury."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_560_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_560_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_560_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartN.possible_failure_is_investigated",
+          "GmpRules.Part111.SubpartN.illness_report_is_investigated"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "111.560(b)",
+          "111.560(c)",
+          "111.135",
+          "111.570",
+          "211.198"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Close an illness or injury complaint without an investigation when a qualified person finds no plausible link to the product.",
+          "risk": "A real contamination or formulation problem is dismissed as coincidence, and the batch stays on the market.",
+          "control": "Only through the firm's own documented change process, with written criteria for 'no plausible link', quality control personnel's approval of each such decision (111.560(b)), and a trend review of every illness report."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.560(a)",
+      "version": "v2",
+      "content_hash": "5a35abb02e5c",
+      "url": "https://provengmp.org/rules/111/560#111.560(a)"
+    },
+    {
+      "id": "111.560(b)",
+      "citation": "21 CFR 111.560(b)",
+      "quote": "Quality control personnel must review and approve decisions about whether to investigate a product complaint and review and approve the findings and followup action of any investigation performed.",
+      "type": "rule",
+      "plain": "Quality control personnel approve the decision to investigate or not, and the findings and followup. This is the same rule as 111.135.",
+      "pair": {
+        "must": "The system must let a complaint with both approvals be closed.",
+        "must_not": "A complaint is never closed while one of those approvals is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_560_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_560_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_560_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "111.560(a)",
+          "111.135",
+          "111.570"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.560(b)",
+      "version": "v2",
+      "content_hash": "5fd25c0503f9",
+      "url": "https://provengmp.org/rules/111/560#111.560(b)"
+    },
+    {
+      "id": "111.560(c)",
+      "citation": "21 CFR 111.560(c)",
+      "quote": "The review and investigation of the product complaint by a qualified person, and the review by quality control personnel about whether to investigate a product complaint, and the findings and followup action of any investigation performed, must extend to all relevant batches and records.",
+      "type": "rule",
+      "plain": "The review looks at every batch and every record the complaint could concern, and not only at the one bottle.",
+      "pair": {
+        "must": "The system must let a complaint whose review covered every relevant batch be closed.",
+        "must_not": "A complaint is never closed while a relevant batch or record was left out."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_560_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_560_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_560_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.560(c)",
+      "version": "v2",
+      "content_hash": "a35c4c576a47",
+      "url": "https://provengmp.org/rules/111/560#111.560(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

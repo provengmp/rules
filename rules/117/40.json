@@ -1,0 +1,386 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.40",
+  "citation": "21 CFR 117.40",
+  "heading": "Equipment and utensils",
+  "part": "117",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/117/40",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.40",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a)(1) All plant equipment and utensils used in manufacturing, processing, packing, or holding food must be so designed and of such material and workmanship as to be adequately cleanable, and must be adequately maintained to protect against allergen cross-contact and contamination.",
+    "(2) Equipment and utensils must be designed, constructed, and used appropriately to avoid the adulteration of food with lubricants, fuel, metal fragments, contaminated water, or any other contaminants.",
+    "(3) Equipment must be installed so as to facilitate the cleaning and maintenance of the equipment and of adjacent spaces.",
+    "(4) Food-contact surfaces must be corrosion-resistant when in contact with food.",
+    "(5) Food-contact surfaces must be made of nontoxic materials and designed to withstand the environment of their intended use and the action of food, and, if applicable, cleaning compounds, sanitizing agents, and cleaning procedures.",
+    "(6) Food-contact surfaces must be maintained to protect food from allergen cross-contact and from being contaminated by any source, including unlawful indirect food additives.",
+    "(b) Seams on food-contact surfaces must be smoothly bonded or maintained so as to minimize accumulation of food particles, dirt, and organic matter and thus minimize the opportunity for growth of microorganisms and allergen cross-contact.",
+    "(c) Equipment that is in areas where food is manufactured, processed, packed, or held and that does not come into contact with food must be so constructed that it can be kept in a clean and sanitary condition.",
+    "(d) Holding, conveying, and manufacturing systems, including gravimetric, pneumatic, closed, and automated systems, must be of a design and construction that enables them to be maintained in an appropriate clean and sanitary condition.",
+    "(e) Each freezer and cold storage compartment used to store and hold food capable of supporting growth of microorganisms must be fitted with an indicating thermometer, temperature-measuring device, or temperature-recording device so installed as to show the temperature accurately within the compartment.",
+    "(f) Instruments and controls used for measuring, regulating, or recording temperatures, pH, acidity, water activity, or other conditions that control or prevent the growth of undesirable microorganisms in food must be accurate and precise and adequately maintained, and adequate in number for their designated uses.",
+    "(g) Compressed air or other gases mechanically introduced into food or used to clean food-contact surfaces or equipment must be treated in such a way that food is not contaminated with unlawful indirect food additives."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.S117_40"
+  ],
+  "requirements": [
+    {
+      "id": "117.40(a)(1)",
+      "citation": "21 CFR 117.40(a)(1)",
+      "quote": "All plant equipment and utensils used in manufacturing, processing, packing, or holding food must be so designed and of such material and workmanship as to be adequately cleanable, and must be adequately maintained to protect against allergen cross-contact and contamination.",
+      "type": "judgment",
+      "plain": "Every piece of equipment and every utensil used for food is designed, made and finished so it can be cleaned well enough, and is kept in repair so it does not cause allergen cross-contact or contamination. What counts as cleanable and well maintained is a judgment the firm settles in its equipment and sanitation procedures.",
+      "decider": "The person the firm makes responsible for equipment hygiene (the supervisor 117.4(c) requires), before equipment is put into service and at each maintenance check",
+      "evidence": [
+        "Equipment drawings or specifications showing hygienic design: no dead legs, crevices or hollow areas that cannot be reached",
+        "Results of cleaning checks after the written cleaning method (visual inspection, ATP or allergen swabs where used)",
+        "Maintenance and repair records, and any temporary repairs (tape, wire, cardboard) found in use"
+      ],
+      "settles_into": {
+        "firm_decides": "For each piece of equipment, how it is shown to be cleanable before first use, what the preventive maintenance schedule is, and which temporary repairs are never allowed on food equipment.",
+        "hard_rule": "{equipment} goes into food service only after {the hygienic design check} is recorded; it is maintained every {interval}; and any part found {damaged, worn, or held by a temporary repair} takes it out of service until repaired.",
+        "signals": [
+          "cleaning checks that fail on the same equipment more than once",
+          "allergen or microbial swab positives after cleaning",
+          "foreign-matter complaints traced to equipment wear"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "List utensils (scoops, paddles, hoses, brushes) in the equipment register too: they are named in the rule, and they are often missed."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.40(a)(1)",
+      "version": "v1",
+      "content_hash": "b8df5085e202",
+      "url": "https://provengmp.org/rules/117/40#117.40(a)(1)"
+    },
+    {
+      "id": "117.40(a)(2)",
+      "citation": "21 CFR 117.40(a)(2)",
+      "quote": "Equipment and utensils must be designed, constructed, and used appropriately to avoid the adulteration of food with lubricants, fuel, metal fragments, contaminated water, or any other contaminants.",
+      "type": "judgment",
+      "plain": "Equipment is designed, built and run so that lubricants, fuel, metal fragments, contaminated water and any other contaminant cannot get into food. The firm decides how for each risk, and the strict reading (D0) is that where a lubricant could touch food it is a food-grade lubricant, and where metal can break off there is a way to find it.",
+      "decider": "The person responsible for equipment hygiene, with maintenance, for each line",
+      "evidence": [
+        "Where lubricants, fuel or hydraulic fluid could reach food, and the grade of each one used there",
+        "Points where metal can wear or break (screens, blades, mixers), and how fragments are found (inspection, metal detection)",
+        "Water sources that can reach the equipment, including condensate and cooling water"
+      ],
+      "settles_into": {
+        "firm_decides": "For each line, which contaminants could reach food from its equipment, and the control for each: lubricant grade, guards and drip trays, screen and blade checks, metal detection and its test pieces.",
+        "hard_rule": "On {line}, only {food-grade lubricant} is used wherever incidental food contact is possible, {screens and blades} are checked intact every {interval}, and food passes {metal detection or equivalent} that is challenged with {test pieces} every {interval}; a failed check holds all food since the last good check.",
+        "signals": [
+          "foreign-matter complaints",
+          "metal detector rejects that trace back to the same machine",
+          "non-food-grade lubricant found on a food line"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Use a non-food-grade lubricant on a part above the food zone.",
+          "risk": "A leak or drip carries a non-food lubricant into food.",
+          "control": "Only through the firm's documented change process, with a written assessment that no path to food exists, a guard or drip tray, and inspection at each maintenance."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.40(a)(2)",
+      "version": "v1",
+      "content_hash": "bdfc04cd5a91",
+      "url": "https://provengmp.org/rules/117/40#117.40(a)(2)"
+    },
+    {
+      "id": "117.40(a)(3)",
+      "citation": "21 CFR 117.40(a)(3)",
+      "quote": "Equipment must be installed so as to facilitate the cleaning and maintenance of the equipment and of adjacent spaces.",
+      "type": "judgment",
+      "plain": "Equipment is installed so that it, and the floor, walls and spaces around and under it, can be cleaned and maintained: enough clearance to reach, or sealed to the floor or wall. Whether an installation does that is a judgment made before it is used.",
+      "decider": "The person responsible for equipment hygiene, at installation and after any move",
+      "evidence": [
+        "Clearance from walls, floors and ceilings, or a sealed mounting",
+        "Whether cleaners can reach and see every adjacent surface"
+      ],
+      "settles_into": {
+        "firm_decides": "The minimum clearance (or sealing) for each kind of equipment, and the check made before newly installed or moved equipment is used.",
+        "hard_rule": "{equipment} is used only after its installation has been checked for {clearance in inches, or sealed mounting} on every side and the check is recorded.",
+        "signals": [
+          "debris or pests found under or behind equipment",
+          "areas cleaners report they cannot reach"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.40(a)(3)",
+      "version": "v1",
+      "content_hash": "47e13ec332ed",
+      "url": "https://provengmp.org/rules/117/40#117.40(a)(3)"
+    },
+    {
+      "id": "117.40(a)(4)",
+      "citation": "21 CFR 117.40(a)(4)",
+      "quote": "Food-contact surfaces must be corrosion-resistant when in contact with food.",
+      "type": "rule",
+      "plain": "Food touches only surfaces that resist corrosion by that food. A surface that pits, rusts or corrodes in contact with the food (for example plain steel with an acid food) is taken out of food contact.",
+      "pair": {
+        "must": "A food-contact surface that is corrosion-resistant, nontoxic, rated for its use and with sealed seams must be able to be used.",
+        "must_not": "Food is never in contact with a surface that is not corrosion-resistant when in contact with that food."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_40.surface_must",
+        "must_not": "GmpRules.Part117.S117_40.surface_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_40.surface_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.40(a)(4)",
+      "version": "v1",
+      "content_hash": "56413a920cfd",
+      "url": "https://provengmp.org/rules/117/40#117.40(a)(4)"
+    },
+    {
+      "id": "117.40(a)(5)",
+      "citation": "21 CFR 117.40(a)(5)",
+      "quote": "Food-contact surfaces must be made of nontoxic materials and designed to withstand the environment of their intended use and the action of food, and, if applicable, cleaning compounds, sanitizing agents, and cleaning procedures.",
+      "type": "rule",
+      "plain": "Food touches only surfaces made of nontoxic material and designed to withstand where they are used, the food itself, and the cleaners, sanitizers and cleaning methods used on them. The strict reading (D0) is that the firm holds evidence for each food-contact material (a supplier's food-contact compliance statement or equivalent) before it is used, and that a surface the cleaning chemistry or the food is visibly degrading is out of use.",
+      "pair": {
+        "must": "A food-contact surface that is corrosion-resistant, nontoxic, rated for its use and with sealed seams must be able to be used.",
+        "must_not": "Food is never in contact with a surface that is toxic, or not designed to withstand its environment, the food, and the cleaning applied to it."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_40.surface_must",
+        "must_not": "GmpRules.Part117.S117_40.surface_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_40.surface_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the food-contact compliance statement for every gasket, belt, hose and plastic part, and check that a replacement part has one too: substitutions at repair time are where nontoxic material is lost."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.40(a)(5)",
+      "version": "v1",
+      "content_hash": "1b65bb58f103",
+      "url": "https://provengmp.org/rules/117/40#117.40(a)(5)"
+    },
+    {
+      "id": "117.40(a)(6)",
+      "citation": "21 CFR 117.40(a)(6)",
+      "quote": "Food-contact surfaces must be maintained to protect food from allergen cross-contact and from being contaminated by any source, including unlawful indirect food additives.",
+      "type": "judgment",
+      "plain": "Food-contact surfaces are kept, between uses and during them, so they do not pass allergens from one food to another and do not contaminate food from any source, including substances that migrate from the surface itself. How that is done (cleaning between allergen runs, inspection, replacement of worn parts) is settled in the firm's written procedures.",
+      "decider": "The person responsible for equipment hygiene, with the person who schedules production",
+      "evidence": [
+        "Which foods with which allergens run on each surface, and in what order",
+        "Cleaning and verification between allergen changeovers",
+        "Condition of surfaces that wear (belts, gaskets, cutting boards)"
+      ],
+      "settles_into": {
+        "firm_decides": "For each shared surface, the changeover cleaning and its verification between allergen profiles, and when a worn surface is replaced.",
+        "hard_rule": "After running {allergen}, {surface} is used for food without {allergen} only after {changeover cleaning} and a passing {verification}; a surface found {worn condition} is replaced before next use.",
+        "signals": [
+          "allergen swab positives after changeover",
+          "undeclared-allergen complaints or recalls",
+          "worn surfaces found in use"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.40(a)(6)",
+      "version": "v1",
+      "content_hash": "4030bf442785",
+      "url": "https://provengmp.org/rules/117/40#117.40(a)(6)"
+    },
+    {
+      "id": "117.40(b)",
+      "citation": "21 CFR 117.40(b)",
+      "quote": "Seams on food-contact surfaces must be smoothly bonded or maintained so as to minimize accumulation of food particles, dirt, and organic matter and thus minimize the opportunity for growth of microorganisms and allergen cross-contact.",
+      "type": "rule",
+      "plain": "Every seam on a food-contact surface is smoothly bonded or kept sealed, so food particles, dirt and organic matter cannot collect in it. A seam that opens (a cracked weld, a lifted gasket) takes the surface out of food contact until it is repaired.",
+      "pair": {
+        "must": "A food-contact surface whose seams are smoothly bonded or sealed must be able to be used.",
+        "must_not": "Food is never in contact with a surface whose seam is open or rough enough to collect food particles, dirt or organic matter."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_40.surface_must",
+        "must_not": "GmpRules.Part117.S117_40.surface_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_40.surface_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_40.open_seam_stops"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.40(b)",
+      "version": "v1",
+      "content_hash": "a58562db17f0",
+      "url": "https://provengmp.org/rules/117/40#117.40(b)"
+    },
+    {
+      "id": "117.40(c)",
+      "citation": "21 CFR 117.40(c)",
+      "quote": "Equipment that is in areas where food is manufactured, processed, packed, or held and that does not come into contact with food must be so constructed that it can be kept in a clean and sanitary condition.",
+      "type": "judgment",
+      "plain": "Equipment in food areas that never touches food (frames, motors, control panels, carts) is still built so it can be kept clean and sanitary, because what collects on it can fall or be carried into food.",
+      "decider": "The person responsible for equipment hygiene",
+      "evidence": [
+        "Surfaces and hollow parts of non-contact equipment that collect dust, food debris or water",
+        "Cleaning records for non-contact equipment"
+      ],
+      "settles_into": {
+        "firm_decides": "Which non-contact equipment sits in food areas, how each is cleaned, and how often.",
+        "hard_rule": "{non-contact equipment} in {area} is built of {cleanable construction} and cleaned every {interval}, recorded.",
+        "signals": [
+          "debris or growth found on frames and panels above exposed food",
+          "pest activity in hollow equipment parts"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.40(c)",
+      "version": "v1",
+      "content_hash": "be1cbd45b177",
+      "url": "https://provengmp.org/rules/117/40#117.40(c)"
+    },
+    {
+      "id": "117.40(d)",
+      "citation": "21 CFR 117.40(d)",
+      "quote": "Holding, conveying, and manufacturing systems, including gravimetric, pneumatic, closed, and automated systems, must be of a design and construction that enables them to be maintained in an appropriate clean and sanitary condition.",
+      "type": "judgment",
+      "plain": "Systems that hold, move or make food, including closed, pneumatic, gravimetric and automated ones, are designed and built so they can be kept clean and sanitary: they can be opened, inspected and cleaned (or cleaned in place and shown to be clean).",
+      "decider": "The person responsible for equipment hygiene, at design or purchase and after changes",
+      "evidence": [
+        "How each closed system is opened or cleaned in place, and how cleanliness is shown",
+        "Inspection results of internal surfaces"
+      ],
+      "settles_into": {
+        "firm_decides": "For each closed or automated system, its cleaning method (manual or clean-in-place), how cleanliness inside is verified, and how often.",
+        "hard_rule": "{system} is cleaned by {method} every {interval}, and food runs only after {internal verification} passes.",
+        "signals": [
+          "residue found when a closed system is opened",
+          "microbial results trending up downstream of a closed system"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.40(d)",
+      "version": "v1",
+      "content_hash": "467d39f36e4e",
+      "url": "https://provengmp.org/rules/117/40#117.40(d)"
+    },
+    {
+      "id": "117.40(e)",
+      "citation": "21 CFR 117.40(e)",
+      "quote": "Each freezer and cold storage compartment used to store and hold food capable of supporting growth of microorganisms must be fitted with an indicating thermometer, temperature-measuring device, or temperature-recording device so installed as to show the temperature accurately within the compartment.",
+      "type": "rule",
+      "plain": "Food that can support microbial growth is held only in a freezer or cold compartment that has its own thermometer or temperature device, placed so it shows the temperature inside that compartment accurately. A device that reads the room, or one that is missing or broken, means the food is not held there.",
+      "pair": {
+        "must": "A compartment fitted with a device that shows its temperature accurately must be able to hold food.",
+        "must_not": "Food capable of supporting microbial growth is never held in a freezer or cold compartment without such a device."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_40.cold_must",
+        "must_not": "GmpRules.Part117.S117_40.cold_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_40.cold_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "A recording device with an alarm shows what happened between readings; an indicating thermometer shows only the moment it is read."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.40(e)",
+      "version": "v1",
+      "content_hash": "5c5cc8c20850",
+      "url": "https://provengmp.org/rules/117/40#117.40(e)"
+    },
+    {
+      "id": "117.40(f)-1",
+      "citation": "21 CFR 117.40(f)",
+      "quote": "Instruments and controls used for measuring, regulating, or recording temperatures, pH, acidity, water activity, or other conditions that control or prevent the growth of undesirable microorganisms in food must be accurate and precise",
+      "type": "rule",
+      "plain": "A step whose safety depends on temperature, pH, acidity, water activity or a similar condition runs only while every instrument it relies on is within its accuracy and precision limits, its next check is not overdue, and there is an instrument for every point that must be measured or controlled. An instrument found out of limits stops the step, for any check interval the firm sets.",
+      "pair": {
+        "must": "A step whose instruments are within limits, not overdue and sufficient in number must be able to run.",
+        "must_not": "No step that relies on an instrument to control microbial growth runs while that instrument is out of its accuracy or precision limits, overdue for its check, or missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_40.instruments_must",
+        "must_not": "GmpRules.Part117.S117_40.instruments_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_40.instruments_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_40.overdue_instrument_blocks"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.40(f)-1",
+      "version": "v1",
+      "content_hash": "cff0156f0438",
+      "url": "https://provengmp.org/rules/117/40#117.40(f)-1"
+    },
+    {
+      "id": "117.40(f)-2",
+      "citation": "21 CFR 117.40(f)",
+      "quote": "and adequately maintained, and adequate in number for their designated uses.",
+      "type": "judgment",
+      "plain": "The firm decides, for each instrument, how it is maintained and checked and how many are needed. Once decided, those values feed the hard rule in 117.40(f)-1.",
+      "decider": "The person responsible for the process the instrument controls (a preventive controls qualified individual where Subpart C applies)",
+      "evidence": [
+        "The instrument's limits for accuracy and precision against the process limit it guards",
+        "Calibration and maintenance history, and any drift found",
+        "The points in the process that must be measured or controlled"
+      ],
+      "settles_into": {
+        "firm_decides": "For each instrument, the accuracy and precision limits, the calibration method and interval, and the number and placement needed.",
+        "hard_rule": "{instrument} is checked against {reference} every {interval} and stays within {limit}; {number} instruments are placed at {points}; a check out of limits holds all food made since the last good check.",
+        "signals": [
+          "calibration checks found out of limits",
+          "readings that disagree between two instruments at the same point"
+        ],
+        "lean": "GmpRules.Part117.S117_40.overdue_instrument_blocks"
+      },
+      "status": "machine_checked",
+      "key": "117.40(f)-2",
+      "version": "v1",
+      "content_hash": "2b2168c6c8c9",
+      "url": "https://provengmp.org/rules/117/40#117.40(f)-2"
+    },
+    {
+      "id": "117.40(g)",
+      "citation": "21 CFR 117.40(g)",
+      "quote": "Compressed air or other gases mechanically introduced into food or used to clean food-contact surfaces or equipment must be treated in such a way that food is not contaminated with unlawful indirect food additives.",
+      "type": "rule",
+      "plain": "Compressed air or any other gas that is blown into food, or used to clean food-contact surfaces or equipment, is used only while it is treated (for example filtered and oil-free) so it cannot carry unlawful indirect food additives into food. A failed filter or an oil-lubricated compressor without treatment stops its use.",
+      "pair": {
+        "must": "Treated compressed air or gas must be able to be used on food and food-contact surfaces.",
+        "must_not": "Untreated compressed air or gas is never introduced into food or used to clean food-contact surfaces or equipment."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_40.gas_must",
+        "must_not": "GmpRules.Part117.S117_40.gas_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_40.gas_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_40.failed_filter_stops"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Set filter change intervals and test the air at the point of use, not only at the compressor."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.40(g)",
+      "version": "v1",
+      "content_hash": "7e5d11b217d8",
+      "url": "https://provengmp.org/rules/117/40#117.40(g)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,104 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.115",
+  "citation": "21 CFR 211.115",
+  "heading": "Reprocessing",
+  "part": "211",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/211/115",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.115",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Written procedures shall be established and followed prescribing a system for reprocessing batches that do not conform to standards or specifications and the steps to be taken to insure that the reprocessed batches will conform with all established standards, specifications, and characteristics.",
+    "(b) Reprocessing shall not be performed without the review and approval of the quality control unit."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_110"
+  ],
+  "requirements": [
+    {
+      "id": "211.115(a)-1",
+      "citation": "21 CFR 211.115(a)",
+      "quote": "Written procedures shall be established and followed prescribing a system for reprocessing batches that do not conform to standards or specifications and the steps to be taken to insure that the reprocessed batches will conform with all established standards, specifications, and characteristics.",
+      "type": "rule",
+      "plain": "A batch that fails is reprocessed only under a written procedure that sets out the system for doing it and the steps that will make the batch conform to every standard. The procedure is followed as written; a departure is not 'following' it and starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)). Strict reading taken here (D0), beyond the regulation's words: the reprocessing steps are validated before they are used, because testing the reprocessed batch alone cannot show effects such as shortened shelf life or changed dissolution.",
+      "pair": {
+        "must": "The system must let reprocessing go ahead when the written system and steps are in place and the quality control unit has approved it.",
+        "must_not": "No batch is ever reprocessed without a written system for reprocessing and the steps that make the batch conform."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_110.r211_115_must",
+        "must_not": "GmpRules.Part211.S211_110.r211_115_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_110.r211_115_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.r211_22_d_must",
+          "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Reprocess with steps that are written and approved but not yet validated, relying on full testing of the reprocessed batch.",
+          "risk": "The batch passes release tests but has a shorter shelf life or changed dissolution that the release tests do not catch.",
+          "control": "Only through the firm's documented change process, with added stability testing of the reprocessed batch and the quality control unit's written justification for each use."
+        }
+      ],
+      "key": "211.115(a)-1",
+      "version": "v3",
+      "content_hash": "fbab3a20c361",
+      "url": "https://provengmp.org/rules/211/115#211.115(a)-1"
+    },
+    {
+      "id": "211.115(b)",
+      "citation": "21 CFR 211.115(b)",
+      "quote": "Reprocessing shall not be performed without the review and approval of the quality control unit.",
+      "type": "rule",
+      "plain": "The quality control unit reviews and approves each reprocessing before it starts. The strict reading taken here (D0) is approval batch by batch. An approved general procedure does not count as approval for a particular batch. After reprocessing, the batch goes back to quarantine and is tested from the beginning (211.165(f)); its earlier failing results stay on the record. No one approves reprocessing of work they performed or supervised (follows the ProvenGMP baseline on independence, D8). Strict reading taken here (D0), beyond the regulation's words: no batch is reprocessed while the investigation into its failure, or any other investigation on it (an OOS, deviation or complaint investigation, or the 211.192 investigation of an unexplained discrepancy), is still open, because until the cause is known nobody can be sure that reprocessing fixes it. The shared lot-release model proves the same rule, so a rejected lot can never be reprocessed and released without the quality control unit's approval.",
+      "pair": {
+        "must": "The system must let a reprocessing the quality control unit has reviewed and approved go ahead once the batch's investigations are closed.",
+        "must_not": "No batch is ever reprocessed without the quality control unit's review and approval (review without approval is not enough), and none while any investigation on it is open, including the 211.192 investigation of an unexplained discrepancy."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_110.r211_115_must",
+        "must_not": "GmpRules.Part211.S211_110.r211_115_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_110.r211_115_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_165_f_reprocess_retests",
+          "GmpRules.Part211.LotRelease.r211_115_b_mustNot",
+          "GmpRules.Part211.LotRelease.no_reprocess_while_investigation_open",
+          "GmpRules.Part211.LotRelease.no_reprocess_while_discrepancy_open",
+          "GmpRules.Part211.LotRelease.reprocess_keeps_history",
+          "GmpRules.Part211.LotRelease.lot_release_chain_consistent"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Give one standing approval for a routine, validated reprocessing step (for example, regrinding tablets that are outside the weight limits), instead of approving each batch.",
+          "risk": "Reprocessing becomes normal, and the fault that keeps making bad tablets is never fixed.",
+          "control": "Only through the firm's own documented change process: the step is validated and written into the master production record, the number of times it may be used is limited, and the quality control unit reviews how often it is used."
+        },
+        {
+          "change": "Start reprocessing while the failure investigation is still open, when the cause is already evident.",
+          "risk": "The real cause is something else, and the reprocessed batch carries the same defect.",
+          "control": "Only through the firm's documented change process: the quality control unit's written approval names the evident cause, and the batch is not released until the investigation closes (D1)."
+        }
+      ],
+      "key": "211.115(b)",
+      "version": "v4",
+      "content_hash": "b829f29a4578",
+      "url": "https://provengmp.org/rules/211/115#211.115(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

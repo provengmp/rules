@@ -1,0 +1,203 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.204",
+  "citation": "21 CFR 211.204",
+  "heading": "Returned drug products",
+  "part": "211",
+  "subpart": "K",
+  "url": "https://provengmp.org/rules/211/204",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.204",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Returned drug products shall be identified as such and held. If the conditions under which returned drug products have been held, stored, or shipped before or during their return, or if the condition of the drug product, its container, carton, or labeling, as a result of storage or shipping, casts doubt on the safety, identity, strength, quality or purity of the drug product, the returned drug product shall be destroyed unless examination, testing, or other investigations prove the drug product meets appropriate standards of safety, identity, strength, quality, or purity. A drug product may be reprocessed provided the subsequent drug product meets appropriate standards, specifications, and characteristics. Records of returned drug products shall be maintained and shall include the name and label potency of the drug product dosage form, lot number (or control number or batch number), reason for the return, quantity returned, date of disposition, and ultimate disposition of the returned drug product. If the reason for a drug product being returned implicates associated batches, an appropriate investigation shall be conducted in accordance with the requirements of § 211.192. Procedures for the holding, testing, and reprocessing of returned drug products shall be in writing and shall be followed."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_204",
+    "GmpRules.Part211.FeedbackLoop"
+  ],
+  "requirements": [
+    {
+      "id": "211.204-1",
+      "citation": "21 CFR 211.204",
+      "quote": "Returned drug products shall be identified as such and held.",
+      "type": "rule",
+      "plain": "A product that comes back is marked as returned and held apart from good stock until someone decides what to do with it.",
+      "pair": {
+        "must": "A returned product must be marked as returned and held.",
+        "must_not": "A returned product never goes back to stock without having been marked and held."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_204.r211_204_hold_must",
+        "must_not": "GmpRules.Part211.S211_204.r211_204_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_204.r211_204_hold_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.FeedbackLoop.capture_must",
+          "GmpRules.Part211.FeedbackLoop.assign_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.204-5",
+          "211.192",
+          "211.198",
+          "211.180"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.204-1",
+      "version": "v3",
+      "content_hash": "e9384e0cafa7",
+      "url": "https://provengmp.org/rules/211/204#211.204-1"
+    },
+    {
+      "id": "211.204-2",
+      "citation": "21 CFR 211.204",
+      "quote": "If the conditions under which returned drug products have been held, stored, or shipped before or during their return, or if the condition of the drug product, its container, carton, or labeling, as a result of storage or shipping, casts doubt on the safety, identity, strength, quality or purity of the drug product, the returned drug product shall be destroyed unless examination, testing, or other investigations prove the drug product meets appropriate standards of safety, identity, strength, quality, or purity.",
+      "type": "rule",
+      "plain": "If there is any doubt about what happened to the product while it was away, it is destroyed unless the firm proves that it is still good. The strict reading taken here (D0) is that not knowing how the product was stored is itself a doubt. The burden is on the firm: the product is bad until proved good. The text lists safety, identity, strength, quality 'or' purity; the strict reading taken here (D0) is that the proof covers all five, because a product with the right strength can still be contaminated.",
+      "pair": {
+        "must": "A returned product whose doubt was not answered must be destroyed.",
+        "must_not": "A returned product never goes back to stock while there is an unanswered doubt about it, including an unknown storage history."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_204.r211_204_must",
+        "must_not": "GmpRules.Part211.S211_204.r211_204_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_204.r211_204_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_204.unknown_history_is_doubt"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Prove only the qualities the doubt bears on (for example, strength alone after a temperature excursion), instead of all five.",
+          "risk": "The doubt was misjudged: a return that sat warm and wet is also contaminated, and only strength was checked.",
+          "control": "Only through the firm's own documented change process: a written assessment, approved by the quality control unit, that ties each kind of doubt to the qualities it can affect, and every return assessed against it."
+        }
+      ],
+      "key": "211.204-2",
+      "version": "v2",
+      "content_hash": "2f3c4ba8ea39",
+      "url": "https://provengmp.org/rules/211/204#211.204-2"
+    },
+    {
+      "id": "211.204-3",
+      "citation": "21 CFR 211.204",
+      "quote": "A drug product may be reprocessed provided the subsequent drug product meets appropriate standards, specifications, and characteristics.",
+      "type": "rule",
+      "plain": "A returned product may be reprocessed, but then it starts over: it goes into quarantine with no passing result and has to be tested and pass again. A returned lot comes back into the lot-release model as held, rejected stock (211.204-1), never as a released or shipped lot; from there the reprocessing rules of 211.115 and 211.165(f) apply, including the quality control unit's review and approval of the reprocessing (211.115(b)).",
+      "pair": {
+        "must": "The system must let a returned lot, held as rejected stock, be reprocessed back into quarantine once the quality control unit approves it and no investigation on it is open.",
+        "must_not": "Reprocessed product is never released on its old results; it starts untested."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_165_f_reprocess_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_165_f_reprocess_retests",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_165_f_reprocess_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.204-3",
+      "version": "v3",
+      "content_hash": "aa94d84b9036",
+      "url": "https://provengmp.org/rules/211/204#211.204-3"
+    },
+    {
+      "id": "211.204-4",
+      "citation": "21 CFR 211.204",
+      "quote": "Records of returned drug products shall be maintained and shall include the name and label potency of the drug product dosage form, lot number (or control number or batch number), reason for the return, quantity returned, date of disposition, and ultimate disposition of the returned drug product.",
+      "type": "rule",
+      "plain": "The record of a return shows the product and its potency, the lot number, why it came back, how much came back, what was finally done with it, and when.",
+      "pair": {
+        "must": "The system must let a return with a complete record be closed.",
+        "must_not": "A return is never closed while any of these facts is missing from its record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_204.r211_204_record_must",
+        "must_not": "GmpRules.Part211.S211_204.r211_204_record_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_204.r211_204_record_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.204-4",
+      "version": "v1",
+      "content_hash": "4d4d4e4a699b",
+      "url": "https://provengmp.org/rules/211/204#211.204-4"
+    },
+    {
+      "id": "211.204-5",
+      "citation": "21 CFR 211.204",
+      "quote": "If the reason for a drug product being returned implicates associated batches, an appropriate investigation shall be conducted in accordance with the requirements of § 211.192.",
+      "type": "rule",
+      "plain": "Every return's reason is assessed for whether it could also affect other batches. If it could, the firm opens an investigation that names those batches, and the return case is not closed until it has. The investigation follows 211.192: it gets an owner and a due date, it is escalated to the quality control unit if late, and it closes only with a written conclusion and follow-up decided by the quality control unit. The unit decides on the finished record: its decision can be written only once the investigation, root cause and corrective action are recorded, and anything recorded after it cancels it, so the unit decides again. While it is open, the quality control unit releases none of the batches it is open on (follows the ProvenGMP baseline on open investigations).",
+      "pair": {
+        "must": "When the reason for a return implicates other batches, the system must open an investigation that names them.",
+        "must_not": "A return case is never closed before its reason was assessed for other batches, nor, when the reason implicates them, before an investigation covering those batches was opened."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_204.r211_204_investigate_must",
+        "must_not": "GmpRules.Part211.S211_204.r211_204_investigate_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_204.r211_204_investigate_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_204.trigger_ignored_stays_open",
+          "GmpRules.Part211.FeedbackLoop.close_mustNot",
+          "GmpRules.Part211.FeedbackLoop.decide_mustNot",
+          "GmpRules.Part211.FeedbackLoop.new_evidence_needs_new_decision",
+          "GmpRules.Part211.FeedbackLoop.hold_mustNot",
+          "GmpRules.Part211.FeedbackLoop.escalate_mustNot",
+          "GmpRules.Part211.LotRelease.r211_192_anyOpenInvestigation_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.192",
+          "211.204-1",
+          "211.198",
+          "211.180",
+          "211.100(b)-3"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.204-5",
+      "version": "v5",
+      "content_hash": "0c95ef705578",
+      "url": "https://provengmp.org/rules/211/204#211.204-5"
+    },
+    {
+      "id": "211.204-6",
+      "citation": "21 CFR 211.204",
+      "quote": "Procedures for the holding, testing, and reprocessing of returned drug products shall be in writing and shall be followed.",
+      "type": "rule",
+      "plain": "How returns are held, tested, and reprocessed is written down and followed as written. A departure starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Work on returned products done by the written procedure is carried out and logged as followed.",
+        "must_not": "No such work is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.204-6",
+      "version": "v2",
+      "content_hash": "d1e7da79d878",
+      "url": "https://provengmp.org/rules/211/204#211.204-6"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

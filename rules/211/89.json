@@ -1,0 +1,62 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.89",
+  "citation": "21 CFR 211.89",
+  "heading": "Rejected components, drug product containers, and closures",
+  "part": "211",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/211/89",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.89",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Rejected components, drug product containers, and closures shall be identified and controlled under a quarantine system designed to prevent their use in manufacturing or processing operations for which they are unsuitable."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_86"
+  ],
+  "requirements": [
+    {
+      "id": "211.89",
+      "citation": "21 CFR 211.89",
+      "quote": "Rejected components, drug product containers, and closures shall be identified and controlled under a quarantine system designed to prevent their use in manufacturing or processing operations for which they are unsuitable.",
+      "type": "rule",
+      "plain": "Rejected material is marked as rejected and controlled under a quarantine system so that it is never used. The regulation asks for 'a quarantine system designed to prevent their use'; the strict reading taken here (D0) is a physical one: the material moves to a locked area in the same act as the rejection (a system that controls it only by computer status is a variation point). It leaves only by being returned to the supplier or destroyed. The text says 'operations for which they are unsuitable', which suggests that another use might be suitable. The strict reading taken here (D0) is that rejected means not used at all.",
+      "pair": {
+        "must": "The system must let rejected material that is marked and locked up be returned or destroyed.",
+        "must_not": "Rejected material is never used, never left unmarked, and never kept outside the locked area."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_86.r211_89_must",
+        "must_not": "GmpRules.Part211.S211_86.r211_89_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_86.r211_89_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_86.rejected_material_cannot_be_used"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Use material rejected for one purpose in another operation it is suitable for (for example, a grade that fails the injectable limit but meets the limit for a tablet).",
+          "risk": "Rejected material re-enters production by mistake, or the second use turns out to share the same weakness.",
+          "control": "Only through the firm's own documented change process: the quality control unit issues a new, written disposition for the named use, the lot gets a new code and full testing against that use's specification, and the first rejection stays on the record."
+        },
+        {
+          "change": "Control rejected material by status in a validated computer system (a system-based quarantine) instead of moving it to a locked area.",
+          "risk": "A status error, a system outage, or a manual override lets rejected material be picked and used, because nothing physical stands in the way.",
+          "control": "Only through the firm's own documented change process: the system is validated (211.68) to block picking and issue of rejected lots, status changes are limited to the quality control unit, rejected containers are still labeled as rejected, and the block is challenged periodically."
+        }
+      ],
+      "key": "211.89",
+      "version": "v2",
+      "content_hash": "2cbf9a1f8ffc",
+      "url": "https://provengmp.org/rules/211/89#211.89"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

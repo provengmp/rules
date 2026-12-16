@@ -1,0 +1,154 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.180",
+  "citation": "21 CFR 117.180",
+  "heading": "Requirements applicable to a preventive controls qualified individual and a qualified auditor",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/180",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.180",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) One or more preventive controls qualified individuals must do or oversee the following:",
+    "(1) Preparation of the food safety plan (§ 117.126(a)(2));",
+    "(2) Validation of the preventive controls (§ 117.160(b)(1));",
+    "(3) Written justification for validation to be performed in a timeframe that exceeds the first 90 calendar days of production of the applicable food;",
+    "(4) Determination that validation is not required (§ 117.160(c)(5));",
+    "(5) Review of records (§ 117.165(a)(4));",
+    "(6) Written justification for review of records of monitoring and corrective actions within a timeframe that exceeds 7 working days;",
+    "(7) Reanalysis of the food safety plan (§ 117.170(d)); and",
+    "(8) Determination that reanalysis can be completed, and additional preventive controls validated, as appropriate to the nature of the preventive control and its role in the facility's food safety system, in a timeframe that exceeds the first 90 calendar days of production of the applicable food.",
+    "(b) A qualified auditor must conduct an onsite audit (§ 117.435(a)).",
+    "(c)(1) To be a preventive controls qualified individual, the individual must have successfully completed training in the development and application of risk-based preventive controls at least equivalent to that received under a standardized curriculum recognized as adequate by FDA or be otherwise qualified through job experience to develop and apply a food safety system. Job experience may qualify an individual to perform these functions if such experience has provided an individual with knowledge at least equivalent to that provided through the standardized curriculum. This individual may be, but is not required to be, an employee of the facility.",
+    "(2) To be a qualified auditor, a qualified individual must have technical expertise obtained through education, training, or experience (or a combination thereof) necessary to perform the auditing function.",
+    "(d) All applicable training in the development and application of risk-based preventive controls must be documented in records, including the date of the training, the type of training, and the person(s) trained."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Verification"
+  ],
+  "requirements": [
+    {
+      "id": "117.180(a)",
+      "citation": "21 CFR 117.180(a)",
+      "quote": "One or more preventive controls qualified individuals must do or oversee the following:",
+      "type": "rule",
+      "plain": "Only a qualified PCQI does, or oversees, these eight things: preparing the food safety plan; validating the preventive controls; writing the justification for validation that takes longer than the first 90 days of production; deciding that a control needs no validation; reviewing records; writing the justification for reviewing monitoring and corrective action records later than 7 working days; reanalyzing the plan; and deciding that a reanalysis and its validation may finish after the first 90 days of production. Any of them done by someone else, with no PCQI overseeing, does not count.",
+      "pair": {
+        "must": "Any of the eight functions done or overseen by a qualified PCQI must be able to count.",
+        "must_not": "None of the eight functions ever counts unless a qualified PCQI did it or oversaw it."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_180_a_must",
+        "must_not": "GmpRules.Part117.Verification.r117_180_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_180_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.180(a)",
+      "version": "v1",
+      "content_hash": "0225cc46a04b",
+      "url": "https://provengmp.org/rules/117/180#117.180(a)"
+    },
+    {
+      "id": "117.180(b)",
+      "citation": "21 CFR 117.180(b)",
+      "quote": "A qualified auditor must conduct an onsite audit (§ 117.435(a)).",
+      "type": "rule",
+      "plain": "The onsite audit of a supplier under 117.435(a) is conducted by a qualified auditor, at the supplier's site. An audit by someone who is not a qualified auditor, or a desk review of documents, does not count as the onsite audit.",
+      "pair": {
+        "must": "An onsite audit conducted by a qualified auditor must be able to count.",
+        "must_not": "No supplier audit ever counts as the onsite audit unless a qualified auditor conducted it on site."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_180_b_must",
+        "must_not": "GmpRules.Part117.Verification.r117_180_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_180_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.180(b)",
+      "version": "v1",
+      "content_hash": "2f57377335f2",
+      "url": "https://provengmp.org/rules/117/180#117.180(b)"
+    },
+    {
+      "id": "117.180(c)(1)",
+      "citation": "21 CFR 117.180(c)(1)",
+      "quote": "To be a preventive controls qualified individual, the individual must have successfully completed training in the development and application of risk-based preventive controls at least equivalent to that received under a standardized curriculum recognized as adequate by FDA or be otherwise qualified through job experience to develop and apply a food safety system.",
+      "type": "rule",
+      "plain": "A person acts as a PCQI only when qualified in one of two ways: by successfully completing training in risk-based preventive controls at least equivalent to an FDA-recognized standardized curriculum, or by job experience that gave knowledge at least equivalent to that curriculum. Both routes are the regulation's own and stay in the rule (ProvenGMP baseline). The PCQI may be an employee or an outside person; the firm stays responsible for the plan either way (the same question as the ProvenGMP baseline on the quality unit, answered by this text itself). Whether a person's experience is equivalent is a judgment the firm records with its reasons.",
+      "pair": {
+        "must": "A person with curriculum-equivalent training, or equivalent job experience, must be able to act as PCQI.",
+        "must_not": "Nobody ever acts as PCQI without either successfully completed curriculum-equivalent training or job experience giving equivalent knowledge."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_180_c1_must",
+        "must_not": "GmpRules.Part117.Verification.r117_180_c1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_180_c1_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "For a PCQI qualified by experience, write down which parts of the standardized curriculum the experience covers and how; that record is what an inspector will ask for."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.180(c)(1)",
+      "version": "v2",
+      "content_hash": "e939a39f07ca",
+      "url": "https://provengmp.org/rules/117/180#117.180(c)(1)"
+    },
+    {
+      "id": "117.180(c)(2)",
+      "citation": "21 CFR 117.180(c)(2)",
+      "quote": "To be a qualified auditor, a qualified individual must have technical expertise obtained through education, training, or experience (or a combination thereof) necessary to perform the auditing function.",
+      "type": "judgment",
+      "plain": "A qualified auditor is a qualified individual with the technical expertise, from education, training, experience, or a mix, needed to audit. What expertise is needed for a given supplier and hazard is a judgment.",
+      "decider": "The person the supply-chain program names as responsible for approving auditors, with a PCQI",
+      "evidence": [
+        "The auditor's education, audit training, and audit experience",
+        "Knowledge of the hazard and the kind of food the supplier makes",
+        "Results of audits the auditor has done before"
+      ],
+      "settles_into": {
+        "firm_decides": "The written criteria (education, audit training, number of audits, food-sector experience) an auditor must meet, per kind of supplier.",
+        "hard_rule": "No onsite audit is assigned to an auditor whose record does not show {the firm's written auditor criteria for that kind of supplier}.",
+        "signals": [
+          "audit reports that miss problems later found at the supplier",
+          "audits by people with no training record"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.180(c)(2)",
+      "version": "v1",
+      "content_hash": "6e239de6e082",
+      "url": "https://provengmp.org/rules/117/180#117.180(c)(2)"
+    },
+    {
+      "id": "117.180(d)",
+      "citation": "21 CFR 117.180(d)",
+      "quote": "All applicable training in the development and application of risk-based preventive controls must be documented in records, including the date of the training, the type of training, and the person(s) trained.",
+      "type": "rule",
+      "plain": "Every training in risk-based preventive controls is recorded, with the date, the type of training, and who was trained. Training that is not recorded cannot be used to qualify a PCQI.",
+      "pair": {
+        "must": "Training recorded with its date, type, and the people trained must be able to count.",
+        "must_not": "No training in risk-based preventive controls ever counts unless it is recorded with its date, its type, and the people trained."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_180_d_must",
+        "must_not": "GmpRules.Part117.Verification.r117_180_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_180_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.180(d)",
+      "version": "v1",
+      "content_hash": "a7563ff19bd0",
+      "url": "https://provengmp.org/rules/117/180#117.180(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

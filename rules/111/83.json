@@ -1,0 +1,134 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.83",
+  "citation": "21 CFR 111.83",
+  "heading": "What are the requirements for reserve samples?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/83",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.83",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must collect and hold reserve samples of each lot of packaged and labeled dietary supplements that you distribute.",
+    "(b) The reserve samples must:",
+    "(1) Be held using the same container-closure system in which the packaged and labeled dietary supplement is distributed, or if distributing dietary supplements to be packaged and labeled, using a container-closure system that provides essentially the same characteristics to protect against contamination or deterioration as the one in which it is distributed for packaging and labeling elsewhere;",
+    "(2) Be identified with the batch, lot, or control number;",
+    "(3) Be retained for 1 year past the shelf life date (if shelf life dating is used), or for 2 years from the date of distribution of the last batch of dietary supplements associated with the reserve sample, for use in appropriate investigations; and",
+    "(4) Consist of at least twice the quantity necessary for all tests or examinations to determine whether or not the dietary supplement meets product specifications."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.83(a)",
+      "citation": "21 CFR 111.83(a)",
+      "quote": "You must collect and hold reserve samples of each lot of packaged and labeled dietary supplements that you distribute.",
+      "type": "rule",
+      "plain": "The firm keeps a reserve sample of every lot of packaged and labeled supplement it sells. The strict reading taken here (D0) is that the sample is put away before the lot is distributed.",
+      "pair": {
+        "must": "The system must let a lot with a proper reserve sample be distributed.",
+        "must_not": "A lot is never distributed without a proper reserve sample."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_83_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_83_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_83_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.83(a)",
+      "version": "v1",
+      "content_hash": "7951ee45155d",
+      "url": "https://provengmp.org/rules/111/83#111.83(a)"
+    },
+    {
+      "id": "111.83(b)",
+      "citation": "21 CFR 111.83(b)(1)-(2)",
+      "quote": "The reserve samples must: (1) Be held using the same container-closure system in which the packaged and labeled dietary supplement is distributed, or if distributing dietary supplements to be packaged and labeled, using a container-closure system that provides essentially the same characteristics to protect against contamination or deterioration as the one in which it is distributed for packaging and labeling elsewhere; (2) Be identified with the batch, lot, or control number;",
+      "type": "rule",
+      "plain": "The reserve sample is kept in the same kind of container the product is sold in and carries the lot number.",
+      "pair": {
+        "must": "The system must let a lot with a proper reserve sample be distributed.",
+        "must_not": "A lot is never distributed with a reserve sample in a different kind of container or without its lot number."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_83_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_83_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_83_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.83(b)",
+      "version": "v1",
+      "content_hash": "0b674a81aa28",
+      "url": "https://provengmp.org/rules/111/83#111.83(b)"
+    },
+    {
+      "id": "111.83(b)(3)",
+      "citation": "21 CFR 111.83(b)(3)",
+      "quote": "Be retained for 1 year past the shelf life date (if shelf life dating is used), or for 2 years from the date of distribution of the last batch of dietary supplements associated with the reserve sample, for use in appropriate investigations;",
+      "type": "rule",
+      "plain": "The sample is kept for one year past the shelf life date. If the product has no such date, it is kept for two years after the last related batch was distributed. Each later batch moves that date.",
+      "pair": {
+        "must": "The reserve sample must be put into retention.",
+        "must_not": "The reserve sample is never thrown away before its time is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.83(b)(3)",
+      "version": "v2",
+      "content_hash": "739327c99586",
+      "url": "https://provengmp.org/rules/111/83#111.83(b)(3)"
+    },
+    {
+      "id": "111.83(b)(3)-time",
+      "citation": "21 CFR 111.83(b)(3)",
+      "quote": "1 year past the shelf life date (if shelf life dating is used), or for 2 years from the date of distribution",
+      "type": "metric",
+      "plain": "The minimum is 12 months past the shelf life date, or 24 months after the last distribution when there is no shelf life date.",
+      "measure": "Months the sample is kept after the shelf life date, or after the last distribution when no date is used",
+      "threshold": "At least 12 months past the shelf life date; at least 24 months after the last distribution",
+      "lean": {
+        "at_least": "GmpRules.Part111.SubpartE.KeptLongEnough",
+        "example": "GmpRules.Part111.SubpartE.one_year_after_shipping_is_short"
+      },
+      "status": "machine_checked",
+      "key": "111.83(b)(3)-time",
+      "version": "v1",
+      "content_hash": "fab28df4e7a3",
+      "url": "https://provengmp.org/rules/111/83#111.83(b)(3)-time"
+    },
+    {
+      "id": "111.83(b)(4)",
+      "citation": "21 CFR 111.83(b)(4)",
+      "quote": "Consist of at least twice the quantity necessary for all tests or examinations to determine whether or not the dietary supplement meets product specifications.",
+      "type": "metric",
+      "plain": "The sample is big enough to do every test twice. Unlike the drug rule (211.170), this one leaves no tests out of the count.",
+      "measure": "Quantity put away, compared with the quantity one full set of tests uses",
+      "threshold": "At least 2 times",
+      "lean": {
+        "at_least": "GmpRules.Part111.SubpartE.TwiceNeeded",
+        "example": "GmpRules.Part111.SubpartE.one_short_of_twice"
+      },
+      "status": "machine_checked",
+      "key": "111.83(b)(4)",
+      "version": "v1",
+      "content_hash": "927046ce2654",
+      "url": "https://provengmp.org/rules/111/83#111.83(b)(4)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

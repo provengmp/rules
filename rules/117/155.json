@@ -1,0 +1,83 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.155",
+  "citation": "21 CFR 117.155",
+  "heading": "Verification",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/155",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.155",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Verification activities. Verification activities must include, as appropriate to the nature of the preventive control and its role in the facility's food safety system:",
+    "(1) Validation in accordance with § 117.160.",
+    "(2) Verification that monitoring is being conducted as required by § 117.140 (and in accordance with § 117.145).",
+    "(3) Verification that appropriate decisions about corrective actions are being made as required by § 117.140 (and in accordance with § 117.150).",
+    "(4) Verification of implementation and effectiveness in accordance with § 117.165; and",
+    "(5) Reanalysis in accordance with § 117.170.",
+    "(b) Documentation. All verification activities conducted in accordance with this section must be documented in records."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Management"
+  ],
+  "requirements": [
+    {
+      "id": "117.155(a)",
+      "citation": "21 CFR 117.155(a)",
+      "quote": "Verification activities must include, as appropriate to the nature of the preventive control and its role in the facility's food safety system:",
+      "type": "rule",
+      "plain": "Verification of a preventive control includes five activities: (1) validation (117.160); (2) checking that monitoring is done as required (117.140, 117.145); (3) checking that appropriate decisions about corrective actions are made (117.140, 117.150); (4) verification of implementation and effectiveness (117.165); and (5) reanalysis (117.170). The regulation leaves room for the nature of each control. The strict reading taken here (D0): all five apply to every preventive control, and an activity is left out only with a written reason (for example, 117.160(c) excuses allergen and sanitation controls from validation).",
+      "pair": {
+        "must": "A preventive control whose verification includes all five activities, or a written reason for any left out, must be able to be relied on.",
+        "must_not": "No preventive control is ever relied on while any of the five verification activities is neither planned nor excused in writing."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_155_a_must",
+        "must_not": "GmpRules.Part117.Management.r117_155_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_155_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.155(a)",
+      "version": "v1",
+      "content_hash": "39ff657e34be",
+      "url": "https://provengmp.org/rules/117/155#117.155(a)"
+    },
+    {
+      "id": "117.155(b)",
+      "citation": "21 CFR 117.155(b)",
+      "quote": "All verification activities conducted in accordance with this section must be documented in records.",
+      "type": "rule",
+      "plain": "Every verification activity is written in a record, with the date and the signature or initials of the person who did it (117.305). A verification that was not recorded counts as not done.",
+      "pair": {
+        "must": "A verification activity recorded with its date and the initials of the person who did it must be able to count as done.",
+        "must_not": "No verification activity ever counts as done unless it is recorded, dated, and signed or initialed."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_155_b_must",
+        "must_not": "GmpRules.Part117.Management.r117_155_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_155_b_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "117.150(d)",
+          "117.165",
+          "211.180(e)-1"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.155(b)",
+      "version": "v1",
+      "content_hash": "e7dc7446de88",
+      "url": "https://provengmp.org/rules/117/155#117.155(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

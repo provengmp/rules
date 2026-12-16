@@ -1,0 +1,763 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Making and packing the product",
+  "citation": "ProvenGMP cosmetics baseline: Making and packing the product",
+  "heading": "Making and packing the product",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/production",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "production",
+    "iso_22716": [
+      "7"
+    ],
+    "parallels": [
+      "211.100",
+      "211.101",
+      "211.103",
+      "211.105",
+      "211.110",
+      "211.111",
+      "211.113",
+      "211.125",
+      "211.130",
+      "211.186",
+      "211.188",
+      "111.205",
+      "111.210",
+      "111.255",
+      "111.260",
+      "111.353",
+      "111.355",
+      "111.360",
+      "111.365",
+      "111.403",
+      "111.410",
+      "111.415",
+      "111.420"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Production"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.production-1",
+      "citation": "ProvenGMP cosmetics baseline: the master formula",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.186(a)-1",
+          "211.100(a)-3",
+          "111.205(a)",
+          "111.205(b)",
+          "111.210"
+        ]
+      },
+      "type": "rule",
+      "plain": "Each product, in each batch size, has a written master formula and manufacturing instructions: the raw materials and their amounts, the equipment, the steps in order, the in-process checks with their limits, and the expected yield with its limits. One person prepares it, a second person checks it, and a member of the quality function who neither prepared nor checked it approves it in writing (the ProvenGMP baseline on independence, carried over to cosmetics). The approval is for one version: a changed formula is a new version and needs the same again before it is used, and no batch is made from a version that was not the one approved. The quality function is the person or group the firm designates in writing; cosmetics law names no such unit, so the firm names its own.",
+      "pair": {
+        "must": "A master formula that is written, checked by a second person, and approved in this very version by a member of the quality function who neither prepared nor checked it must be usable to make batches.",
+        "must_not": "No batch is ever made from a master formula that is not written, not checked by someone other than its author, not approved by the quality function, approved by its own author or checker, or approved in a different version from the one used."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.master_must",
+        "must_not": "GmpRules.Cosmetics.Production.master_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.master_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Production.master_approval_independent"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-1",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-2",
+      "citation": "ProvenGMP cosmetics baseline: production procedures that work",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.100(a)-1",
+          "111.353"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Production and packing run under written procedures, and those procedures are good enough that following them gives a product that meets its specification batch after batch.",
+      "decider": "The quality function, with the production manager",
+      "evidence": [
+        "The master formulas and manufacturing instructions",
+        "Batch records and finished-product results over time, including any trend toward a limit",
+        "Deviations, rework and complaints traced to how the product was made"
+      ],
+      "settles_into": {
+        "firm_decides": "Which operations need a written procedure, what each must contain, how new or changed processes are shown to work before routine use, and how often procedures are reviewed.",
+        "hard_rule": "Every operation in {list of operations} runs only under a current approved procedure; a new or changed process makes {number} batches that meet specification before routine release; every procedure is reviewed at least every {interval}.",
+        "signals": [
+          "batches that fail specification or need rework",
+          "repeat deviations at the same step",
+          "complaints about product variability"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "List every operation from weighing to shipping and mark the procedure that covers it; a blank cell is a gap."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.production-2",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-3",
+      "citation": "ProvenGMP cosmetics baseline: the batch record, step by step",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.188(a)",
+          "211.188(b)",
+          "211.188(b)(11)",
+          "211.100(b)-2",
+          "111.255(a)",
+          "111.260"
+        ]
+      },
+      "type": "rule",
+      "plain": "Each batch has its own batch record, issued as a checked copy of the current approved master formula and carrying the batch number. Each step is recorded when it is done, with what was done, who did it, and when. The next step does not start until the last one is recorded. A record written up afterward from memory is not a record of the step.",
+      "pair": {
+        "must": "When the batch record is a copy of the current master, the batch has its number, and the last step is recorded, the next step must be able to start.",
+        "must_not": "No step ever starts before the previous step is recorded, before the batch has a number, or on a batch record that is not a copy of the current approved master."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.step_must",
+        "must_not": "GmpRules.Cosmetics.Production.step_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.step_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "An electronic batch record that will not open the next step until the last one is signed enforces this rule by itself."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.production-3",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-4",
+      "citation": "ProvenGMP cosmetics baseline: departures from the instructions",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.100(b)-1",
+          "211.100(b)-3",
+          "211.192-1",
+          "111.255(d)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Production follows the master formula and the written procedures as written. A departure is never counted as following them, even when it is noted on the batch record: every departure is recorded as a deviation at the time it happens, and it is investigated and closed in writing. The batch is not released while that deviation is open (cosmetics.release-2). This carries the ProvenGMP baseline that 'followed' excludes a deviation (D6) and that any open investigation blocks release (D1) over to cosmetics.",
+      "pair": {
+        "must": "Every departure from the written instructions must open a deviation in the same act.",
+        "must_not": "No departure is ever left without a deviation opened for it, and none is ever counted as following the procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.trigger_must",
+        "must_not": "GmpRules.Cosmetics.Production.departure_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.trigger_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Production.trigger_mustNot",
+          "GmpRules.Cosmetics.Production.departure_is_not_followed",
+          "GmpRules.Part211.FeedbackLoop.capture_must",
+          "GmpRules.Part211.FeedbackLoop.assign_mustNot",
+          "GmpRules.Part211.FeedbackLoop.close_mustNot",
+          "GmpRules.Part211.FeedbackLoop.no_record_in_limbo",
+          "GmpRules.Cosmetics.Release.openInvestigation_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.100(b)-3",
+          "211.192-1",
+          "cosmetics.release-2"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Allow planned departures (for example a different mixer of the same design) to proceed under a pre-approved planned-change form instead of an unplanned deviation.",
+          "risk": "Planned changes pile up without evaluation and the master formula stops describing how the product is really made.",
+          "control": "Only through the firm's documented change process: the quality function approves each planned departure before the batch starts, it names the batches it covers, and the batch record cites it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.production-4",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-5",
+      "citation": "ProvenGMP cosmetics baseline: line clearance",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.130(a)",
+          "211.130(e)",
+          "111.415",
+          "111.365(a)-(k)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Immediately before each manufacturing or packing run, the area and line are checked: every bit of the previous product, its materials, labels, printed packaging and documents is gone; no other product is being made, filled or packed in the same area unless a physical barrier separates them; and the equipment is clean and shows that it is. The check is recorded in the batch record with who did it. The run does not start until all of that is true.",
+      "pair": {
+        "must": "When the line is clear, the area holds no other product, the equipment is clean, and the check is recorded, the run must be able to start.",
+        "must_not": "No run ever starts on a line that still holds anything from the previous run, beside another product with no barrier, on equipment not shown clean, or without the check recorded."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.clearance_must",
+        "must_not": "GmpRules.Cosmetics.Production.clearance_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.clearance_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "independence",
+          "text": "A second person who did not run the last batch finds what the operator stopped seeing."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.production-5",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-6",
+      "citation": "ProvenGMP cosmetics baseline: weighing and adding raw materials",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.101(b)-2",
+          "211.101(c)-2",
+          "211.101(d)",
+          "111.410(a)",
+          "111.410(b)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Only raw material lots the quality function has released are used. Each one is weighed or measured to the master formula's amount, within its tolerance, into a container labeled with the material, its lot, the amount and the batch it is for. Before it is added, a second person, never the one who dispensed it, verifies that it is the right material, released, and the right amount, and records that check.",
+      "pair": {
+        "must": "A released, correctly identified, correctly measured and labeled material that a second person has verified must be able to be added.",
+        "must_not": "No raw material is ever added unless it is released, identified, measured to the formula, labeled, and verified by someone other than the person who dispensed it."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.addition_must",
+        "must_not": "GmpRules.Cosmetics.Production.addition_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.addition_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Let an automated weighing and dosing system that checks identity by barcode and records the weight replace the second person.",
+          "risk": "A system fault or a mislabeled barcode adds the wrong material with nobody looking.",
+          "control": "Only through the firm's documented change process, with the system validated for this use, its records reviewed by a person for each batch, and the second-person check kept wherever the system cannot read the material."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.production-6",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-6",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-7",
+      "citation": "ProvenGMP cosmetics baseline: in-process checks",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.110(a)-1",
+          "211.110(b)-2",
+          "211.110(c)",
+          "111.410(c)"
+        ]
+      },
+      "type": "rule",
+      "plain": "The master formula names the in-process checks for each step (for example appearance, pH, viscosity, fill weight) and their limits. Material moves to the next step only when every listed check is done, the latest result on each check is a pass, no failing result on it stands, and nothing on it is under investigation. Every result, retests included, stays on the record. A result outside its limit stands and opens an investigation in the same act; a passing retest alone never clears it. It stops standing only when an independent member of the quality function invalidates it on a documented assignable cause, one result at a time. An invalidated failure is not a pass: it only clears the way for a new test, and the material still needs that new test to pass before it moves on. This carries the ProvenGMP baseline on retests (D3) and open investigations (D1) over to cosmetics.",
+      "pair": {
+        "must": "Material whose listed in-process checks are all done, whose latest result is a pass, with no failing result standing and nothing open on it, must be able to move to the next step.",
+        "must_not": "No material ever moves on with a listed check missing, without a passing latest result (an invalidated failure is not a pass), with a failing result that was never invalidated (however many passing retests follow it), or with an investigation on it still open."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.inprocess_must",
+        "must_not": "GmpRules.Cosmetics.Production.inprocess_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.inprocess_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Production.retest_keeps_failure",
+          "GmpRules.Cosmetics.Production.inprocess_needs_latest_pass",
+          "GmpRules.Cosmetics.Production.inprocess_failure_opens_investigation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-7",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-7",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-8",
+      "citation": "ProvenGMP cosmetics baseline: choosing in-process checks and limits",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.110(a)-2",
+          "211.110(b)-1"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The firm works out which steps can make its product vary, chooses checks at those steps, and sets limits from how good batches have actually behaved, tight enough that material passing them goes on to meet the finished-product specification.",
+      "decider": "The quality function, with the person who developed the product",
+      "evidence": [
+        "Development and scale-up data for the product",
+        "In-process and finished results from past batches",
+        "Failures and complaints traced to a step"
+      ],
+      "settles_into": {
+        "firm_decides": "For each product: which steps get a check, what is measured, the limits, and how many results are reviewed before the limits are revisited.",
+        "hard_rule": "At step {step}, {property} is measured on every batch and must be between {low} and {high}; the limits are reviewed after every {number} batches or any failure, and never widened without the quality function's written approval.",
+        "signals": [
+          "batches that pass in-process checks but fail the finished-product specification",
+          "results trending toward a limit",
+          "limits never reached in years of data"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-8",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-8",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.production-9",
+      "citation": "ProvenGMP cosmetics baseline: time limits for steps and bulk hold",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.111-1",
+          "111.365(a)-(k)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The firm sets how long each step may take, and how long bulk product may be held before filling, so that the product does not suffer or pick up microbes while it waits. The baseline (D0) sets a limit for every step and every bulk hold, not only for the ones that seem risky.",
+      "decider": "The quality function",
+      "evidence": [
+        "Hold-time studies on bulk product (appearance, pH, viscosity, microbial counts over time)",
+        "How sensitive the formula is to heat, air and contamination",
+        "Past batches that waited long and how they tested"
+      ],
+      "settles_into": {
+        "firm_decides": "The time limit for each step and the maximum hold time for each bulk product, with the storage conditions during the hold.",
+        "hard_rule": "Step {step} finishes within {hours} hours, and bulk {product} is filled within {days} days of manufacture while held at {conditions}.",
+        "signals": [
+          "microbial counts rising with hold time",
+          "batches that fail after a long hold",
+          "repeat overruns at the same step"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-9",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-9",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.production-10",
+      "citation": "ProvenGMP cosmetics baseline: overrunning a time limit",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.111-2"
+        ]
+      },
+      "type": "rule",
+      "plain": "A batch or bulk that goes over its time limit stops there. It goes on only after the overrun is recorded as a deviation with an evaluation of its effect, and the quality function approves going on in writing.",
+      "pair": {
+        "must": "A batch within its time limit, or one whose overrun is recorded and approved by the quality function, must be able to go on.",
+        "must_not": "No batch over its time limit ever goes on without the overrun recorded as a deviation and the quality function's written approval."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.time_must",
+        "must_not": "GmpRules.Cosmetics.Production.time_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.time_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-10",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-10",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.production-11",
+      "citation": "ProvenGMP cosmetics baseline: yield",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.103-1",
+          "211.186(b)(7)",
+          "211.192-yield"
+        ]
+      },
+      "type": "metric",
+      "plain": "At the end of manufacturing and of packing, the actual yield is worked out as a percentage of the amount there should be and compared with the lowest and highest yield the master formula states. A yield that is too high is as much a signal as one that is too low.",
+      "measure": "Actual yield as a percentage of the theoretical yield, at the end of manufacturing and at the end of packing",
+      "threshold": "Within the lowest and highest yield stated in the master formula for that product and step",
+      "lean": {
+        "within": "GmpRules.Cosmetics.Production.YieldWithin"
+      },
+      "settles_into": {
+        "firm_decides": "The yield limits for each product and step, set from the firm's own past batches.",
+        "hard_rule": "The yield of {product} at {step} is between {low} and {high} percent of theoretical; outside that range opens an investigation (cosmetics.production-12).",
+        "signals": [
+          "yields always near a limit",
+          "limits never reached in years of data"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-11",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-11",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.production-12",
+      "citation": "ProvenGMP cosmetics baseline: yield and label counts outside their limits",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.103-2",
+          "211.125(c)-1",
+          "211.125(c)-2",
+          "211.192-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "One person works out the yield and the label count (labels issued against labels used, returned and destroyed), and a second person checks the arithmetic. A yield or a label count outside its limit opens an investigation in the same act, and the batch is not released while that investigation is open (cosmetics.release-2).",
+      "pair": {
+        "must": "A yield or label count outside its limit must open an investigation, and a count checked by a second person must be able to be accepted.",
+        "must_not": "A yield or label count outside its limit is never left without an investigation opened for it, and no count is accepted unless someone other than the person who worked it out has checked the arithmetic."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.trigger_must",
+        "must_not": "GmpRules.Cosmetics.Production.trigger_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.trigger_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Production.count_must",
+          "GmpRules.Cosmetics.Production.count_mustNot",
+          "GmpRules.Cosmetics.Production.count_doNothingFails",
+          "GmpRules.Cosmetics.Release.openInvestigation_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.192-1",
+          "211.125(c)-2",
+          "cosmetics.release-2"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-12",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-12",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.production-13",
+      "citation": "ProvenGMP cosmetics baseline: labels and printed packaging at the line",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.125(b)",
+          "211.130(d)",
+          "111.415"
+        ]
+      },
+      "type": "rule",
+      "plain": "Before a packing run starts, the labels and printed packaging issued for it are examined and confirmed to be the ones the batch record calls for, with the right batch number; the number issued is recorded; and line clearance (cosmetics.production-5) is done. The run does not start until all of that is recorded.",
+      "pair": {
+        "must": "When the issued labels are examined, match the batch record, are counted, and the line is cleared, the packing run must be able to start.",
+        "must_not": "No packing run ever starts with labels or printed packaging that were not examined, do not match the batch record, were not counted out, or on a line not cleared."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.packaging_must",
+        "must_not": "GmpRules.Cosmetics.Production.packaging_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.packaging_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-13",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-13",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-14",
+      "citation": "ProvenGMP cosmetics baseline: controlling labels",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.125(a)",
+          "211.125(f)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "From the moment labels and printed packaging leave the store, the firm knows where they are and who has them, and the way they are issued, counted and returned is written down and followed.",
+      "decider": "The quality function",
+      "evidence": [
+        "The label issue and return procedure",
+        "Label counts and reconciliation results for past runs",
+        "Any mix-up, missing or extra label found"
+      ],
+      "settles_into": {
+        "firm_decides": "Who issues labels, how they are counted and signed out and back in, where returned labels are kept, and the reconciliation limit for each line and label type.",
+        "hard_rule": "Labels leave the store only when {role} signs them out by count against a batch record; returned labels go back only to {location}, identified by item; a count off by more than {limit} opens an investigation.",
+        "signals": [
+          "reconciliation failures",
+          "labels found in the wrong place",
+          "complaints about a wrong label or batch number"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-14",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-14",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.production-15",
+      "citation": "ProvenGMP cosmetics baseline: left-over batch-coded labels",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.125(d)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Left-over labels and printed packaging that already carry a batch number are destroyed after the run, and the number destroyed goes into the count. They never go back to stock and are never used on anything else.",
+      "pair": {
+        "must": "Left-over printed packaging with a batch number on it must be destroyed.",
+        "must_not": "Left-over printed packaging with a batch number on it is never reused or returned to stock."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.leftover_must",
+        "must_not": "GmpRules.Cosmetics.Production.leftover_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.leftover_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-15",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-15",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.production-16",
+      "citation": "ProvenGMP cosmetics baseline: batch numbers",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.188(b)",
+          "211.130(b)",
+          "111.260",
+          "111.415"
+        ]
+      },
+      "type": "rule",
+      "plain": "Each batch gets its own batch number before production starts, and no two batches ever share one. The number goes on the batch record, the bulk containers, and every finished unit or its outer packaging, so that every finished unit can be traced back to its raw material lots and forward to its distribution record.",
+      "pair": {
+        "must": "A new batch must be able to receive a number that is not yet in use.",
+        "must_not": "No batch number is ever given to two batches."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.numbering_must",
+        "must_not": "GmpRules.Cosmetics.Production.numbering_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.numbering_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Test traceability both ways once a year: pick a finished unit and trace it to its raw material lots, then pick a raw material lot and find every batch it went into."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.production-16",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-16",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-17",
+      "citation": "ProvenGMP cosmetics baseline: what is in each vessel",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.105(a)",
+          "111.415"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every tank, vessel, line and container of bulk in use shows the product name, the batch number, and its status (for example in process, awaiting test, approved, rejected). Nothing is taken from or added to a vessel that does not show all three.",
+      "pair": {
+        "must": "A vessel that shows product, batch number and status must be usable.",
+        "must_not": "Nothing is ever added to or taken from a vessel that does not show its product, batch number and status."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.vessel_must",
+        "must_not": "GmpRules.Cosmetics.Production.vessel_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.vessel_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.production-17",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-17",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-18",
+      "citation": "ProvenGMP cosmetics baseline: keeping microbes out",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "7"
+        ],
+        "parallels": [
+          "211.113(a)-1",
+          "211.113(a)-2",
+          "111.365(a)-(k)",
+          "111.355"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The firm decides which microbes would be objectionable in each product, given who uses it and where (near the eyes, on babies, on broken skin), and runs written procedures that keep them out: water quality, cleaning and sanitizing of equipment, hold times, and the preservative system. The procedures are followed as written (cosmetics.production-4).",
+      "decider": "The quality function, with a microbiologist where the firm has none on staff",
+      "evidence": [
+        "Microbial limits for each product and its intended users",
+        "Water system results, equipment cleaning and sanitizing records",
+        "Preservative efficacy results for each formula",
+        "Microbial results on bulk and finished batches over time"
+      ],
+      "settles_into": {
+        "firm_decides": "The microbial limits and objectionable organisms for each product, the water quality and monitoring frequency, the sanitizing method and frequency for each piece of equipment, and which products need preservative efficacy testing.",
+        "hard_rule": "{product} is released only with a total count at or below {limit} and none of {organisms} found; process water is tested every {interval} against {water limit}; equipment touching product is sanitized before each batch with {method}.",
+        "signals": [
+          "microbial results trending up",
+          "water results outside limits",
+          "complaints of spoilage, odor or separation",
+          "preservative efficacy failures"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Eye-area, baby and water-rich products need the tightest limits; set them first."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.production-18",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-18",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.production-19",
+      "citation": "ProvenGMP cosmetics baseline: rework",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.115(a)-1",
+          "211.115(b)",
+          "211.22(a)-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "A batch that failed is reworked only under a written rework procedure, only after the reason it failed is investigated and closed in writing, and only when the quality function approves reworking that batch in writing. The approver did not make or supervise the batch. The reworked batch goes back to quarantine on the reprocessing path of the release rule (cosmetics.release-4): its earlier failures stay on the record, it is released only on new passing results and a fresh record review, a failing result after rework is a new failure, and a second rework needs its own approval. A batch the quality function rejected is never reworked. The baseline (D0) takes the strict reading on timing: the cause of the failure is found and the investigation closed in writing before rework starts, so the rework fixes the right problem. This carries the ProvenGMP baseline on independence (D8) and on retests (D3) over to cosmetics.",
+      "pair": {
+        "must": "A failed batch with a written rework procedure, a closed investigation, and the written approval of an independent member of the quality function must be able to be reworked.",
+        "must_not": "No batch is ever reworked without a written procedure, a closed investigation, and the written approval of an independent member of the quality function."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Production.rework_must",
+        "must_not": "GmpRules.Cosmetics.Production.rework_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Production.rework_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Release.release_mustNot",
+          "GmpRules.Cosmetics.Release.reprocess_mustNot",
+          "GmpRules.Cosmetics.Release.reprocess_must",
+          "GmpRules.Cosmetics.Release.reprocess_keeps_failures",
+          "GmpRules.Cosmetics.Release.reject_is_final"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Rework a batch while its investigation is still open, where the rework itself is the corrective action.",
+          "risk": "The rework treats a cause nobody has confirmed, the real cause keeps producing failing batches, and the reworked batch may carry a defect the rework did not address.",
+          "control": "Only through the firm's documented change process: the quality function approves it in writing for this batch, the provisional cause and why rework cannot wait are recorded, the reworked batch stays in quarantine until the investigation has closed, and it is released only on new passing results."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.production-19",
+      "version": "v5",
+      "url": "https://provengmp.org/rules/cosmetics/production#cosmetics.production-19",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

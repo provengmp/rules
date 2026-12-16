@@ -1,0 +1,76 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 700.16",
+  "citation": "21 CFR 700.16",
+  "heading": "Use of aerosol cosmetic products containing zirconium",
+  "part": "700",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/700/16",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-700.16",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Zirconium-containing complexes have been used as an ingredient in cosmetics and/or cosmetics that are also drugs, as, for example, aerosol antiperspirants. Evidence indicates that certain zirconium compounds have caused human skin granulomas and toxic effects in the lungs and other organs of experimental animals. When used in aerosol form, some zirconium will reach the deep portions of the lungs of users. The lung is an organ, like skin, subject to the development of granulomas. Unlike the skin, the lung will not reveal the presence of granulomatous changes until they have become advanced and, in some cases, permanent. It is the view of the Commissioner that zirconium is a deleterious substance that may render any cosmetic aerosol product that contains it injurious to users.",
+    "(b) Any aerosol cosmetic product containing zirconium is deemed to be adulterated under section 601(a) of the Federal Food, Drug, and Cosmetic Act.",
+    "(c) Any such cosmetic product introduced in interstate commerce after September 15, 1977 is subject to regulatory action."
+  ],
+  "lean_modules": [
+    "GmpRules.Part700.General"
+  ],
+  "requirements": [
+    {
+      "id": "700.16(b)",
+      "citation": "21 CFR 700.16(b)",
+      "quote": "Any aerosol cosmetic product containing zirconium is deemed to be adulterated under section 601(a) of the Federal Food, Drug, and Cosmetic Act.",
+      "type": "rule",
+      "plain": "An aerosol cosmetic that contains zirconium is adulterated and is never released for shipment. The section sets no level and, unlike 700.14 and 700.18, does not say 'as an ingredient', so the strict reading (D0) is that zirconium in any form or amount blocks an aerosol, including zirconium carried in by another raw material (zirconium_residue_blocks_aerosol). A non-aerosol product, such as a stick or roll-on antiperspirant, is outside this section (zirconium_stick_outside_700_16).",
+      "pair": {
+        "must": "An aerosol cosmetic with no zirconium must be releasable for shipment.",
+        "must_not": "An aerosol cosmetic containing zirconium, in any form or amount, is never released for shipment."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_16_must",
+        "must_not": "GmpRules.Part700.r700_16_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_16_doNothingFails",
+        "extra": [
+          "GmpRules.Part700.zirconium_residue_blocks_aerosol",
+          "GmpRules.Part700.zirconium_stick_outside_700_16",
+          "GmpRules.Part700.all_sections_consistent"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "When the same formula is sold both as a stick and as a spray, check each format separately: the zirconium salt that is allowed in the stick is never allowed in the spray."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "700.16(b)",
+      "version": "v1",
+      "content_hash": "a6422a0557ab",
+      "url": "https://provengmp.org/rules/700/16#700.16(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.16(c)",
+      "citation": "21 CFR 700.16(c)",
+      "quote": "Any such cosmetic product introduced in interstate commerce after September 15, 1977 is subject to regulatory action.",
+      "type": "scope",
+      "plain": "FDA may act against any such aerosol introduced into interstate commerce after September 15, 1977. The date is long past, so 700.16(b) applies to every product today.",
+      "status": "machine_checked",
+      "key": "700.16(c)",
+      "version": "v1",
+      "content_hash": "dc0cc84dec72",
+      "url": "https://provengmp.org/rules/700/16#700.16(c)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

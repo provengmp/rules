@@ -1,0 +1,57 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.137",
+  "citation": "21 CFR 117.137",
+  "heading": "Provision of assurances required under § 117.136(a)(2), (3), and (4)",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/137",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.137",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "A facility that provides a written assurance under § 117.136(a)(2), (3), or (4) must act consistently with the assurance and document its actions taken to satisfy the written assurance."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "117.137",
+      "citation": "21 CFR 117.137",
+      "quote": "A facility that provides a written assurance under § 117.136(a)(2), (3), or (4) must act consistently with the assurance and document its actions taken to satisfy the written assurance.",
+      "type": "rule",
+      "plain": "A facility that gives a supplier a written assurance under 117.136(a)(2), (3), or (4) does what it promised (for example, runs the kill step named in the assurance, passes on the \"not processed to control\" disclosure, or sells only to entities that agree in writing) and keeps a record of having done it. The strict reading taken here (D0): no lot covered by the assurance leaves the facility's control (is sold, shipped, or used in a finished food that leaves) until the promised action is done and documented.",
+      "pair": {
+        "must": "A lot received under an assurance, handled as the assurance says and documented, must be able to leave the facility's control.",
+        "must_not": "No lot covered by an assurance the facility gave ever leaves its control unless the facility acted consistently with the assurance and documented those actions."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_137_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_137_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_137_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Link each record of the promised action (for example the cook record) to the supplier lot it covers, so that every lot received under an assurance can be traced to its proof."
+        },
+        {
+          "pattern": "coverage",
+          "text": "Keep a register of every assurance the facility has signed, with the supplier, the hazard, and the procedure promised; a change in the facility's process is checked against it before it is made."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.137",
+      "version": "v1",
+      "content_hash": "e57419a1437d",
+      "url": "https://provengmp.org/rules/117/137#117.137"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

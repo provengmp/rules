@@ -1,0 +1,466 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.35",
+  "citation": "21 CFR 117.35",
+  "heading": "Sanitary operations",
+  "part": "117",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/117/35",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.35",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) General maintenance. Buildings, fixtures, and other physical facilities of the plant must be maintained in a clean and sanitary condition and must be kept in repair adequate to prevent food from becoming adulterated. Cleaning and sanitizing of utensils and equipment must be conducted in a manner that protects against allergen cross-contact and against contamination of food, food-contact surfaces, or food-packaging materials.",
+    "(b) Substances used in cleaning and sanitizing; storage of toxic materials. (1) Cleaning compounds and sanitizing agents used in cleaning and sanitizing procedures must be free from undesirable microorganisms and must be safe and adequate under the conditions of use. Compliance with this requirement must be verified by any effective means, including purchase of these substances under a letter of guarantee or certification or examination of these substances for contamination. Only the following toxic materials may be used or stored in a plant where food is processed or exposed:",
+    "(i) Those required to maintain clean and sanitary conditions;",
+    "(ii) Those necessary for use in laboratory testing procedures;",
+    "(iii) Those necessary for plant and equipment maintenance and operation; and",
+    "(iv) Those necessary for use in the plant's operations.",
+    "(2) Toxic cleaning compounds, sanitizing agents, and pesticide chemicals must be identified, held, and stored in a manner that protects against contamination of food, food-contact surfaces, or food-packaging materials.",
+    "(c) Pest control. Pests must not be allowed in any area of a food plant. Guard, guide, or pest-detecting dogs may be allowed in some areas of a plant if the presence of the dogs is unlikely to result in contamination of food, food-contact surfaces, or food-packaging materials. Effective measures must be taken to exclude pests from the manufacturing, processing, packing, and holding areas and to protect against the contamination of food on the premises by pests. The use of pesticides to control pests in the plant is permitted only under precautions and restrictions that will protect against the contamination of food, food-contact surfaces, and food-packaging materials.",
+    "(d) Sanitation of food-contact surfaces. All food-contact surfaces, including utensils and food-contact surfaces of equipment, must be cleaned as frequently as necessary to protect against allergen cross-contact and against contamination of food.",
+    "(1) Food-contact surfaces used for manufacturing/processing, packing, or holding low-moisture food must be in a clean, dry, sanitary condition before use. When the surfaces are wet-cleaned, they must, when necessary, be sanitized and thoroughly dried before subsequent use.",
+    "(2) In wet processing, when cleaning is necessary to protect against allergen cross-contact or the introduction of microorganisms into food, all food-contact surfaces must be cleaned and sanitized before use and after any interruption during which the food-contact surfaces may have become contaminated. Where equipment and utensils are used in a continuous production operation, the utensils and food-contact surfaces of the equipment must be cleaned and sanitized as necessary.",
+    "(3) Single-service articles (such as utensils intended for one-time use, paper cups, and paper towels) must be stored, handled, and disposed of in a manner that protects against allergen cross-contact and against contamination of food, food-contact surfaces, or food-packaging materials.",
+    "(e) Sanitation of non-food-contact surfaces. Non-food-contact surfaces of equipment used in the operation of a food plant must be cleaned in a manner and as frequently as necessary to protect against allergen cross-contact and against contamination of food, food-contact surfaces, and food-packaging materials.",
+    "(f) Storage and handling of cleaned portable equipment and utensils. Cleaned and sanitized portable equipment with food-contact surfaces and utensils must be stored in a location and manner that protects food-contact surfaces from allergen cross-contact and from contamination."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part117.S117_35"
+  ],
+  "requirements": [
+    {
+      "id": "117.35(a)-1",
+      "citation": "21 CFR 117.35(a)",
+      "quote": "Buildings, fixtures, and other physical facilities of the plant must be maintained in a clean and sanitary condition and must be kept in repair adequate to prevent food from becoming adulterated.",
+      "type": "rule",
+      "plain": "The buildings, fixtures, and other physical facilities are clean, sanitary, and in good enough repair that nothing from them can adulterate food (peeling paint, a leaking roof, broken fixtures above open product). The strict reading taken here (D0, as for 111.15(b)) is that food work in an area stops as soon as the area is not clean, not sanitary, or has damage that could adulterate food, and does not restart until it is put right.",
+      "pair": {
+        "must": "Food work must be able to start in a plant area that is clean, sanitary, and in repair.",
+        "must_not": "Food work never starts, and never keeps running, in an area that is not clean and sanitary, or that has damage that could adulterate food: if the area goes bad while work runs, the work stops at once."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_35.plant_must",
+        "must_not": "GmpRules.Part117.S117_35.plant_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_35.plant_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_35.plant_damage_stops"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Keep running in an area with minor damage (for example, a cracked wall panel away from the line) while a repair is scheduled.",
+          "risk": "Damage judged minor sheds debris or harbors pests and adulterates food before the repair is made.",
+          "control": "Only through the firm's documented change process: a written assessment that the damage cannot reach food, a temporary barrier or cover, a repair date, and a check at every shift until it is fixed."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.35(a)-1",
+      "version": "v3",
+      "content_hash": "40b63edcdb2e",
+      "url": "https://provengmp.org/rules/117/35#117.35(a)-1"
+    },
+    {
+      "id": "117.35(a)-2",
+      "citation": "21 CFR 117.35(a)",
+      "quote": "Cleaning and sanitizing of utensils and equipment must be conducted in a manner that protects against allergen cross-contact and against contamination of food, food-contact surfaces, or food-packaging materials.",
+      "type": "judgment",
+      "plain": "Utensils and equipment are cleaned and sanitized in a way that cannot spread allergens or contamination: for example, no high-pressure hosing next to open product, and no cleaning tools shared between allergen and allergen-free areas. Whether a way of cleaning protects enough is a judgment the firm writes into its cleaning procedures.",
+      "decider": "The person the firm makes responsible for sanitation, in the written cleaning procedures",
+      "evidence": [
+        "The written cleaning and sanitizing procedure for each piece of equipment and utensil",
+        "Where cleaning happens relative to exposed food and packaging, and what is covered or removed first",
+        "Which cleaning tools are dedicated to allergen areas",
+        "Allergen swab or environmental monitoring results after cleaning"
+      ],
+      "settles_into": {
+        "firm_decides": "For each piece of equipment and utensil, how and where it is cleaned and sanitized, what is removed or covered first, and which cleaning tools are dedicated to which areas or allergens.",
+        "hard_rule": "{equipment} is cleaned only by {written method} in {location}, after {exposed food and packaging} are removed or covered, using tools dedicated to {area or allergen}.",
+        "signals": [
+          "an allergen swab positive after cleaning",
+          "a complaint of undeclared allergen",
+          "contamination found on packaging stored near a cleaning area"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Write the procedure per piece of equipment, not per room: the allergen risk is in the parts that are hard to reach."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.35(a)-2",
+      "version": "v1",
+      "content_hash": "f41fc2ef3d96",
+      "url": "https://provengmp.org/rules/117/35#117.35(a)-2"
+    },
+    {
+      "id": "117.35(b)(1)-1",
+      "citation": "21 CFR 117.35(b)(1)",
+      "quote": "Cleaning compounds and sanitizing agents used in cleaning and sanitizing procedures must be free from undesirable microorganisms and must be safe and adequate under the conditions of use. Compliance with this requirement must be verified by any effective means, including purchase of these substances under a letter of guarantee or certification or examination of these substances for contamination.",
+      "type": "rule",
+      "plain": "A cleaning compound or sanitizing agent is used only when it is free from undesirable microorganisms, safe, and effective at the strength, contact time, and temperature actually used, and only after the firm has verified that, by an effective means such as a supplier's letter of guarantee or certificate, or its own examination of the substance. A cleaner that has not been verified is not used, even if it later proves fine.",
+      "pair": {
+        "must": "A cleaner or sanitizer that has been verified as free of undesirable microorganisms, safe, and adequate as used must be able to be used.",
+        "must_not": "No cleaner or sanitizer is ever used before it has been verified, or when it may carry undesirable microorganisms, is unsafe, or does not work as used."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_35.cleaner_must",
+        "must_not": "GmpRules.Part117.S117_35.cleaner_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_35.cleaner_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the letter of guarantee or certificate for each cleaner and sanitizer on file with its use instructions, and check that the strength used on the floor matches the one the certificate covers."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.35(b)(1)-1",
+      "version": "v1",
+      "content_hash": "3ff088ce2da4",
+      "url": "https://provengmp.org/rules/117/35#117.35(b)(1)-1"
+    },
+    {
+      "id": "117.35(b)(1)-2",
+      "citation": "21 CFR 117.35(b)(1)",
+      "quote": "Only the following toxic materials may be used or stored in a plant where food is processed or exposed:",
+      "type": "rule",
+      "plain": "A toxic material is used or stored in a plant where food is processed or exposed only for one of four reasons: keeping the plant clean and sanitary, laboratory testing, plant and equipment maintenance and operation, or the plant's operations. A toxic material that nobody can tie to one of the four leaves the plant.",
+      "pair": {
+        "must": "A toxic material needed for one of the four listed purposes must be able to be kept in the plant.",
+        "must_not": "No toxic material is ever used or stored where food is processed or exposed without one of the four purposes."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_35.toxic_must",
+        "must_not": "GmpRules.Part117.S117_35.toxic_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_35.toxic_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_35.no_purpose_no_toxic"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "An inventory of every toxic material in the plant, each with its purpose and storage place, makes this rule checkable on a walk-through."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.35(b)(1)-2",
+      "version": "v1",
+      "content_hash": "f0214ab23a4a",
+      "url": "https://provengmp.org/rules/117/35#117.35(b)(1)-2"
+    },
+    {
+      "id": "117.35(b)(2)",
+      "citation": "21 CFR 117.35(b)(2)",
+      "quote": "Toxic cleaning compounds, sanitizing agents, and pesticide chemicals must be identified, held, and stored in a manner that protects against contamination of food, food-contact surfaces, or food-packaging materials.",
+      "type": "rule",
+      "plain": "Every toxic cleaning compound, sanitizing agent, and pesticide chemical is labeled with what it is and held where it cannot reach food, food-contact surfaces, or food-packaging materials. One that is unlabeled, or kept where it could reach them, is not held at all: it is labeled and moved first.",
+      "pair": {
+        "must": "A labeled toxic material, stored apart from food, food-contact surfaces, and packaging, must be able to be held.",
+        "must_not": "No toxic cleaning compound, sanitizing agent, or pesticide chemical is ever held unlabeled or where it could reach food, food-contact surfaces, or food-packaging materials."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_35.storage_must",
+        "must_not": "GmpRules.Part117.S117_35.storage_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_35.storage_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.35(b)(2)",
+      "version": "v1",
+      "content_hash": "15f258347717",
+      "url": "https://provengmp.org/rules/117/35#117.35(b)(2)"
+    },
+    {
+      "id": "117.35(c)-1",
+      "citation": "21 CFR 117.35(c)",
+      "quote": "Pests must not be allowed in any area of a food plant. Guard, guide, or pest-detecting dogs may be allowed in some areas of a plant if the presence of the dogs is unlikely to result in contamination of food, food-contact surfaces, or food-packaging materials.",
+      "type": "rule",
+      "plain": "No pest is allowed in any area of a food plant, and no animal is allowed in except a guard, guide, or pest-detecting dog, and that dog only in an area the firm has judged in writing to be one where it is unlikely to contaminate food, food-contact surfaces, or food-packaging materials. A cat kept to catch mice is a pest. The strict reading taken here (D0) is that food work in an area stops when pest activity is found there, until the area is cleared.",
+      "pair": {
+        "must": "Food work must be able to start in an area with no pest activity, and a guard, guide, or pest-detecting dog must be able to enter an area cleared for it.",
+        "must_not": "No pest, and no animal other than a permitted dog in a cleared area, is ever allowed in any area of the plant; food work never starts, and never keeps running, in an area where pest activity was found and not cleared: a pest found while work runs stops the work at once."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_35.pest_area_must",
+        "must_not": "GmpRules.Part117.S117_35.pest_area_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_35.pest_area_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_35.pest_found_stops",
+          "GmpRules.Part117.S117_35.animal_mustNot",
+          "GmpRules.Part117.S117_35.animal_must",
+          "GmpRules.Part117.S117_35.animal_doNothingFails"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Keep food work running in an area where a single pest was seen, while the pest is removed and the area checked.",
+          "risk": "Food already contaminated by the pest is packed and shipped.",
+          "control": "Only through the firm's documented change process: exposed food in the area is covered or held, the food the pest may have reached is assessed before release, and the sighting is recorded and investigated."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.35(c)-1",
+      "version": "v2",
+      "content_hash": "378d3163f879",
+      "url": "https://provengmp.org/rules/117/35#117.35(c)-1"
+    },
+    {
+      "id": "117.35(c)-2",
+      "citation": "21 CFR 117.35(c)",
+      "quote": "Effective measures must be taken to exclude pests from the manufacturing, processing, packing, and holding areas and to protect against the contamination of food on the premises by pests.",
+      "type": "judgment",
+      "plain": "The firm keeps pests out of every manufacturing, processing, packing, and holding area, and protects food on the premises from them. Whether its measures are effective is a judgment it makes on its pest-control evidence.",
+      "decider": "The person the firm makes responsible for pest control, with the pest-control provider",
+      "evidence": [
+        "The pest-control program: devices, their locations, and the service frequency",
+        "Pest sighting and trap-count records, and trends",
+        "Door, screen, and gap inspections"
+      ],
+      "settles_into": {
+        "firm_decides": "Which exclusion measures each area has (doors, screens, air curtains, sealing), where monitoring devices go, how often they are checked, and the counts that trigger action.",
+        "hard_rule": "Each area has {exclusion measures}; devices at {locations} are checked every {interval}; a count above {limit} or any sighting in a food area opens an investigation within {time}.",
+        "signals": [
+          "rising trap counts",
+          "a pest found in product or a complaint of one",
+          "the same device catching repeatedly"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Trend trap counts by location: a single high count is a sighting, a rising line is a failing exclusion."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.35(c)-2",
+      "version": "v1",
+      "content_hash": "baceadcc1cf1",
+      "url": "https://provengmp.org/rules/117/35#117.35(c)-2"
+    },
+    {
+      "id": "117.35(c)-3",
+      "citation": "21 CFR 117.35(c)",
+      "quote": "The use of pesticides to control pests in the plant is permitted only under precautions and restrictions that will protect against the contamination of food, food-contact surfaces, and food-packaging materials.",
+      "type": "judgment",
+      "plain": "Pesticides are used in the plant only under precautions that keep them off food, food-contact surfaces, and food-packaging materials: for example, food and packaging removed or covered, label directions followed, and surfaces cleaned before use again. The firm decides the precautions in writing.",
+      "decider": "The person the firm makes responsible for pest control",
+      "evidence": [
+        "The pesticide's label and any restrictions on food-area use",
+        "The written precautions for each type of application",
+        "Application records: what, where, when, by whom, and what was covered or removed"
+      ],
+      "settles_into": {
+        "firm_decides": "Which pesticides may be used in which areas, and the precautions for each kind of application.",
+        "hard_rule": "{pesticide} is applied in {area} only by {licensed applicator}, after {food, food-contact surfaces and packaging} are removed or covered, and the area is cleaned before food work resumes; each application is recorded.",
+        "signals": [
+          "pesticide residue found on a surface or in product",
+          "an application with no record"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.35(c)-3",
+      "version": "v1",
+      "content_hash": "2994da67d956",
+      "url": "https://provengmp.org/rules/117/35#117.35(c)-3"
+    },
+    {
+      "id": "117.35(d)",
+      "citation": "21 CFR 117.35(d)",
+      "quote": "All food-contact surfaces, including utensils and food-contact surfaces of equipment, must be cleaned as frequently as necessary to protect against allergen cross-contact and against contamination of food.",
+      "type": "judgment",
+      "plain": "Every food-contact surface, including utensils, is cleaned often enough to prevent allergen cross-contact and contamination. How often is the firm's call, written per surface; a change from a product with an allergen to one without it always needs a cleaning.",
+      "decider": "The person the firm makes responsible for sanitation",
+      "evidence": [
+        "The cleaning schedule per surface and its basis",
+        "Product and allergen changeover sequence",
+        "Swab and microbiological results"
+      ],
+      "settles_into": {
+        "firm_decides": "How often each food-contact surface is cleaned, and which events (allergen changeover, interruption, time limit) force a cleaning.",
+        "hard_rule": "{surface} is cleaned at least every {interval} and always before {event}, such as a change from {allergen product} to a product without it.",
+        "signals": [
+          "a positive allergen or microbial swab",
+          "build-up seen on a surface between scheduled cleanings"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.35(d)",
+      "version": "v1",
+      "content_hash": "a905ba9bb73b",
+      "url": "https://provengmp.org/rules/117/35#117.35(d)"
+    },
+    {
+      "id": "117.35(d)(1)",
+      "citation": "21 CFR 117.35(d)(1)",
+      "quote": "Food-contact surfaces used for manufacturing/processing, packing, or holding low-moisture food must be in a clean, dry, sanitary condition before use. When the surfaces are wet-cleaned, they must, when necessary, be sanitized and thoroughly dried before subsequent use.",
+      "type": "rule",
+      "plain": "A food-contact surface used for low-moisture food (flour, nuts, dried powders) is used only when it is clean, dry, and sanitary. After every wet cleaning it is sanitized and then thoroughly dried before it is used again. The strict reading taken here (D0) is that every wet cleaning is treated as one where sanitizing is necessary; and \"when necessary\" never reaches drying, because the first sentence already requires every such surface to be dry before use. A firm that leaves out sanitizing for some surfaces does so only as the variation point below.",
+      "pair": {
+        "must": "A clean, dry, sanitary low-moisture surface, sanitized after any wet cleaning, must be able to be used.",
+        "must_not": "A low-moisture food-contact surface is never used while it is unclean, damp, or not sanitary, or after a wet cleaning without being sanitized."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_35.dry_must",
+        "must_not": "GmpRules.Part117.S117_35.dry_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_35.dry_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_35.wet_cleaned_unsanitized_blocked"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Skip sanitizing after wet cleaning for some low-moisture surfaces, drying them only. The regulation's 'when necessary' allows this where sanitizing is not needed.",
+          "risk": "Water left by the cleaning lets Salmonella and other pathogens that survive in low-moisture food grow on the surface, and they reach product.",
+          "control": "Only through the firm's own documented change process: a written assessment per surface of why sanitizing is not necessary, approved by the person responsible for food safety, with environmental swabbing that verifies it."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "Water is the risk in a dry plant: Salmonella survives in low-moisture food and grows where water is left behind. Prefer dry cleaning, so that the sanitizing and drying every wet cleaning needs are the exception, not the routine."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.35(d)(1)",
+      "version": "v2",
+      "content_hash": "6c60e118878b",
+      "url": "https://provengmp.org/rules/117/35#117.35(d)(1)"
+    },
+    {
+      "id": "117.35(d)(2)-1",
+      "citation": "21 CFR 117.35(d)(2)",
+      "quote": "In wet processing, when cleaning is necessary to protect against allergen cross-contact or the introduction of microorganisms into food, all food-contact surfaces must be cleaned and sanitized before use and after any interruption during which the food-contact surfaces may have become contaminated.",
+      "type": "rule",
+      "plain": "In wet processing, every food-contact surface is cleaned and sanitized before use, and again after any interruption (a break, a breakdown, a shift change) during which it may have been contaminated. The strict reading taken here (D0) is that cleaning is treated as necessary in wet processing unless the firm has shown in writing, for that surface, that it is not.",
+      "pair": {
+        "must": "A wet-processing surface cleaned and sanitized since the last interruption must be able to be used.",
+        "must_not": "A wet-processing food-contact surface is never used without cleaning and sanitizing before use and after any interruption that may have contaminated it."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_35.wet_must",
+        "must_not": "GmpRules.Part117.S117_35.wet_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_35.wet_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Treat some wet-processing surfaces as not needing cleaning and sanitizing before each use.",
+          "risk": "Microorganisms or allergen residue build up and reach food.",
+          "control": "Only through the firm's documented change process, with a written assessment per surface and verification by swabbing."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.35(d)(2)-1",
+      "version": "v1",
+      "content_hash": "d2bab542e947",
+      "url": "https://provengmp.org/rules/117/35#117.35(d)(2)-1"
+    },
+    {
+      "id": "117.35(d)(2)-2",
+      "citation": "21 CFR 117.35(d)(2)",
+      "quote": "Where equipment and utensils are used in a continuous production operation, the utensils and food-contact surfaces of the equipment must be cleaned and sanitized as necessary.",
+      "type": "judgment",
+      "plain": "In continuous production, utensils and food-contact surfaces are cleaned and sanitized at intervals the firm sets on evidence, so that running without a stop never becomes running without cleaning.",
+      "decider": "The person the firm makes responsible for sanitation",
+      "evidence": [
+        "Run length and product type",
+        "Microbiological and allergen swab results over a run"
+      ],
+      "settles_into": {
+        "firm_decides": "The longest a continuous line runs between cleanings and sanitizings, per line and product.",
+        "hard_rule": "{line} is cleaned and sanitized at least every {hours} of continuous running.",
+        "signals": [
+          "swab counts rising toward the end of a run",
+          "product micro results worse late in a run"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.35(d)(2)-2",
+      "version": "v1",
+      "content_hash": "4979dbbdd1a3",
+      "url": "https://provengmp.org/rules/117/35#117.35(d)(2)-2"
+    },
+    {
+      "id": "117.35(d)(3)",
+      "citation": "21 CFR 117.35(d)(3)",
+      "quote": "Single-service articles (such as utensils intended for one-time use, paper cups, and paper towels) must be stored, handled, and disposed of in a manner that protects against allergen cross-contact and against contamination of food, food-contact surfaces, or food-packaging materials.",
+      "type": "judgment",
+      "plain": "One-time-use articles (disposable utensils, paper cups, paper towels) are stored in their packaging off the floor, handled so their food-contact parts are not touched, used once, and thrown away so they cannot reach food or packaging.",
+      "decider": "The person the firm makes responsible for sanitation",
+      "evidence": [
+        "Where single-service articles are stored and how they are dispensed",
+        "How they are disposed of"
+      ],
+      "settles_into": {
+        "firm_decides": "Where and how single-service articles are stored, dispensed, and disposed of.",
+        "hard_rule": "Single-service articles are stored at {location} in closed packaging, dispensed by {method}, used once, and discarded into {container}.",
+        "signals": [
+          "single-service articles found reused, open, or on the floor"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.35(d)(3)",
+      "version": "v1",
+      "content_hash": "8ced5ed30c12",
+      "url": "https://provengmp.org/rules/117/35#117.35(d)(3)"
+    },
+    {
+      "id": "117.35(e)",
+      "citation": "21 CFR 117.35(e)",
+      "quote": "Non-food-contact surfaces of equipment used in the operation of a food plant must be cleaned in a manner and as frequently as necessary to protect against allergen cross-contact and against contamination of food, food-contact surfaces, and food-packaging materials.",
+      "type": "judgment",
+      "plain": "Equipment surfaces that do not touch food (frames, motor housings, guards) are cleaned well enough and often enough that dirt, residue, or allergens from them cannot reach food, food-contact surfaces, or packaging.",
+      "decider": "The person the firm makes responsible for sanitation",
+      "evidence": [
+        "The cleaning schedule for non-food-contact surfaces",
+        "Environmental monitoring results"
+      ],
+      "settles_into": {
+        "firm_decides": "How and how often each non-food-contact surface is cleaned.",
+        "hard_rule": "{surface} is cleaned by {method} at least every {interval}.",
+        "signals": [
+          "positive environmental swabs on non-food-contact surfaces near the line",
+          "visible build-up on equipment frames"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.35(e)",
+      "version": "v1",
+      "content_hash": "c36de4d10d4e",
+      "url": "https://provengmp.org/rules/117/35#117.35(e)"
+    },
+    {
+      "id": "117.35(f)",
+      "citation": "21 CFR 117.35(f)",
+      "quote": "Cleaned and sanitized portable equipment with food-contact surfaces and utensils must be stored in a location and manner that protects food-contact surfaces from allergen cross-contact and from contamination.",
+      "type": "judgment",
+      "plain": "Cleaned and sanitized portable equipment and utensils are stored where, and in a way that, their food-contact surfaces stay clean: off the floor, covered or inverted, away from splash and from allergen areas.",
+      "decider": "The person the firm makes responsible for sanitation",
+      "evidence": [
+        "Where clean portable equipment and utensils are kept, and how",
+        "Swab results on stored items before use"
+      ],
+      "settles_into": {
+        "firm_decides": "Where and how each kind of cleaned portable equipment and utensil is stored, and how long it may be stored before it is re-cleaned.",
+        "hard_rule": "Cleaned {item} is stored at {location}, {covered or inverted}, off the floor, and re-cleaned before use if stored longer than {time}.",
+        "signals": [
+          "clean utensils found on the floor or in a splash zone",
+          "a positive swab on a stored clean item"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.35(f)",
+      "version": "v1",
+      "content_hash": "c54e2c75598d",
+      "url": "https://provengmp.org/rules/117/35#117.35(f)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

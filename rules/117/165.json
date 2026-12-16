@@ -1,0 +1,359 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.165",
+  "citation": "21 CFR 117.165",
+  "heading": "Verification of implementation and effectiveness",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/165",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.165",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Verification activities. You must verify that the preventive controls are consistently implemented and are effectively and significantly minimizing or preventing the hazards. To do so you must conduct activities that include the following, as appropriate to the facility, the food, and the nature of the preventive control and its role in the facility's food safety system:",
+    "(1) Calibration of process monitoring instruments and verification instruments (or checking them for accuracy);",
+    "(2) Product testing, for a pathogen (or appropriate indicator organism) or other hazard;",
+    "(3) Environmental monitoring, for an environmental pathogen or for an appropriate indicator organism, if contamination of a ready-to-eat food with an environmental pathogen is a hazard requiring a preventive control, by collecting and testing environmental samples; and",
+    "(4) Review of the following records within the specified timeframes, by (or under the oversight of) a preventive controls qualified individual, to ensure that the records are complete, the activities reflected in the records occurred in accordance with the food safety plan, the preventive controls are effective, and appropriate decisions were made about corrective actions:",
+    "(i) Records of monitoring and corrective action records within 7 working days after the records are created or within a reasonable timeframe, provided that the preventive controls qualified individual prepares (or oversees the preparation of) a written justification for a timeframe that exceeds 7 working days; and",
+    "(ii) Records of calibration, testing (e.g., product testing, environmental monitoring), supplier and supply-chain verification activities, and other verification activities within a reasonable time after the records are created; and",
+    "(5) Other activities appropriate for verification of implementation and effectiveness.",
+    "(b) Written procedures. As appropriate to the facility, the food, the nature of the preventive control, and the role of the preventive control in the facility's food safety system, you must establish and implement written procedures for the following activities:",
+    "(1) The method and frequency of calibrating process monitoring instruments and verification instruments (or checking them for accuracy) as required by paragraph (a)(1) of this section.",
+    "(2) Product testing as required by paragraph (a)(2) of this section. Procedures for product testing must:",
+    "(i) Be scientifically valid;",
+    "(ii) Identify the test microorganism(s) or other analyte(s);",
+    "(iii) Specify the procedures for identifying samples, including their relationship to specific lots of product;",
+    "(iv) Include the procedures for sampling, including the number of samples and the sampling frequency;",
+    "(v) Identify the test(s) conducted, including the analytical method(s) used;",
+    "(vi) Identify the laboratory conducting the testing; and",
+    "(vii) Include the corrective action procedures required by § 117.150(a)(1).",
+    "(3) Environmental monitoring as required by paragraph (a)(3) of this section. Procedures for environmental monitoring must:",
+    "(i) Be scientifically valid;",
+    "(ii) Identify the test microorganism(s);",
+    "(iii) Identify the locations from which samples will be collected and the number of sites to be tested during routine environmental monitoring. The number and location of sampling sites must be adequate to determine whether preventive controls are effective;",
+    "(iv) Identify the timing and frequency for collecting and testing samples. The timing and frequency for collecting and testing samples must be adequate to determine whether preventive controls are effective;",
+    "(v) Identify the test(s) conducted, including the analytical method(s) used;",
+    "(vi) Identify the laboratory conducting the testing; and",
+    "(vii) Include the corrective action procedures required by § 117.150(a)(1)."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Verification",
+    "GmpRules.Part117.QualityLoop"
+  ],
+  "requirements": [
+    {
+      "id": "117.165(a)-1",
+      "citation": "21 CFR 117.165(a)",
+      "quote": "You must verify that the preventive controls are consistently implemented and are effectively and significantly minimizing or preventing the hazards.",
+      "type": "judgment",
+      "plain": "The facility checks that its preventive controls are carried out every time and that they actually keep the hazards down. Whether the evidence shows that is the PCQI's judgment, drawn from the activities in 117.165(a)(1)-(5). Following the ProvenGMP baseline, the PCQI is the food plant's deciding role in the shared feedback loop for everything the food safety plan covers.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "Calibration results for monitoring and verification instruments",
+        "Product testing and environmental monitoring results",
+        "Records review findings (117.165(a)(4))",
+        "Complaints and corrective actions"
+      ],
+      "settles_into": {
+        "firm_decides": "For each preventive control, which results show it is consistently implemented and effective, and what result or trend shows it is not.",
+        "hard_rule": "A preventive control is recorded as verified for {period} only when {the firm's chosen verification results} for that period meet {criteria}; any result outside {criteria} opens a 117.150(b) corrective action.",
+        "signals": [
+          "positive product or environmental tests",
+          "instruments found out of calibration",
+          "records reviews that find gaps"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "117.150(b)(2)",
+          "117.170",
+          "211.180(e)-1"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.165(a)-1",
+      "version": "v3",
+      "content_hash": "e0a566f1177f",
+      "url": "https://provengmp.org/rules/117/165#117.165(a)-1"
+    },
+    {
+      "id": "117.165(a)-2",
+      "citation": "21 CFR 117.165(a)",
+      "quote": "To do so you must conduct activities that include the following, as appropriate to the facility, the food, and the nature of the preventive control and its role in the facility's food safety system:",
+      "type": "rule",
+      "plain": "Verification includes: (1) calibrating process monitoring and verification instruments, or checking their accuracy; (2) product testing for a pathogen, indicator organism, or other hazard; (3) environmental monitoring for an environmental pathogen or indicator organism; (4) review of records; and (5) other activities that fit. Environmental monitoring is required, with no excuse, whenever contamination of a ready-to-eat food with an environmental pathogen is a hazard requiring a preventive control. The strict reading taken here (D0): records review is always done, and any other activity left out carries a written reason why it does not fit the facility, the food, or the control.",
+      "pair": {
+        "must": "A control whose verification includes each activity, or a written reason for any left out (never environmental monitoring where it is required), must be able to be relied on.",
+        "must_not": "No preventive control is ever relied on while a verification activity is neither done nor excused in writing, or without environmental monitoring where environmental contamination of a ready-to-eat food is a hazard requiring a control, or without records review."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_165_a_must",
+        "must_not": "GmpRules.Part117.Verification.r117_165_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_165_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Verification.env_monitoring_not_excusable"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.165(a)-2",
+      "version": "v1",
+      "content_hash": "e30fdb97741b",
+      "url": "https://provengmp.org/rules/117/165#117.165(a)-2"
+    },
+    {
+      "id": "117.165(a)(4)",
+      "citation": "21 CFR 117.165(a)(4)",
+      "quote": "Review of the following records within the specified timeframes, by (or under the oversight of) a preventive controls qualified individual, to ensure that the records are complete, the activities reflected in the records occurred in accordance with the food safety plan, the preventive controls are effective, and appropriate decisions were made about corrective actions:",
+      "type": "rule",
+      "plain": "A PCQI reviews the records, or oversees the review, and the review checks four things: the records are complete; the activities they show followed the food safety plan; the preventive controls are effective; and the right decisions were made about corrective actions. A finding from the review is an unanticipated problem under 117.150(b). Each record is reviewed within its own time limit: monitoring and corrective action records within 7 working days after they are created, whether the record is still open or already closed, or within the longer time a PCQI justified in writing (117.165(a)(4)(i)); other verification records within the reasonable time the firm set (117.165(a)(4)(ii)). Following the ProvenGMP baseline, this review is also the food plant's review step on the shared feedback-loop model: every closed corrective action record reaches the next periodic review as well, a review day never passes without the review, and a record the food safety plan covers is decided only by the PCQI. The firm's periodic review never replaces the 7-working-day limit.",
+      "pair": {
+        "must": "A records review by or under a PCQI that checked all four things, inside the record's time limit, must be able to count as done.",
+        "must_not": "No records review ever counts as done unless a PCQI did or oversaw it, it checked completeness, conformance to the plan, effectiveness, and corrective action decisions, and it was done inside the record's time limit (7 working days, or the PCQI's justified longer time, for monitoring and corrective action records; the firm's reasonable time for the others)."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_165_a4_timed_must",
+        "must_not": "GmpRules.Part117.Verification.r117_165_a4_timed_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_165_a4_timed_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Verification.r117_165_a4_must",
+          "GmpRules.Part117.Verification.r117_165_a4_mustNot",
+          "GmpRules.Part117.Verification.r117_165_a4_doNothingFails",
+          "GmpRules.Part117.Verification.r117_165_a4i_mustNot",
+          "GmpRules.Part117.QualityLoop.r117_loop_review_must",
+          "GmpRules.Part117.QualityLoop.r117_loop_review_mustNot",
+          "GmpRules.Part117.QualityLoop.r117_loop_review_doNothingFails",
+          "GmpRules.Part117.QualityLoop.pcqi_decides_planned"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "117.150(b)(2)",
+          "117.150(d)",
+          "117.145(c)(1)",
+          "211.180(e)-1"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.165(a)(4)",
+      "version": "v4",
+      "content_hash": "2b906041f736",
+      "url": "https://provengmp.org/rules/117/165#117.165(a)(4)"
+    },
+    {
+      "id": "117.165(a)(4)(i)",
+      "citation": "21 CFR 117.165(a)(4)(i)",
+      "quote": "Records of monitoring and corrective action records within 7 working days after the records are created or within a reasonable timeframe, provided that the preventive controls qualified individual prepares (or oversees the preparation of) a written justification for a timeframe that exceeds 7 working days; and",
+      "type": "metric",
+      "plain": "Monitoring and corrective action records are reviewed within 7 working days after they are made. A longer time is allowed only when a PCQI has written a justification for it, and then only up to the time justified. Both routes are the regulation's own (ProvenGMP baseline). The clock starts when the record is created, not when it closes: a corrective action record that is still open is reviewed by its 7th working day just like a closed one. This limit is the regulation's, not the firm's, and the firm's own periodic review never stands in for it. Following the ProvenGMP baseline, on the shared feedback-loop model a corrective action record still open after its due date is also escalated to the food decider (the PCQI for anything the food safety plan covers).",
+      "measure": "Working days from the creation of a monitoring or corrective action record (open or closed) to its review",
+      "threshold": "At most 7 working days, or at most the longer time a PCQI justified in writing",
+      "lean": {
+        "at_most": "GmpRules.Part117.Verification.ReviewOnTime",
+        "example": "GmpRules.Part117.Verification.eighth_working_day_is_late",
+        "extra": [
+          "GmpRules.Part117.Verification.r117_165_a4i_mustNot",
+          "GmpRules.Part117.Verification.r117_165_a4i_must",
+          "GmpRules.Part117.Verification.r117_165_a4i_doNothingFails",
+          "GmpRules.Part117.Verification.review_clock_ignores_open",
+          "GmpRules.Part117.Verification.justified_limit_binds",
+          "GmpRules.Part117.QualityLoop.r117_loop_escalate_mustNot",
+          "GmpRules.Part117.QualityLoop.r117_loop_escalate_must",
+          "GmpRules.Part117.QualityLoop.r117_loop_escalate_doNothingFails"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "escalate",
+        "related": [
+          "117.165(a)(4)",
+          "117.150(b)(2)"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.165(a)(4)(i)",
+      "version": "v4",
+      "content_hash": "a904be35ceda",
+      "url": "https://provengmp.org/rules/117/165#117.165(a)(4)(i)"
+    },
+    {
+      "id": "117.165(a)(4)(ii)",
+      "citation": "21 CFR 117.165(a)(4)(ii)",
+      "quote": "Records of calibration, testing (e.g., product testing, environmental monitoring), supplier and supply-chain verification activities, and other verification activities within a reasonable time after the records are created; and",
+      "type": "judgment",
+      "plain": "Calibration, testing, supplier verification, and other verification records are reviewed within a reasonable time after they are made. The firm sets that time.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "How quickly a problem in each kind of record would have to be acted on",
+        "How much food is made between the record and its review"
+      ],
+      "settles_into": {
+        "firm_decides": "For each kind of verification record, the longest time between its creation and its review.",
+        "hard_rule": "Every {kind of verification record} is reviewed by or under a PCQI within {days} after it is created; a late review is a deviation.",
+        "signals": [
+          "a positive test result found late, after the food shipped",
+          "reviews done in batches long after the records"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Review positive test results the same day they arrive, outside the routine review, so that food can still be held."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.165(a)(4)(ii)",
+      "version": "v1",
+      "content_hash": "1b70e97e7ae0",
+      "url": "https://provengmp.org/rules/117/165#117.165(a)(4)(ii)"
+    },
+    {
+      "id": "117.165(b)(1)",
+      "citation": "21 CFR 117.165(b)",
+      "quote": "As appropriate to the facility, the food, the nature of the preventive control, and the role of the preventive control in the facility's food safety system, you must establish and implement written procedures for the following activities:",
+      "type": "rule",
+      "plain": "Each verification activity the facility does under 117.165(a)(1)-(3) has a written procedure that the facility carries out. For calibration (or accuracy checks) of process monitoring and verification instruments, the procedure states the method and the frequency. Product testing and environmental monitoring procedures are covered by 117.165(b)(2) and (b)(3), which also require them to be written and carried out.",
+      "pair": {
+        "must": "A written, implemented calibration procedure that states method and frequency must be able to be put in force.",
+        "must_not": "No calibration of monitoring or verification instruments is ever relied on without a written, implemented procedure that states its method and frequency."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_165_b1_must",
+        "must_not": "GmpRules.Part117.Verification.r117_165_b1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_165_b1_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.165(b)(1)",
+      "version": "v2",
+      "content_hash": "9e6057416fbb",
+      "url": "https://provengmp.org/rules/117/165#117.165(b)(1)"
+    },
+    {
+      "id": "117.165(b)(2)",
+      "citation": "21 CFR 117.165(b)(2)",
+      "quote": "Procedures for product testing must:",
+      "type": "rule",
+      "plain": "Product testing is done under a written procedure that the facility carries out (117.165(b)). The procedure has seven items: (i) it is scientifically valid; (ii) it names the microorganisms or other analytes; (iii) it says how samples are identified and how they relate to specific lots; (iv) it gives the sampling procedure, with the number of samples and how often; (v) it names the tests and analytical methods; (vi) it names the laboratory; and (vii) it includes the 117.150(a)(1) corrective action procedures.",
+      "pair": {
+        "must": "A written, implemented product testing procedure with all seven items must be able to be adopted.",
+        "must_not": "No product testing procedure is ever adopted unless it is written and implemented and has each of the seven items."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_165_b_testing_must",
+        "must_not": "GmpRules.Part117.Verification.r117_165_b_testing_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_165_b_testing_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Verification.no_written_testing_procedure"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "independence",
+          "text": "When an outside laboratory does the testing, qualify it, put the method and reporting in a written agreement, and make sure the firm can see its raw data; this is the same safeguard the ProvenGMP baseline sets for drug laboratories, offered here as guidance."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.165(b)(2)",
+      "version": "v3",
+      "content_hash": "85c0a0f8a8f1",
+      "url": "https://provengmp.org/rules/117/165#117.165(b)(2)"
+    },
+    {
+      "id": "117.165(b)(3)",
+      "citation": "21 CFR 117.165(b)(3)",
+      "quote": "Procedures for environmental monitoring must:",
+      "type": "rule",
+      "plain": "Environmental monitoring is done under a written procedure that the facility carries out (117.165(b)). The procedure has seven items: (i) it is scientifically valid; (ii) it names the test microorganisms; (iii) it names the sampling locations and how many sites are tested in routine monitoring; (iv) it gives the timing and frequency of collecting and testing samples; (v) it names the tests and analytical methods; (vi) it names the laboratory; and (vii) it includes the 117.150(a)(1) corrective action procedures.",
+      "pair": {
+        "must": "A written, implemented environmental monitoring procedure with all seven items must be able to be adopted.",
+        "must_not": "No environmental monitoring procedure is ever adopted unless it is written and implemented and has each of the seven items."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_165_b_testing_must",
+        "must_not": "GmpRules.Part117.Verification.r117_165_b_testing_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_165_b_testing_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Verification.no_written_testing_procedure"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.165(b)(3)",
+      "version": "v2",
+      "content_hash": "f8ca4fdb0f9b",
+      "url": "https://provengmp.org/rules/117/165#117.165(b)(3)"
+    },
+    {
+      "id": "117.165(b)(3)(iii)",
+      "citation": "21 CFR 117.165(b)(3)(iii)",
+      "quote": "The number and location of sampling sites must be adequate to determine whether preventive controls are effective;",
+      "type": "judgment",
+      "plain": "There are enough environmental sampling sites, in the right places, to show whether the preventive controls work.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "A zone map of the plant (food-contact surfaces, nearby surfaces, the wider room)",
+        "Harborage points, drains, and places where water collects",
+        "Past positive results and where they were"
+      ],
+      "settles_into": {
+        "firm_decides": "The sampling sites by zone, the number tested in each routine round, and how sites rotate.",
+        "hard_rule": "Each routine round samples at least {number} sites in {zones}, drawn from {the written site list}, and every site on the list is sampled at least every {interval}.",
+        "signals": [
+          "positives at sites that are seldom sampled",
+          "a product positive with no environmental positive before it"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Include food-contact surfaces where the hazard analysis calls for them; sampling only floors and drains can miss contamination on the line."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.165(b)(3)(iii)",
+      "version": "v1",
+      "content_hash": "ffc7f2204332",
+      "url": "https://provengmp.org/rules/117/165#117.165(b)(3)(iii)"
+    },
+    {
+      "id": "117.165(b)(3)(iv)",
+      "citation": "21 CFR 117.165(b)(3)(iv)",
+      "quote": "The timing and frequency for collecting and testing samples must be adequate to determine whether preventive controls are effective;",
+      "type": "judgment",
+      "plain": "Environmental samples are taken at the right times and often enough to show whether the preventive controls work.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "When during production contamination is most likely (for example hours into a run, not just after cleaning)",
+        "Results history and trends"
+      ],
+      "settles_into": {
+        "firm_decides": "When in the production cycle samples are taken, and how often.",
+        "hard_rule": "Environmental samples are taken at least every {interval}, at {point in the production cycle}, and more often for {period} after any positive.",
+        "signals": [
+          "positives found only in the rare rounds taken mid-production",
+          "long gaps between rounds"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Sample some rounds during production, several hours in, not only before start-up; a clean pre-operation result says little about the line in use."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.165(b)(3)(iv)",
+      "version": "v1",
+      "content_hash": "8303fa9bc81a",
+      "url": "https://provengmp.org/rules/117/165#117.165(b)(3)(iv)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

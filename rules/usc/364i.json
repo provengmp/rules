@@ -1,0 +1,57 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 364i",
+  "citation": "21 U.S.C. 364i",
+  "heading": "Exemption for certain products and facilities",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/364i",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) In general. Notwithstanding any other provision of law, except as provided in subsection (b), a cosmetic product or facility that is also subject to the requirements of subchapter V shall be exempt from the requirements of sections 364a, 364b, 364c, 364d, 364e(a), 364f, and 364g of this title.",
+    "(b) Exception. A facility described in subsection (a) that also manufactures or processes cosmetic products that are not subject to the requirements of subchapter V shall not be exempt from the requirements of sections 364a, 364b, 364c, 364d, 364e(a), 364f, and 364g of this title, with respect to such cosmetic products."
+  ],
+  "lean_modules": [
+    "GmpRules.Mocra.Vocab"
+  ],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s364i",
+  "requirements": [
+    {
+      "id": "usc.364i(a)",
+      "citation": "21 U.S.C. 364i(a)",
+      "quote": "Notwithstanding any other provision of law, except as provided in subsection (b), a cosmetic product or facility that is also subject to the requirements of subchapter V shall be exempt from the requirements of sections 364a, 364b, 364c, 364d, 364e(a), 364f, and 364g of this title.",
+      "type": "scope",
+      "plain": "A cosmetic product or facility that is also subject to the drug and device chapter (subchapter V), such as a sunscreen moisturizer or an anti-dandruff shampoo, is exempt from MoCRA's adverse event, GMP, registration and listing, substantiation, label-contact, records and recall sections. It is NOT exempt from 361 (adulteration, including 361(g)), 364e(b) (fragrance allergens) or 364e(c) (professional use). The drug rules govern it instead, for example Part 211 for its manufacture.",
+      "status": "machine_checked",
+      "key": "usc.364i(a)",
+      "version": "v1",
+      "content_hash": "b8ac5b6f85a8",
+      "url": "https://provengmp.org/rules/usc/364i#usc.364i(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364i(b)",
+      "citation": "21 U.S.C. 364i(b)",
+      "quote": "A facility described in subsection (a) that also manufactures or processes cosmetic products that are not subject to the requirements of subchapter V shall not be exempt from the requirements of sections 364a, 364b, 364c, 364d, 364e(a), 364f, and 364g of this title, with respect to such cosmetic products.",
+      "type": "scope",
+      "plain": "A drug facility that also makes ordinary cosmetics keeps every MoCRA duty for those cosmetics. The exemption is decided product by product, which is how the Lean models it (binds takes the product's own drug status).",
+      "status": "machine_checked",
+      "key": "usc.364i(b)",
+      "version": "v1",
+      "content_hash": "cb3b95eeaab0",
+      "url": "https://provengmp.org/rules/usc/364i#usc.364i(b)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

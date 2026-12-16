@@ -1,0 +1,119 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.50",
+  "citation": "21 CFR 11.50",
+  "heading": "Signature manifestations",
+  "part": "11",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/11/50",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.50",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "(a) Signed electronic records shall contain information associated with the signing that clearly indicates all of the following:",
+    "(1) The printed name of the signer;",
+    "(2) The date and time when the signature was executed; and",
+    "(3) The meaning (such as review, approval, responsibility, or authorship) associated with the signature.",
+    "(b) The items identified in paragraphs (a)(1), (a)(2), and (a)(3) of this section shall be subject to the same controls as for electronic records and shall be included as part of any human readable form of the electronic record (such as electronic display or printout)."
+  ],
+  "lean_modules": [
+    "GmpRules.Part11.S11_50",
+    "GmpRules.Part11.S11_10"
+  ],
+  "requirements": [
+    {
+      "id": "11.50(a)",
+      "citation": "21 CFR 11.50(a)",
+      "quote": "Signed electronic records shall contain information associated with the signing that clearly indicates all of the following:",
+      "type": "rule",
+      "plain": "Every signed electronic record carries, with each signature, three items that show clearly: (1) the signer's printed name, (2) the date and time the signature was executed, and (3) what the signature means (for example review, approval, responsibility or authorship). A signature without all three is not applied to the record.",
+      "pair": {
+        "must": "When the signer's printed name, the date and time, and the meaning are all captured, the signature is applied to the record.",
+        "must_not": "A signature never counts as applied to a record if the printed name, the date and time, or the meaning is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_50.r11_50_a_must",
+        "must_not": "GmpRules.Part11.S11_50.r11_50_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_50.r11_50_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_50.each_item_needed"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Name the meaning precisely: 'approved for release' says more than 'approved', and a list of fixed meanings chosen at signing beats free text."
+        },
+        {
+          "pattern": "records",
+          "text": "State the time zone with the date and time, or keep one time zone for the whole system, so that signatures from different sites can be put in order."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.50(a)",
+      "version": "v1",
+      "content_hash": "24e4902262ff",
+      "url": "https://provengmp.org/rules/11/50#11.50(a)"
+    },
+    {
+      "id": "11.50(b)-1",
+      "citation": "21 CFR 11.50(b)",
+      "quote": "The items identified in paragraphs (a)(1), (a)(2), and (a)(3) of this section shall be subject to the same controls as for electronic records",
+      "type": "rule",
+      "plain": "The signer's name, the date and time, and the meaning are part of the record and get every control the record gets under 11.10: only authorized people can change them, every change writes an audit trail entry with the system's time, and no change hides the earlier value.",
+      "pair": {
+        "must": "An authorized correction to a signature item is made and logged with the person, the system's time, and the value before and after.",
+        "must_not": "No signature item ever changes without its audit trail entry, and no change hides the earlier value."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_50.r11_50_b1_must",
+        "must_not": "GmpRules.Part11.S11_50.r11_50_b1_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_50.r11_50_b1_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_50.r11_50_b1_noObscuring"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.50(b)-1",
+      "version": "v1",
+      "content_hash": "b7e069dbef02",
+      "url": "https://provengmp.org/rules/11/50#11.50(b)-1"
+    },
+    {
+      "id": "11.50(b)-2",
+      "citation": "21 CFR 11.50(b)",
+      "quote": "shall be included as part of any human readable form of the electronic record (such as electronic display or printout).",
+      "type": "rule",
+      "plain": "Every form of the record a person reads, on screen or printed, shows each signature's printed name, date and time, and meaning with the record. No view or printout of a signed record leaves them out.",
+      "pair": {
+        "must": "A display or printout that includes the record and each signature's name, date and time, and meaning is shown.",
+        "must_not": "No display or printout of a signed record is ever shown without each signature's name, date and time, and meaning."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_50.r11_50_b2_must",
+        "must_not": "GmpRules.Part11.S11_50.r11_50_b2_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_50.r11_50_b2_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_50.render_complete"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Check every report and export the system can produce, not only the main screen: summary reports and exported PDFs are where the meaning is usually dropped."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.50(b)-2",
+      "version": "v1",
+      "content_hash": "96a2a1b504ce",
+      "url": "https://provengmp.org/rules/11/50#11.50(b)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

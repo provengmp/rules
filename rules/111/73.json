@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.73",
+  "citation": "21 CFR 111.73",
+  "heading": "What is your responsibility for determining whether established specifications are met?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/73",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.73",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must determine whether the specifications you establish under § 111.70 are met."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.73",
+      "citation": "21 CFR 111.73",
+      "quote": "You must determine whether the specifications you establish under § 111.70 are met.",
+      "type": "rule",
+      "plain": "Writing a specification is half of the work. The firm also finds out, each time, whether it was met. No stage of production is passed while the answer is unknown. Section 111.75 says how the firm finds out.",
+      "pair": {
+        "must": "The system must let a stage be passed once it is known whether its specifications are met and someone has looked for deviations.",
+        "must_not": "A stage is never passed while nobody knows whether its specifications are met."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_b_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.r111_75_a_mustNot",
+          "GmpRules.Part111.SubpartE.r111_75_c_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.73",
+      "version": "v3",
+      "content_hash": "989bc1e61864",
+      "url": "https://provengmp.org/rules/111/73#111.73"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

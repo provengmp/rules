@@ -1,0 +1,70 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 740.18",
+  "citation": "21 CFR 740.18",
+  "heading": "Coal tar hair dyes posing a risk of cancer",
+  "part": "740",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/740/18",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-740.18",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The principal display panel of the label and any labeling accompanying a coal tar hair dye containing any ingredient listed in paragraph (b) of this section shall bear, in accordance with the requirements of § 740.2, the following:",
+    "Warning—Contains an ingredient that can penetrate your skin and has been determined to cause cancer in laboratory animals.",
+    "(b) Hair dyes containing any of the following ingredients shall comply with the requirements of this section: (1) 4-methoxy-m-phenylenediamine (2,4-diaminoanisole) and (2) 4-methoxy-m-phenylenediamine sulfate (2,4-diaminoanisole sulfate)."
+  ],
+  "lean_modules": [
+    "GmpRules.Part740.Warnings"
+  ],
+  "requirements": [
+    {
+      "id": "740.18(a)",
+      "citation": "21 CFR 740.18(a)",
+      "quote": "The principal display panel of the label and any labeling accompanying a coal tar hair dye containing any ingredient listed in paragraph (b) of this section shall bear, in accordance with the requirements of § 740.2, the following:",
+      "type": "rule",
+      "plain": "A hair dye containing 4-methoxy-m-phenylenediamine (2,4-diaminoanisole) or its sulfate carries 'Warning—Contains an ingredient that can penetrate your skin and has been determined to cause cancer in laboratory animals.' on the principal display panel AND on any labeling that accompanies it, printed as 740.2 requires (bold, contrasting, at least 1/16 inch). One place is not enough.",
+      "pair": {
+        "must": "The system must let such a hair dye ship with the warning on the principal display panel and on all accompanying labeling, printed as 740.2 requires.",
+        "must_not": "Such a hair dye never ships with the warning missing from the principal display panel or from any accompanying labeling, or printed in a way 740.2 does not allow."
+      },
+      "lean": {
+        "must": "GmpRules.Part740.Warnings.r740_18_must",
+        "must_not": "GmpRules.Part740.Warnings.r740_18_mustNot",
+        "do_nothing_fails": "GmpRules.Part740.Warnings.r740_18_doNothingFails",
+        "extra": [
+          "GmpRules.Part740.Warnings.panel_alone_is_not_enough"
+        ]
+      },
+      "not_in_force": "FDA stayed 21 CFR 740.18 until further notice at 47 FR 7829 (Feb. 23, 1982), effective Sept. 18, 1980.",
+      "status": "machine_checked",
+      "key": "740.18(a)",
+      "version": "v2",
+      "content_hash": "130d77b64376",
+      "url": "https://provengmp.org/rules/740/18#740.18(a)",
+      "basis": "practice",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "740.18(b)",
+      "citation": "21 CFR 740.18(b)",
+      "quote": "Hair dyes containing any of the following ingredients shall comply with the requirements of this section: (1) 4-methoxy-m-phenylenediamine (2,4-diaminoanisole) and (2) 4-methoxy-m-phenylenediamine sulfate (2,4-diaminoanisole sulfate).",
+      "type": "scope",
+      "plain": "The section reaches every hair dye that contains either ingredient, in any amount. The strict reading taken here (D0) applies it to any hair dye containing them, not only to products the firm calls coal tar dyes.",
+      "not_in_force": "FDA stayed 21 CFR 740.18 until further notice at 47 FR 7829 (Feb. 23, 1982), effective Sept. 18, 1980.",
+      "status": "machine_checked",
+      "key": "740.18(b)",
+      "version": "v2",
+      "content_hash": "d0b27d65c6ec",
+      "url": "https://provengmp.org/rules/740/18#740.18(b)",
+      "basis": "practice",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

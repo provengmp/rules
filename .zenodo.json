@@ -1,0 +1,41 @@
+{
+  "title": "ProvenGMP rule set (Public Draft 0.1.0)",
+  "upload_type": "dataset",
+  "version": "0.1.0",
+  "description": "<p>Strict starting rules drawn from the FDA good manufacturing practice regulations (21 CFR Parts 210, 211, 111, 117, and 11; the cosmetics regulations in Parts 700, 701, and 740; and MoCRA, 21 U.S.C. 361 and 364-364j), each written in plain English, paired as what is required and what is never allowed, and checked in the Lean 4 proof checker. A baseline, not legal or regulatory advice; FDA has not reviewed or endorsed it.</p><p>This release holds 275 sections and 1318 requirements as JSON with a JSON Schema, the Lean 4 project that checks them, the source text with its dates, and every requirement's version history. Website: <a href=\"https://provengmp.org\">provengmp.org</a>.</p>",
+  "creators": [
+    {
+      "name": "Clark, Jared",
+      "affiliation": "ProvenGMP Association"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "GMP",
+    "FDA",
+    "21 CFR 211",
+    "21 CFR 111",
+    "21 CFR 117",
+    "21 CFR Part 11",
+    "MoCRA",
+    "cosmetics",
+    "quality systems",
+    "Lean 4",
+    "formal verification",
+    "AI governance"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://provengmp.org",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.5281/zenodo.16996205",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "The Lean code is licensed under the Apache License 2.0; the rule text and data under CC BY 4.0."
+}

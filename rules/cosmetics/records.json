@@ -1,0 +1,384 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Records and documents",
+  "citation": "ProvenGMP cosmetics baseline: Records and documents",
+  "heading": "Records and documents",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/records",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "records",
+    "iso_22716": [
+      "17"
+    ],
+    "parallels": [
+      "211.180",
+      "211.186",
+      "211.188",
+      "211.194",
+      "211.196",
+      "111.605",
+      "111.610"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Records",
+    "GmpRules.Retention",
+    "GmpRules.Part211.Records"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.records-1",
+      "citation": "ProvenGMP cosmetics baseline: approval of GMP documents",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "17"
+        ],
+        "parallels": [
+          "211.186(a)-1",
+          "211.100(a)-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every GMP document (procedure, master formula, specification, test method, record form) is written down and takes effect only after a member of the quality function who did not write it has approved it, with a signature and date. The approval covers one version: a document edited after approval needs a new approval before the edit takes effect. The quality function is the person or group the firm designates in writing; cosmetics law names no quality unit, so the firm names its own. The author-is-not-the-approver rule carries the ProvenGMP baseline on independence (D8) over to cosmetics documents.",
+      "pair": {
+        "must": "A written document approved, signed and dated, in this very version, by a member of the quality function who did not write it must be able to take effect.",
+        "must_not": "No document, and no revision of one, takes effect unless it is written and approved in that version by a member of the quality function other than its author."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Records.doc_must",
+        "must_not": "GmpRules.Cosmetics.Records.doc_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Records.doc_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "In a very small firm, the only member of the quality function writes and approves the same document.",
+          "risk": "Nobody independent reads the document before people work from it, so its errors reach the product.",
+          "control": "Only through the firm's documented change process, with a written justification and a later review of those documents by a qualified person outside the author's work."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "independence",
+          "text": "Have the approver read the document against the process it describes, on the floor if possible, not only for format."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.records-1",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/records#cosmetics.records-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.records-2",
+      "citation": "ProvenGMP cosmetics baseline: current versions at the point of use",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "17"
+        ],
+        "parallels": [
+          "211.188(a)",
+          "211.100(a)-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "People work only from the current approved version of a document. When a document is revised, every copy of the old version is withdrawn from the places where work is done before anyone works from the new one, so two versions never sit side by side. Superseded versions are kept on file, marked as superseded, for the record.",
+      "pair": {
+        "must": "A copy of the current approved version must be usable at the point of work once every superseded copy has been withdrawn.",
+        "must_not": "No one ever works from a version that is not the current approved one, and no new version is put into use while copies of an old one remain at points of work."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Records.current_must",
+        "must_not": "GmpRules.Cosmetics.Records.current_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Records.current_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "A distribution list of where each controlled copy sits makes withdrawal checkable; printing the version number and effective date on every page lets anyone spot an old copy."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.records-2",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/records#cosmetics.records-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.records-3",
+      "citation": "ProvenGMP cosmetics baseline: entries made at the time of the work",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "17"
+        ],
+        "parallels": [
+          "211.188(b)",
+          "211.188(b)(11)",
+          "211.194(a)(8)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Each entry in a GMP record is made by the person who did the work, at the time the work is done (before the next step starts, never later from memory), dated, legible, and indelible: ink on paper, or a protected field in an electronic system. Nobody records another person's work for them, and an entry written up afterwards is a deviation, not a record.",
+      "pair": {
+        "must": "An entry made by the person who did the work, before the next step, dated, legible and indelible must be accepted into the record.",
+        "must_not": "No entry is accepted into a record if someone other than the person who did the work made it, if it was made after the next step started, or if it is undated, illegible or erasable."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Records.entry_must",
+        "must_not": "GmpRules.Cosmetics.Records.entry_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Records.entry_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "A scribe records the work for an operator whose hands are gloved or inside a clean area, and the operator confirms it.",
+          "risk": "The record shows what the scribe saw or was told, not what the operator did, and errors are not caught.",
+          "control": "Only through the firm's documented change process, with the scribe named on the record, the operator's own signature on each entry as soon as practical, and the arrangement limited to named steps."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.records-3",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/records#cosmetics.records-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.records-4",
+      "citation": "ProvenGMP cosmetics baseline: corrections",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "17"
+        ],
+        "parallels": [
+          "211.194(a)(8)",
+          "111.605(b)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A correction never hides what was there. The original entry stays readable (one line through it on paper; an audit trail in an electronic system), and the correction shows who made it, when, and why. Erasing, overwriting, white-out, and deleting without a trace are never allowed, and a correction that lacks the who, the when or the why is not made.",
+      "pair": {
+        "must": "A correction that records who made it, when, and why must be able to change the value.",
+        "must_not": "No event ever removes the original value from the record, and no correction is made without who, when and why."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Records.correction_must",
+        "must_not": "GmpRules.Cosmetics.Records.correction_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Records.correction_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Records.undocumented_correction_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.records-4",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/records#cosmetics.records-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.records-5",
+      "citation": "ProvenGMP cosmetics baseline: electronic records",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "17"
+        ],
+        "parallels": [
+          "211.68(b)-1",
+          "111.605(b)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "A record kept electronically is protected as well as a paper one: only authorized people can enter or change data, every change is kept in an audit trail that users cannot switch off or edit, the system is shown to work as intended before use, and the data are backed up and can be restored. Which controls a given system needs is decided for that system and written down.",
+      "decider": "The quality function, with whoever runs the firm's computer systems",
+      "evidence": [
+        "The list of systems that hold GMP records, and what each holds",
+        "User accounts and roles, and who can change data or settings",
+        "Audit trail settings and a sample audit trail review",
+        "Validation or testing records for each system, and backup and restore test results"
+      ],
+      "settles_into": {
+        "firm_decides": "For each system that holds GMP records: who may enter and change data, how the audit trail is protected and how often it is reviewed, how the system was shown to work, and how often data are backed up and restore is tested.",
+        "hard_rule": "A GMP record is kept in {system} only when access is limited to {authorized roles}, the audit trail is on and reviewed every {interval}, the system's validation is approved, and a backup is made every {backup interval} and restored successfully at least every {restore test interval}.",
+        "signals": [
+          "shared logins or accounts of people who left",
+          "changes found that the audit trail did not show",
+          "a restore that failed or took longer than planned",
+          "data found only on a personal computer or spreadsheet"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Spreadsheets and instrument software count: if a GMP result lives there, it is an electronic record."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.records-5",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/records#cosmetics.records-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.records-6",
+      "citation": "ProvenGMP cosmetics baseline: retention of records",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "17"
+        ],
+        "parallels": [
+          "211.180(a)",
+          "211.180(b)",
+          "111.605(a)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every record about a batch, and every record of the raw materials and packaging that went into it, is kept and is never thrown away before its retention time is over. The time is counted from the last batch the record concerns, so each new batch that uses a material moves the date later.",
+      "pair": {
+        "must": "Every required record must be put into retention.",
+        "must_not": "No record is ever thrown away, lost or deleted before its retention time is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.records-6",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/records#cosmetics.records-6",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.records-7",
+      "citation": "ProvenGMP cosmetics baseline: how long records are kept",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.180-times",
+          "111.605(a)-time"
+        ]
+      },
+      "type": "metric",
+      "plain": "Records are kept at least one year past the batch's expiration date. A cosmetic with no expiration date keeps its records at least three years after the batch was last distributed. These are the drug numbers (211.180), carried over as the strictest clear reading (D0); the supplement rule's two years (111.605) is the looser of the two. A firm may keep records longer, never shorter.",
+      "measure": "Months a batch record is kept after the expiration date, or after the last distribution when the product has no expiration date",
+      "threshold": "At least 12 months past the expiration date; at least 36 months after the last distribution when there is no expiration date",
+      "lean": {
+        "at_least": "GmpRules.KeptLongEnough",
+        "example": "GmpRules.eleven_months_is_short"
+      },
+      "settles_into": {
+        "firm_decides": "The retention period for each kind of record, no shorter than the threshold, and where the records are kept.",
+        "hard_rule": "Records of {record kind} are kept for {months} months after {the expiration date or the last distribution}, and none is destroyed before then.",
+        "signals": [
+          "a complaint or inquiry about a batch whose records were already destroyed",
+          "records found missing at a mock recall or an audit"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Keep records of a cosmetic with no expiration date for two years after distribution, as the supplement rule allows.",
+          "risk": "A complaint, adverse event or recall about an older batch arrives after its records are gone.",
+          "control": "Only through the firm's documented change process, with evidence of how long the product stays in use with consumers and a written justification."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.records-7",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/records#cosmetics.records-7",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.records-8",
+      "citation": "ProvenGMP cosmetics baseline: records available for inspection",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.180(c)-1",
+          "211.180(d)",
+          "111.610"
+        ]
+      },
+      "type": "rule",
+      "plain": "For the whole retention time, every required record (or a true copy) can be produced and copied at the site where the work was done, or brought up there at once by computer. If records are kept in a form people cannot read by eye, the equipment to read and copy them is at hand. ProvenGMP's strict reading (D0), as for supplements: produced the same day it is asked for, including records held by a contract manufacturer or an outside laboratory.",
+      "pair": {
+        "must": "A record must be able to be filed where the firm produces and copies it at once on request.",
+        "must_not": "No record is ever filed in a place or form from which it cannot be produced and copied at once."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_180_c_must",
+        "must_not": "GmpRules.Part211.Records.r211_180_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_180_c_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Test it: ask for a random batch's full record, including its laboratory and distribution records, and time how long it takes to produce."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.records-8",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/records#cosmetics.records-8",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.records-9",
+      "citation": "ProvenGMP cosmetics baseline: keeping documents current",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.100(a)-1"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Documents are reviewed often enough that they still describe how the work is really done. A document that no longer matches the process is revised through approval (cosmetics.records-1) or the process is brought back to it; neither is left to drift.",
+      "decider": "The quality function, with the owner of each document",
+      "evidence": [
+        "The date each document was last reviewed or revised",
+        "Deviations, audit findings and changes that touch the document",
+        "Observation of the work against the document"
+      ],
+      "settles_into": {
+        "firm_decides": "How often each kind of document is reviewed, and what event (a change, a deviation, an audit finding) triggers an earlier review.",
+        "hard_rule": "Every {document kind} is reviewed at least every {interval}, and within {days} days of {a triggering event}; a document past its review date is flagged to the quality function.",
+        "signals": [
+          "deviations where people followed practice rather than the document",
+          "audit findings that a document is out of date",
+          "documents past their review date"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Repeated deviations against one document usually mean the document, not the people, needs changing."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.records-9",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/records#cosmetics.records-9",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

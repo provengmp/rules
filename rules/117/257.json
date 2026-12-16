@@ -1,0 +1,73 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.257",
+  "citation": "21 CFR 117.257",
+  "heading": "Contents of an order to withdraw a qualified facility exemption",
+  "part": "117",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/117/257",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.257",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "An order to withdraw a qualified facility exemption under § 117.5(a) must include the following information:",
+    "(a) The date of the order;",
+    "(b) The name, address, and location of the qualified facility;",
+    "(c) A brief, general statement of the reasons for the order, including information relevant to one or both of the following circumstances that leads FDA to issue the order:",
+    "(1) An active investigation of a foodborne illness outbreak that is directly linked to the facility; or",
+    "(2) Conditions or conduct associated with a qualified facility that are material to the safety of the food manufactured, processed, packed, or held at such facility.",
+    "(d) A statement that the facility must either:",
+    "(1) Comply with subparts C and G of this part on the date that is 120 calendar days after the date of receipt of the order, or within a reasonable timeframe, agreed to by FDA, based on a written justification, submitted to FDA, for a timeframe that exceeds 120 calendar days from the date of receipt of the order; or",
+    "(2) Appeal the order within 15 calendar days of the date of receipt of the order in accordance with the requirements of § 117.264.",
+    "(e) A statement that a facility may request that FDA reinstate an exemption that was withdrawn by following the procedures in § 117.287;",
+    "(f) The text of section 418(l) of the Federal Food, Drug, and Cosmetic Act and of this subpart;",
+    "(g) A statement that any informal hearing on an appeal of the order must be conducted as a regulatory hearing under part 16 of this chapter, with certain exceptions described in § 117.270;",
+    "(h) The mailing address, telephone number, email address, fax number, and name of the FDA Division Director in whose division the facility is located (or, in the case of a foreign facility, the same information for the Director of the Office of Compliance in the Center for Food Safety and Applied Nutrition); and",
+    "(i) The name and the title of the FDA representative who approved the order."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.257",
+      "citation": "21 CFR 117.257",
+      "quote": "An order to withdraw a qualified facility exemption under § 117.5(a) must include the following information:",
+      "type": "scope",
+      "plain": "A withdrawal order contains: its date; the facility's name, address, and location; a brief statement of the reasons (an outbreak investigation directly linked to the facility, or conditions or conduct material to food safety); the facility's choice to comply or appeal; a statement that the facility may ask for reinstatement (117.287); the text of FD&C Act section 418(l) and of Subpart E; a statement on the informal hearing (117.270); the contact details and name of the responsible FDA director; and the name and title of the FDA official who approved it. This binds FDA, not the firm.",
+      "status": "machine_checked",
+      "key": "117.257",
+      "version": "v1",
+      "content_hash": "633bb52b3383",
+      "url": "https://provengmp.org/rules/117/257#117.257"
+    },
+    {
+      "id": "117.257(d)",
+      "citation": "21 CFR 117.257(d)",
+      "quote": "A statement that the facility must either:",
+      "type": "scope",
+      "plain": "The order tells the facility its two options: comply with Subparts C and G within 120 calendar days of receipt (or a longer time FDA agrees to on a written justification), or appeal within 15 calendar days of receipt under 117.264. The facility's duty itself is in 117.260.",
+      "status": "machine_checked",
+      "key": "117.257(d)",
+      "version": "v1",
+      "content_hash": "b875cdeaf9e9",
+      "url": "https://provengmp.org/rules/117/257#117.257(d)"
+    },
+    {
+      "id": "117.257(g)",
+      "citation": "21 CFR 117.257(g)",
+      "quote": "A statement that any informal hearing on an appeal of the order must be conducted as a regulatory hearing under part 16 of this chapter, with certain exceptions described in § 117.270;",
+      "type": "scope",
+      "plain": "The order states that any informal hearing on an appeal is a regulatory hearing under Part 16, with the exceptions in 117.270. This binds FDA, not the firm.",
+      "status": "machine_checked",
+      "key": "117.257(g)",
+      "version": "v1",
+      "content_hash": "dab4b8ebe8f7",
+      "url": "https://provengmp.org/rules/117/257#117.257(g)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,145 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 701.2",
+  "citation": "21 CFR 701.2",
+  "heading": "Form of stating labeling requirements",
+  "part": "701",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/701/2",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-701.2",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) A word, statement, or other information required by or under authority of the Act to appear on the label may lack that prominence and conspicuousness required by section 602(c) of the Act by reason (among other reasons) of:",
+    "(1) The failure of such word, statement, or information to appear on the part or panel of the label which is presented or displayed under customary conditions of purchase;",
+    "(2) The failure of such word, statement, or information to appear on two or more parts or panels of the label, each of which has sufficient space therefor, and each of which is so designed as to render it likely to be, under customary conditions of purchase, the part or panel displayed;",
+    "(3) The failure of the label to extend over the area of the container or package available for such extension, so as to provide sufficient label space for the prominent placing of such word, statement, or information;",
+    "(4) Insufficiency of label space (for the prominent placing of such word, statement, or information) resulting from the use of label space for any word, statement, design, or device which is not required by or under authority of the Act to appear on the label;",
+    "(5) Insufficiency of label space (for the prominent placing of such word, statement, or information) resulting from the use of label space to give materially greater conspicuousness to any other word, statement, or information, or to any design or device;",
+    "(6) Smallness or style of type in which such word, statement, or information appears, insufficient background contrast, obscuring designs or vignettes, or crowding with other written, printed, or graphic matter.",
+    "(b)(1) All words, statements, and other information required by or under authority of the Act to appear on the label or labeling shall appear thereon in the English language: Provided, however, That in the case of articles distributed solely in the Commonwealth of Puerto Rico or in a Territory where the predominant language is one other than English, the predominant language may be substituted for English.",
+    "(2) If the label contains any representation in a foreign language, all words, statements, and other information required by or under authority of the Act to appear on the label shall appear thereon in the foreign language.",
+    "(3) If the labeling contains any representation in a foreign language, all words, statements, and other information required by or under authority of the Act to appear on the label or labeling shall appear on the labeling in the foreign language."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab700",
+    "GmpRules.Part701.Labeling"
+  ],
+  "requirements": [
+    {
+      "id": "701.2(a)",
+      "citation": "21 CFR 701.2(a)",
+      "quote": "A word, statement, or other information required by or under authority of the Act to appear on the label may lack that prominence and conspicuousness required by section 602(c) of the Act by reason (among other reasons) of:",
+      "type": "judgment",
+      "plain": "Every required word on the label is prominent and easy to see. It falls short if it is not on the panel shoppers see; if there are several panels that could be shown and it is not on each; if the label does not use the space the package offers; if space is taken by optional words or designs, or by making other words stand out more; or if the type is too small, the contrast too weak, or the text crowded or covered by designs. Someone decides, for each label, whether the required words meet this.",
+      "decider": "The person the firm names to approve labeling before use",
+      "evidence": [
+        "The label proof, at actual size, on the package as it will be displayed",
+        "The panel or panels shown under customary conditions of purchase",
+        "Type size, contrast, and crowding of each required item"
+      ],
+      "settles_into": {
+        "firm_decides": "The firm's own label standard for required information: the panels it must appear on, the minimum type size for each package size, the minimum contrast, and what crowding is.",
+        "hard_rule": "No label is used until {labeling approver} has checked every required item against {the firm's written label standard} on an actual-size proof and recorded the result.",
+        "signals": [
+          "A complaint or regulator comment that a warning or required statement was hard to find or read",
+          "A design change that adds artwork or claims to a panel that carries required information"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Check each of the six causes the regulation lists, one by one, on every new or changed label. A checklist with all six makes the judgment repeatable."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "701.2(a)",
+      "version": "v1",
+      "content_hash": "f59538945608",
+      "url": "https://provengmp.org/rules/701/2#701.2(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.2(b)(1)",
+      "citation": "21 CFR 701.2(b)(1)",
+      "quote": "All words, statements, and other information required by or under authority of the Act to appear on the label or labeling shall appear thereon in the English language: Provided, however, That in the case of articles distributed solely in the Commonwealth of Puerto Rico or in a Territory where the predominant language is one other than English, the predominant language may be substituted for English.",
+      "type": "rule",
+      "plain": "Everything the law requires on the label or labeling appears in English. The one other route the regulation gives: a product distributed only in Puerto Rico, or only in a territory where another language predominates, may carry it in that language instead (both routes stay in the rule, following the ProvenGMP baseline).",
+      "pair": {
+        "must": "The system must let a cosmetic ship when every required item is in English, or, for a product distributed only in Puerto Rico or such a territory, in its predominant language.",
+        "must_not": "A cosmetic never ships with a required item missing in English, unless it is distributed only in Puerto Rico or such a territory and the item is in that place's predominant language."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_2_b1_must",
+        "must_not": "GmpRules.Part701.r701_2_b1_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_2_b1_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.spanish_only_mainland_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.2(b)(1)",
+      "version": "v2",
+      "content_hash": "afe42ea6bfd3",
+      "url": "https://provengmp.org/rules/701/2#701.2(b)(1)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.2(b)(2)",
+      "citation": "21 CFR 701.2(b)(2)",
+      "quote": "If the label contains any representation in a foreign language, all words, statements, and other information required by or under authority of the Act to appear on the label shall appear thereon in the foreign language.",
+      "type": "rule",
+      "plain": "If the label says anything at all in another language, even a slogan, then everything the law requires on the label appears on it in that language too.",
+      "pair": {
+        "must": "The system must let a label with foreign-language words ship when every required label item also appears on it in that language.",
+        "must_not": "A label with any foreign-language representation never ships while a required label item is missing in that language."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_2_b2_must",
+        "must_not": "GmpRules.Part701.r701_2_b2_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_2_b2_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.foreign_slogan_needs_foreign_warnings"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.2(b)(2)",
+      "version": "v1",
+      "content_hash": "e5352804d65e",
+      "url": "https://provengmp.org/rules/701/2#701.2(b)(2)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.2(b)(3)",
+      "citation": "21 CFR 701.2(b)(3)",
+      "quote": "If the labeling contains any representation in a foreign language, all words, statements, and other information required by or under authority of the Act to appear on the label or labeling shall appear on the labeling in the foreign language.",
+      "type": "rule",
+      "plain": "If any labeling (an insert, a leaflet, the carton) says anything in another language, then everything the law requires on the label or labeling appears on that labeling in that language too.",
+      "pair": {
+        "must": "The system must let labeling with foreign-language words ship when every required item also appears on it in that language.",
+        "must_not": "Labeling with any foreign-language representation never ships while a required item is missing from it in that language."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_2_b3_must",
+        "must_not": "GmpRules.Part701.r701_2_b3_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_2_b3_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.2(b)(3)",
+      "version": "v1",
+      "content_hash": "e512a09e75c0",
+      "url": "https://provengmp.org/rules/701/2#701.2(b)(3)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,166 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.130",
+  "citation": "21 CFR 211.130",
+  "heading": "Packaging and labeling operations",
+  "part": "211",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/211/130",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.130",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "There shall be written procedures designed to assure that correct labels, labeling, and packaging materials are used for drug products; such written procedures shall be followed. These procedures shall incorporate the following features:",
+    "(a) Prevention of mixups and cross-contamination by physical or spatial separation from operations on other drug products.",
+    "(b) Identification and handling of filled drug product containers that are set aside and held in unlabeled condition for future labeling operations to preclude mislabeling of individual containers, lots, or portions of lots. Identification need not be applied to each individual container but shall be sufficient to determine name, strength, quantity of contents, and lot or control number of each container.",
+    "(c) Identification of the drug product with a lot or control number that permits determination of the history of the manufacture and control of the batch.",
+    "(d) Examination of packaging and labeling materials for suitability and correctness before packaging operations, and documentation of such examination in the batch production record.",
+    "(e) Inspection of the packaging and labeling facilities immediately before use to assure that all drug products have been removed from previous operations. Inspection shall also be made to assure that packaging and labeling materials not suitable for subsequent operations have been removed. Results of inspection shall be documented in the batch production records."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.Labeling"
+  ],
+  "requirements": [
+    {
+      "id": "211.130-1",
+      "citation": "21 CFR 211.130",
+      "quote": "There shall be written procedures designed to assure that correct labels, labeling, and packaging materials are used for drug products; such written procedures shall be followed.",
+      "type": "rule",
+      "plain": "Packaging and labeling run under written procedures that make sure the right labels and packaging go on the right product, and the procedures are followed as written. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A packaging or labeling activity done by its written procedure is carried out and logged as followed.",
+        "must_not": "No packaging or labeling is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.130-1",
+      "version": "v2",
+      "content_hash": "95e88c9fe96b",
+      "url": "https://provengmp.org/rules/211/130#211.130-1"
+    },
+    {
+      "id": "211.130-2",
+      "citation": "21 CFR 211.130(a)-(e)",
+      "quote": "These procedures shall incorporate the following features:",
+      "type": "rule",
+      "plain": "The packaging procedures include five features: (a) keeping products physically apart; (b) identifying filled containers that are waiting for labels; (c) a lot or control number that leads back to the batch's full history; (d) examining this run's labels and materials before packaging; and (e) inspecting the line immediately before use. If one is missing, the procedures do not take effect.",
+      "pair": {
+        "must": "The system must let packaging procedures with all five features take effect.",
+        "must_not": "Packaging procedures never take effect with one of the five features missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_130_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_130_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_130_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.130-2",
+      "version": "v1",
+      "content_hash": "32579a68db39",
+      "url": "https://provengmp.org/rules/211/130#211.130-2"
+    },
+    {
+      "id": "211.130(a)",
+      "citation": "21 CFR 211.130(a)",
+      "quote": "Prevention of mixups and cross-contamination by physical or spatial separation from operations on other drug products.",
+      "type": "rule",
+      "plain": "Two different products are never packaged in the same area at the same time. Neighboring lines count as separate areas only when a wall, a barrier, or a marked distance keeps the products apart.",
+      "pair": {
+        "must": "The system must let any one product be packaged in an empty packaging area.",
+        "must_not": "A packaging area never holds two different products at once."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.onePerPlace_must",
+        "must_not": "GmpRules.Part211.Labeling.onePerPlace_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.onePerPlace_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.130(a)",
+      "version": "v1",
+      "content_hash": "b9e3ffb7129b",
+      "url": "https://provengmp.org/rules/211/130#211.130(a)"
+    },
+    {
+      "id": "211.130(b)",
+      "citation": "21 CFR 211.130(b)",
+      "quote": "Identification need not be applied to each individual container but shall be sufficient to determine name, strength, quantity of contents, and lot or control number of each container.",
+      "type": "rule",
+      "plain": "Filled containers waiting for their labels do not each need a mark, but anyone can tell for every one of them what it is, its strength, how much it holds, and its lot number. Containers for which any of the four cannot be determined are not held in stock.",
+      "pair": {
+        "must": "The system must let filled, unlabeled containers be held when their identification shows all four facts for each container.",
+        "must_not": "Filled, unlabeled containers are never held while the name, strength, quantity, or lot number of any of them cannot be determined."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_130_b_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_130_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_130_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.130(b)",
+      "version": "v2",
+      "content_hash": "9e8c00286420",
+      "url": "https://provengmp.org/rules/211/130#211.130(b)"
+    },
+    {
+      "id": "211.130(d)",
+      "citation": "21 CFR 211.130(d)",
+      "quote": "Examination of packaging and labeling materials for suitability and correctness before packaging operations, and documentation of such examination in the batch production record.",
+      "type": "rule",
+      "plain": "Before the run starts, this run's labels and packaging are examined to confirm that they are suitable and correct, and the batch record shows that this was done.",
+      "pair": {
+        "must": "The system must let a run start once the line is clear and its materials have been examined and documented.",
+        "must_not": "A packaging run never starts before its labels and packaging materials have been examined and the examination documented."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_130_e_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_130_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_130_e_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.130(d)",
+      "version": "v1",
+      "content_hash": "2464d530fc69",
+      "url": "https://provengmp.org/rules/211/130#211.130(d)"
+    },
+    {
+      "id": "211.130(e)",
+      "citation": "21 CFR 211.130(e)",
+      "quote": "Inspection of the packaging and labeling facilities immediately before use to assure that all drug products have been removed from previous operations. Inspection shall also be made to assure that packaging and labeling materials not suitable for subsequent operations have been removed. Results of inspection shall be documented in the batch production records.",
+      "type": "rule",
+      "plain": "Immediately before a run, someone inspects the line and confirms that everything from the last run is gone: every bottle, every tablet, every label. The result goes in the batch record. One bottle left behind stops the run. 'Immediately' is read strictly (D0): nothing happens on the line between the inspection and the start.",
+      "pair": {
+        "must": "The system must let a run start on a line that has just been inspected, found clear, and documented.",
+        "must_not": "A packaging run never starts with anything left from the last run on the line, on an old inspection, or without the result in the batch record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_130_e_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_130_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_130_e_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Labeling.leftover_product_stops_run"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.130(e)",
+      "version": "v1",
+      "content_hash": "4f7123e5b881",
+      "url": "https://provengmp.org/rules/211/130#211.130(e)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

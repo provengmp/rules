@@ -1,0 +1,85 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 701.1",
+  "citation": "21 CFR 701.1",
+  "heading": "Misbranding",
+  "part": "701",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/701/1",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-701.1",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Among representations in labeling of a cosmetic which render such cosmetic misbranded is a false or misleading representation with respect to another cosmetic or a food, drug, or device.",
+    "(b) The labeling of a cosmetic which contains two or more ingredients may be misleading by reason (among other reasons) of the designation of such cosmetic in such labeling by a name which includes or suggests the name of one or more but not all such ingredients, even though the names of all such ingredients are stated elsewhere in the labeling."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "701.1(a)",
+      "citation": "21 CFR 701.1(a)",
+      "quote": "Among representations in labeling of a cosmetic which render such cosmetic misbranded is a false or misleading representation with respect to another cosmetic or a food, drug, or device.",
+      "type": "judgment",
+      "plain": "A cosmetic's labeling never says anything false or misleading about another product, whether another cosmetic, a food, a drug, or a device. Such a statement makes the cosmetic misbranded, and a misbranded cosmetic is not shipped. Whether a statement is false or misleading is a judgment someone makes before the labeling is used.",
+      "decider": "The person the firm names to approve labeling before use",
+      "evidence": [
+        "Every claim in the labeling that names or compares another product",
+        "The support on file for each such claim"
+      ],
+      "settles_into": {
+        "firm_decides": "Who reviews labeling before it is used, what a claim about another product needs as support, and what makes such a claim misleading.",
+        "hard_rule": "No labeling is used until {labeling approver} has recorded that every claim about another product is true, not misleading, and supported by {the firm's written support standard}.",
+        "signals": [
+          "A complaint, competitor challenge, or regulator letter about a comparison claim",
+          "A claim whose support was dated before a change to the other product"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the support for each comparison claim with the labeling version it appears on, so a change to either one is noticed."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "701.1(a)",
+      "version": "v1",
+      "content_hash": "93f5142d51d0",
+      "url": "https://provengmp.org/rules/701/1#701.1(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.1(b)",
+      "citation": "21 CFR 701.1(b)",
+      "quote": "The labeling of a cosmetic which contains two or more ingredients may be misleading by reason (among other reasons) of the designation of such cosmetic in such labeling by a name which includes or suggests the name of one or more but not all such ingredients, even though the names of all such ingredients are stated elsewhere in the labeling.",
+      "type": "judgment",
+      "plain": "A product name that names or suggests some of the ingredients but not all can mislead, even when the full ingredient list is elsewhere on the label (for example, 'Avocado Cream' that is mostly mineral oil). Listing every ingredient does not cure a misleading name. Someone decides, before the name is used, whether it misleads.",
+      "decider": "The person the firm names to approve labeling before use",
+      "evidence": [
+        "The product name and every ingredient it names or suggests",
+        "How much of each named ingredient the formula contains, and why it is there"
+      ],
+      "settles_into": {
+        "firm_decides": "When a name that features one or more ingredients is allowed, for example only when each featured ingredient is present at a level the firm sets and serves a stated function.",
+        "hard_rule": "A product name features an ingredient only when {the featured ingredient} is present at no less than {the firm's level} and {labeling approver} has recorded that the name does not mislead.",
+        "signals": [
+          "Consumer complaints that the product is not what its name suggested",
+          "A formula change that lowers a featured ingredient without a review of the name"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.1(b)",
+      "version": "v1",
+      "content_hash": "722e0975d696",
+      "url": "https://provengmp.org/rules/701/1#701.1(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

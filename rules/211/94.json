@@ -1,0 +1,177 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.94",
+  "citation": "21 CFR 211.94",
+  "heading": "Drug product containers and closures",
+  "part": "211",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/211/94",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.94",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Drug product containers and closures shall not be reactive, additive, or absorptive so as to alter the safety, identity, strength, quality, or purity of the drug beyond the official or established requirements.",
+    "(b) Container closure systems shall provide adequate protection against foreseeable external factors in storage and use that can cause deterioration or contamination of the drug product.",
+    "(c) Drug product containers and closures shall be clean and, where indicated by the nature of the drug, sterilized and processed to remove pyrogenic properties to assure that they are suitable for their intended use. Such depyrogenation processes shall be validated.",
+    "(d) Standards or specifications, methods of testing, and, where indicated, methods of cleaning, sterilizing, and processing to remove pyrogenic properties shall be written and followed for drug product containers and closures."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_94"
+  ],
+  "requirements": [
+    {
+      "id": "211.94(a)",
+      "citation": "21 CFR 211.94(a)",
+      "quote": "Drug product containers and closures shall not be reactive, additive, or absorptive so as to alter the safety, identity, strength, quality, or purity of the drug beyond the official or established requirements.",
+      "type": "rule",
+      "plain": "A container or closure is chosen for a drug only after it has been shown not to react with the drug, leach into it, or soak it up beyond the established requirements, and those requirements are written down first.",
+      "pair": {
+        "must": "The system must let a container or closure shown to be compatible be chosen for the drug.",
+        "must_not": "A container or closure is never chosen without being shown to stay within the established requirements for reacting, adding, and absorbing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_94.r211_94_a_must",
+        "must_not": "GmpRules.Part211.S211_94.r211_94_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_94.r211_94_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.94(a)",
+      "version": "v1",
+      "content_hash": "31b8a4ab780a",
+      "url": "https://provengmp.org/rules/211/94#211.94(a)"
+    },
+    {
+      "id": "211.94(b)",
+      "citation": "21 CFR 211.94(b)",
+      "quote": "Container closure systems shall provide adequate protection against foreseeable external factors in storage and use that can cause deterioration or contamination of the drug product.",
+      "type": "judgment",
+      "plain": "The container and closure together protect the drug from whatever can reasonably be expected to harm it, such as moisture, oxygen, light, and microbes, both on the shelf and while the patient is using it.",
+      "decider": "Quality control unit, with product development",
+      "evidence": [
+        "A list of the foreseeable factors for this drug, including use after first opening",
+        "Stability data in the marketed container and closure",
+        "Container closure integrity, moisture, and light-transmission test results",
+        "Complaints about leaks, broken seals, or changed product"
+      ],
+      "settles_into": {
+        "firm_decides": "For each drug, the foreseeable factors in storage and use, the container closure tests that show protection against each, and their acceptance limits.",
+        "hard_rule": "No drug is packed in {a container closure system} unless {its integrity, moisture, light, and stability results} meet {limits} for every listed factor, and a change to the system is tested again before use.",
+        "signals": [
+          "leak or broken-seal complaints",
+          "stability failures linked to packaging",
+          "integrity test failures"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.94(b)",
+      "version": "v2",
+      "content_hash": "5518f55de5e1",
+      "url": "https://provengmp.org/rules/211/94#211.94(b)"
+    },
+    {
+      "id": "211.94(c)-1",
+      "citation": "21 CFR 211.94(c)",
+      "quote": "Drug product containers and closures shall be clean and, where indicated by the nature of the drug, sterilized and processed to remove pyrogenic properties to assure that they are suitable for their intended use.",
+      "type": "rule",
+      "plain": "Containers and closures are clean before they are filled, always. Where the drug calls for it (an injectable, for example), they are also sterilized and freed of pyrogens, the fever-causing residues that can survive sterilization. Deciding whether the drug calls for it is a judgment; once decided, the rule is hard.",
+      "pair": {
+        "must": "The system must let containers and closures that are clean, and processed as the drug requires, be filled.",
+        "must_not": "Containers and closures are never filled dirty, or without the sterilization and pyrogen removal their drug calls for."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_94.r211_94_c_must",
+        "must_not": "GmpRules.Part211.S211_94.r211_94_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_94.r211_94_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Use containers and closures the supplier has already cleaned, sterilized, or depyrogenated, instead of processing them in house.",
+          "risk": "The firm relies on a process it does not see, and a failed cycle or a torn bag goes unnoticed.",
+          "control": "Only through the firm's own documented change process: a qualified supplier with a quality agreement, the supplier's validation reviewed by the quality control unit, and package integrity checked on receipt of every shipment."
+        }
+      ],
+      "key": "211.94(c)-1",
+      "version": "v1",
+      "content_hash": "a5e6ff9e6aa0",
+      "url": "https://provengmp.org/rules/211/94#211.94(c)-1"
+    },
+    {
+      "id": "211.94(c)-2",
+      "citation": "21 CFR 211.94(c)",
+      "quote": "Such depyrogenation processes shall be validated.",
+      "type": "rule",
+      "plain": "The process that removes pyrogens is proven to work before anyone relies on it. Containers put through a process that is not validated count as not depyrogenated.",
+      "pair": {
+        "must": "The system must let containers depyrogenated by a validated process be filled.",
+        "must_not": "Containers that need pyrogen removal are never filled after a process that has not been validated."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_94.r211_94_c_must",
+        "must_not": "GmpRules.Part211.S211_94.r211_94_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_94.r211_94_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_94.unvalidated_depyro_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.94(c)-2",
+      "version": "v1",
+      "content_hash": "34174a617134",
+      "url": "https://provengmp.org/rules/211/94#211.94(c)-2"
+    },
+    {
+      "id": "211.94(d)-1",
+      "citation": "21 CFR 211.94(d)",
+      "quote": "Standards or specifications, methods of testing, and, where indicated, methods of cleaning, sterilizing, and processing to remove pyrogenic properties shall be written and followed for drug product containers and closures.",
+      "type": "rule",
+      "plain": "Each container and closure has a written specification and written test methods and, where it needs them, written cleaning, sterilizing, and depyrogenation methods. Without them it is not put into use.",
+      "pair": {
+        "must": "The system must let a container or closure be put into use once its standards and methods are written.",
+        "must_not": "A container or closure is never put into use without its written standards, test methods, and any processing methods it needs."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_94.r211_94_d_must",
+        "must_not": "GmpRules.Part211.S211_94.r211_94_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_94.r211_94_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.94(d)-1",
+      "version": "v1",
+      "content_hash": "a69344805fd4",
+      "url": "https://provengmp.org/rules/211/94#211.94(d)-1"
+    },
+    {
+      "id": "211.94(d)-2",
+      "citation": "21 CFR 211.94(d)",
+      "quote": "shall be written and followed for drug product containers and closures",
+      "type": "rule",
+      "plain": "The written standards and methods are followed as written. A departure is not 'following' them: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Testing or processing done by its written method is carried out and logged as followed.",
+        "must_not": "Nothing is done without a written method, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.94(d)-2",
+      "version": "v2",
+      "content_hash": "9026c3032416",
+      "url": "https://provengmp.org/rules/211/94#211.94(d)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

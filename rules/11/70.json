@@ -1,0 +1,69 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.70",
+  "citation": "21 CFR 11.70",
+  "heading": "Signature/record linking",
+  "part": "11",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/11/70",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.70",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "Electronic signatures and handwritten signatures executed to electronic records shall be linked to their respective electronic records to ensure that the signatures cannot be excised, copied, or otherwise transferred to falsify an electronic record by ordinary means."
+  ],
+  "lean_modules": [
+    "GmpRules.Part11.S11_70"
+  ],
+  "requirements": [
+    {
+      "id": "11.70",
+      "citation": "21 CFR 11.70",
+      "quote": "Electronic signatures and handwritten signatures executed to electronic records shall be linked to their respective electronic records to ensure that the signatures cannot be excised, copied, or otherwise transferred to falsify an electronic record by ordinary means.",
+      "type": "rule",
+      "plain": "Every electronic signature, and every handwritten signature executed to an electronic record, is bound to the one record it was executed to. No function of the system, used by anyone (including administrators), can cut a signature out of its record, copy it onto another record, or move it to another record. A signature only ever appears on a record because its signer signed that record. The strict reading (D0) treats every operation the system offers its users as an 'ordinary means'; only tampering outside the system's own functions (for example, editing the database files directly) falls outside, and 11.10(d) and (e) cover that through access limits and the audit trail.",
+      "pair": {
+        "must": "When a signer signs a record, electronically or by hand on the electronic record, the signature shows on that record.",
+        "must_not": "No record ever shows a signature its signer did not execute to that record (no copied or transferred signature), and no executed signature is ever cut out of its record, whatever operation a user tries."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_70.r11_70_must",
+        "must_not": "GmpRules.Part11.S11_70.r11_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_70.r11_70_doNothingFails",
+        "extra": [
+          "GmpRules.Part11.S11_70.r11_70_excise_mustNot",
+          "GmpRules.Part11.S11_70.unlinked_copy_falsifies",
+          "GmpRules.Part11.S11_70.r11_70_always"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "A hybrid system: the record is electronic but the signature is handwritten on a printout, linked to the electronic record by procedure rather than by the system (for example, a signed cover sheet naming the record's unique identifier and version).",
+          "risk": "The paper signature can be attached to a different or later version of the record, and nothing in the system stops the mismatch; a signature can end up approving content the signer never saw.",
+          "control": "Only through the firm's own documented change process, with the record's unique identifier and version (or a checksum of its content) written on the signed page, a check of the link at every review, and controls that block changes to the electronic record once the paper signature is applied."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Test the link against every function users have, including administrator tools, record copy or clone features, templates, exports and re-imports: a record created by copying an approved one must never carry the original's signatures."
+        },
+        {
+          "pattern": "records",
+          "text": "Store the signature with a reference to the exact record and version it signs (for example, a checksum of the signed content), so a later change to the record visibly breaks the link instead of silently keeping the signature."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.70",
+      "version": "v1",
+      "content_hash": "c3294ab283eb",
+      "url": "https://provengmp.org/rules/11/70#11.70"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

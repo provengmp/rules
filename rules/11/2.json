@@ -1,0 +1,123 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.2",
+  "citation": "21 CFR 11.2",
+  "heading": "Implementation",
+  "part": "11",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/11/2",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.2",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "(a) For records required to be maintained but not submitted to the agency, persons may use electronic records in lieu of paper records or electronic signatures in lieu of traditional signatures, in whole or in part, provided that the requirements of this part are met.",
+    "(b) For records submitted to the agency, persons may use electronic records in lieu of paper records or electronic signatures in lieu of traditional signatures, in whole or in part, provided that:",
+    "(1) The requirements of this part are met; and",
+    "(2) The document or parts of a document to be submitted have been identified in public docket No. 92S-0251 as being the type of submission the agency accepts in electronic form. This docket will identify specifically what types of documents or parts of documents are acceptable for submission in electronic form without paper records and the agency receiving unit(s) (e.g., specific center, office, division, branch) to which such submissions may be made. Documents to agency receiving unit(s) not specified in the public docket will not be considered as official if they are submitted in electronic form; paper forms of such documents will be considered as official and must accompany any electronic records. Persons are expected to consult with the intended agency receiving unit for details on how (e.g., method of transmission, media, file formats, and technical protocols) and whether to proceed with the electronic submission."
+  ],
+  "lean_modules": [
+    "GmpRules.Part11.S11_2"
+  ],
+  "requirements": [
+    {
+      "id": "11.2(a)",
+      "citation": "21 CFR 11.2(a)",
+      "quote": "For records required to be maintained but not submitted to the agency, persons may use electronic records in lieu of paper records or electronic signatures in lieu of traditional signatures, in whole or in part, provided that the requirements of this part are met.",
+      "type": "rule",
+      "plain": "For a record a regulation requires the firm to keep (but not send to FDA), an electronic record may replace the paper record, and an electronic signature may replace a handwritten one, in whole or in part, but only when every applicable requirement of Part 11 is met for that record and its system. Until then, the paper record and the handwritten signature remain the record.",
+      "pair": {
+        "must": "Once every applicable Part 11 requirement is met, the electronic record must count in place of the paper record.",
+        "must_not": "An electronic record or electronic signature never counts in place of the paper record or handwritten signature while any applicable Part 11 requirement is unmet."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_2.r11_2_a_must",
+        "must_not": "GmpRules.Part11.S11_2.r11_2_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_2.r11_2_a_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Decide record by record, not system by system: a system can meet Part 11 for one record type (with audit trail and signatures configured) and not for another."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.2(a)",
+      "version": "v1",
+      "content_hash": "a5fcf7f13222",
+      "url": "https://provengmp.org/rules/11/2#11.2(a)"
+    },
+    {
+      "id": "11.2(b)",
+      "citation": "21 CFR 11.2(b)",
+      "quote": "For records submitted to the agency, persons may use electronic records in lieu of paper records or electronic signatures in lieu of traditional signatures, in whole or in part, provided that: (1) The requirements of this part are met; and (2) The document or parts of a document to be submitted have been identified in public docket No. 92S-0251 as being the type of submission the agency accepts in electronic form.",
+      "type": "rule",
+      "plain": "For a record submitted to FDA, an electronic record or electronic signature replaces paper only when both hold: Part 11 is met, and FDA's public docket No. 92S-0251 lists that kind of document (or part of it) as accepted in electronic form, for the receiving unit it is sent to.",
+      "pair": {
+        "must": "When Part 11 is met and the docket lists both the document type and the receiving unit, the electronic submission must count in place of paper.",
+        "must_not": "An electronic submission never stands in place of paper unless Part 11 is met and the docket lists both the document type and the receiving unit."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_2.r11_2_b_must",
+        "must_not": "GmpRules.Part11.S11_2.r11_2_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_2.r11_2_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "11.2(b)",
+      "version": "v1",
+      "content_hash": "a26b80d8bb55",
+      "url": "https://provengmp.org/rules/11/2#11.2(b)"
+    },
+    {
+      "id": "11.2(b)(2)",
+      "citation": "21 CFR 11.2(b)(2)",
+      "quote": "Documents to agency receiving unit(s) not specified in the public docket will not be considered as official if they are submitted in electronic form; paper forms of such documents will be considered as official and must accompany any electronic records.",
+      "type": "rule",
+      "plain": "A document sent to an FDA receiving unit that the docket does not name is not official in electronic form: its paper form is the official one, and the paper form must go with the electronic record. Nothing is sent electronic-only to such a unit.",
+      "pair": {
+        "must": "A submission with its paper form attached must go to the receiving unit.",
+        "must_not": "No document goes electronic-only to a receiving unit the docket does not name; the paper form always goes with it."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_2.r11_2_b2_must",
+        "must_not": "GmpRules.Part11.S11_2.r11_2_b2_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_2.r11_2_b2_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "11.2(b)(2)",
+      "version": "v1",
+      "content_hash": "44d26b9b501c",
+      "url": "https://provengmp.org/rules/11/2#11.2(b)(2)"
+    },
+    {
+      "id": "11.2(b)(2)-consult",
+      "citation": "21 CFR 11.2(b)(2)",
+      "quote": "Persons are expected to consult with the intended agency receiving unit for details on how (e.g., method of transmission, media, file formats, and technical protocols) and whether to proceed with the electronic submission.",
+      "type": "judgment",
+      "plain": "Before an electronic submission, the firm checks with the FDA receiving unit how to send it (method, media, file formats, technical protocols) and whether it may be sent electronically at all.",
+      "decider": "Regulatory affairs, for each submission type",
+      "evidence": [
+        "The receiving unit's current instructions for electronic submission (guidance, web page, or written reply)",
+        "The submission's format and transmission record"
+      ],
+      "settles_into": {
+        "firm_decides": "For each kind of submission it sends to FDA, the receiving unit, the instructions it follows, and how often those instructions are re-checked.",
+        "hard_rule": "No {submission type} is sent electronically unless it follows {the receiving unit's instructions on file}, checked within {the firm's re-check period} before sending.",
+        "signals": [
+          "submissions rejected or returned for format or route",
+          "FDA instructions changed since the firm last checked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.2(b)(2)-consult",
+      "version": "v1",
+      "content_hash": "912b637e3940",
+      "url": "https://provengmp.org/rules/11/2#11.2(b)(2)-consult"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

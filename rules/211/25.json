@@ -1,0 +1,209 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.25",
+  "citation": "21 CFR 211.25",
+  "heading": "Personnel qualifications",
+  "part": "211",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/211/25",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.25",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Each person engaged in the manufacture, processing, packing, or holding of a drug product shall have education, training, and experience, or any combination thereof, to enable that person to perform the assigned functions. Training shall be in the particular operations that the employee performs and in current good manufacturing practice (including the current good manufacturing practice regulations in this chapter and written procedures required by these regulations) as they relate to the employee's functions. Training in current good manufacturing practice shall be conducted by qualified individuals on a continuing basis and with sufficient frequency to assure that employees remain familiar with CGMP requirements applicable to them.",
+    "(b) Each person responsible for supervising the manufacture, processing, packing, or holding of a drug product shall have the education, training, and experience, or any combination thereof, to perform assigned functions in such a manner as to provide assurance that the drug product has the safety, identity, strength, quality, and purity that it purports or is represented to possess.",
+    "(c) There shall be an adequate number of qualified personnel to perform and supervise the manufacture, processing, packing, or holding of each drug product."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.Personnel"
+  ],
+  "requirements": [
+    {
+      "id": "211.25(a)-1",
+      "citation": "21 CFR 211.25(a)",
+      "quote": "Each person engaged in the manufacture, processing, packing, or holding of a drug product shall have education, training, and experience, or any combination thereof, to enable that person to perform the assigned functions.",
+      "type": "judgment",
+      "plain": "Everyone engaged in making, processing, packing, or holding the drug, including packaging and labeling, testing, and quality control (210.3(b)(12)), is qualified for the job they are given, through education, training, experience, or a mix.",
+      "decider": "The person's supervisor, with the quality unit's review of the qualification record",
+      "evidence": [
+        "Job description with the functions assigned",
+        "Training records for those functions",
+        "Education and experience on file (CV, certificates)"
+      ],
+      "settles_into": {
+        "firm_decides": "For every role engaged in the manufacture, processing, packing, or holding of a drug product (which 210.3(b)(12) says includes packaging and labeling, testing, and quality control), the education, training, and experience that qualify a person for each function the role is assigned.",
+        "hard_rule": "No one performs {function} until their record shows {the firm's qualification criteria for that function} and {the qualifying reviewer} has signed that they meet them.",
+        "signals": [
+          "deviations or errors traced to a person's lack of skill or knowledge",
+          "audit findings of people working outside the functions they are qualified for",
+          "a new or changed function with no qualification criteria written for it"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "List laboratory analysts, quality reviewers, warehouse staff, and packaging and labeling operators in the qualification matrix, not only the people who make the product: the regulation's \"manufacture\" covers them all."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.25(a)-1",
+      "version": "v3",
+      "content_hash": "d2e0fb685c83",
+      "url": "https://provengmp.org/rules/211/25#211.25(a)-1"
+    },
+    {
+      "id": "211.25(a)-2",
+      "citation": "21 CFR 211.25(a)",
+      "quote": "Training shall be in the particular operations that the employee performs and in current good manufacturing practice (including the current good manufacturing practice regulations in this chapter and written procedures required by these regulations) as they relate to the employee's functions.",
+      "type": "rule",
+      "plain": "Nobody performs an operation until they have been trained in two things: the operation itself, and current good manufacturing practice (the CGMP regulations and the written procedures they require) as it relates to that operation. Either one alone is not enough.",
+      "pair": {
+        "must": "The system must let a worker trained in an operation and in the CGMP that applies to it be assigned to it.",
+        "must_not": "Nobody is ever assigned an operation unless they are trained both in the operation and in the CGMP regulations and written procedures that apply to it."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Personnel.r211_25_a_must",
+        "must_not": "GmpRules.Part211.Personnel.r211_25_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Personnel.r211_25_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Personnel.operation_training_alone_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.25(a)-2",
+      "version": "v3",
+      "content_hash": "3e5bf51fdcc0",
+      "url": "https://provengmp.org/rules/211/25#211.25(a)-2"
+    },
+    {
+      "id": "211.25(a)-3",
+      "citation": "21 CFR 211.25(a)",
+      "quote": "Training in current good manufacturing practice shall be conducted by qualified individuals",
+      "type": "judgment",
+      "plain": "Whoever gives GMP training is qualified to give it.",
+      "decider": "Quality unit (training owner)",
+      "evidence": [
+        "Trainer qualification record",
+        "Trainer's own training and experience in the subject"
+      ],
+      "settles_into": {
+        "firm_decides": "For each CGMP training topic or course, the education, training, and experience a person must have to conduct it, and who confirms that a trainer meets those criteria.",
+        "hard_rule": "No CGMP training session counts toward any employee's training record unless its trainer was on the firm's list of qualified trainers for {that topic} on the date of the session, approved by {the role that qualifies trainers}.",
+        "signals": [
+          "employees trained by the same trainer making the same errors",
+          "training records naming a trainer not on the qualified-trainer list",
+          "a new CGMP topic or changed regulation with no qualified trainer named for it"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Qualify trainers per topic, not once in general: someone qualified to teach gowning is not thereby qualified to teach OOS investigations. The finer the grain, the stronger this rule."
+        },
+        {
+          "pattern": "records",
+          "text": "Have the training record name the trainer and the topic, so a check against the qualified-trainer list can be made for every session, including outside trainers and online courses."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.25(a)-3",
+      "version": "v2",
+      "content_hash": "1cadfdffbe06",
+      "url": "https://provengmp.org/rules/211/25#211.25(a)-3"
+    },
+    {
+      "id": "211.25(a)-4",
+      "citation": "21 CFR 211.25(a)",
+      "quote": "on a continuing basis and with sufficient frequency to assure that employees remain familiar with CGMP requirements applicable to them",
+      "type": "metric",
+      "plain": "GMP training is repeated on a schedule. The firm sets the interval; the measure is the days since each person's last GMP training.",
+      "measure": "Days since each employee's last CGMP training",
+      "threshold": "At most the interval the firm sets in its training procedure (commonly 365 days); the regulation gives no number",
+      "lean": {
+        "threshold": "GmpRules.Part211.Personnel.TrainingCurrent"
+      },
+      "status": "reviewed",
+      "reviewed_by": "Jared Clark",
+      "reviewed_on": "2026-12-14",
+      "reviewed_hash": "1b419f1535cb",
+      "key": "211.25(a)-4",
+      "version": "v1",
+      "content_hash": "80beac194039",
+      "url": "https://provengmp.org/rules/211/25#211.25(a)-4"
+    },
+    {
+      "id": "211.25(b)",
+      "citation": "21 CFR 211.25(b)",
+      "quote": "Each person responsible for supervising the manufacture, processing, packing, or holding of a drug product shall have the education, training, and experience, or any combination thereof, to perform assigned functions in such a manner as to provide assurance that the drug product has the safety, identity, strength, quality, and purity that it purports or is represented to possess.",
+      "type": "judgment",
+      "plain": "Supervisors are qualified to supervise in a way that protects the product's safety, identity, strength, quality and purity.",
+      "decider": "Site management, with the quality unit's review",
+      "evidence": [
+        "Supervisor qualification record and training",
+        "Experience in the operations supervised"
+      ],
+      "settles_into": {
+        "firm_decides": "For every supervisory role over the manufacture, processing, packing, or holding of a drug product, the education, training, and experience that qualify a person to supervise each operation in a way that assures the product's safety, identity, strength, quality, and purity.",
+        "hard_rule": "No one supervises {operation} until their record shows {the firm's supervisory qualification criteria for that operation} and {the qualifying reviewer} has signed that they meet them.",
+        "signals": [
+          "deviations or errors on shifts led by a particular supervisor",
+          "supervisors assigned to operations they have never been qualified on",
+          "investigations finding that a supervisor missed or approved a departure"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Name every role that supervises the work, including shift leads and acting or back-up supervisors, not only those whose title says supervisor."
+        },
+        {
+          "pattern": "who_decides",
+          "text": "Have someone other than the supervisor's own manager in production, such as the quality unit, confirm the qualification record, so the check is not made only by the line that benefits from staffing the shift."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.25(b)",
+      "version": "v2",
+      "content_hash": "682f876e5114",
+      "url": "https://provengmp.org/rules/211/25#211.25(b)"
+    },
+    {
+      "id": "211.25(c)",
+      "citation": "21 CFR 211.25(c)",
+      "quote": "There shall be an adequate number of qualified personnel to perform and supervise the manufacture, processing, packing, or holding of each drug product.",
+      "type": "judgment",
+      "plain": "There are enough qualified people to do and supervise the work.",
+      "decider": "Site management, confirmed in management review",
+      "evidence": [
+        "Staffing plan against the production schedule",
+        "Overtime, backlog and deviation trends that point to understaffing"
+      ],
+      "settles_into": {
+        "firm_decides": "For each line, area, and shift, the minimum number of qualified people needed to perform and to supervise the work.",
+        "hard_rule": "No {line or area} operates on a shift with fewer than {minimum qualified operators} or without {minimum qualified supervisors} present.",
+        "signals": [
+          "overtime and backlog rising",
+          "deviations traced to rushed or unsupervised work",
+          "shifts run below the minimum"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Set the minimum per line and shift rather than for the site: the finer the grain, the stronger this rule."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.25(c)",
+      "version": "v2",
+      "content_hash": "f01ef03c8891",
+      "url": "https://provengmp.org/rules/211/25#211.25(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

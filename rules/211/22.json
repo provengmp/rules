@@ -1,0 +1,263 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.22",
+  "citation": "21 CFR 211.22",
+  "heading": "Responsibilities of quality control unit",
+  "part": "211",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/211/22",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.22",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) There shall be a quality control unit that shall have the responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging material, labeling, and drug products, and the authority to review production records to assure that no errors have occurred or, if errors have occurred, that they have been fully investigated. The quality control unit shall be responsible for approving or rejecting drug products manufactured, processed, packed, or held under contract by another company.",
+    "(b) Adequate laboratory facilities for the testing and approval (or rejection) of components, drug product containers, closures, packaging materials, in-process materials, and drug products shall be available to the quality control unit.",
+    "(c) The quality control unit shall have the responsibility for approving or rejecting all procedures or specifications impacting on the identity, strength, quality, and purity of the drug product.",
+    "(d) The responsibilities and procedures applicable to the quality control unit shall be in writing; such written procedures shall be followed."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_22"
+  ],
+  "requirements": [
+    {
+      "id": "211.22(a)-1",
+      "citation": "21 CFR 211.22(a)",
+      "quote": "There shall be a quality control unit",
+      "type": "rule",
+      "plain": "The firm designates a quality control unit, and the unit is independent of production: no one approves or rejects work they performed or supervised. Under 210.3(b)(15) the unit can be one designated person, but that person has no production duties. Independence is a ProvenGMP baseline choice beyond Part 211's text (ProvenGMP baseline, D8), drawn from FDA's quality-systems guidance, ICH Q7, and 21 CFR 111.12(b).",
+      "pair": {
+        "must": "The firm must have a designated quality control unit, and an independent member of it (someone who did not perform or supervise the work) must be able to approve or reject the work.",
+        "must_not": "No approve or reject decision is ever made by someone who performed or supervised that work, or by anyone outside the quality control unit."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_a_independent_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_a_independent_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_a_independent_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.r211_22_a_exists_must",
+          "GmpRules.Part211.S211_22.r211_22_a_exists_emptyFails",
+          "GmpRules.Part211.S211_22.maker_cannot_approve_own_work"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "One person performs both production and quality-unit functions (a very small firm).",
+          "risk": "That person approves or rejects work they performed or supervised, so no independent check catches their own errors or pressure to release.",
+          "control": "Only through the firm's documented change process, with a written justification that the firm is too small to separate the roles, and a periodic review of the quality unit's activities by another qualified person not involved in production (FDA, Quality Systems guidance, Sept 2006). The person is still accountable for every control and every release."
+        }
+      ],
+      "key": "211.22(a)-1",
+      "version": "v5",
+      "content_hash": "43005ee662f9",
+      "url": "https://provengmp.org/rules/211/22#211.22(a)-1"
+    },
+    {
+      "id": "211.22(a)-2",
+      "citation": "21 CFR 211.22(a)",
+      "quote": "shall have the responsibility and authority to approve or reject all components, drug product containers, closures, in-process materials, packaging material, labeling, and drug products",
+      "type": "rule",
+      "plain": "Only the quality control unit approves or rejects each of the seven kinds of item the regulation lists: components, drug product containers, closures, in-process materials, packaging material, labeling (which includes labels, FD&C Act 201(m)), and drug products. The words component, in-process material and drug product mean what 210.3 says. Production cannot release a lot, however ready it is. Within the unit, no one approves or rejects work they performed or supervised (follows the ProvenGMP baseline on independence, D8).",
+      "pair": {
+        "must": "For every one of the seven kinds, the quality control unit must be able to reject any lot still in quarantine and to release a lot that meets every release condition.",
+        "must_not": "No lot of any of the seven kinds ever ends up released or rejected by anyone other than the quality control unit."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_22_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_22_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_22_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_22_a_must_everyKind",
+          "GmpRules.Part211.LotRelease.r211_22_a_mustNot_everyKind",
+          "GmpRules.Part211.LotRelease.r211_22_a_doNothingFails_everyKind",
+          "GmpRules.Part211.LotRelease.Kind.all_complete",
+          "GmpRules.Part211.LotRelease.Kind.all_seven",
+          "GmpRules.Part211.LotRelease.production_cannot_release",
+          "GmpRules.Part211.LotRelease.fresh_never_decided_by_other",
+          "GmpRules.Part211.S211_22.r211_22_a_independent_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.22(a)-2",
+      "version": "v4",
+      "content_hash": "acf4d1f9d3ee",
+      "url": "https://provengmp.org/rules/211/22#211.22(a)-2"
+    },
+    {
+      "id": "211.22(a)-3",
+      "citation": "21 CFR 211.22(a)",
+      "quote": "the authority to review production records to assure that no errors have occurred or, if errors have occurred, that they have been fully investigated",
+      "type": "rule",
+      "plain": "The quality control unit reviews production records before release, and any error found is investigated. The detailed rule is 211.192.",
+      "pair": {
+        "must": "The quality control unit's review of the records must be recorded, and the unit must be able to close an open discrepancy with a complete written investigation.",
+        "must_not": "No batch is released before the quality control unit has reviewed its records, and no batch with an open discrepancy is released."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_192_review_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_192_review_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_192_review_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_192_openDiscrepancy_mustNot",
+          "GmpRules.Part211.LotRelease.r211_192_investigate_must",
+          "GmpRules.Part211.LotRelease.r211_192_investigate_doNothingFails"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.192-1",
+          "211.192-3",
+          "211.100(b)-3",
+          "211.198",
+          "211.180"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.22(a)-3",
+      "version": "v4",
+      "content_hash": "865c5fc3ce29",
+      "url": "https://provengmp.org/rules/211/22#211.22(a)-3"
+    },
+    {
+      "id": "211.22(a)-4",
+      "citation": "21 CFR 211.22(a)",
+      "quote": "The quality control unit shall be responsible for approving or rejecting drug products manufactured, processed, packed, or held under contract by another company.",
+      "type": "rule",
+      "plain": "Product made for you by a contract manufacturer gets no shortcut: your quality control unit still approves or rejects it.",
+      "pair": {
+        "must": "Once your quality control unit approves a contract-made lot, the system must let it be accepted.",
+        "must_not": "A contract-made lot is never accepted without your quality control unit's approval."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_a_contract_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_a_contract_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_a_contract_doNothingFails"
+      },
+      "status": "reviewed",
+      "reviewed_by": "Jared Clark",
+      "reviewed_on": "2026-12-14",
+      "reviewed_hash": "b9788ca176cf",
+      "key": "211.22(a)-4",
+      "version": "v2",
+      "content_hash": "553b9688c585",
+      "url": "https://provengmp.org/rules/211/22#211.22(a)-4"
+    },
+    {
+      "id": "211.22(b)",
+      "citation": "21 CFR 211.22(b)",
+      "quote": "Adequate laboratory facilities for the testing and approval (or rejection) of components, drug product containers, closures, packaging materials, in-process materials, and drug products shall be available to the quality control unit.",
+      "type": "judgment",
+      "plain": "The quality control unit must have access to lab capacity good enough for every test its decisions need, in its own lab or at a third-party laboratory. A third-party lab counts as available only when the firm has qualified it, has a written quality agreement with it, and the quality control unit can see its raw data and records. Using an outside lab never moves the responsibility: the firm's quality control unit still owns every result and every decision made on it (follows the ProvenGMP baseline on third-party labs, and D4 on the quality unit's responsibility).",
+      "decider": "Head of the quality control unit, confirmed in management review",
+      "evidence": [
+        "A list of every specification test and where it is performed (in-house or a named third-party lab)",
+        "For each third-party lab: its qualification record, the signed quality agreement, and the quality control unit's access to the lab's raw data and records",
+        "Equipment qualification and calibration status, in house and at each third-party lab",
+        "Lab capacity against the testing workload, including turnaround times"
+      ],
+      "settles_into": {
+        "firm_decides": "For every specification test, the laboratory that performs it (in house or a named third-party lab), the equipment and capacity it needs, and, for a third-party lab, how it is qualified, the quality agreement, and how the quality control unit reaches its raw data (ProvenGMP baseline).",
+        "hard_rule": "No test result is used for approval or rejection unless it came from {an in-house lab with qualified, calibrated equipment} or {a third-party lab the firm has qualified, under a signed quality agreement, whose raw data the quality control unit can see}.",
+        "signals": [
+          "tests delayed or skipped for lack of capacity",
+          "results from a lab whose qualification or agreement has lapsed",
+          "raw data the quality control unit could not obtain"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.22(b)",
+      "version": "v4",
+      "content_hash": "98b0581f5e7a",
+      "url": "https://provengmp.org/rules/211/22#211.22(b)"
+    },
+    {
+      "id": "211.22(c)",
+      "citation": "21 CFR 211.22(c)",
+      "quote": "The quality control unit shall have the responsibility for approving or rejecting all procedures or specifications impacting on the identity, strength, quality, and purity of the drug product.",
+      "type": "rule",
+      "plain": "A procedure or specification that affects identity, strength, quality or purity takes effect only after the quality control unit approves it.",
+      "pair": {
+        "must": "The system must let a procedure the quality control unit has approved be made effective.",
+        "must_not": "A procedure or specification affecting identity, strength, quality or purity never takes effect without the quality control unit's approval, and approval by production does not count."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_c_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.r211_22_c_only_qcu_approves"
+        ]
+      },
+      "status": "reviewed",
+      "reviewed_by": "Jared Clark",
+      "reviewed_on": "2026-12-14",
+      "reviewed_hash": "a19e7c0f73c6",
+      "key": "211.22(c)",
+      "version": "v2",
+      "content_hash": "e87362425ae3",
+      "url": "https://provengmp.org/rules/211/22#211.22(c)"
+    },
+    {
+      "id": "211.22(d)-1",
+      "citation": "21 CFR 211.22(d)",
+      "quote": "The responsibilities and procedures applicable to the quality control unit shall be in writing",
+      "type": "rule",
+      "plain": "Two things are written down: a statement of every responsibility the quality control unit carries, and a procedure for every activity it performs. A responsibility is given to the unit only after it is written into that statement, and no quality-unit activity runs without its written procedure.",
+      "pair": {
+        "must": "A responsibility that has been written down must be able to be given to the quality control unit, and an activity with a written procedure must be able to be carried out.",
+        "must_not": "No quality control unit activity is ever carried out without a written procedure, and the unit never carries a responsibility that is not written down."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d1_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d1_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d1_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.charter_never_unwritten",
+          "GmpRules.Part211.S211_22.r211_22_d_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.22(d)-1",
+      "version": "v1",
+      "content_hash": "93c77e45346a",
+      "url": "https://provengmp.org/rules/211/22#211.22(d)-1"
+    },
+    {
+      "id": "211.22(d)-2",
+      "citation": "21 CFR 211.22(d)",
+      "quote": "such written procedures shall be followed",
+      "type": "rule",
+      "plain": "The quality control unit's written procedures are followed as written, in their original intent. A departure is NOT 'following' the procedure, even when a deviation is recorded: it is a failure to follow, and it starts the separate deviation procedure, under which it is recorded and justified (211.100(b)). Follows the ProvenGMP baseline on 'followed' (D6).",
+      "pair": {
+        "must": "An activity done by its written procedure is carried out and logged as followed.",
+        "must_not": "No execution is ever both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d2_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation",
+          "GmpRules.Part211.S211_22.departure_is_not_followed",
+          "GmpRules.Part211.S211_22.departure_recorded_must",
+          "GmpRules.Part211.S211_22.deviation_justified_must"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.22(d)-2",
+      "version": "v2",
+      "content_hash": "83e1c7f7dc43",
+      "url": "https://provengmp.org/rules/211/22#211.22(d)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

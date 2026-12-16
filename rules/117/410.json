@@ -1,0 +1,164 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.410",
+  "citation": "21 CFR 117.410",
+  "heading": "General requirements applicable to a supply-chain program",
+  "part": "117",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/117/410",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.410",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The supply-chain program must include:",
+    "(1) Using approved suppliers as required by § 117.420;",
+    "(2) Determining appropriate supplier verification activities (including determining the frequency of conducting the activity) as required by § 117.425;",
+    "(3) Conducting supplier verification activities as required by §§ 117.430 and 117.435;",
+    "(4) Documenting supplier verification activities as required by § 117.475; and",
+    "(5) When applicable, verifying a supply-chain-applied control applied by an entity other than the receiving facility's supplier and documenting that verification as required by § 117.475, or obtaining documentation of an appropriate verification activity from another entity, reviewing and assessing that documentation, and documenting the review and assessment as required by § 117.475.",
+    "(b) The following are appropriate supplier verification activities for raw materials and other ingredients:",
+    "(1) Onsite audits;",
+    "(2) Sampling and testing of the raw material or other ingredient;",
+    "(3) Review of the supplier's relevant food safety records; and",
+    "(4) Other appropriate supplier verification activities based on supplier performance and the risk associated with the raw material or other ingredient.",
+    "(c) The supply-chain program must provide assurance that a hazard requiring a supply-chain-applied control has been significantly minimized or prevented.",
+    "(d)(1) Except as provided by paragraph (d)(2) of this section, in approving suppliers and determining the appropriate supplier verification activities and the frequency with which they are conducted, the following must be considered:",
+    "(i) The hazard analysis of the food, including the nature of the hazard controlled before receipt of the raw material or other ingredient, applicable to the raw material and other ingredients;",
+    "(ii) The entity or entities that will be applying controls for the hazards requiring a supply-chain-applied control;",
+    "(iii) Supplier performance, including:",
+    "(A) The supplier's procedures, processes, and practices related to the safety of the raw material and other ingredients;",
+    "(B) Applicable FDA food safety regulations and information relevant to the supplier's compliance with those regulations, including an FDA warning letter or import alert relating to the safety of food and other FDA compliance actions related to food safety (or, when applicable, relevant laws and regulations of a country whose food safety system FDA has officially recognized as comparable or has determined to be equivalent to that of the United States, and information relevant to the supplier's compliance with those laws and regulations); and",
+    "(C) The supplier's food safety history relevant to the raw materials or other ingredients that the receiving facility receives from the supplier, including available information about results from testing raw materials or other ingredients for hazards, audit results relating to the safety of the food, and responsiveness of the supplier in correcting problems; and",
+    "(iv) Any other factors as appropriate and necessary, such as storage and transportation practices.",
+    "(2) Considering supplier performance can be limited to the supplier's compliance history as required by paragraph (d)(1)(iii)(B) of this section, if the supplier is:",
+    "(i) A qualified facility as defined by § 117.3;",
+    "(ii) A farm that grows produce and is not a covered farm under part 112 of this chapter in accordance with § 112.4(a), or in accordance with §§ 112.4(b) and 112.5; or",
+    "(iii) A shell egg producer that is not subject to the requirements of part 118 of this chapter because it has less than 3,000 laying hens.",
+    "(e) If the owner, operator, or agent in charge of a receiving facility determines through auditing, verification testing, document review, relevant consumer, customer or other complaints, or otherwise that the supplier is not controlling hazards that the receiving facility has identified as requiring a supply-chain-applied control, the receiving facility must take and document prompt action in accordance with § 117.150 to ensure that raw materials or other ingredients from the supplier do not cause food that is manufactured or processed by the receiving facility to be adulterated under section 402 of the Federal Food, Drug, and Cosmetic Act or misbranded under section 403(w) of the Federal Food, Drug, and Cosmetic Act."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SupplyChain"
+  ],
+  "requirements": [
+    {
+      "id": "117.410(a)",
+      "citation": "21 CFR 117.410(a)",
+      "quote": "The supply-chain program must include:",
+      "type": "rule",
+      "plain": "The supply-chain program includes: (1) using approved suppliers (117.420); (2) deciding the right supplier verification activities and how often (117.425); (3) carrying them out (117.430, 117.435); (4) documenting them (117.475); and (5) where a control is applied by someone other than the supplier, verifying it or reviewing another entity's verification, and documenting that (117.405(c)). Where (5) does not arise, the program says so.",
+      "pair": {
+        "must": "A program with all five parts (or a written note that part 5 does not arise) must be able to be put in force.",
+        "must_not": "No supply-chain program is ever put in force without approved suppliers, determined verification activities, their conduct, their documentation, and, where it arises, verification of non-supplier controls."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_410_a_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_410_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_410_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.410(a)",
+      "version": "v1",
+      "content_hash": "03ae3bb6377f",
+      "url": "https://provengmp.org/rules/117/410#117.410(a)"
+    },
+    {
+      "id": "117.410(b)",
+      "citation": "21 CFR 117.410(b)",
+      "quote": "The following are appropriate supplier verification activities for raw materials and other ingredients:",
+      "type": "scope",
+      "plain": "Supplier verification activities are: onsite audits; sampling and testing of the ingredient; review of the supplier's relevant food safety records; and other activities suited to the supplier's performance and the ingredient's risk.",
+      "status": "machine_checked",
+      "key": "117.410(b)",
+      "version": "v1",
+      "content_hash": "24cb7c1f7255",
+      "url": "https://provengmp.org/rules/117/410#117.410(b)"
+    },
+    {
+      "id": "117.410(c)",
+      "citation": "21 CFR 117.410(c)",
+      "quote": "The supply-chain program must provide assurance that a hazard requiring a supply-chain-applied control has been significantly minimized or prevented.",
+      "type": "judgment",
+      "plain": "The program, taken as a whole, gives real assurance that each hazard the supplier controls has been significantly minimized or prevented. Whether it does is a judgment the PCQI makes from the verification results.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "Audit, testing, and record review results for each supplier and ingredient",
+        "Supplier non-conformances and how they were resolved",
+        "Complaints and test results that trace back to supplied ingredients"
+      ],
+      "settles_into": {
+        "firm_decides": "For each ingredient and hazard, the verification results that show the hazard is controlled, and the result that shows it is not.",
+        "hard_rule": "An ingredient from {supplier} is used only while {the verification results the firm chose} are current and meet {criteria}; a result outside {criteria} triggers 117.410(e).",
+        "signals": [
+          "positive tests in incoming ingredients",
+          "audit findings at the supplier",
+          "complaints traced to an ingredient"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.410(c)",
+      "version": "v1",
+      "content_hash": "f39c67866a8c",
+      "url": "https://provengmp.org/rules/117/410#117.410(c)"
+    },
+    {
+      "id": "117.410(d)(1)",
+      "citation": "21 CFR 117.410(d)(1)",
+      "quote": "Except as provided by paragraph (d)(2) of this section, in approving suppliers and determining the appropriate supplier verification activities and the frequency with which they are conducted, the following must be considered:",
+      "type": "rule",
+      "plain": "Approving a supplier, and choosing its verification activities and their frequency, weighs and records: (i) the hazard analysis, including the nature of the hazard controlled before receipt; (ii) who will apply the controls; (iii) the supplier's performance: its food safety procedures, processes, and practices; FDA regulations and its compliance with them, including warning letters, import alerts, and other FDA actions (or the laws of a country FDA recognizes as comparable or equivalent); and its food safety history (test and audit results, and how it responds to problems); and (iv) other factors such as storage and transportation. For a qualified facility, a produce farm not covered by Part 112, or a shell egg producer with fewer than 3,000 laying hens, the supplier's performance may be limited to its compliance history (117.410(d)(2)). The strict reading taken here (D0): the record says, for (iv), which other factors were weighed or that none apply.",
+      "pair": {
+        "must": "An approval or verification choice that weighed every required factor must be able to be adopted.",
+        "must_not": "No supplier is ever approved, and no verification activity or frequency chosen, without weighing the hazard analysis, the entities applying controls, the supplier's compliance history, the supplier's procedures and food safety history (unless (d)(2) limits them), and other relevant factors."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_410_d_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_410_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_410_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SupplyChain.compliance_history_always"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.410(d)(1)",
+      "version": "v1",
+      "content_hash": "c583c7f412fb",
+      "url": "https://provengmp.org/rules/117/410#117.410(d)(1)"
+    },
+    {
+      "id": "117.410(e)",
+      "citation": "21 CFR 117.410(e)",
+      "quote": "If the owner, operator, or agent in charge of a receiving facility determines through auditing, verification testing, document review, relevant consumer, customer or other complaints, or otherwise that the supplier is not controlling hazards that the receiving facility has identified as requiring a supply-chain-applied control, the receiving facility must take and document prompt action in accordance with § 117.150 to ensure that raw materials or other ingredients from the supplier do not cause food that is manufactured or processed by the receiving facility to be adulterated under section 402 of the Federal Food, Drug, and Cosmetic Act or misbranded under section 403(w) of the Federal Food, Drug, and Cosmetic Act.",
+      "type": "rule",
+      "plain": "When the facility learns, by audit, testing, document review, complaints, or any other way, that a supplier is not controlling a hazard the facility relies on it to control, it takes prompt corrective action under 117.150 and documents it, so that the supplier's materials do not make the facility's food adulterated or misbranded. The strict reading taken here (D0): no material from that supplier is used from the moment of the finding until that action is taken and documented.",
+      "pair": {
+        "must": "Material from a supplier after a finding, once prompt action is taken and documented, must be able to be used.",
+        "must_not": "No material from a supplier found not controlling a hazard is ever used until prompt action under 117.150 has been taken and documented."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_410_e_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_410_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_410_e_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "117.150(a)(1)",
+          "117.150(b)(2)",
+          "117.140(b)"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.410(e)",
+      "version": "v1",
+      "content_hash": "7733654af61b",
+      "url": "https://provengmp.org/rules/117/410#117.410(e)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

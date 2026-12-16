@@ -1,0 +1,101 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.305",
+  "citation": "21 CFR 117.305",
+  "heading": "General requirements applying to records",
+  "part": "117",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/117/305",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.305",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Records must:",
+    "(a) Be kept as original records, true copies (such as photocopies, pictures, scanned copies, microfilm, microfiche, or other accurate reproductions of the original records), or electronic records;",
+    "(b) Contain the actual values and observations obtained during monitoring and, as appropriate, during verification activities;",
+    "(c) Be accurate, indelible, and legible;",
+    "(d) Be created concurrently with performance of the activity documented;",
+    "(e) Be as detailed as necessary to provide history of work performed; and",
+    "(f) Include:",
+    "(1) Information adequate to identify the plant or facility (e.g., the name, and when necessary, the location of the plant or facility);",
+    "(2) The date and, when appropriate, the time of the activity documented;",
+    "(3) The signature or initials of the person performing the activity; and",
+    "(4) Where appropriate, the identity of the product and the lot code, if any.",
+    "(g) Records that are established or maintained to satisfy the requirements of this part and that meet the definition of electronic records in § 11.3(b)(6) of this chapter are exempt from the requirements of part 11 of this chapter. Records that satisfy the requirements of this part, but that also are required under other applicable statutory provisions or regulations, remain subject to part 11 of this chapter."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "117.305",
+      "citation": "21 CFR 117.305",
+      "quote": "Records must:",
+      "type": "rule",
+      "plain": "Every Part 117 record is: (a) an original, a true copy (photocopy, picture, scan, microfilm, or other accurate reproduction), or an electronic record; (b) a record of the actual values and observations from monitoring and verification, not a check mark or \"OK\"; (c) accurate, indelible, and legible; (d) made at the time the activity is done; (e) detailed enough to give the history of the work; and (f) marked with the plant or facility, the date (and the time where it matters), the signature or initials of the person who did the activity, and the product and lot code where they apply. The regulation says actual values are recorded \"as appropriate\" for verification; the strict reading taken here (D0) is that verification records carry actual values too. A qualified facility's 117.201 records need only (a) and (c) (117.301(c)).",
+      "pair": {
+        "must": "A record that meets every item of 117.305 must be able to be accepted as a Part 117 record.",
+        "must_not": "No record is ever accepted as a Part 117 record if it is not original, a true copy, or electronic; lacks actual values; is inaccurate, erasable, or illegible; was not made at the time; lacks the detail for a history of the work; or lacks the facility, date, signature or initials, or product and lot where they apply."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartF.r117_305_must",
+        "must_not": "GmpRules.Part117.SubpartF.r117_305_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartF.r117_305_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.305",
+      "version": "v1",
+      "content_hash": "97681c912cb4",
+      "url": "https://provengmp.org/rules/117/305#117.305"
+    },
+    {
+      "id": "117.305(e)",
+      "citation": "21 CFR 117.305(e)",
+      "quote": "Be as detailed as necessary to provide history of work performed; and",
+      "type": "judgment",
+      "plain": "How much detail is enough for a record to give the history of the work is a judgment, made form by form.",
+      "decider": "The preventive controls qualified individual (PCQI), when the record form is designed",
+      "evidence": [
+        "Whether someone who was not there can reconstruct what was done, when, by whom, on what, and with what result",
+        "Questions that past investigations or inspections could not answer from the record"
+      ],
+      "settles_into": {
+        "firm_decides": "For each record form, the fields it must carry (for example equipment, line, lot, reading, limit, action taken).",
+        "hard_rule": "No {record type} is accepted with any of {the firm's required fields} blank.",
+        "signals": [
+          "investigations that cannot tell what happened from the records",
+          "blank fields found in records review"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.305(e)",
+      "version": "v1",
+      "content_hash": "c09d43ae9fb6",
+      "url": "https://provengmp.org/rules/117/305#117.305(e)"
+    },
+    {
+      "id": "117.305(g)",
+      "citation": "21 CFR 117.305(g)",
+      "quote": "Records that are established or maintained to satisfy the requirements of this part and that meet the definition of electronic records in § 11.3(b)(6) of this chapter are exempt from the requirements of part 11 of this chapter.",
+      "type": "scope",
+      "plain": "Electronic records kept only for Part 117 are outside Part 11 (electronic records and signatures). An electronic record that another rule also requires stays under Part 11.",
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Even outside Part 11, an electronic system should keep entries from being changed without a trace; 117.305(c) still requires records to be accurate and indelible."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.305(g)",
+      "version": "v1",
+      "content_hash": "a95f3722eb25",
+      "url": "https://provengmp.org/rules/117/305#117.305(g)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

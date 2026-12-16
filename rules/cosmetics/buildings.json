@@ -1,0 +1,474 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Buildings and grounds",
+  "citation": "ProvenGMP cosmetics baseline: Buildings and grounds",
+  "heading": "Buildings and grounds",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/buildings",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "buildings",
+    "iso_22716": [
+      "4"
+    ],
+    "parallels": [
+      "211.42",
+      "211.44",
+      "211.46",
+      "211.48",
+      "211.52",
+      "211.56",
+      "211.58",
+      "111.15",
+      "111.16",
+      "111.20",
+      "111.23"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Buildings"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.buildings-1",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "211.42(a)",
+          "111.20(a)"
+        ]
+      },
+      "plain": "Every building used to make, pack, test or store cosmetics, warehouses included, is big enough, built well enough and placed where it can be cleaned, maintained and worked in properly.",
+      "decider": "Site management, with the quality function",
+      "evidence": [
+        "The site plan and floor plan, with each area's written use",
+        "Inspection reports of the building's condition",
+        "Environmental and microbiological results by area"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area, its written use, its required finish and condition, and how often the building is inspected.",
+        "hard_rule": "Each area is used only for {its written uses}, and the building is inspected at least every {inspection interval}, with every defect found either fixed by {repair deadline} or the area taken out of use.",
+        "signals": [
+          "Repeated cleaning failures or microbiological counts in the same area",
+          "Defects found at inspection that stay open past their deadline"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-1",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.buildings-2",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "211.42(b)-1",
+          "211.42(b)-2",
+          "211.42(c)-size"
+        ]
+      },
+      "plain": "There is enough room, and the flow of people, raw materials, packaging, product and waste through the building is planned, so that different materials are never confused and never contaminate each other, and each area is big enough for the work done in it.",
+      "decider": "Production, with the quality function",
+      "evidence": [
+        "A flow diagram of materials, product, people and waste",
+        "Mix-ups, wrong-material events and cross-contamination findings"
+      ],
+      "settles_into": {
+        "firm_decides": "The routes each kind of material and waste takes, and where clean and dirty flows may and may not cross.",
+        "hard_rule": "Raw materials, product, packaging, people and waste move only along {approved routes}, and {flows that must not cross} never share a space at the same time.",
+        "signals": [
+          "A mix-up or a wrong component found at line clearance"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Draw the flows on the floor plan one material at a time; crossings that are invisible in words show up at once on a drawing."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-2",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.buildings-3",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "211.42(c)-1",
+          "211.56(a)-2"
+        ]
+      },
+      "plain": "Each operation runs only in an area whose written use includes it, after line clearance shows nothing is left from the previous product, while the area's clean status is current, and while the building has no pest infestation. An infestation anywhere in the building stops work until it is eliminated (infestation_stops_work), the strict reading carried over from 211.56(a).",
+      "pair": {
+        "must": "An operation in its defined, cleared, clean area of an uninfested building must be able to start.",
+        "must_not": "No operation ever runs outside its defined area, before line clearance, with an expired clean status, or while the building is infested."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Buildings.area_must",
+        "must_not": "GmpRules.Cosmetics.Buildings.area_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Buildings.area_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Buildings.infestation_stops_work"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-3",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.buildings-4",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "111.20(d)(1)",
+          "111.20(f)",
+          "211.44"
+        ]
+      },
+      "plain": "A production or storage area is accepted for use only when it has all eight features: floors, walls and ceilings that are smooth, cleanable and in repair; no pipes, ducts or fixtures that drip onto exposed product; ventilation; temperature and humidity control where the product needs it; clear aisles; lighting; screens or other protection against pests; and no unprotected glass or other breakable material over exposed product. If one goes missing, the area is out of use until it is restored.",
+      "pair": {
+        "must": "An area with all eight features must be acceptable for use.",
+        "must_not": "No area is ever used while any of the eight features is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Buildings.features_must",
+        "must_not": "GmpRules.Cosmetics.Buildings.features_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Buildings.features_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-4",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.buildings-5",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "211.44",
+          "211.46(a)",
+          "211.46(b)",
+          "111.20(d)(2)"
+        ]
+      },
+      "plain": "Lighting, ventilation, air filtration and the control of temperature and humidity are suited to the work and the product in each area, and fans and air flows never blow dust or microorganisms onto exposed product.",
+      "decider": "The quality function, with engineering",
+      "evidence": [
+        "Light-level readings at work stations",
+        "Air-handling design and filter-change records",
+        "Temperature and humidity records for areas and products that need control",
+        "Microbiological air and surface results"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area, the minimum light level, the air handling and filter changes, and the temperature and humidity limits.",
+        "hard_rule": "In {area}, light at work stations is at least {minimum light level}, filters are changed at least every {filter interval}, and temperature and humidity stay within {limits}; outside them, open-product work stops.",
+        "signals": [
+          "Rising microbiological counts in air or on surfaces",
+          "Temperature or humidity excursions"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-5",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.buildings-6",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.48(a)-1",
+          "211.48(a)-3",
+          "111.23(c)"
+        ]
+      },
+      "plain": "Water that goes into the product, or is used to clean product-contact surfaces, is used only while its latest test, taken at the point of use, meets the firm's water specification, and the system has not lost pressure or been broken into since that test. A city's yearly water report does not replace the firm's own test at its taps (the strict reading carried over from 111.23(c)). When a test fails, the supply is cut off at once, and it resumes only on a new passing result (old_result_after_break_fails).",
+      "pair": {
+        "must": "Water with a current passing point-of-use result from an intact system must be usable.",
+        "must_not": "Water is never used in the product or on contact surfaces without a current passing point-of-use result, or after a break since that result."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Buildings.water_must",
+        "must_not": "GmpRules.Cosmetics.Buildings.water_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Buildings.water_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Buildings.old_result_after_break_fails"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Water quality changes without notice; test purified water at each point of use on a schedule, and after every repair or shutdown, not only when something looks wrong."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-6",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-6",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.buildings-7",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.48(b)-2"
+        ]
+      },
+      "plain": "A drain that runs straight to a sewer has an air break or another device that stops sewage from being drawn back into the building. If the device is removed or fails, the drain is out of use until it is restored.",
+      "pair": {
+        "must": "A protected drain, or one that does not run to a sewer, must be usable.",
+        "must_not": "A drain to a sewer is never used without its air break or backflow device."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Buildings.drain_must",
+        "must_not": "GmpRules.Cosmetics.Buildings.drain_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Buildings.drain_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-7",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-7",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.buildings-8",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "211.52-1"
+        ]
+      },
+      "plain": "People who work with cosmetics have hot and cold water, soap or detergent, a way to dry their hands that is not shared (an air drier or single-use towels), and clean toilets, and work does not go on in an area whose facilities lack any of these (the strict reading carried over from 211.52). Toilets do not open directly onto a production or storage area.",
+      "pair": {
+        "must": "An area whose washing and toilet facilities are complete must be able to work.",
+        "must_not": "No area ever works while its washing or toilet facilities lack any of the five items."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Buildings.washrooms_must",
+        "must_not": "GmpRules.Cosmetics.Buildings.washrooms_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Buildings.washrooms_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-8",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-8",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.buildings-9",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "211.52-2"
+        ]
+      },
+      "plain": "There are enough washing and toilet facilities, close enough to the work, that people actually use them every time they should, including at every entry to an exposed-product area.",
+      "decider": "Site management, with the quality function",
+      "evidence": [
+        "The number and location of hand-wash stations against headcount and entries",
+        "Hygiene observations"
+      ],
+      "settles_into": {
+        "firm_decides": "Where hand-wash stations must be, and how many people each serves.",
+        "hard_rule": "A hand-wash station is at {each required location}, and no station serves more than {people per station} on a shift."
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-9",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-9",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.buildings-10",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "211.56(b)-1",
+          "111.16"
+        ]
+      },
+      "plain": "Cleaning, sanitizing and pest control each have a written procedure that names who is responsible and sets out the schedules, methods, equipment and materials. A procedure missing any of the five does not take effect.",
+      "pair": {
+        "must": "A procedure with all five parts must be able to take effect.",
+        "must_not": "No cleaning, sanitizing or pest-control procedure ever takes effect with any of the five parts missing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Buildings.procedure_must",
+        "must_not": "GmpRules.Cosmetics.Buildings.procedure_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Buildings.procedure_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-10",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-10",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.buildings-11",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.56(c)-1",
+          "211.56(c)-4"
+        ]
+      },
+      "plain": "Every cleaning, sanitizing, fumigating and pest-control agent used in the plant is covered by a written procedure saying how it is used, so that the agent never ends up on equipment, materials or product. A pesticide is used only if it is registered under the federal pesticide law and used as its label says; an unregistered product is not used, even a low-risk one exempt from registration (the strict reading carried over from 211.56(c), unregistered_pesticide_blocked).",
+      "pair": {
+        "must": "An agent covered by a procedure, and a registered pesticide used per its label, must be usable.",
+        "must_not": "No agent is ever used without a procedure covering it, and no pesticide is ever used unregistered or against its label."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Buildings.agent_must",
+        "must_not": "GmpRules.Cosmetics.Buildings.agent_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Buildings.agent_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Buildings.unregistered_pesticide_blocked"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Use a minimum-risk pesticide that is exempt from federal registration.",
+          "risk": "Its use and residues are less well characterized, and it may reach product.",
+          "control": "Only through the firm's own documented change process, with a written assessment that it cannot reach product or contact surfaces, and its use written into the pest-control procedure."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-11",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-11",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.buildings-12",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "211.56(b)-2",
+          "211.56(c)-3",
+          "211.56(d)",
+          "111.16",
+          "111.23(a)"
+        ]
+      },
+      "plain": "Cleaning, sanitizing and pest control are done as the procedure says, by everyone who does them: the firm's own people, temporary staff and outside companies alike. A job is accepted as done only when it followed the procedure as written and is recorded. A departure is not following the procedure: it starts the deviation procedure (this carries over the ProvenGMP baseline on 'followed').",
+      "pair": {
+        "must": "A job done as written and recorded must be accepted as done.",
+        "must_not": "No cleaning, sanitizing or pest-control job is ever accepted as done when it departed from the procedure or was not recorded, whoever did it."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Buildings.cleaning_must",
+        "must_not": "GmpRules.Cosmetics.Buildings.cleaning_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Buildings.cleaning_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Have an outside pest-control company sign your record, not only theirs, so the job is in your files the day it is done."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-12",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-12",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.buildings-13",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "4"
+        ],
+        "parallels": [
+          "211.56(a)-1",
+          "211.56(a)-3",
+          "211.58"
+        ]
+      },
+      "plain": "Every building is kept clean, sanitary and in good repair at all times, and trash and waste are held in closed, clean containers and taken away before they smell, leak or attract pests.",
+      "decider": "Production, with the quality function",
+      "evidence": [
+        "Cleaning records and inspection results",
+        "Maintenance requests and how long they stay open",
+        "Pest-control reports and trend of catches"
+      ],
+      "settles_into": {
+        "firm_decides": "How often each area is cleaned and inspected, how quickly repairs are made, and how often waste is removed.",
+        "hard_rule": "Each area is cleaned at least every {cleaning interval} and inspected every {inspection interval}; a repair that touches product protection is made within {repair deadline}; waste leaves each area at least every {waste interval}.",
+        "signals": [
+          "Rising pest-control catches",
+          "Maintenance requests open past their deadline"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.buildings-13",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/buildings#cosmetics.buildings-13",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

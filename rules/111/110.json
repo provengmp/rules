@@ -1,0 +1,56 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.110",
+  "citation": "21 CFR 111.110",
+  "heading": "What quality control operations are required for laboratory operations associated with the production and process control system?",
+  "part": "111",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/111/110",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.110",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Quality control operations for laboratory operations associated with the production and process control system must include:",
+    "(a) Reviewing and approving all laboratory control processes associated with the production and process control system;",
+    "(b) Ensuring that all tests and examinations required under § 111.75 are conducted; and",
+    "(c) Reviewing and approving the results of all tests and examinations required under § 111.75."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE",
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.110",
+      "citation": "21 CFR 111.110",
+      "quote": "Quality control operations for laboratory operations associated with the production and process control system must include:",
+      "type": "rule",
+      "plain": "Quality control personnel approve how the laboratory works, see that every required test is done, and review and approve the results. Test results are not used for a decision before all three are done. The same holds when an outside laboratory does the testing, and an outside laboratory counts only when the firm has qualified it, has a written quality agreement with it, and quality control personnel can see its raw data and records; responsibility for every result stays with the firm (follows the ProvenGMP baseline on third-party laboratories).",
+      "pair": {
+        "must": "The system must let results be used once the laboratory's processes are approved, the tests are done, the results are approved, and the laboratory counts.",
+        "must_not": "Results are never used while one of the three is missing, or when they come from an outside laboratory that was not qualified, has no written quality agreement, or whose raw data quality control personnel cannot see."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.r111_110_must",
+        "must_not": "GmpRules.Part111.SubpartF.r111_110_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.r111_110_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartF.outside_lab_without_agreement_fails",
+          "GmpRules.Part111.SubpartE.outside_lab_needs_raw_data",
+          "GmpRules.Part111.SubpartE.outside_lab_needs_qualification"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.110",
+      "version": "v3",
+      "content_hash": "5e28a8080631",
+      "url": "https://provengmp.org/rules/111/110#111.110"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

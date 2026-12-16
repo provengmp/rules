@@ -1,0 +1,126 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 701.12",
+  "citation": "21 CFR 701.12",
+  "heading": "Name and place of business of manufacturer, packer, or distributor",
+  "part": "701",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/701/12",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-701.12",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The label of a cosmetic in package form shall specify conspicuously the name and place of business of the manufacturer, packer, or distributor.",
+    "(b) The requirement for declaration of the name of the manufacturer, packer, or distributor shall be deemed to be satisfied in the case of a corporation only by the actual corporate name, which may be preceded or followed by the name of the particular division of the corporation. Abbreviations for “Company,” “Incorporated,” etc., may be used and “The” may be omitted. In the case of an individual, partnership, or association, the name under which the business is conducted shall be used.",
+    "(c) Where the cosmetic is not manufactured by the person whose name appears on the label, the name shall be qualified by a phrase that reveals the connection such person has with such cosmetic; such as, “Manufactured for _______”, “Distributed by ________”, or any other wording that expresses the facts.",
+    "(d) The statement of the place of business shall include the street address, city, State, and ZIP Code; however, the street address may be omitted if it is shown in a current city directory or telephone directory. The requirement for inclusion of the ZIP Code shall apply only to consumer commodity labels developed or revised after the effective date of this section. In the case of nonconsumer packages, the ZIP Code shall appear either on the label or the labeling (including the invoice).",
+    "(e) If a person manufactures, packs, or distributes a cosmetic at a place other than his principal place of business, the label may state the principal place of business in lieu of the actual place where such cosmetic was manufactured or packed or is to be distributed, unless such statement would be misleading."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab700",
+    "GmpRules.Part701.Labeling"
+  ],
+  "requirements": [
+    {
+      "id": "701.12(a)",
+      "citation": "21 CFR 701.12(a)",
+      "quote": "The label of a cosmetic in package form shall specify conspicuously the name and place of business of the manufacturer, packer, or distributor.",
+      "type": "rule",
+      "plain": "The label states, where it is easy to see, the name and place of business of the manufacturer, the packer, or the distributor.",
+      "pair": {
+        "must": "The system must let a package ship when its label states the name and place of business conspicuously.",
+        "must_not": "A cosmetic in package form never ships without the name and place of business of its manufacturer, packer, or distributor stated conspicuously on the label."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_12_a_must",
+        "must_not": "GmpRules.Part701.r701_12_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_12_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.12(a)",
+      "version": "v1",
+      "content_hash": "c6319460a412",
+      "url": "https://provengmp.org/rules/701/12#701.12(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.12(b)",
+      "citation": "21 CFR 701.12(b)",
+      "quote": "The requirement for declaration of the name of the manufacturer, packer, or distributor shall be deemed to be satisfied in the case of a corporation only by the actual corporate name, which may be preceded or followed by the name of the particular division of the corporation. Abbreviations for “Company,” “Incorporated,” etc., may be used and “The” may be omitted. In the case of an individual, partnership, or association, the name under which the business is conducted shall be used.",
+      "type": "rule",
+      "plain": "A corporation is named by its actual corporate name (a division name may be added, 'Co.' or 'Inc.' may be abbreviated, and 'The' dropped). A brand name or trade name alone is not enough. An individual, partnership, or association uses the name under which it does business.",
+      "pair": {
+        "must": "The system must let a package ship when the name on it is the actual corporate name, or the business name of an individual, partnership, or association.",
+        "must_not": "A package never ships naming a corporation by anything other than its actual corporate name, or an individual, partnership, or association by anything other than the name it does business under."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_12_b_must",
+        "must_not": "GmpRules.Part701.r701_12_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_12_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.12(b)",
+      "version": "v1",
+      "content_hash": "8f7ca433151e",
+      "url": "https://provengmp.org/rules/701/12#701.12(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.12(c)",
+      "citation": "21 CFR 701.12(c)",
+      "quote": "Where the cosmetic is not manufactured by the person whose name appears on the label, the name shall be qualified by a phrase that reveals the connection such person has with such cosmetic; such as, “Manufactured for _______”, “Distributed by ________”, or any other wording that expresses the facts.",
+      "type": "rule",
+      "plain": "If the firm named on the label did not make the product, the name comes with a phrase that tells the truth about the connection, such as 'Manufactured for' or 'Distributed by'.",
+      "pair": {
+        "must": "The system must let a package ship when the named firm made it, or when the name carries a phrase stating the firm's real connection.",
+        "must_not": "A package never ships naming a firm that did not make the cosmetic without a phrase revealing that firm's connection with it."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_12_c_must",
+        "must_not": "GmpRules.Part701.r701_12_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_12_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.distributor_needs_phrase"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.12(c)",
+      "version": "v1",
+      "content_hash": "ed9bb045ba42",
+      "url": "https://provengmp.org/rules/701/12#701.12(c)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.12(d)",
+      "citation": "21 CFR 701.12(d)",
+      "quote": "The statement of the place of business shall include the street address, city, State, and ZIP Code; however, the street address may be omitted if it is shown in a current city directory or telephone directory. The requirement for inclusion of the ZIP Code shall apply only to consumer commodity labels developed or revised after the effective date of this section. In the case of nonconsumer packages, the ZIP Code shall appear either on the label or the labeling (including the invoice).",
+      "type": "rule",
+      "plain": "The place of business gives the city, State, and ZIP Code, and the street address unless that address is listed in a current city or telephone directory (both routes stay in the rule, following the ProvenGMP baseline). The regulation exempts from the ZIP Code only consumer labels last developed or revised before this section took effect, decades ago; the strict reading taken here (D0) is that every label carries it. For packages not sold to consumers, the ZIP Code may be on the label or on the labeling, including the invoice.",
+      "pair": {
+        "must": "The system must let a package ship when its place of business includes the city, State, ZIP Code, and either the street address or a current directory listing.",
+        "must_not": "A package never ships with a place of business missing the city, State, or ZIP Code, or missing a street address that no current directory shows."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_12_d_must",
+        "must_not": "GmpRules.Part701.r701_12_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_12_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.12(d)",
+      "version": "v2",
+      "content_hash": "80a53d25f94b",
+      "url": "https://provengmp.org/rules/701/12#701.12(d)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

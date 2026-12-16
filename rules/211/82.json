@@ -1,0 +1,123 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.82",
+  "citation": "21 CFR 211.82",
+  "heading": "Receipt and storage of untested components, drug product containers, and closures",
+  "part": "211",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/211/82",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.82",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Upon receipt and before acceptance, each container or grouping of containers of components, drug product containers, and closures shall be examined visually for appropriate labeling as to contents, container damage or broken seals, and contamination.",
+    "(b) Components, drug product containers, and closures shall be stored under quarantine until they have been tested or examined, whichever is appropriate, and released. Storage within the area shall conform to the requirements of § 211.80."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_80"
+  ],
+  "requirements": [
+    {
+      "id": "211.82(a)",
+      "citation": "21 CFR 211.82(a)",
+      "quote": "Upon receipt and before acceptance, each container or grouping of containers of components, drug product containers, and closures shall be examined visually for appropriate labeling as to contents, container damage or broken seals, and contamination.",
+      "type": "rule",
+      "plain": "On arrival, before anything is accepted, someone looks at it: is it labeled for what it should contain, is it damaged, is a seal broken, is it contaminated? The text requires the examination and does not say what happens when it finds a problem. The strict reading taken here (D0) is that nothing with a problem is accepted. Accepted material goes into quarantine; acceptance is not release.",
+      "pair": {
+        "must": "The system must let a container that passes the visual examination be accepted into quarantine.",
+        "must_not": "Nothing is ever accepted before it is examined, or with a wrong label, damage, a broken seal, or contamination."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_80.r211_82_a_must",
+        "must_not": "GmpRules.Part211.S211_80.r211_82_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_80.r211_82_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Accept a container with minor outer damage (for example, a dented drum with its seal intact).",
+          "risk": "The damage let in moisture, air, or pests that nobody can see from outside.",
+          "control": "Only through the firm's own documented change process: the container is set apart, the quality control unit examines it and records its decision, and it is sampled separately from the rest of the lot."
+        }
+      ],
+      "key": "211.82(a)",
+      "version": "v1",
+      "content_hash": "8aee9218dc4d",
+      "url": "https://provengmp.org/rules/211/82#211.82(a)"
+    },
+    {
+      "id": "211.82(b)-1",
+      "citation": "21 CFR 211.82(b)",
+      "quote": "Components, drug product containers, and closures shall be stored under quarantine until they have been tested or examined, whichever is appropriate, and released.",
+      "type": "rule",
+      "plain": "Incoming material stays in quarantine until it has been tested, or examined where examination is the appropriate check, and the quality control unit releases it. This is the storage side of 211.84(a) and uses the same proof. What is appropriate is set by 211.84(d), so, as there, both routes stay in the rule with the conditions the regulation attaches (follows the ProvenGMP baseline on two routes, D9): a test; or, for containers and closures only, the manufacturer's examination (at least a visual identification) with a supplier's certificate of testing accepted under 211.84(d)(3). Components are always tested. Releasing on an examination alone, with no test and no accepted certificate, is a looser practice and is recorded below as a variation point (D0). No lot is released while any investigation on it is open (follows the ProvenGMP baseline on open investigations).",
+      "pair": {
+        "must": "Once an incoming lot meets every release condition, the quality control unit's release actually releases it from quarantine.",
+        "must_not": "An incoming lot never leaves quarantine by release before it is sampled and either tested or, for a container or closure lot only, examined with a supplier's certificate of testing accepted under 211.84(d)(3), or while an investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_84_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.never_released_unless_ready",
+          "GmpRules.Part211.LotRelease.r211_192_anyOpenInvestigation_mustNot",
+          "GmpRules.Part211.LotRelease.component_never_released_on_examination"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Release some low-risk materials on examination alone, with no test and no supplier certificate (for example, certain outer packaging).",
+          "risk": "A defect that only a test would find (wrong material, dimensions, coating, or extractables) reaches the product, and nothing measured it.",
+          "control": "Only through the firm's own documented change process: a written risk assessment for each material, quality control unit approval of examination as the check in that material's specification, and periodic full testing to confirm the examination still catches the failures that matter."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "The certificate route needs its own records: the accepted certificate for each lot, the visual identification done on that lot, and the current validation of the supplier's test results (211.84(d)(3)). Name in each container and closure specification what the visual identification covers."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.82(b)-1",
+      "version": "v6",
+      "content_hash": "17b006032d81",
+      "url": "https://provengmp.org/rules/211/82#211.82(b)-1"
+    },
+    {
+      "id": "211.82(b)-2",
+      "citation": "21 CFR 211.82(b)",
+      "quote": "Storage within the area shall conform to the requirements of § 211.80.",
+      "type": "rule",
+      "plain": "Quarantine is not an exception to good storage. Material waiting for its test results meets every storage duty of 211.80, the same as approved stock: it is protected from contamination (211.80(b)), kept off the floor and spaced for cleaning and inspection (211.80(c)), and its lot carries a distinctive code with its status shown (211.80(d)).",
+      "pair": {
+        "must": "The system must let quarantined material be stored when it is protected, off the floor, spaced, coded, and shows its status.",
+        "must_not": "Quarantined material is never stored unprotected from contamination, on the floor, so close together that nobody can clean or inspect around it, without its lot code, or without its status shown."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_80.r211_82_b_storage_must",
+        "must_not": "GmpRules.Part211.S211_80.r211_82_b_storage_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_80.r211_82_b_storage_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_80.quarantine_needs_status",
+          "GmpRules.Part211.S211_80.r211_80_c_mustNot",
+          "GmpRules.Part211.S211_80.r211_80_d_code_mustNot",
+          "GmpRules.Part211.S211_80.r211_80_d_status_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.82(b)-2",
+      "version": "v2",
+      "content_hash": "08b05bfafd7b",
+      "url": "https://provengmp.org/rules/211/82#211.82(b)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

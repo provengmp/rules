@@ -1,0 +1,74 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.60",
+  "citation": "21 CFR 111.60",
+  "heading": "What are the design requirements for the production and process control system?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/60",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.60",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Your production and in-process control system must be designed to ensure that the dietary supplement is manufactured, packaged, labeled, and held in a manner that will ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record; and",
+    "(b) The production and in-process control system must include all requirements of subparts E through L of this part and must be reviewed and approved by quality control personnel."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.60(a)",
+      "citation": "21 CFR 111.60(a)",
+      "quote": "Your production and in-process control system must be designed to ensure that the dietary supplement is manufactured, packaged, labeled, and held in a manner that will ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record;",
+      "type": "judgment",
+      "plain": "The control system is designed so that a supplement made by it has the quality it should. Whether the design does that is a judgment, made again whenever something goes wrong.",
+      "decider": "Quality control personnel",
+      "evidence": [
+        "The reason for each control, and what it is meant to prevent",
+        "Batches that failed, complaints, and returns",
+        "Differences between batches over time"
+      ],
+      "settles_into": {
+        "firm_decides": "The controls in the production and in-process control system, each with the quality failure it prevents, and the review that shows the design still works (for example after each failed batch and at a set interval).",
+        "hard_rule": "Every control in the system names the failure it prevents, and the design is reviewed by quality control personnel after {each failed batch, complaint trend, or return trend} and at least every {interval}.",
+        "signals": [
+          "failed batches, complaints, or returns with no control that should have caught them",
+          "batch-to-batch drift"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.60(a)",
+      "version": "v2",
+      "content_hash": "019cee46b998",
+      "url": "https://provengmp.org/rules/111/60#111.60(a)"
+    },
+    {
+      "id": "111.60(b)",
+      "citation": "21 CFR 111.60(b)",
+      "quote": "The production and in-process control system must include all requirements of subparts E through L of this part and must be reviewed and approved by quality control personnel.",
+      "type": "rule",
+      "plain": "The control system includes everything that Subparts E through L ask for, and quality control personnel review and approve it before it takes effect.",
+      "pair": {
+        "must": "The system must let a complete, approved control system take effect.",
+        "must_not": "A control system never takes effect with one of those requirements missing or without the approval of quality control personnel."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_60_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_60_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_60_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.60(b)",
+      "version": "v1",
+      "content_hash": "ee2f865b1bf8",
+      "url": "https://provengmp.org/rules/111/60#111.60(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

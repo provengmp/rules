@@ -1,0 +1,391 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.10",
+  "citation": "21 CFR 117.10",
+  "heading": "Personnel",
+  "part": "117",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/117/10",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.10",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "The management of the establishment must take reasonable measures and precautions to ensure the following:",
+    "(a) Disease control. Any person who, by medical examination or supervisory observation, is shown to have, or appears to have, an illness, open lesion, including boils, sores, or infected wounds, or any other abnormal source of microbial contamination by which there is a reasonable possibility of food, food-contact surfaces, or food-packaging materials becoming contaminated, must be excluded from any operations which may be expected to result in such contamination until the condition is corrected, unless conditions such as open lesions, boils, and infected wounds are adequately covered (e.g., by an impermeable cover). Personnel must be instructed to report such health conditions to their supervisors.",
+    "(b) Cleanliness. All persons working in direct contact with food, food-contact surfaces, and food-packaging materials must conform to hygienic practices while on duty to the extent necessary to protect against allergen cross-contact and against contamination of food. The methods for maintaining cleanliness include:",
+    "(1) Wearing outer garments suitable to the operation in a manner that protects against allergen cross-contact and against the contamination of food, food-contact surfaces, or food-packaging materials.",
+    "(2) Maintaining adequate personal cleanliness.",
+    "(3) Washing hands thoroughly (and sanitizing if necessary to protect against contamination with undesirable microorganisms) in an adequate hand-washing facility before starting work, after each absence from the work station, and at any other time when the hands may have become soiled or contaminated.",
+    "(4) Removing all unsecured jewelry and other objects that might fall into food, equipment, or containers, and removing hand jewelry that cannot be adequately sanitized during periods in which food is manipulated by hand. If such hand jewelry cannot be removed, it may be covered by material which can be maintained in an intact, clean, and sanitary condition and which effectively protects against the contamination by these objects of the food, food-contact surfaces, or food-packaging materials.",
+    "(5) Maintaining gloves, if they are used in food handling, in an intact, clean, and sanitary condition.",
+    "(6) Wearing, where appropriate, in an effective manner, hair nets, headbands, caps, beard covers, or other effective hair restraints.",
+    "(7) Storing clothing or other personal belongings in areas other than where food is exposed or where equipment or utensils are washed.",
+    "(8) Confining the following to areas other than where food may be exposed or where equipment or utensils are washed: eating food, chewing gum, drinking beverages, or using tobacco.",
+    "(9) Taking any other necessary precautions to protect against allergen cross-contact and against contamination of food, food-contact surfaces, or food-packaging materials with microorganisms or foreign substances (including perspiration, hair, cosmetics, tobacco, chemicals, and medicines applied to the skin)."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.Personnel",
+    "GmpRules.Part117.S117_10"
+  ],
+  "requirements": [
+    {
+      "id": "117.10-1",
+      "citation": "21 CFR 117.10",
+      "quote": "The management of the establishment must take reasonable measures and precautions to ensure the following:",
+      "type": "judgment",
+      "plain": "The establishment's management, not only the workers, answers for everything in 117.10: keeping sick people away from food, and the hygienic practices of everyone in direct contact with it. Which measures are reasonable is a judgment, but the outcomes in paragraphs (a) and (b) are the rules below.",
+      "decider": "Plant management, with the person responsible for food safety at the establishment",
+      "evidence": [
+        "The written health and hygiene procedures, and who is responsible for enforcing each",
+        "Training records showing each person was taught the procedures and the duty to report",
+        "Supervisors' observations, exclusions and returns to work, and hygiene findings"
+      ],
+      "settles_into": {
+        "firm_decides": "The written measures it takes for health and hygiene: who checks, how often, and what happens when a practice is not kept.",
+        "hard_rule": "Each shift, {responsible supervisor} checks every person in direct contact with food against the hygiene and health procedure; a person failing any item is removed from food contact until it is put right, and the finding is recorded.",
+        "signals": [
+          "hygiene findings at audits or inspections",
+          "environmental or product results pointing to a person as the source",
+          "illness reported only after the person worked a shift"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Name a responsible person per shift; a duty that belongs to 'management' in general is carried out by no one."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.10-1",
+      "version": "v1",
+      "content_hash": "f8e0af68933e",
+      "url": "https://provengmp.org/rules/117/10#117.10-1"
+    },
+    {
+      "id": "117.10(a)-1",
+      "citation": "21 CFR 117.10(a)",
+      "quote": "Any person who, by medical examination or supervisory observation, is shown to have, or appears to have, an illness, open lesion, including boils, sores, or infected wounds, or any other abnormal source of microbial contamination by which there is a reasonable possibility of food, food-contact surfaces, or food-packaging materials becoming contaminated, must be excluded from any operations which may be expected to result in such contamination until the condition is corrected, unless conditions such as open lesions, boils, and infected wounds are adequately covered (e.g., by an impermeable cover).",
+      "type": "rule",
+      "plain": "Anyone shown by a medical examination or a supervisor's observation to have, or who appears to have, an illness, an open lesion (a boil, sore or infected wound), or any other abnormal source of microbial contamination that could reach food, food-contact surfaces or food-packaging materials is kept out of every operation where that could happen. Appearing to have the condition is enough. Following the ProvenGMP baseline (two routes in the regulation, both stay in the rule), the regulation's two ways back are both here, each with its condition: the condition is corrected, or, for a lesion-type condition only, it is adequately covered, for example by an impermeable cover. An illness cannot be covered. Unlike the drug rule (211.28(d)), a medical note that the condition is harmless is not a way back. If a sign appears during work, the work stops at once.",
+      "pair": {
+        "must": "The system must let a person with no such condition, or with a lesion that is adequately covered, work in food operations.",
+        "must_not": "Nobody shown or appearing to have such a condition is ever working in an operation where it could contaminate food, unless it is a lesion-type condition that is adequately covered."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_10.r117_10_a_must",
+        "must_not": "GmpRules.Part117.S117_10.r117_10_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_10.r117_10_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_10.illness_excludes",
+          "GmpRules.Part117.S117_10.uncovered_lesion_stops"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Return a person to work on a physician's written note that the condition does not risk contaminating food, before it is corrected.",
+          "risk": "The note covers what the physician saw, not the work the person does; a person still shedding a pathogen returns to food contact.",
+          "control": "Only through the firm's own documented change process: the note names the condition and the operations, the person responsible for food safety accepts it in writing, and conditions that must be reported to public health authorities are excluded."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.10(a)-1",
+      "version": "v2",
+      "content_hash": "12556316c63e",
+      "url": "https://provengmp.org/rules/117/10#117.10(a)-1"
+    },
+    {
+      "id": "117.10(a)-2",
+      "citation": "21 CFR 117.10(a)",
+      "quote": "Personnel must be instructed to report such health conditions to their supervisors.",
+      "type": "rule",
+      "plain": "Everyone working in the plant is told to report an illness, open lesion or other contamination source to their supervisor, and nobody works around food before receiving that instruction.",
+      "pair": {
+        "must": "Every person must be instructed to report such conditions.",
+        "must_not": "Nobody is assigned to work around food before being instructed to report."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Personnel.r211_28_d_instruct_must",
+        "must_not": "GmpRules.Part211.Personnel.r211_28_d_instruct_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Personnel.r211_28_d_instruct_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "A worker who loses pay for going home sick has a reason to stay silent; a firm that wants reports to happen looks at what reporting costs the person."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.10(a)-2",
+      "version": "v1",
+      "content_hash": "f0f51835fbae",
+      "url": "https://provengmp.org/rules/117/10#117.10(a)-2"
+    },
+    {
+      "id": "117.10(b)",
+      "citation": "21 CFR 117.10(b)",
+      "quote": "All persons working in direct contact with food, food-contact surfaces, and food-packaging materials must conform to hygienic practices while on duty to the extent necessary to protect against allergen cross-contact and against contamination of food.",
+      "type": "rule",
+      "plain": "Everyone in direct contact with food, food-contact surfaces or food-packaging materials keeps the hygienic practices of paragraphs (b)(1)-(9) the whole time they are on duty: protective outer garments, personal cleanliness, washed hands, no loose jewelry or objects, hand jewelry handled as (b)(4) says, sound gloves, hair restraints, no personal belongings and no eating, drinking, gum or tobacco where food is exposed, and any other precaution the work needs. The text says 'to the extent necessary'. The strict reading taken here (D0) is that every practice applies wherever food or its contact surfaces or packaging are exposed, and that losing one stops that person's work until it is put right. The practices protect against allergen cross-contact as well as contamination.",
+      "pair": {
+        "must": "The system must let a person who keeps every practice work in direct contact with food.",
+        "must_not": "Nobody is in direct contact with food, food-contact surfaces or food-packaging materials while a practice is not being kept."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_10.r117_10_b_must",
+        "must_not": "GmpRules.Part117.S117_10.r117_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_10.r117_10_b_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Leave out a practice for an operation where it is not necessary, such as hair restraints where only sealed packages are handled. The regulation's 'to the extent necessary' allows this.",
+          "risk": "The line between exposed and closed operations moves during the day, and people do not change their practices when it does.",
+          "control": "Only through the firm's own documented change process: a written list of areas and operations with the practices each needs, approved by the person responsible for food safety, and signs at each entrance."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.10(b)",
+      "version": "v1",
+      "content_hash": "582c982241e2",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)"
+    },
+    {
+      "id": "117.10(b)(1)",
+      "citation": "21 CFR 117.10(b)(1)",
+      "quote": "Wearing outer garments suitable to the operation in a manner that protects against allergen cross-contact and against the contamination of food, food-contact surfaces, or food-packaging materials.",
+      "type": "judgment",
+      "plain": "Outer garments suit the operation and are worn so they protect food from contamination and from allergen cross-contact. Which garments suit which operation is a judgment.",
+      "decider": "The person responsible for food safety, in the hygiene procedure",
+      "evidence": [
+        "The operations and their contamination and allergen risks",
+        "The garments issued for each, and how they are laundered and changed"
+      ],
+      "settles_into": {
+        "firm_decides": "The outer garments for each area and operation, when they are changed (including between allergen and non-allergen work), and how they are laundered.",
+        "hard_rule": "No one enters {area} without {garments}, and garments are changed {when, e.g. between allergen and non-allergen lines, and whenever soiled}.",
+        "signals": [
+          "allergen findings on garments or in products made without that allergen",
+          "foreign-material complaints traced to clothing"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.10(b)(1)",
+      "version": "v1",
+      "content_hash": "5c8bc276c1ab",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)(1)"
+    },
+    {
+      "id": "117.10(b)(2)",
+      "citation": "21 CFR 117.10(b)(2)",
+      "quote": "Maintaining adequate personal cleanliness.",
+      "type": "judgment",
+      "plain": "People keep themselves clean enough not to contaminate food. What is adequate is a judgment, written into the hygiene procedure.",
+      "decider": "Supervisors, against the written hygiene procedure",
+      "evidence": [
+        "The hygiene procedure's standard of personal cleanliness",
+        "Supervisors' observations and findings"
+      ],
+      "settles_into": {
+        "firm_decides": "The standard of personal cleanliness for people in direct contact with food, and who checks it.",
+        "hard_rule": "A person who does not meet {the written cleanliness standard} at the start of a shift, or at a check, is kept from food contact until they do.",
+        "signals": [
+          "hygiene findings at audits",
+          "product or environmental micro results traced to a person"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.10(b)(2)",
+      "version": "v1",
+      "content_hash": "8c32ec4871c7",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)(2)"
+    },
+    {
+      "id": "117.10(b)(3)",
+      "citation": "21 CFR 117.10(b)(3)",
+      "quote": "Washing hands thoroughly (and sanitizing if necessary to protect against contamination with undesirable microorganisms) in an adequate hand-washing facility before starting work, after each absence from the work station, and at any other time when the hands may have become soiled or contaminated.",
+      "type": "rule",
+      "plain": "Hands are washed thoroughly in an adequate hand-washing facility before starting work, after every absence from the work station, and whenever they may have become soiled or contaminated; sanitized too where undesirable microorganisms are a risk. Hands that may be soiled stop the person's food work until they are washed.",
+      "pair": {
+        "must": "A person with freshly washed hands, keeping the other practices, must be able to work.",
+        "must_not": "Nobody works in direct contact with food after starting, returning, or soiling their hands without washing them first."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_10.r117_10_b_must",
+        "must_not": "GmpRules.Part117.S117_10.r117_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_10.r117_10_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_10.unwashed_hands_stop"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Put a hand-washing station at every entrance to a food area, so 'after each absence' never depends on a walk back to a distant sink."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.10(b)(3)",
+      "version": "v1",
+      "content_hash": "851a5963557f",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)(3)"
+    },
+    {
+      "id": "117.10(b)(4)",
+      "citation": "21 CFR 117.10(b)(4)",
+      "quote": "Removing all unsecured jewelry and other objects that might fall into food, equipment, or containers, and removing hand jewelry that cannot be adequately sanitized during periods in which food is manipulated by hand. If such hand jewelry cannot be removed, it may be covered by material which can be maintained in an intact, clean, and sanitary condition and which effectively protects against the contamination by these objects of the food, food-contact surfaces, or food-packaging materials.",
+      "type": "rule",
+      "plain": "Unsecured jewelry and other objects that might fall into food, equipment or containers come off. While food is handled by hand, hand jewelry that cannot be adequately sanitized comes off. Only jewelry that cannot be removed may be covered instead, by an intact, clean, sanitary cover that protects the food; a ring that can come off is taken off, and a glove over it does not count. Following D9, both routes the regulation names (remove, or cover when it cannot be removed) are in the rule, each with its condition. Otherwise the person does not handle food by hand, and a person found working with such jewelry stops until it is put right.",
+      "pair": {
+        "must": "A person whose hand jewelry is off, adequately sanitized, or, when it cannot be removed, properly covered must be able to work.",
+        "must_not": "Nobody handles food by hand wearing hand jewelry that is not adequately sanitized, unless it cannot be removed and is properly covered; nobody works with unsecured objects that might fall into food."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_10.r117_10_b_must",
+        "must_not": "GmpRules.Part117.S117_10.r117_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_10.r117_10_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_10.uncovered_jewelry_stops",
+          "GmpRules.Part117.S117_10.removable_jewelry_covered_stops"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.10(b)(4)",
+      "version": "v2",
+      "content_hash": "2c9b26da8523",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)(4)"
+    },
+    {
+      "id": "117.10(b)(5)",
+      "citation": "21 CFR 117.10(b)(5)",
+      "quote": "Maintaining gloves, if they are used in food handling, in an intact, clean, and sanitary condition.",
+      "type": "rule",
+      "plain": "Gloves used to handle food are whole, clean and sanitary. A torn or dirty glove stops that person's food work until it is changed.",
+      "pair": {
+        "must": "A person with sound gloves, keeping the other practices, must be able to work.",
+        "must_not": "Nobody handles food with gloves that are torn, dirty or not sanitary."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_10.r117_10_b_must",
+        "must_not": "GmpRules.Part117.S117_10.r117_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_10.r117_10_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_10.torn_glove_stops"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.10(b)(5)",
+      "version": "v1",
+      "content_hash": "155ea5a86e0c",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)(5)"
+    },
+    {
+      "id": "117.10(b)(6)",
+      "citation": "21 CFR 117.10(b)(6)",
+      "quote": "Wearing, where appropriate, in an effective manner, hair nets, headbands, caps, beard covers, or other effective hair restraints.",
+      "type": "judgment",
+      "plain": "Hair is restrained effectively wherever it could reach food. The strict reading (D0) is that every person in direct contact with exposed food wears a hair restraint, and a beard cover where they have a beard; 'where appropriate' decides only the type.",
+      "decider": "The person responsible for food safety, in the hygiene procedure",
+      "evidence": [
+        "Where food is exposed, and the hair and foreign-material complaints on record"
+      ],
+      "settles_into": {
+        "firm_decides": "Which hair restraints are worn in which areas, including beard covers.",
+        "hard_rule": "No one enters {area where food is exposed} without {hair restraint}, and a person with facial hair also wears {beard cover}.",
+        "signals": [
+          "hair found in product or complaints about hair"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.10(b)(6)",
+      "version": "v1",
+      "content_hash": "174eb6867605",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)(6)"
+    },
+    {
+      "id": "117.10(b)(7)",
+      "citation": "21 CFR 117.10(b)(7)",
+      "quote": "Storing clothing or other personal belongings in areas other than where food is exposed or where equipment or utensils are washed.",
+      "type": "rule",
+      "plain": "Clothing and personal belongings are kept out of every area where food is exposed or equipment and utensils are washed. Belongings found there stop food work in that area until they are removed.",
+      "pair": {
+        "must": "Food work must be able to run in an area with no personal belongings in it.",
+        "must_not": "Food work never runs where personal belongings are stored in an area where food is exposed or utensils are washed."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_10.r117_10_b_must",
+        "must_not": "GmpRules.Part117.S117_10.r117_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_10.r117_10_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_10.eating_or_belongings_stop"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.10(b)(7)",
+      "version": "v1",
+      "content_hash": "059a99fd6a09",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)(7)"
+    },
+    {
+      "id": "117.10(b)(8)",
+      "citation": "21 CFR 117.10(b)(8)",
+      "quote": "Confining the following to areas other than where food may be exposed or where equipment or utensils are washed: eating food, chewing gum, drinking beverages, or using tobacco.",
+      "type": "rule",
+      "plain": "Eating, chewing gum, drinking and tobacco happen only outside the areas where food may be exposed or equipment and utensils are washed. The strict reading (D0) includes water bottles at the line.",
+      "pair": {
+        "must": "Food work must be able to run in an area where nobody eats, drinks, chews gum or uses tobacco.",
+        "must_not": "Nobody eats, chews gum, drinks or uses tobacco where food may be exposed or utensils are washed while food work runs there."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_10.r117_10_b_must",
+        "must_not": "GmpRules.Part117.S117_10.r117_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_10.r117_10_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_10.eating_or_belongings_stop"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Allow closed drinking-water bottles at the line in hot areas.",
+          "risk": "Open containers spill or contaminate; a bottle carries allergens or microbes from outside.",
+          "control": "Only through the firm's documented change process: spill-proof containers of water only, kept in a marked place away from exposed food and contact surfaces, with hand washing after handling them."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.10(b)(8)",
+      "version": "v1",
+      "content_hash": "2adef4ed184d",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)(8)"
+    },
+    {
+      "id": "117.10(b)(9)",
+      "citation": "21 CFR 117.10(b)(9)",
+      "quote": "Taking any other necessary precautions to protect against allergen cross-contact and against contamination of food, food-contact surfaces, or food-packaging materials with microorganisms or foreign substances (including perspiration, hair, cosmetics, tobacco, chemicals, and medicines applied to the skin).",
+      "type": "judgment",
+      "plain": "Beyond the listed practices, people take whatever other precaution the work needs against allergens, microorganisms and foreign substances: perspiration, hair, cosmetics, tobacco, chemicals, and medicines on the skin.",
+      "decider": "The person responsible for food safety, with supervisors",
+      "evidence": [
+        "The hazards of each operation, including allergens handled",
+        "Complaints and findings of foreign matter or allergen cross-contact"
+      ],
+      "settles_into": {
+        "firm_decides": "Which further precautions each operation needs (for example, no false nails or strong cosmetics, covers for skin medicines, allergen-specific hygiene between lines).",
+        "hard_rule": "In {operation}, no one works in direct contact with food without {each listed precaution}.",
+        "signals": [
+          "foreign-material or allergen complaints",
+          "audit findings of practices the list does not cover"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.10(b)(9)",
+      "version": "v1",
+      "content_hash": "1c7ad4fd3c47",
+      "url": "https://provengmp.org/rules/117/10#117.10(b)(9)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

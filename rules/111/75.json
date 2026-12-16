@@ -1,0 +1,437 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.75",
+  "citation": "21 CFR 111.75",
+  "heading": "What must you do to determine whether specifications are met?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/75",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.75",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Before you use a component, you must:",
+    "(1)(i) Conduct at least one appropriate test or examination to verify the identity of any component that is a dietary ingredient, unless you petition the agency under paragraph (a)(1)(ii) of this section and the agency exempts you from such testing;",
+    "(ii) You may submit a petition, under 21 CFR 10.30, to request an exemption from the testing requirements in paragraph (a)(1)(i) of this section. The petition must set forth the scientific rationale, and must be accompanied by the supporting data and information, for proposed alternative testing that will demonstrate that there is no material diminution of assurance, compared to the assurance provided by 100 percent identity testing, of the identity of the dietary ingredient before use when the dietary ingredient is obtained from one or more suppliers identified in the petition. If FDA grants the petition, you must conduct the tests and examinations for the dietary ingredient, otherwise required under § 111.75(a)(1)(i), under the terms specified by FDA when the petition is granted; and",
+    "(2) Confirm the identity of other components and determine whether other applicable component specifications established in accordance with § 111.70(b) are met. To do so, you must either:",
+    "(i) Conduct appropriate tests or examinations; or",
+    "(ii) Rely on a certificate of analysis from the supplier of the component that you receive, provided that:",
+    "(A) You first qualify the supplier by establishing the reliability of the supplier's certificate of analysis through confirmation of the results of the supplier's tests or examinations;",
+    "(B) The certificate of analysis includes a description of the test or examination method(s) used, limits of the test or examinations, and actual results of the tests or examinations;",
+    "(C) You maintain documentation of how you qualified the supplier;",
+    "(D) You periodically re-confirm the supplier's certificate of analysis; and",
+    "(E) Your quality control personnel review and approve the documentation setting forth the basis for qualification (and re-qualification) of any supplier.",
+    "(b) You must monitor the in-process points, steps, or stages where control is necessary to ensure the quality of the finished batch of dietary supplement to:",
+    "(1) Determine whether the in-process specifications are met; and",
+    "(2) Detect any deviation or unanticipated occurrence that may result in a failure to meet specifications.",
+    "(c) For a subset of finished dietary supplement batches that you identify through a sound statistical sampling plan (or for every finished batch), you must verify that your finished batch of the dietary supplement meets product specifications for identity, purity, strength, composition, and for limits on those types of contamination that may adulterate or that may lead to adulteration of the finished batch of the dietary supplement. To do so:",
+    "(1) You must select one or more established specifications for identity, purity, strength, composition, and the limits on those types of contamination that may adulterate or that may lead to adulteration of the dietary supplement that, if tested or examined on the finished batches of the dietary supplement, would verify that the production and process control system is producing a dietary supplement that meets all product specifications (or only those product specifications not otherwise exempted from this provision by quality control personnel under paragraph (d) of this section);",
+    "(2) You must conduct appropriate tests or examinations to determine compliance with the specifications selected in paragraph (c)(1) of this section;",
+    "(3) You must provide adequate documentation of your basis for determining that compliance with the specification(s) selected under paragraph (c)(1) of this section, through the use of appropriate tests or examinations conducted under paragraph (c)(2) of this section, will ensure that your finished batch of the dietary supplement meets all product specifications for identity, purity, strength, and composition, and the limits on those types of contamination that may adulterate, or that may lead to the adulteration of, the dietary supplement; and",
+    "(4) Your quality control personnel must review and approve the documentation that you provide under paragraph (c)(3) of this section.",
+    "(d)(1) You may exempt one or more product specifications from verification requirements in paragraph (c)(1) of this section if you determine and document that the specifications you select under paragraph (c)(1) of this section for determination of compliance with specifications are not able to verify that the production and process control system is producing a dietary supplement that meets the exempted product specification and there is no scientifically valid method for testing or examining such exempted product specification at the finished batch stage. In such a case, you must document why, for example, any component and in-process testing, examination, or monitoring, and any other information, will ensure that such exempted product specification is met without verification through periodic testing of the finished batch; and",
+    "(2) Your quality control personnel must review and approve the documentation that you provide under paragraph (d)(1) of this section.",
+    "(e) Before you package or label a product that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier), you must visually examine the product and have documentation to determine whether the specifications that you established under § 111.70 (f) are met.",
+    "(f)(1) Before you use packaging, you must, at a minimum, conduct a visual identification of the containers and closures and review the supplier's invoice, guarantee, or certification to determine whether the packaging specifications are met; and",
+    "(2) Before you use labels, you must, at a minimum, conduct a visual examination of the label and review the supplier's invoice, guarantee, or certification to determine whether label specifications are met.",
+    "(g) You must, at a minimum, conduct a visual examination of the packaging and labeling of the finished packaged and labeled dietary supplements to determine whether you used the specified packaging and applied the specified label.",
+    "(h)(1) You must ensure that the tests and examinations that you use to determine whether the specifications are met are appropriate, scientifically valid methods.",
+    "(2) The tests and examinations that you use must include at least one of the following:",
+    "(i) Gross organoleptic analysis;",
+    "(ii) Macroscopic analysis;",
+    "(iii) Microscopic analysis;",
+    "(iv) Chemical analysis; or",
+    "(v) Other scientifically valid methods.",
+    "(i) You must establish corrective action plans for use when an established specification is not met."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.75(a)(1)(i)",
+      "citation": "21 CFR 111.75(a)(1)(i)",
+      "quote": "Before you use a component, you must: (1)(i) Conduct at least one appropriate test or examination to verify the identity of any component that is a dietary ingredient, unless you petition the agency under paragraph (a)(1)(ii) of this section and the agency exempts you from such testing;",
+      "type": "rule",
+      "plain": "Every dietary ingredient gets at least one identity test before it is used, run by the firm or by a laboratory acting for it. A supplier's certificate never replaces this test, however good the supplier. An outside laboratory counts only when the firm has qualified it, has a written quality agreement with it, and quality control personnel can see its raw data and records; responsibility stays with the firm (follows the ProvenGMP baseline on third-party laboratories). A failing identity result stands: a passing retest counts only after quality control personnel invalidate the failure on a documented assignable cause, and every result stays on the record (follows the ProvenGMP baseline on retests). The regulation itself names one other route, and it stays in the rule (follows the ProvenGMP baseline on routes the regulation names): FDA grants the firm's petition, and the firm then does exactly the tests FDA's terms require, only for the ingredient and suppliers named in the petition. A failing result from the firm's own testing that nobody invalidated bars the ingredient whichever route is claimed: switching to the exemption, or to a certificate for the other specifications, is not a way around it (D3).",
+      "pair": {
+        "must": "The system must let a dietary ingredient whose identity was verified by a counted laboratory, or that is covered by FDA's exemption with FDA's terms met, be used, provided no failing result from its own testing stands.",
+        "must_not": "A dietary ingredient is never used on a certificate alone, while a failing result from its own testing stands that nobody invalidated (whatever route is claimed), on a test by an outside lab without the three safeguards, or under an exemption whose terms were not met."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_a_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.certificate_is_not_identity",
+          "GmpRules.Part111.SubpartE.identity_retest_does_not_clear",
+          "GmpRules.Part111.SubpartE.unagreed_lab_identity_fails",
+          "GmpRules.Part111.SubpartE.exemption_needs_fda_terms",
+          "GmpRules.Part111.SubpartE.failing_result_stands",
+          "GmpRules.Part111.SubpartE.only_qc_invalidates",
+          "GmpRules.Part111.SubpartE.no_cause_no_invalidation",
+          "GmpRules.Part111.SubpartE.identity_failure_bars_every_route"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.75(a)(1)(i)",
+      "version": "v4",
+      "content_hash": "265bc16ca029",
+      "url": "https://provengmp.org/rules/111/75#111.75(a)(1)(i)"
+    },
+    {
+      "id": "111.75(a)(1)(ii)-1",
+      "citation": "21 CFR 111.75(a)(1)(ii)",
+      "quote": "The petition must set forth the scientific rationale, and must be accompanied by the supporting data and information, for proposed alternative testing that will demonstrate that there is no material diminution of assurance, compared to the assurance provided by 100 percent identity testing, of the identity of the dietary ingredient before use when the dietary ingredient is obtained from one or more suppliers identified in the petition.",
+      "type": "rule",
+      "plain": "A firm that wants an exemption asks FDA in a petition with the scientific reason and the data. The petition has to show that the firm's other plan is, for practical purposes, as sure as testing everything.",
+      "pair": {
+        "must": "The system must let a petition with its reason and its data be submitted.",
+        "must_not": "A petition is never submitted without its scientific reason or its supporting data."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_petition_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_petition_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_petition_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.75(a)(1)(ii)-1",
+      "version": "v1",
+      "content_hash": "a18fc901f013",
+      "url": "https://provengmp.org/rules/111/75#111.75(a)(1)(ii)-1"
+    },
+    {
+      "id": "111.75(a)(1)(ii)-2",
+      "citation": "21 CFR 111.75(a)(1)(ii)",
+      "quote": "If FDA grants the petition, you must conduct the tests and examinations for the dietary ingredient, otherwise required under § 111.75(a)(1)(i), under the terms specified by FDA when the petition is granted;",
+      "type": "rule",
+      "plain": "If FDA says yes, its terms replace the ordinary identity test, and the firm does exactly the testing those terms ask for before the ingredient is used. The exemption is one of the regulation's own routes, so it is part of the rule (follows the ProvenGMP baseline).",
+      "pair": {
+        "must": "The system must let an exempted ingredient be used once the tests FDA's terms require are done.",
+        "must_not": "An exempted ingredient is never used before the tests that FDA's terms require are done."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_exempt_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_exempt_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_exempt_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.exemption_needs_fda_terms"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.75(a)(1)(ii)-2",
+      "version": "v3",
+      "content_hash": "811dab835d86",
+      "url": "https://provengmp.org/rules/111/75#111.75(a)(1)(ii)-2"
+    },
+    {
+      "id": "111.75(a)(2)",
+      "citation": "21 CFR 111.75(a)(2)",
+      "quote": "Confirm the identity of other components and determine whether other applicable component specifications established in accordance with § 111.70(b) are met. To do so, you must either:",
+      "type": "rule",
+      "plain": "For everything else about a component, the regulation names two routes, and both are part of the rule, each with its own conditions (follows the ProvenGMP baseline). Route one: the firm's own tests or examinations. A failing result stands until quality control personnel invalidate it on a documented assignable cause, and every result stays on the record (D3); an outside laboratory counts only when qualified, under a written quality agreement, and with its raw data open to quality control personnel (D7). Route two: the supplier's certificate of analysis, which counts only if five things are true: the firm first confirmed the supplier's results itself; the certificate shows methods, limits, and actual results; the qualification is on file; the firm confirms the results again from time to time; and quality control personnel approved the supplier. The routes are alternatives, not second chances: if the firm tested the component itself and a failing result stands that quality control personnel did not invalidate on a documented assignable cause, the component is not used, even on a certificate that meets all five conditions. Turning to the certificate after a failure would be testing into compliance by another door (D3).",
+      "pair": {
+        "must": "The system must let a component be used when its specifications were met by the firm's own counted tests, or are covered by a certificate that meets all five conditions and no failing result from the firm's own testing stands.",
+        "must_not": "A component is never used on a certificate that fails one of the five conditions, on its own tests when the lab does not count, or by either route while a failing result from the firm's own testing stands that quality control personnel did not invalidate on a documented cause."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_a_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.unqualified_supplier_fails",
+          "GmpRules.Part111.SubpartE.failing_result_stands",
+          "GmpRules.Part111.SubpartE.outside_lab_needs_agreement",
+          "GmpRules.Part111.SubpartE.other_failure_bars_every_route",
+          "GmpRules.Part111.SubpartE.identity_failure_bars_every_route",
+          "GmpRules.Part111.SubpartE.failing_test_not_cured_by_certificate",
+          "GmpRules.Part111.SubpartE.certificate_route_without_own_test"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.75(a)(2)",
+      "version": "v4",
+      "content_hash": "80b362aa4795",
+      "url": "https://provengmp.org/rules/111/75#111.75(a)(2)"
+    },
+    {
+      "id": "111.75(b)",
+      "citation": "21 CFR 111.75(b)",
+      "quote": "You must monitor the in-process points, steps, or stages where control is necessary to ensure the quality of the finished batch of dietary supplement to:",
+      "type": "rule",
+      "plain": "During production someone checks whether each in-process specification is met and looks for anything unexpected. A stage that was not monitored is not passed.",
+      "pair": {
+        "must": "The system must let a monitored stage be passed.",
+        "must_not": "A stage is never passed without knowing whether its specifications are met and without looking for deviations."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_b_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.75(b)",
+      "version": "v1",
+      "content_hash": "f78fa2e04d0f",
+      "url": "https://provengmp.org/rules/111/75#111.75(b)"
+    },
+    {
+      "id": "111.75(c)",
+      "citation": "21 CFR 111.75(c)",
+      "quote": "For a subset of finished dietary supplement batches that you identify through a sound statistical sampling plan (or for every finished batch), you must verify that your finished batch of the dietary supplement meets product specifications for identity, purity, strength, composition, and for limits on those types of contamination that may adulterate or that may lead to adulteration of the finished batch of the dietary supplement.",
+      "type": "rule",
+      "plain": "Finished batches are tested to verify that they meet their specifications. The regulation names two routes and both are part of the rule (follows the ProvenGMP baseline): verify every finished batch, or verify a subset of batches chosen by a sound statistical sampling plan. A subset with no such plan behind it is neither route. Under the plan route, a batch the plan selected needs passing results of its own, and a batch the plan did not select goes forward on the plan with no result of its own. Any batch that was tested, selected or not, keeps every result: a failing result stands until quality control personnel invalidate it on a documented assignable cause (D3), and an outside laboratory counts only with D7's three safeguards.",
+      "pair": {
+        "must": "The system must let a batch go forward to release when every batch is tested and its results pass, or when a sound statistical plan is in place and the batch either passed as one of the selected subset or was not selected, with no failing result standing on its record.",
+        "must_not": "A finished batch never goes forward without one of the two routes, when the plan selected it and it has no passing result of its own, with a failing result that stands, or on an outside lab's result without D7's safeguards."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_c_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.subset_needs_a_plan",
+          "GmpRules.Part111.SubpartE.finished_retest_does_not_clear",
+          "GmpRules.Part111.SubpartE.unsampled_batch_goes_forward",
+          "GmpRules.Part111.SubpartE.sampled_batch_needs_results",
+          "GmpRules.Part111.SubpartE.unsampled_failure_stands"
+        ]
+      },
+      "status": "machine_checked",
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "A statistical plan is sound only while its assumptions hold. Writing down when the firm returns to testing every batch (after a failure, a new supplier, or a process change) keeps the plan honest."
+        }
+      ],
+      "key": "111.75(c)",
+      "version": "v4",
+      "content_hash": "d2d327e2877d",
+      "url": "https://provengmp.org/rules/111/75#111.75(c)"
+    },
+    {
+      "id": "111.75(c)(1)",
+      "citation": "21 CFR 111.75(c)(1)-(2)",
+      "quote": "You must select one or more established specifications for identity, purity, strength, composition, and the limits on those types of contamination that may adulterate or that may lead to adulteration of the dietary supplement that, if tested or examined on the finished batches of the dietary supplement, would verify that the production and process control system is producing a dietary supplement that meets all product specifications (or only those product specifications not otherwise exempted from this provision by quality control personnel under paragraph (d) of this section); (2) You must conduct appropriate tests or examinations to determine compliance with the specifications selected in paragraph (c)(1) of this section;",
+      "type": "rule",
+      "plain": "The firm chooses which specifications to test on the finished batch, so that passing them shows that the whole system works, and then it does those tests. A failing result stands: a passing retest counts only after quality control personnel invalidate the failure on a documented assignable cause, and every result, passing or failing, stays on the record (follows the ProvenGMP baseline on retests). Retesting into compliance and averaging are never a path forward.",
+      "pair": {
+        "must": "The system must let a batch whose chosen tests passed, with no failing result standing, go forward to release.",
+        "must_not": "A finished batch never goes forward when no specifications were chosen, the chosen tests were not done, or a failing result stands that quality control personnel did not invalidate on a documented cause."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_c_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.finished_retest_does_not_clear",
+          "GmpRules.Part111.SubpartE.passing_retest_keeps_failure",
+          "GmpRules.Part111.SubpartE.only_qc_invalidates",
+          "GmpRules.Part111.SubpartE.invalidated_failure_then_pass"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.75(c)(1)",
+      "version": "v4",
+      "content_hash": "97005b46c945",
+      "url": "https://provengmp.org/rules/111/75#111.75(c)(1)"
+    },
+    {
+      "id": "111.75(c)(3)",
+      "citation": "21 CFR 111.75(c)(3)-(4)",
+      "quote": "You must provide adequate documentation of your basis for determining that compliance with the specification(s) selected under paragraph (c)(1) of this section, through the use of appropriate tests or examinations conducted under paragraph (c)(2) of this section, will ensure that your finished batch of the dietary supplement meets all product specifications for identity, purity, strength, and composition, and the limits on those types of contamination that may adulterate, or that may lead to the adulteration of, the dietary supplement; and (4) Your quality control personnel must review and approve the documentation that you provide under paragraph (c)(3) of this section.",
+      "type": "rule",
+      "plain": "If the firm tests only some of the specifications, it writes down why those tests say enough about all the others, and quality control personnel approve the reason.",
+      "pair": {
+        "must": "The system must let a batch go forward when the reason for the chosen tests is written and approved.",
+        "must_not": "A finished batch never goes forward while that reason is missing or not approved."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_c_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.75(c)(3)",
+      "version": "v3",
+      "content_hash": "e989d7e55fcc",
+      "url": "https://provengmp.org/rules/111/75#111.75(c)(3)"
+    },
+    {
+      "id": "111.75(d)",
+      "citation": "21 CFR 111.75(d)(1)-(2)",
+      "quote": "In such a case, you must document why, for example, any component and in-process testing, examination, or monitoring, and any other information, will ensure that such exempted product specification is met without verification through periodic testing of the finished batch; and (2) Your quality control personnel must review and approve the documentation that you provide under paragraph (d)(1) of this section.",
+      "type": "rule",
+      "plain": "One specification can be left out of finished batch testing only when the chosen tests cannot show it and no valid method exists to test it at that stage. The firm documents what else makes sure it is met, and quality control personnel approve. That the test is expensive is not a reason.",
+      "pair": {
+        "must": "The system must let an exemption that meets every condition take effect.",
+        "must_not": "A specification is never left out when a valid test exists, when nothing else ensures it, or without approval."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_d_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.valid_method_no_exemption"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.75(d)",
+      "version": "v1",
+      "content_hash": "6644aaa36c1c",
+      "url": "https://provengmp.org/rules/111/75#111.75(d)"
+    },
+    {
+      "id": "111.75(e)",
+      "citation": "21 CFR 111.75(e)",
+      "quote": "Before you package or label a product that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier), you must visually examine the product and have documentation to determine whether the specifications that you established under § 111.70 (f) are met.",
+      "type": "rule",
+      "plain": "A firm that packages or labels someone else's product looks at what arrived and has papers that show it is what was ordered, before any packaging starts. Both are always required. A look cannot tell one white capsule from another, so where a look cannot identify the product, the strict reading taken here (D0, which goes beyond the regulation's words) is that the papers must show the identity of this lot.",
+      "pair": {
+        "must": "The system must let received product that was looked at, has its papers, and meets its specifications be packaged.",
+        "must_not": "Received product is never packaged or labeled on the supplier's papers alone, on a look alone, or, when a look cannot identify it, without its identity on the papers."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_visual_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_visual_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_visual_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.papers_alone_fail",
+          "GmpRules.Part111.SubpartE.look_alone_fails",
+          "GmpRules.Part111.SubpartE.unrecognizable_needs_identity"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Accept product that cannot be identified by eye on a look and general papers, without a lot-specific identity result.",
+          "risk": "A look-alike product (a different white capsule) is packaged under the wrong label.",
+          "control": "Only through the firm's own documented change process, with a qualified supplier, a quality agreement, and periodic identity testing of received lots."
+        }
+      ],
+      "key": "111.75(e)",
+      "version": "v2",
+      "content_hash": "8b11c45b6474",
+      "url": "https://provengmp.org/rules/111/75#111.75(e)"
+    },
+    {
+      "id": "111.75(f)(1)",
+      "citation": "21 CFR 111.75(f)(1)",
+      "quote": "Before you use packaging, you must, at a minimum, conduct a visual identification of the containers and closures and review the supplier's invoice, guarantee, or certification to determine whether the packaging specifications are met;",
+      "type": "rule",
+      "plain": "Before packaging is used, someone looks at the containers and closures and checks the supplier's papers.",
+      "pair": {
+        "must": "The system must let packaging that was looked at, with its papers reviewed, be used.",
+        "must_not": "Packaging is never used before both have been done and its specifications are met."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_visual_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_visual_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_visual_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.papers_alone_fail",
+          "GmpRules.Part111.SubpartE.look_alone_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.75(f)(1)",
+      "version": "v2",
+      "content_hash": "200fa641bb51",
+      "url": "https://provengmp.org/rules/111/75#111.75(f)(1)"
+    },
+    {
+      "id": "111.75(f)(2)",
+      "citation": "21 CFR 111.75(f)(2)",
+      "quote": "Before you use labels, you must, at a minimum, conduct a visual examination of the label and review the supplier's invoice, guarantee, or certification to determine whether label specifications are met.",
+      "type": "rule",
+      "plain": "Before labels are used, someone examines them and checks the supplier's papers.",
+      "pair": {
+        "must": "The system must let labels that were examined, with their papers reviewed, be used.",
+        "must_not": "Labels are never used before both have been done and their specifications are met."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_visual_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_visual_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_visual_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.papers_alone_fail",
+          "GmpRules.Part111.SubpartE.look_alone_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.75(f)(2)",
+      "version": "v2",
+      "content_hash": "30ebbf0dca6b",
+      "url": "https://provengmp.org/rules/111/75#111.75(f)(2)"
+    },
+    {
+      "id": "111.75(g)",
+      "citation": "21 CFR 111.75(g)",
+      "quote": "You must, at a minimum, conduct a visual examination of the packaging and labeling of the finished packaged and labeled dietary supplements to determine whether you used the specified packaging and applied the specified label.",
+      "type": "rule",
+      "plain": "Someone looks at the finished packages to confirm that the right packaging and the right label are on them.",
+      "pair": {
+        "must": "The system must let finished packages that were examined and found correct go forward.",
+        "must_not": "Finished packages never go forward without a look, or with the wrong packaging or label."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_g_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_g_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_g_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.75(g)",
+      "version": "v2",
+      "content_hash": "6dfbb97d9b9b",
+      "url": "https://provengmp.org/rules/111/75#111.75(g)"
+    },
+    {
+      "id": "111.75(h)",
+      "citation": "21 CFR 111.75(h)(1)-(2)",
+      "quote": "You must ensure that the tests and examinations that you use to determine whether the specifications are met are appropriate, scientifically valid methods. (2) The tests and examinations that you use must include at least one of the following:",
+      "type": "rule",
+      "plain": "Every test is scientifically valid and belongs to one of five kinds: the senses (sight, smell, taste), examination by eye, a microscope, chemistry, or another valid method. The model checks that someone recorded the method as valid; whether it really is valid stays a scientific judgment.",
+      "pair": {
+        "must": "The system must let a valid method of a listed kind be used.",
+        "must_not": "A method is never used when it has not been recorded as scientifically valid."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_75_h_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_75_h_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_75_h_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.75(h)",
+      "version": "v1",
+      "content_hash": "7c03897e0d78",
+      "url": "https://provengmp.org/rules/111/75#111.75(h)"
+    },
+    {
+      "id": "111.75(i)",
+      "citation": "21 CFR 111.75(i)",
+      "quote": "You must establish corrective action plans for use when an established specification is not met.",
+      "type": "rule",
+      "plain": "The plan for a failure is written before the failure happens. Production does not begin without it (D0).",
+      "pair": {
+        "must": "The system must let production begin once the specifications and the corrective action plans are established.",
+        "must_not": "Production never begins while there is no plan for a specification that is not met."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_70_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_70_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_70_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.75(i)",
+      "version": "v1",
+      "content_hash": "7aab3d18c680",
+      "url": "https://provengmp.org/rules/111/75#111.75(i)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

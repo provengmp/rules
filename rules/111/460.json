@@ -1,0 +1,55 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.460",
+  "citation": "21 CFR 111.460",
+  "heading": "What requirements apply to holding in-process material?",
+  "part": "111",
+  "subpart": "M",
+  "url": "https://provengmp.org/rules/111/460",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.460",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must identify and hold in-process material under conditions that protect against mixup, contamination, and deterioration.",
+    "(b) You must hold in-process material under appropriate conditions of temperature, humidity, and light."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartL"
+  ],
+  "requirements": [
+    {
+      "id": "111.460",
+      "citation": "21 CFR 111.460(a)-(b)",
+      "quote": "You must identify and hold in-process material under conditions that protect against mixup, contamination, and deterioration. (b) You must hold in-process material under appropriate conditions of temperature, humidity, and light.",
+      "type": "rule",
+      "plain": "Half-finished material is marked and stored with the same care as a finished product. ProvenGMP's strict reading (D0), beyond the regulation's words: each stage has a written time limit for how long its material may wait, supported by data, and material past its limit is not used until quality control personnel have reviewed it.",
+      "pair": {
+        "must": "The system must let marked in-process material be held in suitable conditions within its time limit.",
+        "must_not": "In-process material is never held unmarked, outside the right conditions, or past its written time limit."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.r111_460_must",
+        "must_not": "GmpRules.Part111.SubpartL.r111_460_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.r111_460_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Hold in-process material without a written time limit for some stages.",
+          "risk": "Material that has slowly picked up moisture, microbes, or degradation goes into a batch that later fails or reaches customers.",
+          "control": "Only through the firm's own documented change process, with a written reason for each stage left without a limit and data showing the material is stable for as long as it can wait."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.460",
+      "version": "v2",
+      "content_hash": "0487ccad1dcf",
+      "url": "https://provengmp.org/rules/111/460#111.460"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

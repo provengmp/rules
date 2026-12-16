@@ -1,0 +1,279 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.180",
+  "citation": "21 CFR 211.180",
+  "heading": "General requirements",
+  "part": "211",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/211/180",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.180",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Any production, control, or distribution record that is required to be maintained in compliance with this part and is specifically associated with a batch of a drug product shall be retained for at least 1 year after the expiration date of the batch or, in the case of certain OTC drug products lacking expiration dating because they meet the criteria for exemption under § 211.137, 3 years after distribution of the batch.",
+    "(b) Records shall be maintained for all components, drug product containers, closures, and labeling for at least 1 year after the expiration date or, in the case of certain OTC drug products lacking expiration dating because they meet the criteria for exemption under § 211.137, 3 years after distribution of the last lot of drug product incorporating the component or using the container, closure, or labeling.",
+    "(c) All records required under this part, or copies of such records, shall be readily available for authorized inspection during the retention period at the establishment where the activities described in such records occurred. These records or copies thereof shall be subject to photocopying or other means of reproduction as part of such inspection. Records that can be immediately retrieved from another location by computer or other electronic means shall be considered as meeting the requirements of this paragraph.",
+    "(d) Records required under this part may be retained either as original records or as true copies such as photocopies, microfilm, microfiche, or other accurate reproductions of the original records. Where reduction techniques, such as microfilming, are used, suitable reader and photocopying equipment shall be readily available.",
+    "(e) Written records required by this part shall be maintained so that data therein can be used for evaluating, at least annually, the quality standards of each drug product to determine the need for changes in drug product specifications or manufacturing or control procedures. Written procedures shall be established and followed for such evaluations and shall include provisions for:",
+    "(1) A review of a representative number of batches, whether approved or rejected, and, where applicable, records associated with the batch.",
+    "(2) A review of complaints, recalls, returned or salvaged drug products, and investigations conducted under § 211.192 for each drug product.",
+    "(f) Procedures shall be established to assure that the responsible officials of the firm, if they are not personally involved in or immediately aware of such actions, are notified in writing of any investigations conducted under §§ 211.198, 211.204, or 211.208 of these regulations, any recalls, reports of inspectional observations issued by the Food and Drug Administration, or any regulatory actions relating to good manufacturing practices brought by the Food and Drug Administration."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.Records",
+    "GmpRules.Part211.FeedbackLoop"
+  ],
+  "requirements": [
+    {
+      "id": "211.180(a)",
+      "citation": "21 CFR 211.180(a)",
+      "quote": "Any production, control, or distribution record that is required to be maintained in compliance with this part and is specifically associated with a batch of a drug product shall be retained for at least 1 year after the expiration date of the batch or, in the case of certain OTC drug products lacking expiration dating because they meet the criteria for exemption under § 211.137, 3 years after distribution of the batch.",
+      "type": "rule",
+      "plain": "Every production, control, or distribution record that this part requires and that is tied to a batch is kept until at least one year after the batch expires. That covers more than the batch record itself: laboratory records, distribution records, and any other required record about the batch. For over-the-counter products with no expiration date, they are kept for three years after the batch was distributed.",
+      "pair": {
+        "must": "Every required production, control, or distribution record tied to a batch must be put into retention.",
+        "must_not": "No such record is ever thrown away before its time is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.180(a)",
+      "version": "v2",
+      "content_hash": "e48b1ea3824f",
+      "url": "https://provengmp.org/rules/211/180#211.180(a)"
+    },
+    {
+      "id": "211.180(b)",
+      "citation": "21 CFR 211.180(b)",
+      "quote": "Records shall be maintained for all components, drug product containers, closures, and labeling for at least 1 year after the expiration date or, in the case of certain OTC drug products lacking expiration dating because they meet the criteria for exemption under § 211.137, 3 years after distribution of the last lot of drug product incorporating the component or using the container, closure, or labeling.",
+      "type": "rule",
+      "plain": "Records for ingredients, containers, closures, and labels are counted from the last product lot that used them. Each new lot moves the date later.",
+      "pair": {
+        "must": "Every record of a component, container, closure, or label must be put into retention.",
+        "must_not": "Such a record is never thrown away before the time for the last product lot that used the material is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.180(b)",
+      "version": "v2",
+      "content_hash": "d2a52c4ca009",
+      "url": "https://provengmp.org/rules/211/180#211.180(b)"
+    },
+    {
+      "id": "211.180-times",
+      "citation": "21 CFR 211.180(a) and (b)",
+      "quote": "at least 1 year after the expiration date of the batch",
+      "type": "metric",
+      "plain": "The minimum time is 12 months after the expiration date, or 36 months after distribution when an over-the-counter product has no expiration date.",
+      "measure": "Months a record is kept after the expiration date, or after distribution when there is no expiration date",
+      "threshold": "At least 12 months after expiry; at least 36 months after distribution for OTC products exempt from an expiration date",
+      "lean": {
+        "at_least": "GmpRules.KeptLongEnough",
+        "example": "GmpRules.eleven_months_is_short"
+      },
+      "status": "machine_checked",
+      "key": "211.180-times",
+      "version": "v1",
+      "content_hash": "02d112f6a121",
+      "url": "https://provengmp.org/rules/211/180#211.180-times"
+    },
+    {
+      "id": "211.180(c)-1",
+      "citation": "21 CFR 211.180(c)",
+      "quote": "All records required under this part, or copies of such records, shall be readily available for authorized inspection during the retention period at the establishment where the activities described in such records occurred. These records or copies thereof shall be subject to photocopying or other means of reproduction as part of such inspection.",
+      "type": "rule",
+      "plain": "For the whole retention time, an inspector at the site where the work was done can see every required record and copy it.",
+      "pair": {
+        "must": "The system must let a record be filed where it is readily available for authorized inspection and copying.",
+        "must_not": "A record is never filed in a place or form from which it cannot be produced and copied at once."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_180_c_must",
+        "must_not": "GmpRules.Part211.Records.r211_180_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_180_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.180(c)-1",
+      "version": "v2",
+      "content_hash": "dcaefd1b75e5",
+      "url": "https://provengmp.org/rules/211/180#211.180(c)-1"
+    },
+    {
+      "id": "211.180(c)-2",
+      "citation": "21 CFR 211.180(c)",
+      "quote": "Records that can be immediately retrieved from another location by computer or other electronic means shall be considered as meeting the requirements of this paragraph.",
+      "type": "scope",
+      "plain": "A record does not have to be stored on site if it can be brought up on a screen there immediately. 'Immediately' is the test: a request to another office that takes until tomorrow does not meet it.",
+      "status": "machine_checked",
+      "key": "211.180(c)-2",
+      "version": "v1",
+      "content_hash": "3cd832166158",
+      "url": "https://provengmp.org/rules/211/180#211.180(c)-2"
+    },
+    {
+      "id": "211.180(d)",
+      "citation": "21 CFR 211.180(d)",
+      "quote": "Where reduction techniques, such as microfilming, are used, suitable reader and photocopying equipment shall be readily available.",
+      "type": "rule",
+      "plain": "Records may be kept as originals or true copies. If they are on microfilm or in another form that people cannot read by eye, the equipment to read and copy them is at hand.",
+      "pair": {
+        "must": "The system must let a true copy be filed when equipment to read and copy it is readily available.",
+        "must_not": "A reduced copy is never filed without equipment at hand to read and copy it."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_180_c_must",
+        "must_not": "GmpRules.Part211.Records.r211_180_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_180_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.180(d)",
+      "version": "v2",
+      "content_hash": "60ebf538f20d",
+      "url": "https://provengmp.org/rules/211/180#211.180(d)"
+    },
+    {
+      "id": "211.180(e)-1",
+      "citation": "21 CFR 211.180(e)",
+      "quote": "Written records required by this part shall be maintained so that data therein can be used for evaluating, at least annually, the quality standards of each drug product to determine the need for changes in drug product specifications or manufacturing or control procedures.",
+      "type": "rule",
+      "plain": "At least once a year, the firm looks back at each product as a whole: batches (including rejected ones), complaints, recalls, returned or salvaged product, and investigations. It then decides whether anything needs to change. A review with no decision is not finished. This review closes the quality feedback loop: every deviation, failure, complaint, return and investigation closed since the last review is included in the next one, and no review day passes without the review, whatever review period (of at most a year) the firm sets.",
+      "pair": {
+        "must": "The system must let a complete yearly review be signed off, and every record closed since the last review must be in it.",
+        "must_not": "A yearly review is never signed off late, with one of its subjects missing, or without a decision on changes, and a review day never passes without the review."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_180_e_must",
+        "must_not": "GmpRules.Part211.Records.r211_180_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_180_e_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.FeedbackLoop.review_must",
+          "GmpRules.Part211.FeedbackLoop.review_mustNot",
+          "GmpRules.Part211.FeedbackLoop.review_doNothingFails",
+          "GmpRules.Part211.FeedbackLoop.in_review_stays",
+          "GmpRules.Part211.FeedbackLoop.feedback_loop_consistent",
+          "GmpRules.Part211.FeedbackLoop.no_record_in_limbo"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "211.192",
+          "211.198",
+          "211.204",
+          "211.208",
+          "211.100(b)-3",
+          "211.180(f)"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.180(e)-1",
+      "version": "v3",
+      "content_hash": "1ac2342a9be0",
+      "url": "https://provengmp.org/rules/211/180#211.180(e)-1"
+    },
+    {
+      "id": "211.180(e)-annual",
+      "citation": "21 CFR 211.180(e)",
+      "quote": "at least annually",
+      "type": "metric",
+      "plain": "No more than 12 months pass between reviews of the same product.",
+      "measure": "Months since the last review of the product",
+      "threshold": "At most 12 months",
+      "lean": {
+        "at_most": "GmpRules.Part211.Records.WithinTheYear",
+        "example": "GmpRules.Part211.Records.thirteen_months_is_late"
+      },
+      "status": "machine_checked",
+      "key": "211.180(e)-annual",
+      "version": "v1",
+      "content_hash": "33f0e5d7f823",
+      "url": "https://provengmp.org/rules/211/180#211.180(e)-annual"
+    },
+    {
+      "id": "211.180(e)-2",
+      "citation": "21 CFR 211.180(e)",
+      "quote": "Written procedures shall be established and followed for such evaluations and shall include provisions for:",
+      "type": "rule",
+      "plain": "The yearly review has its own written procedure, and it is followed as written. A departure starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A review done by its written procedure is carried out and logged as followed.",
+        "must_not": "No review is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation",
+          "GmpRules.Part211.Records.r211_180_e_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.180(e)-2",
+      "version": "v2",
+      "content_hash": "a06369ba5e31",
+      "url": "https://provengmp.org/rules/211/180#211.180(e)-2"
+    },
+    {
+      "id": "211.180(f)",
+      "citation": "21 CFR 211.180(f)",
+      "quote": "Procedures shall be established to assure that the responsible officials of the firm, if they are not personally involved in or immediately aware of such actions, are notified in writing of any investigations conducted under §§ 211.198, 211.204, or 211.208 of these regulations, any recalls, reports of inspectional observations issued by the Food and Drug Administration, or any regulatory actions relating to good manufacturing practices brought by the Food and Drug Administration.",
+      "type": "rule",
+      "plain": "The people who answer for the firm are told in writing about investigations of complaints, returns, and salvaged product, and about recalls, FDA inspection findings, and FDA actions. None of these is closed until they have been told. The regulation itself gives one other route, and under the ProvenGMP baseline it stays in the rule with its condition: no written notice is needed for an official who is personally involved in the action or immediately aware of it. The firm relies on that route only when the file itself shows the official's involvement or awareness (for example, their signature and date on the investigation), so the matter never closes on an unrecorded assumption that they knew.",
+      "pair": {
+        "must": "The system must let such a matter be closed once each responsible official has been told in writing, or the file shows that the official was personally involved or immediately aware.",
+        "must_not": "No such matter is ever closed while a responsible official has neither been told in writing nor is shown by the file to have been personally involved or immediately aware."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_180_f_must",
+        "must_not": "GmpRules.Part211.Records.r211_180_f_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_180_f_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.notice_routes",
+          "GmpRules.Part211.FeedbackLoop.escalate_mustNot",
+          "GmpRules.Part211.FeedbackLoop.escalate_must",
+          "GmpRules.Part211.FeedbackLoop.escalate_doNothingFails"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "escalate",
+        "related": [
+          "211.198",
+          "211.204-5",
+          "211.208",
+          "211.192",
+          "211.180(e)-1"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.180(f)",
+      "version": "v4",
+      "content_hash": "451c021704db",
+      "url": "https://provengmp.org/rules/211/180#211.180(f)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

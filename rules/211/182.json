@@ -1,0 +1,131 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.182",
+  "citation": "21 CFR 211.182",
+  "heading": "Equipment cleaning and use log",
+  "part": "211",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/211/182",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.182",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "A written record of major equipment cleaning, maintenance (except routine maintenance such as lubrication and adjustments), and use shall be included in individual equipment logs that show the date, time, product, and lot number of each batch processed. If equipment is dedicated to manufacture of one product, then individual equipment logs are not required, provided that lots or batches of such product follow in numerical order and are manufactured in numerical sequence. In cases where dedicated equipment is employed, the records of cleaning, maintenance, and use shall be part of the batch record. The persons performing and double-checking the cleaning and maintenance (or, if the cleaning and maintenance is performed using automated equipment under § 211.68, just the person verifying the cleaning and maintenance done by the automated equipment) shall date and sign or initial the log indicating that the work was performed. Entries in the log shall be in chronological order."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.TwoPerson",
+    "GmpRules.Part211.Records"
+  ],
+  "requirements": [
+    {
+      "id": "211.182-1",
+      "citation": "21 CFR 211.182",
+      "quote": "A written record of major equipment cleaning, maintenance (except routine maintenance such as lubrication and adjustments), and use shall be included in individual equipment logs that show the date, time, product, and lot number of each batch processed.",
+      "type": "rule",
+      "plain": "Each major piece of equipment has its own log of cleaning, maintenance, and use. Each entry shows the date, the time, the product, and the lot number. Routine work such as oiling does not have to be in it. The regulation's own exception stays in the rule with no change control (ProvenGMP baseline): equipment dedicated to one product needs no separate log while its lots follow in numerical order and are made in that order, and its records then go in the batch record (211.182-2). The entry gate is the same in either place, so a record of dedicated equipment is held to the same complete, checked entry. A lot made out of numerical sequence ends the exception for that equipment: its entries are then refused unless they are in an individual equipment log (dedicated_exception_needs_sequence). Equipment that is not dedicated always keeps its individual log.",
+      "pair": {
+        "must": "The system must accept a complete, checked entry in the equipment's individual log, or, for equipment dedicated to one product whose lots follow in numerical order and are made in numerical sequence, in the batch record alone.",
+        "must_not": "An entry is never accepted without its date, time, product, lot number, or check, wherever it is kept, and never accepted without an individual equipment log unless the equipment is dedicated and its lots follow in numerical order and are made in numerical sequence."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_182_entry_must",
+        "must_not": "GmpRules.Part211.Records.r211_182_entry_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_182_entry_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.dedicated_exception_needs_sequence"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "With no separate log, the equipment's history is spread over many batch records, and a missed cleaning is harder to see. Dedicate the equipment in writing, and check the lot sequence at each batch: an out-of-sequence lot brings the separate log back."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.182-1",
+      "version": "v4",
+      "content_hash": "f9fdc947cd77",
+      "url": "https://provengmp.org/rules/211/182#211.182-1"
+    },
+    {
+      "id": "211.182-2",
+      "citation": "21 CFR 211.182",
+      "quote": "In cases where dedicated equipment is employed, the records of cleaning, maintenance, and use shall be part of the batch record.",
+      "type": "rule",
+      "plain": "When equipment makes only one product, its cleaning, maintenance, and use records go in the batch record, whether or not it also keeps an individual log. The baseline asks for the same complete, checked entry wherever it is kept.",
+      "pair": {
+        "must": "The system must accept a complete, checked entry about dedicated equipment that is in the batch record.",
+        "must_not": "An entry about dedicated equipment is never accepted with a part missing, without its check, or outside the batch record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_182_entry_must",
+        "must_not": "GmpRules.Part211.Records.r211_182_entry_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_182_entry_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.dedicated_needs_batch_record"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.182-2",
+      "version": "v2",
+      "content_hash": "ed9cf523a278",
+      "url": "https://provengmp.org/rules/211/182#211.182-2"
+    },
+    {
+      "id": "211.182-3",
+      "citation": "21 CFR 211.182",
+      "quote": "The persons performing and double-checking the cleaning and maintenance (or, if the cleaning and maintenance is performed using automated equipment under § 211.68, just the person verifying the cleaning and maintenance done by the automated equipment) shall date and sign or initial the log indicating that the work was performed.",
+      "type": "rule",
+      "plain": "The person who cleaned and a different person who checked both date and sign (or initial) the log. If an automatic system under 211.68 did the cleaning, only the person who checked it dates and signs; the machine has no signature to give, and none is asked for. Nobody checks their own work. An entry is not accepted without the checker's date and signature or initials, nor, when a person did the work, without that person's date and signature or initials.",
+      "pair": {
+        "must": "The system must accept cleaning done by one person and checked by another when both have dated and signed or initialed the log, and cleaning done by a suitable automatic system under 211.68 when the person who checked it has dated and signed or initialed the log.",
+        "must_not": "Cleaning or maintenance is never accepted when nobody checked it, when the same person checked it, when the person who checked it did not date and sign or initial the log, or when a person did the work and did not date and sign or initial it."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.TwoPerson.r211_182_log_must",
+        "must_not": "GmpRules.Part211.TwoPerson.r211_182_log_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.TwoPerson.r211_182_log_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.TwoPerson.undated_entry_fails",
+          "GmpRules.Part211.TwoPerson.no_self_check",
+          "GmpRules.Part211.TwoPerson.machine_needs_211_68",
+          "GmpRules.Part211.TwoPerson.automated_entry_needs_only_verifier",
+          "GmpRules.Part211.TwoPerson.person_performer_must_sign",
+          "GmpRules.Part211.Records.unchecked_cleaning_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.182-3",
+      "version": "v4",
+      "content_hash": "ce96c9d1d24f",
+      "url": "https://provengmp.org/rules/211/182#211.182-3"
+    },
+    {
+      "id": "211.182-4",
+      "citation": "21 CFR 211.182",
+      "quote": "Entries in the log shall be in chronological order.",
+      "type": "rule",
+      "plain": "Entries are in time order. Nobody writes in Monday's cleaning after Tuesday's batch is already in the log. A forgotten entry is a deviation, and it is recorded as a late entry with today's date.",
+      "pair": {
+        "must": "The system must accept the next entry in time.",
+        "must_not": "An entry is never written in behind a later one."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_182_order_must",
+        "must_not": "GmpRules.Part211.Records.r211_182_order_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_182_order_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.182-4",
+      "version": "v1",
+      "content_hash": "d0349d4113d2",
+      "url": "https://provengmp.org/rules/211/182#211.182-4"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

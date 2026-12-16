@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.65",
+  "citation": "21 CFR 111.65",
+  "heading": "What are the requirements for quality control operations?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/65",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.65",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must implement quality control operations in your manufacturing, packaging, labeling, and holding operations for producing the dietary supplement to ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.65",
+      "citation": "21 CFR 111.65",
+      "quote": "You must implement quality control operations in your manufacturing, packaging, labeling, and holding operations for producing the dietary supplement to ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record.",
+      "type": "rule",
+      "plain": "Quality control is part of every stage: manufacturing, packaging, labeling, and holding, each one on its own. Quality control in one stage does not cover another, and testing the finished product at the end does not replace it. The people who do this work are named and qualified, have distinct and separate quality control responsibilities (111.12(b)), and do not approve work they performed or supervised (follows the ProvenGMP baseline).",
+      "pair": {
+        "must": "The system must let operations run once quality control operations are in place in all four stages.",
+        "must_not": "No operation runs while quality control operations are missing from any one of manufacturing, packaging, labeling, or holding."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_65_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_65_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_65_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.holding_needs_its_own_qc",
+          "GmpRules.Part111.SubpartE.r111_60_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.65",
+      "version": "v3",
+      "content_hash": "dfb306868530",
+      "url": "https://provengmp.org/rules/111/65#111.65"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,124 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.160",
+  "citation": "21 CFR 111.160",
+  "heading": "What requirements apply to packaging and labels received?",
+  "part": "111",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/111/160",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.160",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must visually examine each immediate container or grouping of immediate containers in a shipment for appropriate content label, container damage, or broken seals to determine whether the container condition may have resulted in contamination or deterioration of the packaging and labels.",
+    "(b) You must visually examine the supplier's invoice, guarantee, or certification in a shipment to ensure that the packaging or labels are consistent with your purchase order.",
+    "(c) You must quarantine packaging and labels before you use them in the manufacture of a dietary supplement until:",
+    "(1) You collect representative samples of each unique shipment, and of each unique lot within each unique shipment, of packaging and labels and, at a minimum, conduct a visual identification of the immediate containers and closures;",
+    "(2) Quality control personnel review and approve the results of any tests or examinations conducted on the packaging and labels; and",
+    "(3) Quality control personnel approve the packaging and labels for use in the manufacture of a dietary supplement and release them from quarantine.",
+    "(d)(1) You must identify each unique lot within each unique shipment of packaging and labels in a manner that allows you to trace the lot to the supplier, the date received, the name of the packaging and label, the status of the packaging and label (e.g., quarantined, approved, or rejected); and to the dietary supplement that you distributed; and",
+    "(2) You must use this unique identifier whenever you record the disposition of each unique lot within each unique shipment of packaging and labels.",
+    "(e) You must hold packaging and labels under conditions that will protect against contamination and deterioration, and avoid mixups."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartG"
+  ],
+  "requirements": [
+    {
+      "id": "111.160(a)",
+      "citation": "21 CFR 111.160(a)-(b)",
+      "quote": "You must visually examine each immediate container or grouping of immediate containers in a shipment for appropriate content label, container damage, or broken seals to determine whether the container condition may have resulted in contamination or deterioration of the packaging and labels. (b) You must visually examine the supplier's invoice, guarantee, or certification in a shipment to ensure that the packaging or labels are consistent with your purchase order.",
+      "type": "rule",
+      "plain": "Packaging and labels are checked on arrival in the same way as components: the containers, and the supplier's papers against the order.",
+      "pair": {
+        "must": "The system must let a checked lot that meets the other conditions be released.",
+        "must_not": "Packaging or labels are never released before their containers and papers were examined."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.received_must",
+        "must_not": "GmpRules.Part111.SubpartG.received_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.received_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.160(a)",
+      "version": "v2",
+      "content_hash": "c75264a524c6",
+      "url": "https://provengmp.org/rules/111/160#111.160(a)"
+    },
+    {
+      "id": "111.160(c)",
+      "citation": "21 CFR 111.160(c)",
+      "quote": "You must quarantine packaging and labels before you use them in the manufacture of a dietary supplement until:",
+      "type": "rule",
+      "plain": "Packaging and labels stay in quarantine until samples are collected, someone has identified the immediate containers and closures by eye, and quality control personnel have approved the results and released the lot. A lot is also held while any investigation on it is still open (follows the ProvenGMP baseline: any open investigation blocks release by quality control personnel).",
+      "pair": {
+        "must": "Quality control personnel can release a lot that is ready.",
+        "must_not": "Packaging or labels never leave quarantine for use before samples were collected, the containers and closures were identified by eye, the results were approved, and quality control personnel released them, and never while an investigation on them is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.received_must",
+        "must_not": "GmpRules.Part111.SubpartG.received_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.received_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartG.no_release_from_the_truck",
+          "GmpRules.Part111.SubpartG.only_qc_releases_lot",
+          "GmpRules.Part111.SubpartG.packaging_needs_visual_identification",
+          "GmpRules.Part111.SubpartG.open_investigation_holds_lot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.160(c)",
+      "version": "v3",
+      "content_hash": "0d9d0e54622c",
+      "url": "https://provengmp.org/rules/111/160#111.160(c)"
+    },
+    {
+      "id": "111.160(d)",
+      "citation": "21 CFR 111.160(d)(1)-(2)",
+      "quote": "You must identify each unique lot within each unique shipment of packaging and labels in a manner that allows you to trace the lot to the supplier, the date received, the name of the packaging and label, the status of the packaging and label (e.g., quarantined, approved, or rejected); and to the dietary supplement that you distributed; and (2) You must use this unique identifier whenever you record the disposition of each unique lot within each unique shipment of packaging and labels.",
+      "type": "rule",
+      "plain": "Each lot of packaging and labels has its own identifier, used in every record about it, so the firm can find every product that carries a bad label.",
+      "pair": {
+        "must": "The system must let an identified lot that meets the other conditions be released.",
+        "must_not": "A lot of packaging or labels without its own identifier is never released."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.received_must",
+        "must_not": "GmpRules.Part111.SubpartG.received_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.received_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.160(d)",
+      "version": "v2",
+      "content_hash": "cfaae83e5a25",
+      "url": "https://provengmp.org/rules/111/160#111.160(d)"
+    },
+    {
+      "id": "111.160(e)",
+      "citation": "21 CFR 111.160(e)",
+      "quote": "You must hold packaging and labels under conditions that will protect against contamination and deterioration, and avoid mixups.",
+      "type": "rule",
+      "plain": "Packaging and labels are stored clean, protected from damage, and apart from each other, so that nobody picks up the wrong label.",
+      "pair": {
+        "must": "The system must let a suitable storage place be used.",
+        "must_not": "A place that does not protect against contamination, damage, and mixups is never used."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.holding_must",
+        "must_not": "GmpRules.Part111.SubpartG.holding_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.holding_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.160(e)",
+      "version": "v1",
+      "content_hash": "51dab891bcbd",
+      "url": "https://provengmp.org/rules/111/160#111.160(e)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

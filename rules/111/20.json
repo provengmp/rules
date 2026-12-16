@@ -1,0 +1,192 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.20",
+  "citation": "21 CFR 111.20",
+  "heading": "What design and construction requirements apply to your physical plant?",
+  "part": "111",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/111/20",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.20",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Any physical plant you use in the manufacture, packaging, labeling, or holding of dietary supplements must:",
+    "(a) Be suitable in size, construction, and design to facilitate maintenance, cleaning, and sanitizing operations;",
+    "(b) Have adequate space for the orderly placement of equipment and holding of materials as is necessary for maintenance, cleaning, and sanitizing operations and to prevent contamination and mixups of components and dietary supplements during manufacturing, packaging, labeling, or holding;",
+    "(c) Permit the use of proper precautions to reduce the potential for mixups or contamination of components, dietary supplements, or contact surfaces, with microorganisms, chemicals, filth, or other extraneous material. Your physical plant must have, and you must use, separate or defined areas of adequate size or other control systems, such as computerized inventory controls or automated systems of separation, to prevent contamination and mixups of components and dietary supplements during the following operations:",
+    "(1) Receiving, identifying, holding, and withholding from use, components, dietary supplements, packaging, and labels that will be used in or during the manufacturing, packaging, labeling, or holding of dietary supplements;",
+    "(2) Separating, as necessary, components, dietary supplements, packaging, and labels that are to be used in manufacturing from components, dietary supplements, packaging, or labels that are awaiting material review and disposition decision, reprocessing, or are awaiting disposal after rejection;",
+    "(3) Separating the manufacturing, packaging, labeling, and holding of different product types including different types of dietary supplements and other foods, cosmetics, and pharmaceutical products;",
+    "(4) Performing laboratory analyses and holding laboratory supplies and samples;",
+    "(5) Cleaning and sanitizing contact surfaces;",
+    "(6) Packaging and label operations; and",
+    "(7) Holding components or dietary supplements.",
+    "(d) Be designed and constructed in a manner that prevents contamination of components, dietary supplements, or contact surfaces.",
+    "(1) The design and construction must include:",
+    "(i) Floors, walls, and ceilings that can be adequately cleaned and kept clean and in good repair;",
+    "(ii) Fixtures, ducts, and pipes that do not contaminate components, dietary supplements, or contact surfaces by dripping or other leakage, or condensate;",
+    "(iii) Adequate ventilation or environmental control equipment such as airflow systems, including filters, fans, and other air-blowing equipment, that minimize odors and vapors (including steam and noxious fumes) in areas where they may contaminate components, dietary supplements, or contact surfaces;",
+    "(iv) Equipment that controls temperature and humidity, when such equipment is necessary to ensure the quality of the dietary supplement; and",
+    "(v) Aisles or working spaces between equipment and walls that are adequately unobstructed and of adequate width to permit all persons to perform their duties and to protect against contamination of components, dietary supplements, or contact surfaces with clothing or personal contact.",
+    "(2) When fans and other air-blowing equipment are used, such fans and equipment must be located and operated in a manner that minimizes the potential for microorganisms and particulate matter to contaminate components, dietary supplements, or contact surfaces;",
+    "(e) Provide adequate light in:",
+    "(1) All areas where components or dietary supplements are examined, processed, or held;",
+    "(2) All areas where contact surfaces are cleaned; and",
+    "(3) Hand-washing areas, dressing and locker rooms, and bathrooms.",
+    "(f) Use safety-type light bulbs, fixtures, skylights, or other glass or glass-like materials when the light bulbs, fixtures, skylights or other glass or glass-like materials are suspended over exposed components or dietary supplements in any step of preparation, unless your physical plant is otherwise constructed in a manner that will protect against contamination of components or dietary supplements in case of breakage of glass or glass-like materials.",
+    "(g) Provide effective protection against contamination of components and dietary supplements in bulk fermentation vessels, by, for example:",
+    "(1) Use of protective coverings;",
+    "(2) Placement in areas where you can eliminate harborages for pests over and around the vessels;",
+    "(3) Placement in areas where you can check regularly for pests, pest infestation, filth or any other extraneous materials; and",
+    "(4) Use of skimming equipment.",
+    "(h) Use adequate screening or other protection against pests, where necessary."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part111.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "111.20(a)",
+      "citation": "21 CFR 111.20(a)",
+      "quote": "Any physical plant you use in the manufacture, packaging, labeling, or holding of dietary supplements must: (a) Be suitable in size, construction, and design to facilitate maintenance, cleaning, and sanitizing operations;",
+      "type": "judgment",
+      "plain": "The building is big enough, and built in such a way, that it can be kept up and cleaned. It also has room to place equipment and materials in good order (b), enough light (e), protected fermentation tanks if it has them (g), and screens against pests (h). Whether it is suitable is a judgment.",
+      "decider": "Facilities engineering, with the approval of quality control personnel",
+      "evidence": [
+        "Floor plan with equipment, and the paths of people and materials",
+        "Light levels where product is examined, processed, or held, and where surfaces are cleaned",
+        "Places that are hard to reach for cleaning",
+        "Mixups, contamination, and pest findings that trace back to the building"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area of the plant, the design and construction criteria that make it suitable for maintenance, cleaning, and sanitizing (space around equipment, cleanable surfaces, light levels, screening), and who approves an area as meeting them.",
+        "hard_rule": "No area is used for {manufacturing, packaging, labeling, or holding} until {the approver} has signed that it meets {the firm's written suitability criteria for that area}, and an area that stops meeting them is taken out of use until it does again.",
+        "signals": [
+          "cleaning or pest findings that trace back to places that cannot be reached",
+          "mixups or contamination traced to crowding or poor light",
+          "a new or changed area put into use with no approval on file"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Write criteria for every area that holds product or materials, including warehouses and staging areas, not only the production rooms."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.20(a)",
+      "version": "v2",
+      "content_hash": "5ee5e63c5d03",
+      "url": "https://provengmp.org/rules/111/20#111.20(a)"
+    },
+    {
+      "id": "111.20(c)",
+      "citation": "21 CFR 111.20(c)",
+      "quote": "Your physical plant must have, and you must use, separate or defined areas of adequate size or other control systems, such as computerized inventory controls or automated systems of separation, to prevent contamination and mixups of components and dietary supplements during the following operations:",
+      "type": "rule",
+      "plain": "Seven operations are each kept apart from the others: receiving and holding; material waiting for a decision or for disposal; different types of product; laboratory work; cleaning; packaging and labeling; and holding product. They are separated by a separate or defined area of adequate size, or by another control system, such as computerized inventory control or automated separation. Following the ProvenGMP baseline, both routes the regulation names are part of the rule, each with its condition: either one counts only when it actually prevents contamination and mixups. A control system that only records a status, while nothing stops someone from taking held material, does not prevent a mixup and does not count (for example, the system blocks use of held material at the point of use, each container shows its status, and the firm has tested what happens when the system is down). Having the area or the system is not enough: it is also used.",
+      "pair": {
+        "must": "The system must let the plant be used when all seven operations are kept apart by an area or a control system that prevents contamination and mixups.",
+        "must_not": "The plant is never in use while one of the seven operations has neither its own area nor a control system that actually keeps it apart, and a control system that only records a status, while nothing stops someone taking held material, never counts."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_20_c_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_20_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_20_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartC.status_only_system_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.20(c)",
+      "version": "v4",
+      "content_hash": "9574bb7afa57",
+      "url": "https://provengmp.org/rules/111/20#111.20(c)"
+    },
+    {
+      "id": "111.20(d)(1)",
+      "citation": "21 CFR 111.20(d)(1)",
+      "quote": "The design and construction must include:",
+      "type": "rule",
+      "plain": "The building has five features: floors, walls, and ceilings that can be cleaned and kept in repair; pipes, ducts, and fixtures that do not drip on the product; ventilation that limits odors and vapors; temperature and humidity control when the product needs it; and clear, wide enough aisles. If one is missing, the building is not accepted for use.",
+      "pair": {
+        "must": "The system must let a building with all the features be accepted for use.",
+        "must_not": "A building is never accepted for use with one of the features missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_20_d1_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_20_d1_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_20_d1_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.20(d)(1)",
+      "version": "v1",
+      "content_hash": "7cc58a1fc5a6",
+      "url": "https://provengmp.org/rules/111/20#111.20(d)(1)"
+    },
+    {
+      "id": "111.20(d)(2)",
+      "citation": "21 CFR 111.20(d)(2)",
+      "quote": "When fans and other air-blowing equipment are used, such fans and equipment must be located and operated in a manner that minimizes the potential for microorganisms and particulate matter to contaminate components, dietary supplements, or contact surfaces;",
+      "type": "judgment",
+      "plain": "Fans do not blow dust or microorganisms onto the product. Someone decides where each fan may stand and when it may run.",
+      "decider": "Facilities engineering, with the sanitation supervisor",
+      "evidence": [
+        "Air direction around exposed product",
+        "Cleaning and filter records for fans and blowers",
+        "Dust or microbial results near them"
+      ],
+      "settles_into": {
+        "firm_decides": "For each fan or air-blowing device, where it may stand, which way it may blow, when it may run, and how it is cleaned, so that air never carries microorganisms or particles onto exposed product or contact surfaces.",
+        "hard_rule": "No fan or blower runs {where or when exposed product or contact surfaces are present} except in {the location, direction, and conditions the firm has written for it}, and only while its {cleaning or filter check} is current.",
+        "signals": [
+          "dust or microbial results rising near a fan",
+          "a portable fan found in a place or direction not on the list",
+          "a fan running with its cleaning or filter check overdue"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "List portable fans too: they are the ones most often moved into a production room on a hot day."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.20(d)(2)",
+      "version": "v2",
+      "content_hash": "7764fc3c0ce5",
+      "url": "https://provengmp.org/rules/111/20#111.20(d)(2)"
+    },
+    {
+      "id": "111.20(f)",
+      "citation": "21 CFR 111.20(f)",
+      "quote": "Use safety-type light bulbs, fixtures, skylights, or other glass or glass-like materials when the light bulbs, fixtures, skylights or other glass or glass-like materials are suspended over exposed components or dietary supplements in any step of preparation, unless your physical plant is otherwise constructed in a manner that will protect against contamination of components or dietary supplements in case of breakage of glass or glass-like materials.",
+      "type": "rule",
+      "plain": "Nothing that can shatter hangs over open product, unless it is the safety kind or the building is made so that the pieces could not reach the product.",
+      "pair": {
+        "must": "The system must let work go on under safety-type lights and glass.",
+        "must_not": "Work with exposed product never goes on under ordinary glass with no other protection."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_20_f_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_20_f_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_20_f_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartC.plain_bulb_stops_work"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.20(f)",
+      "version": "v1",
+      "content_hash": "761eb293f07b",
+      "url": "https://provengmp.org/rules/111/20#111.20(f)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,106 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.405",
+  "citation": "21 CFR 117.405",
+  "heading": "Requirement to establish and implement a supply-chain program",
+  "part": "117",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/117/405",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.405",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a)(1) Except as provided by paragraphs (a)(2) and (3) of this section, the receiving facility must establish and implement a risk-based supply-chain program for those raw materials and other ingredients for which the receiving facility has identified a hazard requiring a supply-chain-applied control.",
+    "(2) A receiving facility that is an importer, is in compliance with the foreign supplier verification program requirements under part 1, subpart L of this chapter, and has documentation of verification activities conducted under § 1.506(e) of this chapter (which provides assurance that the hazards requiring a supply-chain-applied control for the raw material or other ingredient have been significantly minimized or prevented) need not conduct supplier verification activities for that raw material or other ingredient.",
+    "(3) The requirements in this subpart do not apply to food that is supplied for research or evaluation use, provided that such food:",
+    "(i) Is not intended for retail sale and is not sold or distributed to the public;",
+    "(ii) Is labeled with the statement “Food for research or evaluation use”;",
+    "(iii) Is supplied in a small quantity that is consistent with a research, analysis, or quality assurance purpose, the food is used only for this purpose, and any unused quantity is properly disposed of; and",
+    "(iv) Is accompanied with documents, in accordance with the practice of the trade, stating that the food will be used for research or evaluation purposes and cannot be sold or distributed to the public.",
+    "(b) The supply-chain program must be written.",
+    "(c) When a supply-chain-applied control is applied by an entity other than the receiving facility's supplier (e.g., when a non-supplier applies controls to certain produce (i.e., produce covered by part 112 of this chapter), because growing, harvesting, and packing activities are under different management), the receiving facility must:",
+    "(1) Verify the supply-chain-applied control; or",
+    "(2) Obtain documentation of an appropriate verification activity from another entity, review and assess the entity's applicable documentation, and document that review and assessment."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SupplyChain"
+  ],
+  "requirements": [
+    {
+      "id": "117.405(a)(1)",
+      "citation": "21 CFR 117.405(a)(1)",
+      "quote": "Except as provided by paragraphs (a)(2) and (3) of this section, the receiving facility must establish and implement a risk-based supply-chain program for those raw materials and other ingredients for which the receiving facility has identified a hazard requiring a supply-chain-applied control.",
+      "type": "rule",
+      "plain": "When the receiving facility's hazard analysis finds that a hazard in a raw material or other ingredient is controlled before it arrives (a supply-chain-applied control), the facility has a risk-based supply-chain program, and carries it out, for that ingredient. No such ingredient is used until the program covers it. Two exceptions: an importer that complies with the foreign supplier verification program (Part 1, Subpart L) and has documented its 1.506(e) verification need not repeat supplier verification for that ingredient (117.405(a)(2)); and food supplied for research or evaluation is outside Subpart G if it is not for sale to the public, is labeled \"Food for research or evaluation use\", is a small quantity used only for that purpose (with the rest properly disposed of), and travels with documents saying so (117.405(a)(3)). Both exceptions are the regulation's own and stay in the rule (ProvenGMP baseline). The importer exception lifts only supplier verification, not the program, so it is carried as a verification route under 117.430(a); the research exception lifts all of Subpart G, so it is carried here.",
+      "pair": {
+        "must": "An ingredient with a supply-chain-applied control that a written, implemented program covers, or research or evaluation food meeting all four conditions of 117.405(a)(3), must be able to be used.",
+        "must_not": "No ingredient with a hazard requiring a supply-chain-applied control is ever used unless a written, implemented supply-chain program covers it, or it is food for research or evaluation that is not for sale to the public, is labeled \"Food for research or evaluation use\", is a small quantity used only for that purpose, and travels with documents saying so. (An importer under 117.405(a)(2) still needs the program; only its supplier verification is lifted, under 117.430(a).)"
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_405_a_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_405_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_405_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SupplyChain.research_sample_exempt",
+          "GmpRules.Part117.SupplyChain.unlabeled_research_sample_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.405(a)(1)",
+      "version": "v3",
+      "content_hash": "a46666f75d77",
+      "url": "https://provengmp.org/rules/117/405#117.405(a)(1)"
+    },
+    {
+      "id": "117.405(b)",
+      "citation": "21 CFR 117.405(b)",
+      "quote": "The supply-chain program must be written.",
+      "type": "rule",
+      "plain": "The supply-chain program is written, and is part of the food safety plan (117.126(b)(3)). A program carried out from habit does not count.",
+      "pair": {
+        "must": "A written supply-chain program must be able to be put in force.",
+        "must_not": "No supply-chain program ever counts unless it is written."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_405_a_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_405_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_405_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SupplyChain.unwritten_program_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.405(b)",
+      "version": "v2",
+      "content_hash": "5f69ca004aed",
+      "url": "https://provengmp.org/rules/117/405#117.405(b)"
+    },
+    {
+      "id": "117.405(c)",
+      "citation": "21 CFR 117.405(c)",
+      "quote": "When a supply-chain-applied control is applied by an entity other than the receiving facility's supplier (e.g., when a non-supplier applies controls to certain produce (i.e., produce covered by part 112 of this chapter), because growing, harvesting, and packing activities are under different management), the receiving facility must:",
+      "type": "rule",
+      "plain": "When the control is applied by someone other than the supplier (for example a grower, when a separate packer is the supplier), the receiving facility either verifies the control itself, or obtains documentation of another entity's verification, reviews and assesses it, and documents that review and assessment. Both routes are the regulation's own (ProvenGMP baseline).",
+      "pair": {
+        "must": "A control applied by a non-supplier that the facility verified, or whose verification it reviewed and documented, must be able to be relied on.",
+        "must_not": "No control applied by a non-supplier is ever relied on unless the receiving facility verified it and documented that, or obtained, reviewed, assessed, and documented another entity's verification."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_405_c_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_405_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_405_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.405(c)",
+      "version": "v2",
+      "content_hash": "ff4c8381e593",
+      "url": "https://provengmp.org/rules/117/405#117.405(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

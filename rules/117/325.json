@@ -1,0 +1,42 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.325",
+  "citation": "21 CFR 117.325",
+  "heading": "Public disclosure",
+  "part": "117",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/117/325",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.325",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Records obtained by FDA in accordance with this part are subject to the disclosure requirements under part 20 of this chapter."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.325",
+      "citation": "21 CFR 117.325",
+      "quote": "Records obtained by FDA in accordance with this part are subject to the disclosure requirements under part 20 of this chapter.",
+      "type": "scope",
+      "plain": "Records FDA obtains under Part 117 fall under FDA's public information rules in Part 20, which protect trade secrets and confidential commercial information. It places no duty on the firm.",
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Mark records that hold trade secrets or confidential commercial information as such when they are given to FDA, so that Part 20 protection is easier to claim."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.325",
+      "version": "v1",
+      "content_hash": "9bf8057b990c",
+      "url": "https://provengmp.org/rules/117/325#117.325"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

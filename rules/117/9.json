@@ -1,0 +1,63 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.9",
+  "citation": "21 CFR 117.9",
+  "heading": "Records required for this subpart",
+  "part": "117",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/117/9",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.9",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Records that document training required by § 117.4(b)(2) must be established and maintained.",
+    "(b) The records that must be established and maintained are subject to the requirements of subpart F of this part."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartA"
+  ],
+  "requirements": [
+    {
+      "id": "117.9(a)",
+      "citation": "21 CFR 117.9(a)",
+      "quote": "Records that document training required by § 117.4(b)(2) must be established and maintained.",
+      "type": "rule",
+      "plain": "Subpart A's one record: the food hygiene and food safety training each person received (117.4(b)(2)) is documented and the record is kept. It restates 117.4(d), and the model proves both with the same checklist: training with no record does not count, so the person does not start food work.",
+      "pair": {
+        "must": "A person whose training is documented (with the other 117.4 items on file) must be able to start food work.",
+        "must_not": "No one is counted as trained under 117.4(b)(2), or starts food work, without a record documenting the training."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartA.r117_4_must",
+        "must_not": "GmpRules.Part117.SubpartA.r117_4_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartA.r117_4_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartA.unrecorded_training_blocked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.9(a)",
+      "version": "v1",
+      "content_hash": "cba2b1829d3d",
+      "url": "https://provengmp.org/rules/117/9#117.9(a)"
+    },
+    {
+      "id": "117.9(b)",
+      "citation": "21 CFR 117.9(b)",
+      "quote": "The records that must be established and maintained are subject to the requirements of subpart F of this part.",
+      "type": "scope",
+      "plain": "The training records are kept under Subpart F's record rules (content, signatures, retention, and making them available to FDA). The duties themselves are Subpart F's, and the rule set states them there.",
+      "status": "machine_checked",
+      "key": "117.9(b)",
+      "version": "v1",
+      "content_hash": "3fb33ab7c027",
+      "url": "https://provengmp.org/rules/117/9#117.9(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

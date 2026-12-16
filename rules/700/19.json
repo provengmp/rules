@@ -1,0 +1,53 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 700.19",
+  "citation": "21 CFR 700.19",
+  "heading": "Use of methylene chloride as an ingredient of cosmetic products",
+  "part": "700",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/700/19",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-700.19",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Methylene chloride has been used as an ingredient of aerosol cosmetic products, principally hair sprays, at concentrations generally ranging from 10 to 25 percent. In a 2-year animal inhalation study sponsored by the National Toxicology Program, methylene chloride produced a significant increase in benign and malignant tumors of the lung and liver of male and female mice. Based on these findings and on estimates of human exposure from the customary use of hair sprays, the Food and Drug Administration concludes that the use of methylene chloride in cosmetic products poses a significant cancer risk to consumers, and that the use of this ingredient in cosmetic products may render these products injurious to health.",
+    "(b) Any cosmetic product that contains methylene chloride as an ingredient is deemed adulterated and is subject to regulatory action under sections 301 and 601(a) of the Federal Food, Drug, and Cosmetic Act."
+  ],
+  "lean_modules": [
+    "GmpRules.Part700.General"
+  ],
+  "requirements": [
+    {
+      "id": "700.19(b)",
+      "citation": "21 CFR 700.19(b)",
+      "quote": "Any cosmetic product that contains methylene chloride as an ingredient is deemed adulterated and is subject to regulatory action under sections 301 and 601(a) of the Federal Food, Drug, and Cosmetic Act.",
+      "type": "rule",
+      "plain": "A cosmetic with methylene chloride as an ingredient, at any level, is adulterated and is never released for shipment. 700.19(a) speaks of aerosol hair sprays, but (b) covers every cosmetic product, so the ban is not limited to aerosols.",
+      "pair": {
+        "must": "A cosmetic with no methylene chloride as an ingredient must be releasable for shipment.",
+        "must_not": "A cosmetic with methylene chloride as an ingredient is never released for shipment."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_19_must",
+        "must_not": "GmpRules.Part700.r700_19_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_19_doNothingFails",
+        "extra": [
+          "GmpRules.Part700.all_sections_consistent"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "700.19(b)",
+      "version": "v1",
+      "content_hash": "89eb0f828ba5",
+      "url": "https://provengmp.org/rules/700/19#700.19(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

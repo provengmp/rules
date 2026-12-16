@@ -1,0 +1,106 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.140",
+  "citation": "21 CFR 111.140",
+  "heading": "Under this subpart F, what records must you make and keep?",
+  "part": "111",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/111/140",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.140",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep the records required under this subpart F in accordance with subpart P of this part.",
+    "(b) You must make and keep the following records:",
+    "(1) Written procedures for the responsibilities of the quality control operations, including written procedures for conducting a material review and making a disposition decision and written procedures for approving or rejecting any reprocessing;",
+    "(2) Written documentation, at the time of performance, that quality control personnel performed the review, approval, or rejection requirements by recording the following:",
+    "(i) Date that the review, approval, or rejection was performed; and",
+    "(ii) Signature of the person performing the review, approval, or rejection; and",
+    "(3) Documentation of any material review and disposition decision and followup. Such documentation must be included in the appropriate batch production record and must include:",
+    "(i) Identification of the specific deviation or the unanticipated occurrence;",
+    "(ii) Description of your investigation into the cause of the deviation from the specification or the unanticipated occurrence;",
+    "(iii) Evaluation of whether or not the deviation or unanticipated occurrence has resulted in or could lead to a failure to ensure the quality of the dietary supplement or a failure to package and label the dietary supplement as specified in the master manufacturing record;",
+    "(iv) Identification of the action(s) taken to correct, and prevent a recurrence of, the deviation or the unanticipated occurrence;",
+    "(v) Explanation of what you did with the component, dietary supplement, packaging, or label;",
+    "(vi) A scientifically valid reason for any reprocessing of a dietary supplement that is rejected or any treatment or in-process adjustment of a component that is rejected; and",
+    "(vii) The signature of the individual(s) designated to perform the quality control operation, who conducted the material review and made the disposition decision, and of each qualified individual who provides information relevant to that material review and disposition decision."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.140(a)",
+      "citation": "21 CFR 111.140(a)",
+      "quote": "You must make and keep the records required under this subpart F in accordance with subpart P of this part.",
+      "type": "rule",
+      "plain": "Quality control records are made and then kept. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every required quality control record must be put into retention.",
+        "must_not": "A quality control record is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.140(a)",
+      "version": "v2",
+      "content_hash": "ddd807c45052",
+      "url": "https://provengmp.org/rules/111/140#111.140(a)"
+    },
+    {
+      "id": "111.140(b)",
+      "citation": "21 CFR 111.140(b)(1)-(2)",
+      "quote": "You must make and keep the following records:",
+      "type": "rule",
+      "plain": "The firm keeps its written quality control procedures and a record of each review, approval, and rejection, with the date and the signature, made at the time. An entry without all of that does not count as a review.",
+      "pair": {
+        "must": "The system must let an entry that was made at the time, dated, and signed be accepted.",
+        "must_not": "An entry is never accepted without its date or its signature, or when it was made later."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.r111_140_b2_must",
+        "must_not": "GmpRules.Part111.SubpartF.r111_140_b2_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.r111_140_b2_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.140(b)",
+      "version": "v1",
+      "content_hash": "95ab47f14985",
+      "url": "https://provengmp.org/rules/111/140#111.140(b)"
+    },
+    {
+      "id": "111.140(b)(3)",
+      "citation": "21 CFR 111.140(b)(3)",
+      "quote": "Such documentation must be included in the appropriate batch production record and must include:",
+      "type": "rule",
+      "plain": "The file of a material review goes into the batch record. It says what happened, why, what it did or could do to quality, what was done to correct it and to keep it from happening again, and what became of the material. If rejected material was corrected, it gives the scientific reason. Everyone who decided, and every qualified person who gave information, signs.",
+      "pair": {
+        "must": "The system must let a complete review file be closed.",
+        "must_not": "A review file is never closed with one of these parts or signatures missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.r111_140_b3_must",
+        "must_not": "GmpRules.Part111.SubpartF.r111_140_b3_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.r111_140_b3_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.140(b)(3)",
+      "version": "v1",
+      "content_hash": "272f7780184d",
+      "url": "https://provengmp.org/rules/111/140#111.140(b)(3)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

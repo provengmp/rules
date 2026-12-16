@@ -1,0 +1,91 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.134",
+  "citation": "21 CFR 211.134",
+  "heading": "Drug product inspection",
+  "part": "211",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/211/134",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.134",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Packaged and labeled products shall be examined during finishing operations to provide assurance that containers and packages in the lot have the correct label.",
+    "(b) A representative sample of units shall be collected at the completion of finishing operations and shall be visually examined for correct labeling.",
+    "(c) Results of these examinations shall be recorded in the batch production or control records."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.Labeling"
+  ],
+  "requirements": [
+    {
+      "id": "211.134(a)",
+      "citation": "21 CFR 211.134(a)",
+      "quote": "Packaged and labeled products shall be examined during finishing operations to provide assurance that containers and packages in the lot have the correct label.",
+      "type": "rule",
+      "plain": "While the lot is being packaged and labeled, packages are examined to confirm that they carry the correct label. A lot that was not examined during the run does not leave finishing.",
+      "pair": {
+        "must": "The system must let a lot leave finishing once its examinations are done, found correct, and recorded.",
+        "must_not": "A packaged lot never leaves finishing without being examined during the run, or after a wrong label was found."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_134_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_134_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_134_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.134(a)",
+      "version": "v1",
+      "content_hash": "345afe89c44f",
+      "url": "https://provengmp.org/rules/211/134#211.134(a)"
+    },
+    {
+      "id": "211.134(b)",
+      "citation": "21 CFR 211.134(b)",
+      "quote": "A representative sample of units shall be collected at the completion of finishing operations and shall be visually examined for correct labeling.",
+      "type": "rule",
+      "plain": "When finishing is complete, a second look: a sample that represents the whole lot is collected, and a person looks at each unit in it for correct labeling. This is in addition to the examination during the run and does not replace it.",
+      "pair": {
+        "must": "The system must let a lot leave finishing once its final sample has been collected, looked at, and found correct.",
+        "must_not": "A packaged lot never leaves finishing without a final sample having been collected and visually examined."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_134_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_134_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_134_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.134(b)",
+      "version": "v1",
+      "content_hash": "5b19bf2a864d",
+      "url": "https://provengmp.org/rules/211/134#211.134(b)"
+    },
+    {
+      "id": "211.134(c)",
+      "citation": "21 CFR 211.134(c)",
+      "quote": "Results of these examinations shall be recorded in the batch production or control records.",
+      "type": "rule",
+      "plain": "The results of both examinations are written in the batch record. An examination with no record counts as not done.",
+      "pair": {
+        "must": "The system must let a lot leave finishing once the results of both examinations are in the batch record.",
+        "must_not": "A packaged lot never leaves finishing while the results of its examinations are missing from the batch record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_134_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_134_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_134_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.134(c)",
+      "version": "v1",
+      "content_hash": "5823d1617a60",
+      "url": "https://provengmp.org/rules/211/134#211.134(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

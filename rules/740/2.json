@@ -1,0 +1,124 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 740.2",
+  "citation": "21 CFR 740.2",
+  "heading": "Conspicuousness of warning statements",
+  "part": "740",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/740/2",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-740.2",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) A warning statement shall appear on the label prominently and conspicuously as compared to other words, statements, designs, or devices and in bold type on contrasting background to render it likely to be read and understood by the ordinary individual under customary conditions of purchase and use, but in no case may the letters and/or numbers be less than 1/16 inch in height, unless an exemption pursuant to paragraph (b) of this section is established.",
+    "(b) If the label of any cosmetic package is too small to accommodate the information as required by this section, the Commissioner may establish by regulation an acceptable alternative method, e.g., type size smaller than 1/16 inch in height. A petition requesting such a regulation, as an amendment to this section, shall be submitted to the Dockets Management Staff in the form established in part 10 of this chapter."
+  ],
+  "lean_modules": [
+    "GmpRules.Part740.Warnings"
+  ],
+  "requirements": [
+    {
+      "id": "740.2(a)-1",
+      "citation": "21 CFR 740.2(a)",
+      "quote": "A warning statement shall appear on the label prominently and conspicuously as compared to other words, statements, designs, or devices and in bold type on contrasting background to render it likely to be read and understood by the ordinary individual under customary conditions of purchase and use, but in no case may the letters and/or numbers be less than 1/16 inch in height, unless an exemption pursuant to paragraph (b) of this section is established.",
+      "type": "rule",
+      "plain": "Every warning statement on a cosmetic label is printed in bold type on a contrasting background, and no letter or number in it is less than 1/16 inch high. Smaller type is allowed only where FDA itself has set an alternative method for small labels by regulation (740.2(b)), and the label follows that method; a firm cannot grant itself the exemption.",
+      "pair": {
+        "must": "The system must let a product ship whose warnings are bold, on a contrasting background, and at least 1/16 inch high (or follow an FDA small-label regulation).",
+        "must_not": "A product never ships with a warning that is not bold, not on a contrasting background, or smaller than 1/16 inch without an FDA small-label regulation that allows it."
+      },
+      "lean": {
+        "must": "GmpRules.Part740.Warnings.r740_2_must",
+        "must_not": "GmpRules.Part740.Warnings.r740_2_mustNot",
+        "do_nothing_fails": "GmpRules.Part740.Warnings.r740_2_doNothingFails",
+        "extra": [
+          "GmpRules.Part740.Warnings.small_type_needs_fda_method"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "740.2(a)-1",
+      "version": "v1",
+      "content_hash": "fecbf09687d3",
+      "url": "https://provengmp.org/rules/740/2#740.2(a)-1",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "740.2(a)-2",
+      "citation": "21 CFR 740.2(a)",
+      "quote": "prominently and conspicuously as compared to other words, statements, designs, or devices",
+      "type": "judgment",
+      "plain": "Beyond bold type and the minimum height, the warning stands out against everything else on the label, so that an ordinary shopper or user is likely to read and understand it. Whether it does is a judgment made on the finished label.",
+      "decider": "The person responsible for labeling, with the firm's regulatory reviewer",
+      "evidence": [
+        "The final label artwork at actual size",
+        "Type size and weight of the warning compared with the other text and graphics",
+        "Where the warning sits on the package and whether it is hidden by folds, seams or closures"
+      ],
+      "settles_into": {
+        "firm_decides": "The firm's own minimum standard for a conspicuous warning: placement, type size relative to the largest other text, contrast, and who approves the artwork.",
+        "hard_rule": "No label goes to print unless {the approver} has checked its warnings against {the firm's conspicuousness standard} on the final artwork at actual size.",
+        "signals": [
+          "Consumers report they did not see a warning",
+          "Reviewers repeatedly ask for warning placement to be changed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "740.2(a)-2",
+      "version": "v1",
+      "content_hash": "68bd54f25e76",
+      "url": "https://provengmp.org/rules/740/2#740.2(a)-2",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "740.2(a)-height",
+      "citation": "21 CFR 740.2(a)",
+      "quote": "in no case may the letters and/or numbers be less than 1/16 inch in height",
+      "type": "metric",
+      "plain": "The smallest letter or number in any warning is at least 1/16 inch (about 1.6 mm) high.",
+      "measure": "Height of the smallest letter or number in a warning statement",
+      "threshold": "At least 1/16 inch, unless an FDA small-label regulation under 740.2(b) sets another method",
+      "lean": {
+        "at_least": "GmpRules.Part740.Warnings.TallEnough",
+        "example": "GmpRules.Part740.Warnings.three_64ths_too_small"
+      },
+      "status": "machine_checked",
+      "key": "740.2(a)-height",
+      "version": "v1",
+      "content_hash": "c9358389a0cb",
+      "url": "https://provengmp.org/rules/740/2#740.2(a)-height",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "740.2(b)",
+      "citation": "21 CFR 740.2(b)",
+      "quote": "A petition requesting such a regulation, as an amendment to this section, shall be submitted to the Dockets Management Staff in the form established in part 10 of this chapter.",
+      "type": "rule",
+      "plain": "A firm whose label is too small for the 1/16 inch minimum asks FDA for an alternative by petition: submitted to FDA's Dockets Management Staff, in the form set out in 21 CFR part 10. Until FDA establishes the alternative by regulation, the 1/16 inch minimum stands.",
+      "pair": {
+        "must": "The system must let a petition in the part 10 form be submitted to the Dockets Management Staff.",
+        "must_not": "A small-label petition is never filed anywhere but with the Dockets Management Staff, or in any form other than the one in part 10."
+      },
+      "lean": {
+        "must": "GmpRules.Part740.Warnings.r740_2_b_must",
+        "must_not": "GmpRules.Part740.Warnings.r740_2_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part740.Warnings.r740_2_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "740.2(b)",
+      "version": "v1",
+      "content_hash": "19c7c5cc7617",
+      "url": "https://provengmp.org/rules/740/2#740.2(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

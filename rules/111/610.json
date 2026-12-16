@@ -1,0 +1,58 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.610",
+  "citation": "21 CFR 111.610",
+  "heading": "What records must be made available to FDA?",
+  "part": "111",
+  "subpart": "P",
+  "url": "https://provengmp.org/rules/111/610",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.610",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must have all records required under this part, or copies of such records, readily available during the retention period for inspection and copying by FDA when requested.",
+    "(b) If you use reduction techniques, such as microfilming, you must make suitable reader and photocopying equipment readily available to FDA."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartN"
+  ],
+  "requirements": [
+    {
+      "id": "111.610",
+      "citation": "21 CFR 111.610(a)-(b)",
+      "quote": "You must have all records required under this part, or copies of such records, readily available during the retention period for inspection and copying by FDA when requested. (b) If you use reduction techniques, such as microfilming, you must make suitable reader and photocopying equipment readily available to FDA.",
+      "type": "rule",
+      "plain": "FDA can see and copy every required record for as long as it has to be kept. If the firm keeps microfilm, it also has a machine to read and copy it. ProvenGMP's strict reading (D0), beyond the regulation's words: 'readily available' means produced the same day it is asked for during an inspection, including records kept by an outside laboratory or an outside quality unit.",
+      "pair": {
+        "must": "The system must let a record that is readily available and readable be accepted as kept.",
+        "must_not": "A record that FDA could not see, read, and copy on request, the same day during an inspection, is never accepted as kept."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_605_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_605_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_605_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartN.film_needs_a_reader"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Keep some records off site (an archive, an outside laboratory) and produce them within a set number of working days.",
+          "risk": "The investigator cannot see the record during the inspection, and a missing or altered record goes unnoticed.",
+          "control": "Only through the firm's own documented change process, with a written retrieval time, a tested retrieval procedure, and a quality agreement that binds each outside holder to it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.610",
+      "version": "v2",
+      "content_hash": "d9417e8b5ff9",
+      "url": "https://provengmp.org/rules/111/610#111.610"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

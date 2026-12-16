@@ -1,0 +1,287 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.68",
+  "citation": "21 CFR 211.68",
+  "heading": "Automatic, mechanical, and electronic equipment",
+  "part": "211",
+  "subpart": "D",
+  "url": "https://provengmp.org/rules/211/68",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.68",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Automatic, mechanical, or electronic equipment or other types of equipment, including computers, or related systems that will perform a function satisfactorily, may be used in the manufacture, processing, packing, and holding of a drug product. If such equipment is so used, it shall be routinely calibrated, inspected, or checked according to a written program designed to assure proper performance. Written records of those calibration checks and inspections shall be maintained.",
+    "(b) Appropriate controls shall be exercised over computer or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel. Input to and output from the computer or related system of formulas or other records or data shall be checked for accuracy. The degree and frequency of input/output verification shall be based on the complexity and reliability of the computer or related system. A backup file of data entered into the computer or related system shall be maintained except where certain data, such as calculations performed in connection with laboratory analysis, are eliminated by computerization or other automated processes. In such instances a written record of the program shall be maintained along with appropriate validation data. Hard copy or alternative systems, such as duplicates, tapes, or microfilm, designed to assure that backup data are exact and complete and that it is secure from alteration, inadvertent erasures, or loss shall be maintained.",
+    "(c) Such automated equipment used for performance of operations addressed by §§ 211.101(c) or (d), 211.103, 211.182, or 211.188(b)(11) can satisfy the requirements included in those sections relating to the performance of an operation by one person and checking by another person if such equipment is used in conformity with this section, and one person checks that the equipment properly performed the operation."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_68"
+  ],
+  "requirements": [
+    {
+      "id": "211.68(a)-1",
+      "citation": "21 CFR 211.68(a)",
+      "quote": "Automatic, mechanical, or electronic equipment or other types of equipment, including computers, or related systems that will perform a function satisfactorily, may be used in the manufacture, processing, packing, and holding of a drug product.",
+      "type": "scope",
+      "plain": "Automated equipment and computers are allowed, as long as they do their job satisfactorily. This covers everything from a checkweigher to a warehouse computer system to software that uses artificial intelligence. Permission comes with the duties in the rest of this section.",
+      "status": "machine_checked",
+      "key": "211.68(a)-1",
+      "version": "v1",
+      "content_hash": "ffcfa016c109",
+      "url": "https://provengmp.org/rules/211/68#211.68(a)-1"
+    },
+    {
+      "id": "211.68(a)-2",
+      "citation": "21 CFR 211.68(a)",
+      "quote": "If such equipment is so used, it shall be routinely calibrated, inspected, or checked according to a written program designed to assure proper performance.",
+      "type": "rule",
+      "plain": "Every piece of equipment this section covers (automatic, mechanical, or electronic equipment, other types of equipment, and computers and related systems) is used only while its calibration, inspection, or check is up to date under a written program, and only if the last check passed. When a check falls due and is not done, the equipment comes out of use until it is done.",
+      "pair": {
+        "must": "The system must let equipment with a passing, recorded, up-to-date check be used.",
+        "must_not": "No equipment this section covers (automatic, mechanical, electronic, other types, or computers) is ever in use without a written program, or with its last check failed or overdue."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_68.r211_68_a_must",
+        "must_not": "GmpRules.Part211.S211_68.r211_68_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_68.r211_68_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_68.overdue_check_stops_use"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.68(a)-2",
+      "version": "v2",
+      "content_hash": "d8913facbd62",
+      "url": "https://provengmp.org/rules/211/68#211.68(a)-2"
+    },
+    {
+      "id": "211.68(a)-interval",
+      "citation": "21 CFR 211.68(a)",
+      "quote": "routinely calibrated, inspected, or checked according to a written program",
+      "type": "metric",
+      "plain": "'Routinely' has no number in the regulation. The firm's written program sets an interval for each piece of equipment, and the days since the last check never exceed it.",
+      "measure": "Days since the last calibration, inspection, or check of each piece of equipment",
+      "threshold": "At most the interval set for that equipment in the firm's written program",
+      "lean": {
+        "current": "GmpRules.Part211.S211_68.CheckCurrent"
+      },
+      "status": "machine_checked",
+      "key": "211.68(a)-interval",
+      "version": "v1",
+      "content_hash": "9f574577cc1b",
+      "url": "https://provengmp.org/rules/211/68#211.68(a)-interval"
+    },
+    {
+      "id": "211.68(a)-3",
+      "citation": "21 CFR 211.68(a)",
+      "quote": "Written records of those calibration checks and inspections shall be maintained.",
+      "type": "rule",
+      "plain": "Every check is written down and the record is kept. A check with no record does not count, so the equipment is not up to date.",
+      "pair": {
+        "must": "The system must let equipment be used once its check is recorded.",
+        "must_not": "No equipment this section covers (automatic, mechanical, electronic, other types, or computers) is ever in use on the strength of a check that is not on record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_68.r211_68_a_must",
+        "must_not": "GmpRules.Part211.S211_68.r211_68_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_68.r211_68_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_68.unrecorded_check_does_not_count"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.68(a)-3",
+      "version": "v2",
+      "content_hash": "7613bab87e88",
+      "url": "https://provengmp.org/rules/211/68#211.68(a)-3"
+    },
+    {
+      "id": "211.68(b)-1",
+      "citation": "21 CFR 211.68(b)",
+      "quote": "Appropriate controls shall be exercised over computer or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel.",
+      "type": "rule",
+      "plain": "Only an authorized person can change a master record or any other record in a computer system. An attempt by anyone else does nothing. Access ends as soon as it is withdrawn, and the history shows who made each change. The text does not say who does the authorizing. The strict choice made here (D0) is the quality control unit, because master records affect every batch.",
+      "pair": {
+        "must": "The system must let an authorized person change a record, and the change must appear in the history under that person's name.",
+        "must_not": "No record is ever changed by someone who was not authorized at that moment, and a person whose access was withdrawn can no longer change anything."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_68.r211_68_b_change_must",
+        "must_not": "GmpRules.Part211.S211_68.r211_68_b_change_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_68.r211_68_b_change_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_68.unauthorized_change_does_nothing",
+          "GmpRules.Part211.S211_68.withdrawn_user_cannot_change"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Let information technology staff grant access, instead of the quality control unit.",
+          "risk": "People get or keep the power to change records without anyone in quality knowing, and one administrator can both grant access and use it.",
+          "control": "Only through the firm's own documented change process: the quality control unit approves each role and each grant, administrators cannot change GMP records themselves, and access lists are reviewed on a set schedule."
+        }
+      ],
+      "key": "211.68(b)-1",
+      "version": "v2",
+      "content_hash": "3b5e0a27de69",
+      "url": "https://provengmp.org/rules/211/68#211.68(b)-1"
+    },
+    {
+      "id": "211.68(b)-2",
+      "citation": "21 CFR 211.68(b)",
+      "quote": "Input to and output from the computer or related system of formulas or other records or data shall be checked for accuracy.",
+      "type": "rule",
+      "plain": "Formulas, records, and data are checked for accuracy when they go into the system and when they come out, and nothing is relied on until it has been checked and matches. The strict reading taken here (D0) is that every input and output gets a check; how deep the check goes is the separate judgment 211.68(b)-3.",
+      "pair": {
+        "must": "The system must let a value be relied on once it has been checked and is accurate.",
+        "must_not": "A value is never relied on before it has been checked, or when the check shows it does not match."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_68.r211_68_b_io_must",
+        "must_not": "GmpRules.Part211.S211_68.r211_68_b_io_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_68.r211_68_b_io_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Check a sample of inputs and outputs instead of every one (for example, for a validated link between two systems).",
+          "risk": "An error that falls outside the sample goes into a batch or a release decision.",
+          "control": "Only through the firm's own documented change process: validation of the link, a written sampling plan based on how complex and reliable the system is (211.68(b)-3), and a return to full checking after any error or system change."
+        }
+      ],
+      "key": "211.68(b)-2",
+      "version": "v1",
+      "content_hash": "831533dafa6c",
+      "url": "https://provengmp.org/rules/211/68#211.68(b)-2"
+    },
+    {
+      "id": "211.68(b)-3",
+      "citation": "21 CFR 211.68(b)",
+      "quote": "The degree and frequency of input/output verification shall be based on the complexity and reliability of the computer or related system.",
+      "type": "judgment",
+      "plain": "How thoroughly and how often inputs and outputs are verified depends on how complicated the system is and how well it has performed.",
+      "decider": "Quality control unit, with the system's owner",
+      "evidence": [
+        "A written assessment of each system: what it does, what it affects, and how it could fail",
+        "Validation results, and the history of errors and changes",
+        "What a wrong value would do to the product or the patient"
+      ],
+      "settles_into": {
+        "firm_decides": "For each system, a risk class from its written assessment, and for each class, what share of inputs and outputs is verified and how often.",
+        "hard_rule": "Every {system} has {a risk class}, and its inputs and outputs are verified at {that class's degree and frequency}; a new error or a change sends the system back for reassessment before the next verification period.",
+        "signals": [
+          "input or output errors found",
+          "errors that reached a batch record or result",
+          "changes made without reassessment"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.68(b)-3",
+      "version": "v2",
+      "content_hash": "710e708fb1a4",
+      "url": "https://provengmp.org/rules/211/68#211.68(b)-3"
+    },
+    {
+      "id": "211.68(b)-4",
+      "citation": "21 CFR 211.68(b)",
+      "quote": "A backup file of data entered into the computer or related system shall be maintained except where certain data, such as calculations performed in connection with laboratory analysis, are eliminated by computerization or other automated processes.",
+      "type": "rule",
+      "plain": "Everything entered into the system is also in a backup, and lost data comes back from it in full. A backup nobody can restore from does not meet the rule. The one exception, for data such as calculations that the computer makes unnecessary to keep, has its own condition in 211.68(b)-5.",
+      "pair": {
+        "must": "After data is lost from the working system, restoring the backup must bring all of it back.",
+        "must_not": "The backup is never missing anything that was entered."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_68.r211_68_b_backup_must",
+        "must_not": "GmpRules.Part211.S211_68.r211_68_b_backup_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_68.r211_68_b_backup_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Back up on a schedule (for example, every night) instead of as each entry is made.",
+          "risk": "Everything entered since the last backup is lost when the system fails.",
+          "control": "Only through the firm's own documented change process: a written limit on how much data could be lost, a procedure for re-entering it from source records, and restore tests on a set schedule."
+        }
+      ],
+      "key": "211.68(b)-4",
+      "version": "v1",
+      "content_hash": "1e58cb2a1921",
+      "url": "https://provengmp.org/rules/211/68#211.68(b)-4"
+    },
+    {
+      "id": "211.68(b)-5",
+      "citation": "21 CFR 211.68(b)",
+      "quote": "In such instances a written record of the program shall be maintained along with appropriate validation data.",
+      "type": "rule",
+      "plain": "Calculated data may be left out of the backup only when the firm keeps a written record of the program that does the calculation and the data that validated it. Then the result can always be worked out again and trusted.",
+      "pair": {
+        "must": "The system must let calculated data be left out once the program record and its validation data are on file.",
+        "must_not": "Data is never left out of the backup without both the program record and its validation data."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_68.r211_68_b_leftOut_must",
+        "must_not": "GmpRules.Part211.S211_68.r211_68_b_leftOut_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_68.r211_68_b_leftOut_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.68(b)-5",
+      "version": "v1",
+      "content_hash": "0a34aeb74efb",
+      "url": "https://provengmp.org/rules/211/68#211.68(b)-5"
+    },
+    {
+      "id": "211.68(b)-6",
+      "citation": "21 CFR 211.68(b)",
+      "quote": "Hard copy or alternative systems, such as duplicates, tapes, or microfilm, designed to assure that backup data are exact and complete and that it is secure from alteration, inadvertent erasures, or loss shall be maintained.",
+      "type": "rule",
+      "plain": "The backup is an exact and complete copy, and nobody can alter it or erase it, by accident or on purpose. Losing the working data does not touch the backup.",
+      "pair": {
+        "must": "The system must let the firm restore all its data from the backup.",
+        "must_not": "The backup never differs from what was entered, even after the working data is lost or someone tries to erase or overwrite the backup."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_68.r211_68_b_backup_must",
+        "must_not": "GmpRules.Part211.S211_68.r211_68_b_backup_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_68.r211_68_b_backup_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.68(b)-6",
+      "version": "v1",
+      "content_hash": "7f50ea620d34",
+      "url": "https://provengmp.org/rules/211/68#211.68(b)-6"
+    },
+    {
+      "id": "211.68(c)",
+      "citation": "21 CFR 211.68(c)",
+      "quote": "Such automated equipment used for performance of operations addressed by §§ 211.101(c) or (d), 211.103, 211.182, or 211.188(b)(11) can satisfy the requirements included in those sections relating to the performance of an operation by one person and checking by another person if such equipment is used in conformity with this section, and one person checks that the equipment properly performed the operation.",
+      "type": "rule",
+      "plain": "Some steps call for one person to do the work and a second person to check it: dispensing and adding components, calculating yield, cleaning equipment, and significant batch steps. Automated equipment can take the place of the first person, but only if it meets this section, and a person still checks that it did the job properly. No such step ever passes without a person checking it.",
+      "pair": {
+        "must": "The system must accept a step done by conforming automated equipment and checked by one person.",
+        "must_not": "A step done by equipment that does not meet this section, or that no person checked, is never accepted."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_68.r211_68_c_must",
+        "must_not": "GmpRules.Part211.S211_68.r211_68_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_68.r211_68_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_68.no_step_without_a_person_checking"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.68(c)",
+      "version": "v1",
+      "content_hash": "fd369272ad0e",
+      "url": "https://provengmp.org/rules/211/68#211.68(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

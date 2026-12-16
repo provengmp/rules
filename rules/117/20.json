@@ -1,0 +1,241 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.20",
+  "citation": "21 CFR 117.20",
+  "heading": "Plant and grounds",
+  "part": "117",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/117/20",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.20",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Grounds. The grounds about a food plant under the control of the operator must be kept in a condition that will protect against the contamination of food. The methods for adequate maintenance of grounds must include:",
+    "(1) Properly storing equipment, removing litter and waste, and cutting weeds or grass within the immediate vicinity of the plant that may constitute an attractant, breeding place, or harborage for pests.",
+    "(2) Maintaining roads, yards, and parking lots so that they do not constitute a source of contamination in areas where food is exposed.",
+    "(3) Adequately draining areas that may contribute contamination to food by seepage, foot-borne filth, or providing a breeding place for pests.",
+    "(4) Operating systems for waste treatment and disposal in an adequate manner so that they do not constitute a source of contamination in areas where food is exposed.",
+    "(5) If the plant grounds are bordered by grounds not under the operator's control and not maintained in the manner described in paragraphs (a)(1) through (4) of this section, care must be exercised in the plant by inspection, extermination, or other means to exclude pests, dirt, and filth that may be a source of food contamination.",
+    "(b) Plant construction and design. The plant must be suitable in size, construction, and design to facilitate maintenance and sanitary operations for food-production purposes (i.e., manufacturing, processing, packing, and holding). The plant must:",
+    "(1) Provide adequate space for such placement of equipment and storage of materials as is necessary for maintenance, sanitary operations, and the production of safe food.",
+    "(2) Permit the taking of adequate precautions to reduce the potential for allergen cross-contact and for contamination of food, food-contact surfaces, or food-packaging materials with microorganisms, chemicals, filth, and other extraneous material. The potential for allergen cross-contact and for contamination may be reduced by adequate food safety controls and operating practices or effective design, including the separation of operations in which allergen cross-contact and contamination are likely to occur, by one or more of the following means: location, time, partition, air flow systems, dust control systems, enclosed systems, or other effective means.",
+    "(3) Permit the taking of adequate precautions to protect food in installed outdoor bulk vessels by any effective means, including:",
+    "(i) Using protective coverings.",
+    "(ii) Controlling areas over and around the vessels to eliminate harborages for pests.",
+    "(iii) Checking on a regular basis for pests and pest infestation.",
+    "(iv) Skimming fermentation vessels, as necessary.",
+    "(4) Be constructed in such a manner that floors, walls, and ceilings may be adequately cleaned and kept clean and kept in good repair; that drip or condensate from fixtures, ducts and pipes does not contaminate food, food-contact surfaces, or food-packaging materials; and that aisles or working spaces are provided between equipment and walls and are adequately unobstructed and of adequate width to permit employees to perform their duties and to protect against contaminating food, food-contact surfaces, or food-packaging materials with clothing or personal contact.",
+    "(5) Provide adequate lighting in hand-washing areas, dressing and locker rooms, and toilet rooms and in all areas where food is examined, manufactured, processed, packed, or held and where equipment or utensils are cleaned; and provide shatter-resistant light bulbs, fixtures, skylights, or other glass suspended over exposed food in any step of preparation or otherwise protect against food contamination in case of glass breakage.",
+    "(6) Provide adequate ventilation or control equipment to minimize dust, odors and vapors (including steam and noxious fumes) in areas where they may cause allergen cross-contact or contaminate food; and locate and operate fans and other air-blowing equipment in a manner that minimizes the potential for allergen cross-contact and for contaminating food, food-packaging materials, and food-contact surfaces.",
+    "(7) Provide, where necessary, adequate screening or other protection against pests."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part117.S117_20"
+  ],
+  "requirements": [
+    {
+      "id": "117.20(a)-1",
+      "citation": "21 CFR 117.20(a)",
+      "quote": "The grounds about a food plant under the control of the operator must be kept in a condition that will protect against the contamination of food.",
+      "type": "judgment",
+      "plain": "The grounds the operator controls around a food plant are kept so they do not contaminate food. Whether a condition protects food is a judgment; the four methods the regulation requires are the rule in 117.20(a)-2.",
+      "decider": "The plant's maintenance lead, with the person responsible for food safety",
+      "evidence": [
+        "Grounds inspection records: equipment stored, litter, waste, weeds and grass near the plant, standing water",
+        "Pest-control findings at the perimeter and inside",
+        "Condition of roads, yards, parking lots and drains near exposed-food areas"
+      ],
+      "settles_into": {
+        "firm_decides": "How often the grounds are inspected, what the inspection covers, and how fast a finding is put right.",
+        "hard_rule": "The grounds are inspected every {interval} against {the written checklist}; a finding is corrected within {days}, and one near an exposed-food area is corrected before food is exposed there.",
+        "signals": [
+          "pest activity found at the perimeter or inside",
+          "standing water or waste near doors after inspections passed",
+          "dust or dirt traced to yards or roads"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Inspect after storms and construction work as well as on the schedule; that is when drainage and debris problems start."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.20(a)-1",
+      "version": "v1",
+      "content_hash": "b1cb1bb479b4",
+      "url": "https://provengmp.org/rules/117/20#117.20(a)-1"
+    },
+    {
+      "id": "117.20(a)-2",
+      "citation": "21 CFR 117.20(a)",
+      "quote": "The methods for adequate maintenance of grounds must include:",
+      "type": "rule",
+      "plain": "The operator's grounds maintenance includes all four methods the regulation lists: equipment stored properly, and litter, waste, weeds and grass removed or cut near the plant where they could attract or shelter pests (a)(1); roads, yards and parking lots kept from becoming a source of contamination where food is exposed (a)(2); drainage of areas that could contaminate food by seepage, foot-borne filth or pest breeding (a)(3); and waste treatment and disposal operated so they are not a source of contamination (a)(4). If one is missing, the grounds programme is not in effect. How well each is done is the judgment in 117.20(a)-1.",
+      "pair": {
+        "must": "A grounds programme with all four methods in place must be able to take effect.",
+        "must_not": "The grounds programme is never treated as in effect with one of the four methods missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_20.r117_20_a_must",
+        "must_not": "GmpRules.Part117.S117_20.r117_20_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_20.r117_20_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.20(a)-2",
+      "version": "v1",
+      "content_hash": "d895aad993a1",
+      "url": "https://provengmp.org/rules/117/20#117.20(a)-2"
+    },
+    {
+      "id": "117.20(a)(5)",
+      "citation": "21 CFR 117.20(a)(5)",
+      "quote": "If the plant grounds are bordered by grounds not under the operator's control and not maintained in the manner described in paragraphs (a)(1) through (4) of this section, care must be exercised in the plant by inspection, extermination, or other means to exclude pests, dirt, and filth that may be a source of food contamination.",
+      "type": "rule",
+      "plain": "When neighbouring land the operator does not control is not kept the way (a)(1)-(4) require, the plant itself guards against pests, dirt and filth from it, by inspection, extermination or other means. A neglected border with no such guard in place blocks the grounds programme, however well the operator's own grounds are kept. Which means are enough is the firm's call, written into its pest-control programme.",
+      "pair": {
+        "must": "Where the border is maintained, or where it is not and the plant guards against it, the grounds programme must be able to take effect.",
+        "must_not": "A plant bordered by unmaintained land never treats its grounds programme as in effect without inspection, extermination or other means in the plant to exclude pests, dirt and filth."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_20.r117_20_a_must",
+        "must_not": "GmpRules.Part117.S117_20.r117_20_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_20.r117_20_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_20.unguarded_border_blocks"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Trend pest-trap catches by the side of the plant facing the neighbour; a rise there is the first sign the guard is not enough."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.20(a)(5)",
+      "version": "v1",
+      "content_hash": "add962eed517",
+      "url": "https://provengmp.org/rules/117/20#117.20(a)(5)"
+    },
+    {
+      "id": "117.20(b)-1",
+      "citation": "21 CFR 117.20(b)",
+      "quote": "The plant must be suitable in size, construction, and design to facilitate maintenance and sanitary operations for food-production purposes (i.e., manufacturing, processing, packing, and holding). The plant must:",
+      "type": "judgment",
+      "plain": "The plant is big enough and built and laid out so it can be maintained and kept sanitary for manufacturing, processing, packing and holding food. It provides adequate space for equipment and materials (b)(1); permits adequate precautions against allergen cross-contact and contamination (b)(2, see 117.20(b)(2)); permits outdoor bulk vessels to be protected (covers, pest control around them, regular checks for pests, skimming of fermentation vessels as necessary) (b)(3); has floors, walls and ceilings that can be cleaned and kept in repair, and aisles and working space wide and clear enough (b)(4); adequate lighting where people wash, change, use the toilet, and where food is examined, made, packed or held and equipment is cleaned (b)(5); adequate ventilation, with fans placed and run so they do not carry allergens or contamination to food (b)(6); and screening or other protection against pests where necessary (b)(7). Whether each is adequate is a judgment. The two yes/no parts of (b)(4) and (b)(5), drip and glass, are rules below.",
+      "decider": "Facilities engineering, with the approval of the person responsible for food safety",
+      "evidence": [
+        "Floor plan with equipment, material storage, and the paths of people, materials and air",
+        "Light levels at inspection, processing and cleaning points",
+        "Places that are hard to reach for cleaning, and the repair record of floors, walls and ceilings",
+        "Outdoor bulk vessels and their covers, and the pest and environmental findings"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area: the minimum aisle and clearance width, the light level where food is examined or equipment cleaned, the ventilation and air-flow direction, where screens are fitted, and how outdoor bulk vessels are protected and checked.",
+        "hard_rule": "Each area meets {clearance width}, {light level} and {ventilation and air flow} as written; outdoor bulk vessels are covered and checked for pests every {interval}; an area that falls short is not used for exposed food until it is put right.",
+        "signals": [
+          "cleaning findings in places that are hard to reach",
+          "condensation, dust or odor complaints",
+          "pest findings near openings or bulk vessels",
+          "foreign material traced to the building"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.20(b)-1",
+      "version": "v1",
+      "content_hash": "87ee30288eac",
+      "url": "https://provengmp.org/rules/117/20#117.20(b)-1"
+    },
+    {
+      "id": "117.20(b)(2)",
+      "citation": "21 CFR 117.20(b)(2)",
+      "quote": "Permit the taking of adequate precautions to reduce the potential for allergen cross-contact and for contamination of food, food-contact surfaces, or food-packaging materials with microorganisms, chemicals, filth, and other extraneous material.",
+      "type": "judgment",
+      "plain": "The plant's design lets the firm separate operations where allergen cross-contact or contamination is likely, by location, time, partition, air flow, dust control, enclosed systems, or other effective means. Which means are adequate for each operation is a judgment.",
+      "decider": "The person responsible for food safety, with facilities engineering",
+      "evidence": [
+        "Which allergens and contaminants each operation handles",
+        "How operations are separated: location, time, partitions, air flow, dust control, enclosed systems",
+        "Allergen and environmental test results, and changeover cleaning records"
+      ],
+      "settles_into": {
+        "firm_decides": "Which operations are separated from which, and by what means.",
+        "hard_rule": "{Operation A} and {operation B} are separated by {means}; they never run together unless {condition}, and a changeover between them is completed and recorded before the second starts.",
+        "signals": [
+          "undeclared allergen found in product",
+          "environmental positives next to a separated operation",
+          "changeover records missing or late"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Map air flow as well as walls: dust from a dry allergen room travels on air the floor plan does not show."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.20(b)(2)",
+      "version": "v1",
+      "content_hash": "2377b223d6cd",
+      "url": "https://provengmp.org/rules/117/20#117.20(b)(2)"
+    },
+    {
+      "id": "117.20(b)(4)",
+      "citation": "21 CFR 117.20(b)(4)",
+      "quote": "that drip or condensate from fixtures, ducts and pipes does not contaminate food, food-contact surfaces, or food-packaging materials;",
+      "type": "rule",
+      "plain": "Food, food-contact surfaces and food-packaging materials are exposed beneath fixtures, ducts and pipes only while no drip or condensate from them can reach them. Condensation forming over an exposed food stops that exposure at once, until it is cleared or the food is protected.",
+      "pair": {
+        "must": "Food must be able to be exposed where nothing can drip or condense onto it.",
+        "must_not": "Food, food-contact surfaces or food-packaging materials are never exposed where drip or condensate from fixtures, ducts or pipes can reach them."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_20.r117_20_b4_must",
+        "must_not": "GmpRules.Part117.S117_20.r117_20_b4_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_20.r117_20_b4_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_20.condensate_stops"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.20(b)(4)",
+      "version": "v1",
+      "content_hash": "0dff560c72f6",
+      "url": "https://provengmp.org/rules/117/20#117.20(b)(4)"
+    },
+    {
+      "id": "117.20(b)(5)",
+      "citation": "21 CFR 117.20(b)(5)",
+      "quote": "provide shatter-resistant light bulbs, fixtures, skylights, or other glass suspended over exposed food in any step of preparation or otherwise protect against food contamination in case of glass breakage.",
+      "type": "rule",
+      "plain": "Exposed food is never under suspended glass (bulbs, fixtures, skylights or other glass) at any step unless the glass is shatter-resistant or the food is otherwise protected if it breaks. Following the ProvenGMP baseline, both routes the regulation names stay in the rule, each with its condition.",
+      "pair": {
+        "must": "Food must be able to be exposed under shatter-resistant or guarded glass, or where no glass hangs above.",
+        "must_not": "Food is never exposed under suspended glass that is neither shatter-resistant nor guarded against breakage."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_20.r117_20_b5_must",
+        "must_not": "GmpRules.Part117.S117_20.r117_20_b5_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_20.r117_20_b5_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep a register of every glass and brittle-plastic item over food areas, and check it on a schedule; a breakage procedure says what product is held and how the area is cleared."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.20(b)(5)",
+      "version": "v2",
+      "content_hash": "3edb151d92d8",
+      "url": "https://provengmp.org/rules/117/20#117.20(b)(5)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

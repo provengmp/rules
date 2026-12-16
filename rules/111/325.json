@@ -1,0 +1,88 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.325",
+  "citation": "21 CFR 111.325",
+  "heading": "Under this subpart J, what records must you make and keep?",
+  "part": "111",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/111/325",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.325",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep records required under this subpart J in accordance with subpart P of this part.",
+    "(b) You must make and keep the following records:",
+    "(1) Written procedures for laboratory operations, including written procedures for the tests and examinations that you conduct to determine whether specifications are met;",
+    "(2) Documentation that laboratory methodology established in accordance with this subpart J is followed.",
+    "(i) The person who conducts the testing and examination must document, at the time of performance, that laboratory methodology established in accordance with this subpart J is followed.",
+    "(ii) The documentation for laboratory tests and examinations must include the results of the testing and examination."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartJ"
+  ],
+  "requirements": [
+    {
+      "id": "111.325(a)",
+      "citation": "21 CFR 111.325(a)-(b)",
+      "quote": "You must make and keep records required under this subpart J in accordance with subpart P of this part. (b) You must make and keep the following records:",
+      "type": "rule",
+      "plain": "The laboratory's procedures, and proof that its methods were followed, are kept. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every required laboratory record must be put into retention.",
+        "must_not": "A laboratory record is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.325(a)",
+      "version": "v2",
+      "content_hash": "f08e33796fca",
+      "url": "https://provengmp.org/rules/111/325#111.325(a)"
+    },
+    {
+      "id": "111.325(b)(2)",
+      "citation": "21 CFR 111.325(b)(2)(i)-(ii)",
+      "quote": "The person who conducts the testing and examination must document, at the time of performance, that laboratory methodology established in accordance with this subpart J is followed. (ii) The documentation for laboratory tests and examinations must include the results of the testing and examination.",
+      "type": "rule",
+      "plain": "The person who does the test writes down, while doing it, that the method was followed and what the result was. Every result stays in the record, passing and failing, first tests and retests. A failing result stands; it is set aside only when quality control personnel invalidate it on a documented assignable cause, and the record keeps the failing result with that cause. Retesting into compliance and averaging a failure away are never allowed (follows the ProvenGMP baseline on retests, from FDA's OOS guidance).",
+      "pair": {
+        "must": "The system must let a complete laboratory entry be accepted.",
+        "must_not": "An entry is never accepted when someone else wrote it, when it was written later, when it has no results, when it leaves out any result, or when it sets a result aside without a documented assignable cause and quality control personnel's invalidation."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartJ.r111_325_must",
+        "must_not": "GmpRules.Part111.SubpartJ.r111_325_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartJ.r111_325_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartJ.dropped_result_fails",
+          "GmpRules.Part111.SubpartJ.invalidation_needs_cause_and_qc"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Release despite a failing result that was not invalidated, after a full investigation (FDA's OOS guidance describes this rarer path).",
+          "risk": "Product that truly fails its specification reaches customers on an argument rather than a cause.",
+          "control": "Only through the firm's documented OOS procedure, with a full written investigation and quality control personnel's signed decision, keeping every result on the record (as in the ProvenGMP baseline)."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.325(b)(2)",
+      "version": "v3",
+      "content_hash": "dc3161fdf528",
+      "url": "https://provengmp.org/rules/111/325#111.325(b)(2)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

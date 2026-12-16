@@ -1,0 +1,128 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.77",
+  "citation": "21 CFR 111.77",
+  "heading": "What must you do if established specifications are not met?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/77",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.77",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) For specifications established under § 111.70(a), (b)(2), (b)(3), (c), (d), (e), and (g) that you do not meet, quality control personnel, in accordance with the requirements in subpart F of this part, must reject the component, dietary supplement, package or label unless such personnel approve a treatment, an in-process adjustment, or reprocessing that will ensure the quality of the finished dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record. No finished batch of dietary supplements may be released for distribution unless it complies with § 111.123(b).",
+    "(b) For specifications established under § 111.70(b)(1) that you do not meet, quality control personnel must reject the component and the component must not be used in manufacturing the dietary supplement.",
+    "(c) For specifications established under § 111.70(f) that you do not meet, quality control personnel must reject the product and the product may not be packaged or labeled for distribution as a dietary supplement."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE",
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.77(a)-1",
+      "citation": "21 CFR 111.77(a)",
+      "quote": "For specifications established under § 111.70(a), (b)(2), (b)(3), (c), (d), (e), and (g) that you do not meet, quality control personnel, in accordance with the requirements in subpart F of this part, must reject the component, dietary supplement, package or label unless such personnel approve a treatment, an in-process adjustment, or reprocessing that will ensure the quality of the finished dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record.",
+      "type": "rule",
+      "plain": "When something fails a specification, quality control personnel reject it. There is one other way: they approve a correction that will really make it good. Nobody else can do either, and nobody decides about work they performed or supervised (follows the ProvenGMP baseline). Rejected material stays unusable unless quality control personnel later approve reprocessing after a material review, as 111.90(a) allows; it is then used only under that approved correction.",
+      "pair": {
+        "must": "Quality control personnel must reject what failed and was not corrected.",
+        "must_not": "Failed material is never used without a correction approved by quality control personnel, and rejected material is never used unless they have since approved its reprocessing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_77_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_77_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_77_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.only_qc_rejects",
+          "GmpRules.Part111.SubpartE.only_qc_approves_fix",
+          "GmpRules.Part111.SubpartE.no_self_approved_fix",
+          "GmpRules.Part111.SubpartE.no_self_rejection",
+          "GmpRules.Part111.SubpartE.rejected_can_be_reprocessed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.77(a)-1",
+      "version": "v3",
+      "content_hash": "4ce51905143a",
+      "url": "https://provengmp.org/rules/111/77#111.77(a)-1"
+    },
+    {
+      "id": "111.77(a)-2",
+      "citation": "21 CFR 111.77(a)",
+      "quote": "No finished batch of dietary supplements may be released for distribution unless it complies with § 111.123(b).",
+      "type": "rule",
+      "plain": "No finished batch is released for distribution unless it meets 111.123(b): every component meets its identity specification, every product specification is met, it was made and held so as to prevent adulteration, and received product is identified and matches the order. This holds for every finished batch, corrected or not; a correction brings no shortcut. A batch outside the subset that a sound statistical sampling plan selects for testing meets the product specifications on the plan, with no result of its own, unless a failing result stands on its record (111.75(c), D9 and D3).",
+      "pair": {
+        "must": "The system must let quality control personnel release a finished batch that meets 111.123(b).",
+        "must_not": "No finished batch, corrected or not, is ever released while it fails 111.123(b)."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.r111_123_must",
+        "must_not": "GmpRules.Part111.SubpartF.r111_123_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.r111_123_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartF.failed_spec_bars_batch",
+          "GmpRules.Part111.SubpartE.r111_90_c_mustNot",
+          "GmpRules.Part111.SubpartF.unsampled_batch_releasable"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.77(a)-2",
+      "version": "v3",
+      "content_hash": "e312b6d259a2",
+      "url": "https://provengmp.org/rules/111/77#111.77(a)-2"
+    },
+    {
+      "id": "111.77(b)",
+      "citation": "21 CFR 111.77(b)",
+      "quote": "For specifications established under § 111.70(b)(1) that you do not meet, quality control personnel must reject the component and the component must not be used in manufacturing the dietary supplement.",
+      "type": "rule",
+      "plain": "A component that is not what it is supposed to be is rejected. There is no correction for the wrong ingredient, and nobody can approve one.",
+      "pair": {
+        "must": "Quality control personnel must reject a component that fails its identity specification.",
+        "must_not": "A component that fails its identity specification is never used, whoever approves it."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_77_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_77_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_77_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.wrong_identity_has_no_fix"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.77(b)",
+      "version": "v2",
+      "content_hash": "5bc593eb4ac3",
+      "url": "https://provengmp.org/rules/111/77#111.77(b)"
+    },
+    {
+      "id": "111.77(c)",
+      "citation": "21 CFR 111.77(c)",
+      "quote": "For specifications established under § 111.70(f) that you do not meet, quality control personnel must reject the product and the product may not be packaged or labeled for distribution as a dietary supplement.",
+      "type": "rule",
+      "plain": "If a product received for packaging or labeling is not what was ordered, it is rejected and is not packaged. There is no correction here either.",
+      "pair": {
+        "must": "Quality control personnel must reject received product that fails its specification.",
+        "must_not": "Received product that fails its specification is never packaged or labeled, whoever approves it."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_77_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_77_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_77_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.77(c)",
+      "version": "v2",
+      "content_hash": "6e8f5da92679",
+      "url": "https://provengmp.org/rules/111/77#111.77(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

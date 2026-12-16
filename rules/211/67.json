@@ -1,0 +1,220 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.67",
+  "citation": "21 CFR 211.67",
+  "heading": "Equipment cleaning and maintenance",
+  "part": "211",
+  "subpart": "D",
+  "url": "https://provengmp.org/rules/211/67",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.67",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Equipment and utensils shall be cleaned, maintained, and, as appropriate for the nature of the drug, sanitized and/or sterilized at appropriate intervals to prevent malfunctions or contamination that would alter the safety, identity, strength, quality, or purity of the drug product beyond the official or other established requirements.",
+    "(b) Written procedures shall be established and followed for cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing, or holding of a drug product. These procedures shall include, but are not necessarily limited to, the following:",
+    "(1) Assignment of responsibility for cleaning and maintaining equipment;",
+    "(2) Maintenance and cleaning schedules, including, where appropriate, sanitizing schedules;",
+    "(3) A description in sufficient detail of the methods, equipment, and materials used in cleaning and maintenance operations, and the methods of disassembling and reassembling equipment as necessary to assure proper cleaning and maintenance;",
+    "(4) Removal or obliteration of previous batch identification;",
+    "(5) Protection of clean equipment from contamination prior to use;",
+    "(6) Inspection of equipment for cleanliness immediately before use.",
+    "(c) Records shall be kept of maintenance, cleaning, sanitizing, and inspection as specified in §§ 211.180 and 211.182."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_67"
+  ],
+  "requirements": [
+    {
+      "id": "211.67(a)-1",
+      "citation": "21 CFR 211.67(a)",
+      "quote": "Equipment and utensils shall be cleaned, maintained",
+      "type": "rule",
+      "plain": "Equipment and utensils are never used dirty or with maintenance overdue. Using equipment makes it dirty, so the strict reading taken here (D0) is a full cleaning between every two batches, even two batches of the same product.",
+      "pair": {
+        "must": "The system must let clean, maintained, inspected equipment be used for a batch.",
+        "must_not": "Equipment is never put into use dirty or with its maintenance overdue, and a second batch never starts straight after the first without cleaning."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_67.ready_equipment_must",
+        "must_not": "GmpRules.Part211.S211_67.r211_67_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_67.ready_equipment_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_67.never_used_unless_ready",
+          "GmpRules.Part211.S211_67.no_second_batch_without_cleaning"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Run a campaign: several batches of the same product one after another, with a lighter cleaning between them and a full cleaning at the end.",
+          "risk": "Residue, breakdown products, or microbes build up from batch to batch, and one bad batch can carry over into every batch after it.",
+          "control": "Only through the firm's own documented change process: a study that sets the greatest number of batches and days in a campaign, a defined cleaning between batches, and a full cleaning whenever the product changes or the limit is reached."
+        }
+      ],
+      "key": "211.67(a)-1",
+      "version": "v2",
+      "content_hash": "34eb3b939708",
+      "url": "https://provengmp.org/rules/211/67#211.67(a)-1"
+    },
+    {
+      "id": "211.67(a)-2",
+      "citation": "21 CFR 211.67(a)",
+      "quote": "as appropriate for the nature of the drug, sanitized and/or sterilized at appropriate intervals to prevent malfunctions or contamination that would alter the safety, identity, strength, quality, or purity of the drug product beyond the official or other established requirements",
+      "type": "judgment",
+      "plain": "For each product, someone decides whether the equipment also needs to be sanitized or sterilized, and how often cleaning, sanitizing, sterilizing, and maintenance are done, so that nothing breaks down or carries over into the product.",
+      "decider": "Quality control unit, with production and engineering",
+      "evidence": [
+        "The nature of the drug: sterile or not, potency, solubility, and whether it supports microbial growth",
+        "Cleaning validation, with residue limits that have a safety basis",
+        "The longest time equipment may stand dirty before cleaning, and clean before use",
+        "Breakdown and repair history against the maintenance schedule"
+      ],
+      "settles_into": {
+        "firm_decides": "For each product and piece of equipment, whether sanitizing or sterilizing is needed, the interval for each of cleaning, sanitizing, sterilizing, and maintenance, the residue limit, and the dirty-hold and clean-hold times.",
+        "hard_rule": "No equipment is used for {product} if {cleaning, sanitizing, sterilizing, or maintenance} is past {its interval}, its {dirty-hold or clean-hold time} is exceeded, or its last residue result is above {limit}.",
+        "signals": [
+          "residue results over the limit",
+          "breakdowns between scheduled maintenance",
+          "microbial findings on equipment"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.67(a)-2",
+      "version": "v2",
+      "content_hash": "3139794d2ed4",
+      "url": "https://provengmp.org/rules/211/67#211.67(a)-2"
+    },
+    {
+      "id": "211.67(b)-1",
+      "citation": "21 CFR 211.67(b)",
+      "quote": "Written procedures shall be established and followed for cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing, or holding of a drug product.",
+      "type": "rule",
+      "plain": "Cleaning and maintenance run under written procedures, and the procedures are followed as written. This includes small items such as scoops and spatulas. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Cleaning or maintenance done by its written procedure is carried out and logged as followed.",
+        "must_not": "No cleaning or maintenance is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.67(b)-1",
+      "version": "v2",
+      "content_hash": "77fee459b53b",
+      "url": "https://provengmp.org/rules/211/67#211.67(b)-1"
+    },
+    {
+      "id": "211.67(b)-2",
+      "citation": "21 CFR 211.67(b)(1)-(6)",
+      "quote": "These procedures shall include, but are not necessarily limited to, the following:",
+      "type": "rule",
+      "plain": "The written procedure covers six things: (1) who is responsible; (2) schedules; (3) the methods, equipment, and materials, including how to take equipment apart and put it back together; (4) removing the previous batch's identification; (5) protecting clean equipment until it is used; and (6) inspecting it for cleanliness immediately before use. A procedure missing any of the six does not take effect.",
+      "pair": {
+        "must": "The system must let a procedure with all six parts take effect.",
+        "must_not": "A cleaning and maintenance procedure never takes effect with one of the six parts missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_67.r211_67_b_must",
+        "must_not": "GmpRules.Part211.S211_67.r211_67_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_67.r211_67_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.67(b)-2",
+      "version": "v1",
+      "content_hash": "7567d1b450a8",
+      "url": "https://provengmp.org/rules/211/67#211.67(b)-2"
+    },
+    {
+      "id": "211.67(b)(4)",
+      "citation": "21 CFR 211.67(b)(4)",
+      "quote": "Removal or obliteration of previous batch identification;",
+      "type": "rule",
+      "plain": "Before equipment is used for a new batch, every label or marking from the previous batch is removed or made unreadable, so nobody can mistake one batch for another.",
+      "pair": {
+        "must": "The system must let equipment be used once the old identification is gone and everything else is ready.",
+        "must_not": "Equipment is never put into use while it still carries the previous batch's identification."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_67.ready_equipment_must",
+        "must_not": "GmpRules.Part211.S211_67.r211_67_b4_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_67.ready_equipment_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.67(b)(4)",
+      "version": "v1",
+      "content_hash": "19fa57aeaa85",
+      "url": "https://provengmp.org/rules/211/67#211.67(b)(4)"
+    },
+    {
+      "id": "211.67(b)(5)-(6)",
+      "citation": "21 CFR 211.67(b)(5)-(6)",
+      "quote": "(5) Protection of clean equipment from contamination prior to use; (6) Inspection of equipment for cleanliness immediately before use.",
+      "type": "rule",
+      "plain": "Clean equipment is protected until it is used; if it is left exposed, it is cleaned again. Then it is inspected for cleanliness immediately before use. The strict reading taken here (D0) of 'immediately' is that nothing comes between the inspection and the start of the batch. An inspection from the day before, or the shift before, does not count.",
+      "pair": {
+        "must": "The system must let equipment that was just inspected and found clean be used.",
+        "must_not": "Equipment is never put into use on an old inspection, after a failed inspection, or after being left unprotected."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_67.ready_equipment_must",
+        "must_not": "GmpRules.Part211.S211_67.r211_67_b6_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_67.ready_equipment_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_67.stale_inspection_blocks_use",
+          "GmpRules.Part211.S211_67.unprotected_equipment_blocked",
+          "GmpRules.Part211.S211_67.failed_inspection_blocks_use"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Allow a set time between the inspection and the start of the batch (for example, one hour).",
+          "risk": "Dust, condensation, or a person gets to the equipment after the inspection, and nobody looks again.",
+          "control": "Only through the firm's own documented change process: a written maximum time with a reason, covered equipment during the wait, and a new inspection when the time runs out or the cover is opened."
+        }
+      ],
+      "key": "211.67(b)(5)-(6)",
+      "version": "v1",
+      "content_hash": "d52f8205eebf",
+      "url": "https://provengmp.org/rules/211/67#211.67(b)(5)-(6)"
+    },
+    {
+      "id": "211.67(c)",
+      "citation": "21 CFR 211.67(c)",
+      "quote": "Records shall be kept of maintenance, cleaning, sanitizing, and inspection as specified in §§ 211.180 and 211.182.",
+      "type": "rule",
+      "plain": "Cleaning, maintenance, sanitizing, and inspection are recorded in the equipment's log. The strict reading taken here (D0) is that the entry is made before the equipment is used, so work that is not on record does not make equipment ready. What each entry contains and how long it is kept come from 211.182 and 211.180.",
+      "pair": {
+        "must": "The system must let equipment be used once its cleaning, maintenance, sanitizing (where its procedure calls for it), and inspection are on record.",
+        "must_not": "Equipment is never put into use while its cleaning, maintenance, sanitizing, or inspection is missing from the record, and equipment whose procedure calls for sanitizing is never used unsanitized."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_67.ready_equipment_must",
+        "must_not": "GmpRules.Part211.S211_67.r211_67_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_67.ready_equipment_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_67.r211_67_sanitize_mustNot",
+          "GmpRules.Part211.S211_67.sanitizing_needs_its_record"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.67(c)",
+      "version": "v2",
+      "content_hash": "f616d4404bfa",
+      "url": "https://provengmp.org/rules/211/67#211.67(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.320",
+  "citation": "21 CFR 111.320",
+  "heading": "What requirements apply to laboratory methods for testing and examination?",
+  "part": "111",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/111/320",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.320",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must verify that the laboratory examination and testing methodologies are appropriate for their intended use.",
+    "(b) You must identify and use an appropriate scientifically valid method for each established specification for which testing or examination is required to determine whether the specification is met."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartJ"
+  ],
+  "requirements": [
+    {
+      "id": "111.320",
+      "citation": "21 CFR 111.320(a)-(b)",
+      "quote": "You must verify that the laboratory examination and testing methodologies are appropriate for their intended use. (b) You must identify and use an appropriate scientifically valid method for each established specification for which testing or examination is required to determine whether the specification is met.",
+      "type": "rule",
+      "plain": "Each specification that needs a test has a named, scientifically valid method, and the firm has verified that the method works for this use. A method that is right for the raw herb may be wrong for the finished tablet. The model checks that the verification was done and recorded; whether the science is sound stays a judgment.",
+      "pair": {
+        "must": "The system must let a named, valid, verified method be used.",
+        "must_not": "A method is never used to decide about a specification before it was verified for that use."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartJ.r111_320_must",
+        "must_not": "GmpRules.Part111.SubpartJ.r111_320_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartJ.r111_320_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartJ.valid_but_unverified_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.320",
+      "version": "v1",
+      "content_hash": "f80058ce22fb",
+      "url": "https://provengmp.org/rules/111/320#111.320"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

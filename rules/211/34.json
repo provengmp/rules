@@ -1,0 +1,72 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.34",
+  "citation": "21 CFR 211.34",
+  "heading": "Consultants",
+  "part": "211",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/211/34",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.34",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Consultants advising on the manufacture, processing, packing, or holding of drug products shall have sufficient education, training, and experience, or any combination thereof, to advise on the subject for which they are retained. Records shall be maintained stating the name, address, and qualifications of any consultants and the type of service they provide."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.Personnel"
+  ],
+  "requirements": [
+    {
+      "id": "211.34-1",
+      "citation": "21 CFR 211.34",
+      "quote": "Consultants advising on the manufacture, processing, packing, or holding of drug products shall have sufficient education, training, and experience, or any combination thereof, to advise on the subject for which they are retained.",
+      "type": "judgment",
+      "plain": "A consultant is qualified in the subject they are hired to advise on.",
+      "decider": "The quality unit, before the engagement",
+      "evidence": [
+        "Consultant's CV and credentials",
+        "Relevant prior work in the subject"
+      ],
+      "settles_into": {
+        "firm_decides": "For each subject a consultant may be retained to advise on, the education, training, and experience that qualify a consultant, and who confirms it before the engagement.",
+        "hard_rule": "No consultant advises on {subject} until {the quality unit} has recorded that the consultant meets {the firm's qualification criteria for that subject}.",
+        "signals": [
+          "advice that later proved wrong or had to be reversed",
+          "a consultant engaged on a subject outside the one they were qualified for"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.34-1",
+      "version": "v2",
+      "content_hash": "1546d5d5f014",
+      "url": "https://provengmp.org/rules/211/34#211.34-1"
+    },
+    {
+      "id": "211.34-2",
+      "citation": "21 CFR 211.34",
+      "quote": "Records shall be maintained stating the name, address, and qualifications of any consultants and the type of service they provide.",
+      "type": "rule",
+      "plain": "No consultant is engaged without a record of their name, address, qualifications and the type of service.",
+      "pair": {
+        "must": "The system must let a consultant with a complete record be engaged.",
+        "must_not": "No consultant is engaged without a record holding all four items."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Personnel.r211_34_record_must",
+        "must_not": "GmpRules.Part211.Personnel.r211_34_record_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Personnel.r211_34_record_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.34-2",
+      "version": "v2",
+      "content_hash": "bc28fa5d4cd0",
+      "url": "https://provengmp.org/rules/211/34#211.34-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

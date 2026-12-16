@@ -1,0 +1,548 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Equipment: design, cleaning, calibration, and maintenance",
+  "citation": "ProvenGMP cosmetics baseline: Equipment: design, cleaning, calibration, and maintenance",
+  "heading": "Equipment: design, cleaning, calibration, and maintenance",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/equipment",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "equipment",
+    "iso_22716": [
+      "5"
+    ],
+    "parallels": [
+      "211.63",
+      "211.65",
+      "211.67",
+      "211.68",
+      "211.72",
+      "211.182",
+      "111.25",
+      "111.27",
+      "111.30",
+      "111.35",
+      "111.117"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Equipment"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.equipment-1",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "5"
+        ],
+        "parallels": [
+          "211.63",
+          "111.27(a)"
+        ]
+      },
+      "plain": "Each piece of equipment is the right design and size for the cosmetic it makes, and stands where people can run it, clean it, and maintain it. As in the drug rule, the strict reading (D0) is that this is assessed and written down before the equipment makes product, and assessed again when its use, batch size, or location changes. Equipment that was not assessed is not used.",
+      "decider": "The quality function, with production and engineering",
+      "evidence": [
+        "The written intended use: products, batch sizes, and process steps",
+        "Evidence that the equipment performs across that range (installation and operation checks)",
+        "Working capacity compared with the smallest and largest batch",
+        "Access for cleaning, inspection, and maintenance where it is installed"
+      ],
+      "settles_into": {
+        "firm_decides": "For each piece of equipment, the intended use it is assessed for, what the assessment must show, and which changes call for a new assessment.",
+        "hard_rule": "Equipment {equipment} is used only for {intended uses} and only while its assessment, dated {date}, is on file; any of {triggering changes} takes it out of use until it is assessed again.",
+        "signals": [
+          "Batches that fail because of mixing, filling, or heating problems",
+          "Cleaning that keeps failing in the same place",
+          "Maintenance done far more often than planned"
+        ]
+      },
+      "lean": {
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.unassessed_design_blocks"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Assess each piece of equipment for each product family it makes, not the line as a whole. A tank that suits a lotion may not suit a thick cream."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-1",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.equipment-2",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "5"
+        ],
+        "parallels": [
+          "211.65(a)",
+          "111.27(a)"
+        ]
+      },
+      "plain": "A surface that touches the product, or a material that goes into it, does not react with it, shed into it, or soak it up. Equipment is used only after this has been shown for its product-contact surfaces against written requirements. A worn gasket or a corroded blade takes the equipment out of use.",
+      "pair": {
+        "must": "The system must let equipment whose contact surfaces were shown suitable, and that is otherwise ready, be used.",
+        "must_not": "Equipment is never used while its product-contact surfaces have not been shown not to react, shed, or absorb."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.use_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.use_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.use_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.unproven_surface_blocks"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-2",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.equipment-3",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.65(b)",
+          "111.27(a)"
+        ]
+      },
+      "plain": "Lubricants, coolants, and similar substances never reach the product or its materials. The drug rule forbids contact that changes the product; the strict reading taken here (D0) is no contact at all, because a leak is rarely measured while it happens. A leak takes the equipment out of use.",
+      "pair": {
+        "must": "The system must let equipment with no way for a lubricant or coolant to reach the product be used.",
+        "must_not": "Equipment is never used while a lubricant or coolant can reach the product."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.use_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.use_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.use_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.lubricant_contact_blocks"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Allow incidental contact with a lubricant rated for incidental product contact, where full separation is not possible.",
+          "risk": "The lubricant ends up in the product in amounts nobody measured.",
+          "control": "Only through the firm's own documented change process, with a written assessment of the lubricant, a limit on how much may reach the product, and a check that the limit is met."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-3",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-3",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.equipment-4",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "5"
+        ],
+        "parallels": [
+          "211.67(a)-1",
+          "111.27(d)"
+        ]
+      },
+      "plain": "Equipment and utensils are never used dirty or with maintenance overdue. Using equipment makes it dirty, so the strict reading taken here (D0) is a full cleaning, and sanitizing where the firm's rule calls for it, between every two batches, even two batches of the same product.",
+      "pair": {
+        "must": "The system must let equipment that was cleaned after its last batch, with no maintenance overdue, be used.",
+        "must_not": "Equipment is never used for a batch while it is not cleaned after the last batch or while its maintenance is overdue."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.use_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.use_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.use_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.dirty_blocks",
+          "GmpRules.Cosmetics.Equipment.overdue_maintenance_blocks"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Campaign production: several batches of the same product in a row with only a minor clean between them.",
+          "risk": "Residue and microbes build up over the campaign and reach a later batch.",
+          "control": "Only through the firm's own documented change process, with a maximum campaign length, a full clean at its end, and data showing that the minor clean keeps residue and microbes within limits."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-4",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.equipment-5",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "5"
+        ],
+        "parallels": [
+          "211.67(a)-2",
+          "111.27(d)"
+        ]
+      },
+      "plain": "For each product and piece of equipment, the firm decides whether sanitizing is needed as well as cleaning, and how often cleaning, sanitizing, and maintenance are done, so that nothing breaks down or carries over into the product. Water-based cosmetics feed microbes, so sanitizing is the usual answer for them.",
+      "decider": "The quality function, with production",
+      "evidence": [
+        "The product: water content, preservative system, and how easily microbes grow in it",
+        "Results of cleaning checks and microbial tests of equipment surfaces",
+        "Equipment history: breakdowns, leaks, and wear"
+      ],
+      "settles_into": {
+        "firm_decides": "For each piece of equipment and product, the cleaning and sanitizing method, how often each is done, and the maintenance schedule.",
+        "hard_rule": "Equipment {equipment} used for {product} is cleaned by {method}, sanitized by {sanitizing method} every {frequency}, and maintained every {maintenance interval}; it is not used when any of these is overdue.",
+        "signals": [
+          "Microbial counts on equipment or product creeping up",
+          "Residue found at inspection before use",
+          "Breakdowns between scheduled maintenance"
+        ]
+      },
+      "lean": {
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.dirty_blocks",
+          "GmpRules.Cosmetics.Equipment.overdue_maintenance_blocks"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Set the frequency from data, not habit: start often, and lengthen the interval only when the cleaning and microbial records show it is safe."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-5",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.equipment-6",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "5"
+        ],
+        "parallels": [
+          "211.67(b)-2",
+          "111.25",
+          "111.35(b)"
+        ]
+      },
+      "plain": "Cleaning and maintenance run under a written procedure. It covers who does the work, the schedule, the methods and materials (including how to take the equipment apart and put it back together), removing the last batch's identification, protecting clean equipment until it is used, and inspecting it for cleanliness immediately before use. The quality function approves it. A procedure missing any of these does not take effect.",
+      "pair": {
+        "must": "The system must let a complete, approved cleaning and maintenance procedure take effect.",
+        "must_not": "A cleaning or maintenance procedure never takes effect while one of its required parts or its approval is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.procedure_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.procedure_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.procedure_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-6",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-6",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.equipment-7",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.67(b)-1",
+          "111.25"
+        ]
+      },
+      "plain": "The written cleaning and maintenance procedures are followed as written. A departure is not following the procedure: it is recorded as a deviation and handled under the deviation procedure (follows the ProvenGMP baseline, that followed does not include a deviation, applied here to cosmetics).",
+      "pair": {
+        "must": "The system must let a run that went as written be accepted.",
+        "must_not": "A departure from the procedure is never accepted unless it is recorded as a deviation, and a run with a deviation never counts as followed."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.run_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.run_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.run_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.deviation_is_not_followed",
+          "GmpRules.Cosmetics.Equipment.unrecorded_departure_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-7",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-7",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.equipment-8",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.67(b)(4)",
+          "211.67(b)(5)-(6)",
+          "111.27(d)"
+        ]
+      },
+      "plain": "Before equipment is used for a new batch, every label or marking from the last batch is removed; clean equipment is protected until it is used, and cleaned again if it was left exposed; and it is inspected for cleanliness immediately before use. As in the drug rule, immediately means nothing comes between the inspection and the start of the batch (D0): an inspection from the shift before does not count.",
+      "pair": {
+        "must": "The system must let equipment that is free of old markings, was protected, and was inspected just before the batch be used.",
+        "must_not": "Equipment is never used while it still carries the last batch's markings, was left unprotected after cleaning, or was not inspected immediately before the batch."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.use_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.use_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.use_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.old_label_blocks",
+          "GmpRules.Cosmetics.Equipment.unprotected_blocks",
+          "GmpRules.Cosmetics.Equipment.stale_inspection_blocks"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-8",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-8",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.equipment-9",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "5"
+        ],
+        "parallels": [
+          "211.68(a)-2",
+          "211.68(a)-3",
+          "111.27(b)",
+          "111.117"
+        ]
+      },
+      "plain": "Every instrument used to measure, weigh, or control the product (balances, thermometers, pH meters, filling machines, and computer-controlled equipment) is calibrated or checked under a written program. It is used only while its calibration is within the firm's interval, the last check passed, and the check is written down. A check with no record does not count.",
+      "pair": {
+        "must": "The system must let an instrument whose recorded check is current and passed be used.",
+        "must_not": "An instrument is never used past its interval, after a failed check, or on a check that was not written down."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.calibration_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.calibration_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.calibration_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.failed_check_not_current",
+          "GmpRules.Cosmetics.Equipment.unrecorded_check_not_current",
+          "GmpRules.Cosmetics.Equipment.calibration_lapse_blocks"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-9",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-9",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.equipment-10",
+      "type": "metric",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "5"
+        ],
+        "parallels": [
+          "211.68(a)-interval",
+          "111.27(b)-interval"
+        ]
+      },
+      "plain": "The firm's written program sets a calibration or check interval for each instrument, and the days since the last check never exceed it. The proof holds for any interval the firm picks.",
+      "measure": "Days since the last calibration or check of each instrument",
+      "threshold": "At most the interval set for that instrument in the firm's written program",
+      "settles_into": {
+        "firm_decides": "The calibration or check interval for each instrument, and the tolerance it must meet.",
+        "hard_rule": "Instrument {instrument} is checked at least every {interval} days against {tolerance}; on day {interval} + 1 without a passing check it comes out of use.",
+        "signals": [
+          "Checks that find the instrument out of tolerance",
+          "Adjustments needed at most checks"
+        ]
+      },
+      "lean": {
+        "current": "GmpRules.Cosmetics.Equipment.Instrument.current",
+        "example": "GmpRules.Cosmetics.Equipment.overdue_for_any_interval"
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Past check results are the best evidence for the interval: lengthen it only after a run of checks that needed no adjustment, and shorten it after any failure."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-10",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-10",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.equipment-11",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "111.113(a)",
+          "111.117",
+          "211.68(a)-2"
+        ]
+      },
+      "plain": "When an instrument fails its check, it stays out of use until it is repaired and passes again. Every batch it measured since its last good check is assessed in writing before that batch is released or used, because the failure may mean those measurements were wrong.",
+      "pair": {
+        "must": "The system must let a repaired instrument that passed again return to use once the batches it measured were assessed.",
+        "must_not": "A failed instrument never returns to use, and the batches it measured are never released, before it is repaired, passes again, and those batches are assessed."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.failedDevice_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.failedDevice_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.failedDevice_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.unassessed_batches_block"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Keep a record of which batches each instrument measured. Without it, a failed check means assessing every batch since the last good one by hand."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-11",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-11",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.equipment-12",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "5"
+        ],
+        "parallels": [
+          "211.182-1",
+          "211.182-3",
+          "211.182-4",
+          "211.67(c)",
+          "111.35(b)"
+        ]
+      },
+      "plain": "Each major piece of equipment has a log of its cleaning, sanitizing, maintenance, and use. Each entry gives the date, the product, and the lot. The person who did the work and a different person who checked it both date and sign or initial the entry; nobody checks their own work. Entries are written in time order, and a forgotten entry is marked late with the day it was written. Work that is not in the log does not make the equipment ready.",
+      "pair": {
+        "must": "The system must accept a complete log entry dated and signed by the person who did the work and by a different person who checked it.",
+        "must_not": "A log entry is never accepted without its date, product, and lot, without both signatures, when the same person did and checked the work, or out of time order."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.log_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.log_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.log_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.self_check_fails",
+          "GmpRules.Cosmetics.Equipment.unsigned_check_fails",
+          "GmpRules.Cosmetics.Equipment.unlogged_work_blocks"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-12",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-12",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.equipment-13",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.68(b)-1",
+          "111.30(a)"
+        ]
+      },
+      "plain": "Only a person authorized at that moment can change a master formula, a record, or data in a computer system, and the system records who changed what and when. An attempt by anyone else changes nothing, and access ends as soon as it is withdrawn.",
+      "pair": {
+        "must": "The system must let an authorized person make a change that is recorded in the audit trail.",
+        "must_not": "A record in a computer system is never changed by someone not authorized at that moment, or without the change being recorded."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.change_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.change_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.change_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.unauthorized_change_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-13",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-13",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.equipment-14",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.68(b)-4",
+          "211.68(b)-6"
+        ]
+      },
+      "plain": "Every record kept in a computer system has a backup that is an exact and complete copy, that nobody can alter or erase, and that has actually been restored from at least once. A backup nobody has restored from does not count.",
+      "pair": {
+        "must": "The system must accept a complete, protected backup that has been restored from.",
+        "must_not": "A backup is never relied on while it is incomplete, can be altered, or has never been restored from."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Equipment.backup_must",
+        "must_not": "GmpRules.Cosmetics.Equipment.backup_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Equipment.backup_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Equipment.unrestorable_backup_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.equipment-14",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/equipment#cosmetics.equipment-14",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

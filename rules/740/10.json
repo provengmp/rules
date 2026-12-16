@@ -1,0 +1,104 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 740.10",
+  "citation": "21 CFR 740.10",
+  "heading": "Labeling of cosmetic products for which adequate substantiation of safety has not been obtained",
+  "part": "740",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/740/10",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-740.10",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Each ingredient used in a cosmetic product and each finished cosmetic product shall be adequately substantiated for safety prior to marketing. Any such ingredient or product whose safety is not adequately substantiated prior to marketing is misbranded unless it contains the following conspicuous statement on the principal display panel:",
+    "Warning—The safety of this product has not been determined.",
+    "(b) An ingredient or product having a history of use in or as a cosmetic may at any time have its safety brought into question by new information that in itself is not conclusive. The warning required by paragraph (a) of this section is not required for such an ingredient or product if:",
+    "(1) The safety of the ingredient or product had been adequately substantiated prior to development of the new information;",
+    "(2) The new information does not demonstrate a hazard to human health; and",
+    "(3) Adequate studies are being conducted to determine expeditiously the safety of the ingredient or product.",
+    "(c) Paragraph (b) of this section does not constitute an exemption to the adulteration provisions of the Act or to any other requirement in the Act or this chapter."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab700",
+    "GmpRules.Part740.Warnings"
+  ],
+  "requirements": [
+    {
+      "id": "740.10(a)-1",
+      "citation": "21 CFR 740.10(a)",
+      "quote": "Each ingredient used in a cosmetic product and each finished cosmetic product shall be adequately substantiated for safety prior to marketing.",
+      "type": "judgment",
+      "plain": "Before a cosmetic is marketed, the firm has shown that every ingredient in it, and the finished product itself, is safe. Whether the evidence is 'adequate' is a judgment. No cosmetic is marketed until its safety, and the safety of each of its ingredients, is substantiated. This follows the ProvenGMP baseline: since 2023-12-29 the Modernization of Cosmetics Regulation Act (MoCRA) makes substantiation mandatory by statute. A cosmetic without adequate substantiation of safety is adulterated whatever its label says (21 U.S.C. 361(g)), the responsible person must ensure that substantiation exists and keep records supporting it (21 U.S.C. 364d(a)), and shipping an adulterated cosmetic is a prohibited act (21 U.S.C. 331(a)). The warning in 740.10(a)-2 therefore only keeps a label from being misbranded; it is never a route to market and never a variation point. 21 CFR 740.10 itself is unchanged since 1975 and still in the eCFR, so the quote stays as FDA wrote it.",
+      "decider": "The firm's qualified safety assessor",
+      "evidence": [
+        "Safety data for each ingredient (published data, supplier data, testing)",
+        "Safety testing or assessment of the finished product as formulated",
+        "Exposure: how much, how often, on what part of the body, and by whom",
+        "Adverse event history for the product and its ingredients"
+      ],
+      "settles_into": {
+        "firm_decides": "What data and review count as adequate substantiation for each ingredient and for the finished product, and who signs the safety assessment.",
+        "hard_rule": "No product is marketed until {the qualified safety assessor} has signed a safety assessment covering every ingredient and the finished product, with {the firm's required data}.",
+        "signals": [
+          "Adverse event reports the safety assessment did not anticipate",
+          "New published information questioning an ingredient's safety"
+        ],
+        "lean": "GmpRules.Part740.Warnings.r740_10_substantiated_mustNot"
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Substantiate each ingredient AND the finished product: ingredients that are safe alone can still irritate together, and the finished formula is what the consumer uses."
+        },
+        {
+          "pattern": "records",
+          "text": "Keep the substantiation records for every product: since MoCRA the responsible person must maintain records supporting adequate substantiation (21 U.S.C. 364d(a)), so the signed safety assessment and its data are the proof the rule held."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "740.10(a)-1",
+      "version": "v3",
+      "content_hash": "b7deb7f75dfa",
+      "url": "https://provengmp.org/rules/740/10#740.10(a)-1",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "740.10(a)-2",
+      "citation": "21 CFR 740.10(a)",
+      "quote": "Any such ingredient or product whose safety is not adequately substantiated prior to marketing is misbranded unless it contains the following conspicuous statement on the principal display panel:",
+      "type": "rule",
+      "plain": "The warning stays a labeling rule: a cosmetic whose safety (or the safety of any of its ingredients) was not substantiated before marketing never ships without the statement 'Warning—The safety of this product has not been determined.' on the principal display panel, printed as 740.2 requires. The one exception is 740.10(b): a product with a history of cosmetic use whose safety was substantiated before new, inconclusive information questioned it, while that information shows no hazard and adequate studies are under way. All three conditions are needed. The exception only excuses the warning statement; it does not excuse anything else in the Act or the regulations, and it is no exemption from the adulteration provisions (740.10(c)). Neither carrying the warning nor meeting the 740.10(b) conditions is ever permission to ship. Following the ProvenGMP baseline, the shipping gate opens only for a product whose safety, and each ingredient's safety, is substantiated, because since MoCRA an unsubstantiated cosmetic is adulterated whatever its label says (21 U.S.C. 361(g)). The warning and the 740.10(b) exception keep the label honest; they do not make the product lawful to sell.",
+      "pair": {
+        "must": "The system must let a product ship when its safety and each ingredient's safety are substantiated and its label obeys this rule.",
+        "must_not": "An unsubstantiated product never ships without the warning on its principal display panel, unless all three 740.10(b) conditions hold; and neither the warning nor the 740.10(b) conditions ever let an unsubstantiated product ship."
+      },
+      "lean": {
+        "must": "GmpRules.Part740.Warnings.r740_10_must",
+        "must_not": "GmpRules.Part740.Warnings.r740_10_mustNot",
+        "do_nothing_fails": "GmpRules.Part740.Warnings.r740_10_doNothingFails",
+        "extra": [
+          "GmpRules.Part740.Warnings.r740_10_ship_mustNot",
+          "GmpRules.Part740.Warnings.warning_is_not_permission",
+          "GmpRules.Part740.Warnings.exemption_is_not_permission",
+          "GmpRules.Part740.Warnings.hazard_ends_exemption",
+          "GmpRules.Part740.Warnings.r740_10_substantiated_must",
+          "GmpRules.Part740.Warnings.r740_10_substantiated_doNothingFails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "740.10(a)-2",
+      "version": "v5",
+      "content_hash": "5a1568436c02",
+      "url": "https://provengmp.org/rules/740/10#740.10(a)-2",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

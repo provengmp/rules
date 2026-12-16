@@ -1,0 +1,296 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.56",
+  "citation": "21 CFR 211.56",
+  "heading": "Sanitation",
+  "part": "211",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/211/56",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.56",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Any building used in the manufacture, processing, packing, or holding of a drug product shall be maintained in a clean and sanitary condition, Any such building shall be free of infestation by rodents, birds, insects, and other vermin (other than laboratory animals). Trash and organic waste matter shall be held and disposed of in a timely and sanitary manner.",
+    "(b) There shall be written procedures assigning responsibility for sanitation and describing in sufficient detail the cleaning schedules, methods, equipment, and materials to be used in cleaning the buildings and facilities; such written procedures shall be followed.",
+    "(c) There shall be written procedures for use of suitable rodenticides, insecticides, fungicides, fumigating agents, and cleaning and sanitizing agents. Such written procedures shall be designed to prevent the contamination of equipment, components, drug product containers, closures, packaging, labeling materials, or drug products and shall be followed. Rodenticides, insecticides, and fungicides shall not be used unless registered and used in accordance with the Federal Insecticide, Fungicide, and Rodenticide Act (7 U.S.C. 135).",
+    "(d) Sanitation procedures shall apply to work performed by contractors or temporary employees as well as work performed by full-time employees during the ordinary course of operations."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_56"
+  ],
+  "requirements": [
+    {
+      "id": "211.56(a)-1",
+      "citation": "21 CFR 211.56(a)",
+      "quote": "Any building used in the manufacture, processing, packing, or holding of a drug product shall be maintained in a clean and sanitary condition",
+      "type": "judgment",
+      "plain": "Every building where drug product is made, packed, or stored is kept clean and sanitary at all times, not only before an inspection.",
+      "decider": "Quality control unit, with facilities management",
+      "evidence": [
+        "Cleaning records compared with the written schedule",
+        "Routine sanitation inspections and how quickly findings are fixed",
+        "Environmental monitoring results, where the product needs them"
+      ],
+      "settles_into": {
+        "firm_decides": "The cleaning schedule for each area, what a sanitation inspection checks, and how fast each kind of finding is fixed.",
+        "hard_rule": "No area is used for {operation} when its cleaning is past {its scheduled date}, or while a {critical sanitation finding} is open longer than {its fix time}.",
+        "signals": [
+          "missed cleanings",
+          "repeat inspection findings",
+          "environmental monitoring excursions"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "211.56(b) supplies the written schedule this judgment is measured against; every area in the building needs a line in it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.56(a)-1",
+      "version": "v2",
+      "content_hash": "dda4e427022c",
+      "url": "https://provengmp.org/rules/211/56#211.56(a)-1"
+    },
+    {
+      "id": "211.56(a)-2",
+      "citation": "21 CFR 211.56(a)",
+      "quote": "Any such building shall be free of infestation by rodents, birds, insects, and other vermin (other than laboratory animals).",
+      "type": "rule",
+      "plain": "No drug operation runs in a building with an infestation. The sentence covers the whole building, so the strict reading taken here (D0) is that operations in the building stop when an infestation is found and start again when it has been eliminated. Animals kept for laboratory testing do not count.",
+      "pair": {
+        "must": "The system must let operations run in a building that is free of infestation.",
+        "must_not": "No drug operation is ever running in a building while an infestation is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_56.r211_56_a_must",
+        "must_not": "GmpRules.Part211.S211_56.r211_56_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_56.r211_56_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_56.infestation_stops_work"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Stop only the affected area and keep the rest of the building running.",
+          "risk": "Pests move. The area that keeps running may already be affected, and product made there is suspect.",
+          "control": "Only through the firm's own documented change process: a written pest-response procedure, a same-day inspection that shows the other areas are clear, quality control unit approval to keep running, and an investigation of product that may have been exposed (211.192)."
+        }
+      ],
+      "key": "211.56(a)-2",
+      "version": "v1",
+      "content_hash": "03ab8a27584b",
+      "url": "https://provengmp.org/rules/211/56#211.56(a)-2"
+    },
+    {
+      "id": "211.56(a)-3",
+      "citation": "21 CFR 211.56(a)",
+      "quote": "Trash and organic waste matter shall be held and disposed of in a timely and sanitary manner.",
+      "type": "judgment",
+      "plain": "Trash and organic waste are held in closed, clean containers and taken away before they smell, leak, or attract pests.",
+      "decider": "Quality control unit, with facilities management",
+      "evidence": [
+        "Waste removal schedule and records",
+        "Condition of waste containers and holding areas on walk-throughs"
+      ],
+      "settles_into": {
+        "firm_decides": "The closed container for each kind of trash and organic waste, and the longest it may be held before removal.",
+        "hard_rule": "No trash or organic waste is held outside {its closed container}, or longer than {its removal time}.",
+        "signals": [
+          "odor, leaks, or pests at waste containers",
+          "removals later than scheduled"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "211.50 covers the same waste once it leaves the building; one schedule can serve both."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.56(a)-3",
+      "version": "v2",
+      "content_hash": "6b49a0d5e3fc",
+      "url": "https://provengmp.org/rules/211/56#211.56(a)-3"
+    },
+    {
+      "id": "211.56(b)-1",
+      "citation": "21 CFR 211.56(b)",
+      "quote": "There shall be written procedures assigning responsibility for sanitation and describing in sufficient detail the cleaning schedules, methods, equipment, and materials to be used in cleaning the buildings and facilities",
+      "type": "rule",
+      "plain": "The written sanitation procedure names who is responsible and describes the cleaning schedules, methods, equipment, and materials. A procedure missing any of the five does not take effect.",
+      "pair": {
+        "must": "The system must let a sanitation procedure with all five parts take effect.",
+        "must_not": "A sanitation procedure never takes effect without naming who is responsible, or without its schedules, methods, equipment, or materials."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_56.r211_56_b_must",
+        "must_not": "GmpRules.Part211.S211_56.r211_56_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_56.r211_56_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_56.no_owner_not_complete"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.56(b)-1",
+      "version": "v1",
+      "content_hash": "396f84c5543f",
+      "url": "https://provengmp.org/rules/211/56#211.56(b)-1"
+    },
+    {
+      "id": "211.56(b)-2",
+      "citation": "21 CFR 211.56(b)",
+      "quote": "such written procedures shall be followed",
+      "type": "rule",
+      "plain": "Cleaning is done as the procedure says. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Cleaning done by its written procedure is carried out and logged as followed.",
+        "must_not": "No cleaning is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.56(b)-2",
+      "version": "v2",
+      "content_hash": "91c0e4e0f788",
+      "url": "https://provengmp.org/rules/211/56#211.56(b)-2"
+    },
+    {
+      "id": "211.56(c)-1",
+      "citation": "21 CFR 211.56(c)",
+      "quote": "There shall be written procedures for use of suitable rodenticides, insecticides, fungicides, fumigating agents, and cleaning and sanitizing agents.",
+      "type": "rule",
+      "plain": "Every pest-control, fumigating, cleaning, and sanitizing agent used in the facility is covered by a written procedure that says how it is used. An agent no procedure covers is not used.",
+      "pair": {
+        "must": "The system must let an agent be used when a written procedure covers it and, for a pesticide, when it is also registered and used as the Act requires.",
+        "must_not": "No pest-control, fumigating, cleaning, or sanitizing agent is ever used without a written procedure that covers it."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_56.r211_56_c_must",
+        "must_not": "GmpRules.Part211.S211_56.r211_56_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_56.r211_56_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.56(c)-1",
+      "version": "v1",
+      "content_hash": "50add445ed90",
+      "url": "https://provengmp.org/rules/211/56#211.56(c)-1"
+    },
+    {
+      "id": "211.56(c)-2",
+      "citation": "21 CFR 211.56(c)",
+      "quote": "Such written procedures shall be designed to prevent the contamination of equipment, components, drug product containers, closures, packaging, labeling materials, or drug products",
+      "type": "judgment",
+      "plain": "The procedures for these agents are written so that the agent itself never ends up on equipment, materials, or product.",
+      "decider": "Quality control unit",
+      "evidence": [
+        "Where, when, and how each agent is applied, and what must be covered or removed first",
+        "Rinse and residue limits for cleaning and sanitizing agents",
+        "Locked, separate storage for pesticides"
+      ],
+      "settles_into": {
+        "firm_decides": "For each agent, where and when it may be applied, what is covered or removed first, its rinse or residue limit, and where it is stored.",
+        "hard_rule": "No {agent} is applied in {area} unless {the listed items are covered or removed}, and no equipment it touched is used until {rinse or residue result} is within {limit}.",
+        "signals": [
+          "residue results over the limit",
+          "agent found on product or materials",
+          "pesticides found outside locked storage"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.56(c)-2",
+      "version": "v2",
+      "content_hash": "adb2a6e73dd8",
+      "url": "https://provengmp.org/rules/211/56#211.56(c)-2"
+    },
+    {
+      "id": "211.56(c)-3",
+      "citation": "21 CFR 211.56(c)",
+      "quote": "and shall be followed",
+      "type": "rule",
+      "plain": "The procedures for these agents are followed as written, by the firm's own people and by an outside pest-control company. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A treatment done by its written procedure is carried out and logged as followed.",
+        "must_not": "No treatment is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.56(c)-3",
+      "version": "v2",
+      "content_hash": "e825c8dc83e8",
+      "url": "https://provengmp.org/rules/211/56#211.56(c)-3"
+    },
+    {
+      "id": "211.56(c)-4",
+      "citation": "21 CFR 211.56(c)",
+      "quote": "Rodenticides, insecticides, and fungicides shall not be used unless registered and used in accordance with the Federal Insecticide, Fungicide, and Rodenticide Act (7 U.S.C. 135).",
+      "type": "rule",
+      "plain": "A rodent, insect, or fungus killer is used only if it is registered under the federal pesticide law and used the way that law requires, which means the way its label says. Some low-risk pesticides are exempt from registration under that law. This sentence says 'registered', so the strict reading taken here (D0) is that an exempt, unregistered product is not used. (The regulation cites 7 U.S.C. 135; the Act now begins at 7 U.S.C. 136.)",
+      "pair": {
+        "must": "The system must let a registered pesticide be used as the Act requires, under a written procedure.",
+        "must_not": "No rodenticide, insecticide, or fungicide is ever used unless it is registered and used in accordance with the Act."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_56.r211_56_c_must",
+        "must_not": "GmpRules.Part211.S211_56.r211_56_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_56.r211_56_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_56.allowed_pesticide_is_registered"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.56(c)-4",
+      "version": "v1",
+      "content_hash": "5873068fedb9",
+      "url": "https://provengmp.org/rules/211/56#211.56(c)-4"
+    },
+    {
+      "id": "211.56(d)",
+      "citation": "21 CFR 211.56(d)",
+      "quote": "Sanitation procedures shall apply to work performed by contractors or temporary employees as well as work performed by full-time employees during the ordinary course of operations.",
+      "type": "rule",
+      "plain": "The same sanitation procedures bind everyone who does the work: full-time staff, temporary staff, and contractors such as a cleaning or pest-control company. Work done outside the procedures is not accepted as done, whoever did it.",
+      "pair": {
+        "must": "The system must accept sanitation work done under the procedures, whichever kind of worker did it.",
+        "must_not": "Sanitation work done outside the procedures is never accepted, and being a contractor or a temporary employee is never an exception."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_56.r211_56_d_must",
+        "must_not": "GmpRules.Part211.S211_56.r211_56_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_56.r211_56_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_56.contractor_gets_no_exception"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.56(d)",
+      "version": "v1",
+      "content_hash": "e8f22c2ae22f",
+      "url": "https://provengmp.org/rules/211/56#211.56(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

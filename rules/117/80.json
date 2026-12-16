@@ -1,0 +1,1020 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.80",
+  "citation": "21 CFR 117.80",
+  "heading": "Processes and controls",
+  "part": "117",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/117/80",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.80",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) General. (1) All operations in the manufacturing, processing, packing, and holding of food (including operations directed to receiving, inspecting, transporting, and segregating) must be conducted in accordance with adequate sanitation principles.",
+    "(2) Appropriate quality control operations must be employed to ensure that food is suitable for human consumption and that food-packaging materials are safe and suitable.",
+    "(3) Overall sanitation of the plant must be under the supervision of one or more competent individuals assigned responsibility for this function.",
+    "(4) Adequate precautions must be taken to ensure that production procedures do not contribute to allergen cross-contact and to contamination from any source.",
+    "(5) Chemical, microbial, or extraneous-material testing procedures must be used where necessary to identify sanitation failures or possible allergen cross-contact and food contamination.",
+    "(6) All food that has become contaminated to the extent that it is adulterated must be rejected, or if appropriate, treated or processed to eliminate the contamination.",
+    "(b) Raw materials and other ingredients. (1) Raw materials and other ingredients must be inspected and segregated or otherwise handled as necessary to ascertain that they are clean and suitable for processing into food and must be stored under conditions that will protect against allergen cross-contact and against contamination and minimize deterioration. Raw materials must be washed or cleaned as necessary to remove soil or other contamination. Water used for washing, rinsing, or conveying food must be safe and of adequate sanitary quality. Water may be reused for washing, rinsing, or conveying food if it does not cause allergen cross-contact or increase the level of contamination of the food.",
+    "(2) Raw materials and other ingredients must either not contain levels of microorganisms that may render the food injurious to the health of humans, or they must be pasteurized or otherwise treated during manufacturing operations so that they no longer contain levels that would cause the product to be adulterated.",
+    "(3) Raw materials and other ingredients susceptible to contamination with aflatoxin or other natural toxins must comply with FDA regulations for poisonous or deleterious substances before these raw materials or other ingredients are incorporated into finished food.",
+    "(4) Raw materials, other ingredients, and rework susceptible to contamination with pests, undesirable microorganisms, or extraneous material must comply with applicable FDA regulations for natural or unavoidable defects if a manufacturer wishes to use the materials in manufacturing food.",
+    "(5) Raw materials, other ingredients, and rework must be held in bulk, or in containers designed and constructed so as to protect against allergen cross-contact and against contamination and must be held at such temperature and relative humidity and in such a manner as to prevent the food from becoming adulterated. Material scheduled for rework must be identified as such.",
+    "(6) Frozen raw materials and other ingredients must be kept frozen. If thawing is required prior to use, it must be done in a manner that prevents the raw materials and other ingredients from becoming adulterated.",
+    "(7) Liquid or dry raw materials and other ingredients received and stored in bulk form must be held in a manner that protects against allergen cross-contact and against contamination.",
+    "(8) Raw materials and other ingredients that are food allergens, and rework that contains food allergens, must be identified and held in a manner that prevents allergen cross-contact.",
+    "(c) Manufacturing operations. (1) Equipment and utensils and food containers must be maintained in an adequate condition through appropriate cleaning and sanitizing, as necessary. Insofar as necessary, equipment must be taken apart for thorough cleaning.",
+    "(2) All food manufacturing, processing, packing, and holding must be conducted under such conditions and controls as are necessary to minimize the potential for the growth of microorganisms, allergen cross-contact, contamination of food, and deterioration of food.",
+    "(3) Food that can support the rapid growth of undesirable microorganisms must be held at temperatures that will prevent the food from becoming adulterated during manufacturing, processing, packing, and holding.",
+    "(4) Measures such as sterilizing, irradiating, pasteurizing, cooking, freezing, refrigerating, controlling pH, or controlling aw that are taken to destroy or prevent the growth of undesirable microorganisms must be adequate under the conditions of manufacture, handling, and distribution to prevent food from being adulterated.",
+    "(5) Work-in-process and rework must be handled in a manner that protects against allergen cross-contact, contamination, and growth of undesirable microorganisms.",
+    "(6) Effective measures must be taken to protect finished food from allergen cross-contact and from contamination by raw materials, other ingredients, or refuse. When raw materials, other ingredients, or refuse are unprotected, they must not be handled simultaneously in a receiving, loading, or shipping area if that handling could result in allergen cross-contact or contaminated food. Food transported by conveyor must be protected against allergen cross-contact and against contamination as necessary.",
+    "(7) Equipment, containers, and utensils used to convey, hold, or store raw materials and other ingredients, work-in-process, rework, or other food must be constructed, handled, and maintained during manufacturing, processing, packing, and holding in a manner that protects against allergen cross-contact and against contamination.",
+    "(8) Adequate measures must be taken to protect against the inclusion of metal or other extraneous material in food.",
+    "(9) Food, raw materials, and other ingredients that are adulterated:",
+    "(i) Must be disposed of in a manner that protects against the contamination of other food; or",
+    "(ii) If the adulterated food is capable of being reconditioned, it must be:",
+    "(A) Reconditioned (if appropriate) using a method that has been proven to be effective; or",
+    "(B) Reconditioned (if appropriate) and reexamined and subsequently found not to be adulterated within the meaning of the Federal Food, Drug, and Cosmetic Act before being incorporated into other food.",
+    "(10) Steps such as washing, peeling, trimming, cutting, sorting and inspecting, mashing, dewatering, cooling, shredding, extruding, drying, whipping, defatting, and forming must be performed so as to protect food against allergen cross-contact and against contamination. Food must be protected from contaminants that may drip, drain, or be drawn into the food.",
+    "(11) Heat blanching, when required in the preparation of food capable of supporting microbial growth, must be effected by heating the food to the required temperature, holding it at this temperature for the required time, and then either rapidly cooling the food or passing it to subsequent manufacturing without delay. Growth and contamination by thermophilic microorganisms in blanchers must be minimized by the use of adequate operating temperatures and by periodic cleaning and sanitizing as necessary.",
+    "(12) Batters, breading, sauces, gravies, dressings, dipping solutions, and other similar preparations that are held and used repeatedly over time must be treated or maintained in such a manner that they are protected against allergen cross-contact and against contamination, and minimizing the potential for the growth of undesirable microorganisms.",
+    "(13) Filling, assembling, packaging, and other operations must be performed in such a way that the food is protected against allergen cross-contact, contamination and growth of undesirable microorganisms.",
+    "(14) Food, such as dry mixes, nuts, intermediate moisture food, and dehydrated food, that relies principally on the control of aw for preventing the growth of undesirable microorganisms must be processed to and maintained at a safe moisture level.",
+    "(15) Food, such as acid and acidified food, that relies principally on the control of pH for preventing the growth of undesirable microorganisms must be monitored and maintained at a pH of 4.6 or below.",
+    "(16) When ice is used in contact with food, it must be made from water that is safe and of adequate sanitary quality in accordance with § 117.37(a), and must be used only if it has been manufactured in accordance with current good manufacturing practice as outlined in this part."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.S117_80"
+  ],
+  "requirements": [
+    {
+      "id": "117.80(a)(1)",
+      "citation": "21 CFR 117.80(a)(1)",
+      "quote": "All operations in the manufacturing, processing, packing, and holding of food (including operations directed to receiving, inspecting, transporting, and segregating) must be conducted in accordance with adequate sanitation principles.",
+      "type": "judgment",
+      "plain": "Every food operation, including receiving, inspecting, transporting and segregating, follows sanitation principles that are adequate for it. Which principles apply to each operation is the plant's written judgment; once written, an operation not run by them is a deviation.",
+      "decider": "The individual assigned responsibility for plant sanitation (117.80(a)(3)), with plant management",
+      "evidence": [
+        "The written sanitation principles for each operation, receiving through shipping",
+        "Sanitation inspection records and environmental monitoring results"
+      ],
+      "settles_into": {
+        "firm_decides": "For each operation, the written sanitation practices it follows (cleaning, separation of raw and finished, traffic, clothing, tools) and how they are checked.",
+        "hard_rule": "{operation} runs only under {the plant's written sanitation practices for it}, checked {frequency} by {role}; a departure stops the operation until it is corrected and recorded.",
+        "signals": [
+          "environmental monitoring positives",
+          "sanitation inspection findings",
+          "consumer complaints of foreign matter or illness"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(a)(1)",
+      "version": "v1",
+      "content_hash": "79500a7e2ba3",
+      "url": "https://provengmp.org/rules/117/80#117.80(a)(1)"
+    },
+    {
+      "id": "117.80(a)(2)",
+      "citation": "21 CFR 117.80(a)(2)",
+      "quote": "Appropriate quality control operations must be employed to ensure that food is suitable for human consumption and that food-packaging materials are safe and suitable.",
+      "type": "judgment",
+      "plain": "The plant runs quality control operations (117.3: planned, systematic procedures, not a unit of people) that make sure the food is suitable to eat and the packaging is safe and suitable. Part 117 has no quality control unit, so the ProvenGMP baseline's drug choices about the quality unit do not carry over as written. Food still has a quality decision-maker, and this follows the ProvenGMP baseline on food's decider (D12): for anything a food safety plan covers, the preventive controls qualified individual (PCQI) decides; otherwise the supervisory personnel the plant assigns responsibility for compliance under 117.4(c) decide. That person decides what each quality control operation checks and its limits, and decides what happens to food or packaging that misses one. Others may run the checks.",
+      "decider": "The preventive controls qualified individual (PCQI) for anything a food safety plan covers; otherwise the supervisory personnel assigned responsibility for compliance under 117.4(c) (D12)",
+      "evidence": [
+        "The written quality control operations, each with what it checks, how often, and the limits",
+        "Their records, and what was done when a limit was missed"
+      ],
+      "settles_into": {
+        "firm_decides": "Which quality control operations the plant runs (incoming checks, in-process checks, finished checks, packaging checks), their limits, and who runs them.",
+        "hard_rule": "No {food or packaging} moves past {step} until {quality control operation} is recorded within {limits}; a result outside them holds the material for a written decision by {the PCQI, or the 117.4(c) supervisor where no food safety plan covers it}.",
+        "signals": [
+          "results outside limits",
+          "complaints about unsuitable food or packaging",
+          "customer or audit findings"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(a)(2)",
+      "version": "v3",
+      "content_hash": "a2797e2a3b3c",
+      "url": "https://provengmp.org/rules/117/80#117.80(a)(2)"
+    },
+    {
+      "id": "117.80(a)(3)",
+      "citation": "21 CFR 117.80(a)(3)",
+      "quote": "Overall sanitation of the plant must be under the supervision of one or more competent individuals assigned responsibility for this function.",
+      "type": "rule",
+      "plain": "Plant sanitation always has at least one named individual responsible for it, who is competent for the job on the plant's written criteria. If that person leaves or is no longer competent and nobody else is assigned, sanitation work is not running under supervision, which the rule forbids.",
+      "pair": {
+        "must": "With a competent individual assigned, sanitation work must be able to run.",
+        "must_not": "Plant sanitation never runs without a competent individual assigned responsibility for it."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.supervision_must",
+        "must_not": "GmpRules.Part117.S117_80.supervision_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.supervision_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Name a deputy in writing, so a vacation or a resignation never leaves the plant without one."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.80(a)(3)",
+      "version": "v1",
+      "content_hash": "530ca05e746a",
+      "url": "https://provengmp.org/rules/117/80#117.80(a)(3)"
+    },
+    {
+      "id": "117.80(a)(4)",
+      "citation": "21 CFR 117.80(a)(4)",
+      "quote": "Adequate precautions must be taken to ensure that production procedures do not contribute to allergen cross-contact and to contamination from any source.",
+      "type": "judgment",
+      "plain": "Every production procedure is designed and run so it does not add allergen cross-contact or contamination from any source. Which precautions are adequate is a judgment written into each procedure.",
+      "decider": "Plant management, with the individual responsible for sanitation",
+      "evidence": [
+        "An allergen map: which lines and equipment handle which allergens",
+        "Scheduling, changeover cleaning and its verification, and separation of raw and finished product"
+      ],
+      "settles_into": {
+        "firm_decides": "For each line, the allergen and contamination controls: scheduling order, changeover cleaning, how a changeover is verified, and physical separation.",
+        "hard_rule": "A product without {allergen} runs on {line} after a product with it only after {changeover cleaning} and {verification} are recorded as passed.",
+        "signals": [
+          "allergen test positives after changeover",
+          "undeclared-allergen complaints or recalls",
+          "foreign-material complaints"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(a)(4)",
+      "version": "v1",
+      "content_hash": "e0b7d713c586",
+      "url": "https://provengmp.org/rules/117/80#117.80(a)(4)"
+    },
+    {
+      "id": "117.80(a)(5)",
+      "citation": "21 CFR 117.80(a)(5)",
+      "quote": "Chemical, microbial, or extraneous-material testing procedures must be used where necessary to identify sanitation failures or possible allergen cross-contact and food contamination.",
+      "type": "judgment",
+      "plain": "Where testing is needed to find sanitation failures, allergen cross-contact or contamination, the plant tests. Where it is needed is a judgment; once decided, the testing is done as written, and a positive result is acted on.",
+      "decider": "Plant management, with the individual responsible for sanitation",
+      "evidence": [
+        "The hazards of each product and area, and where a failure would not be seen without a test",
+        "The test plan and its results"
+      ],
+      "settles_into": {
+        "firm_decides": "Which chemical, microbial and extraneous-material tests are run, where, how often, and what a positive result triggers.",
+        "hard_rule": "{test} is run at {location} every {interval}; a result above {limit} stops {affected product} and opens a written investigation before it moves on.",
+        "signals": [
+          "positives in the same zone more than once",
+          "tests skipped or late",
+          "contamination found by a customer that the plan did not catch"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(a)(5)",
+      "version": "v1",
+      "content_hash": "ac9f32c1cc44",
+      "url": "https://provengmp.org/rules/117/80#117.80(a)(5)"
+    },
+    {
+      "id": "117.80(a)(6)",
+      "citation": "21 CFR 117.80(a)(6)",
+      "quote": "All food that has become contaminated to the extent that it is adulterated must be rejected, or if appropriate, treated or processed to eliminate the contamination.",
+      "type": "rule",
+      "plain": "Food contaminated to the point of adulteration never goes into food or commerce as it is. It is rejected, or, where treatment can eliminate the contamination, treated or processed, and only treatment shown to work clears it: a proven method, or a reexamination that finds it no longer adulterated (117.80(c)(9)). Following the ProvenGMP baseline on food's decider (D12), the clearance is made in writing by the preventive controls qualified individual (PCQI) for anything a food safety plan covers, otherwise by the supervisory personnel assigned under 117.4(c).",
+      "pair": {
+        "must": "Food that is not adulterated, or was reconditioned, shown clear, and cleared by food's decider, must be able to go into food.",
+        "must_not": "Adulterated food never goes into food unless it was reconditioned, shown clear by a proven method or by reexamination, and cleared in writing by food's decider (the PCQI, or the 117.4(c) supervisor where no food safety plan covers it)."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.adulterated_must",
+        "must_not": "GmpRules.Part117.S117_80.adulterated_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.adulterated_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_80.unproven_reconditioning_blocked",
+          "GmpRules.Part117.S117_80.uncleared_reconditioning_blocked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(a)(6)",
+      "version": "v3",
+      "content_hash": "bb9602b5914a",
+      "url": "https://provengmp.org/rules/117/80#117.80(a)(6)"
+    },
+    {
+      "id": "117.80(b)(1)-1",
+      "citation": "21 CFR 117.80(b)(1)",
+      "quote": "Raw materials and other ingredients must be inspected and segregated or otherwise handled as necessary to ascertain that they are clean and suitable for processing into food",
+      "type": "rule",
+      "plain": "No raw material or other ingredient goes into food until it has been inspected (and segregated or otherwise handled as the plant's procedure sets) and found clean and suitable. How it is inspected is the plant's choice; that it is found clean and suitable before use is not.",
+      "pair": {
+        "must": "A raw material found clean and suitable, and meeting (b)(2) to (b)(4), must be able to go into food.",
+        "must_not": "No raw material or other ingredient goes into food before it has been found clean and suitable."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.raw_must",
+        "must_not": "GmpRules.Part117.S117_80.raw_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.raw_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(1)-1",
+      "version": "v1",
+      "content_hash": "d2121b3350c4",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(1)-1"
+    },
+    {
+      "id": "117.80(b)(1)-2",
+      "citation": "21 CFR 117.80(b)(1)",
+      "quote": "must be stored under conditions that will protect against allergen cross-contact and against contamination and minimize deterioration.",
+      "type": "judgment",
+      "plain": "Raw materials and other ingredients are stored so they are protected from allergen cross-contact and contamination and deteriorate as little as possible.",
+      "decider": "Plant management, in the storage procedure",
+      "evidence": [
+        "Each material's storage needs (temperature, humidity, allergen status)",
+        "Storage layout and monitoring records"
+      ],
+      "settles_into": {
+        "firm_decides": "Storage conditions for each material, where allergens are stored, and how conditions are checked.",
+        "hard_rule": "{material} is stored at {conditions} in {location}, allergens apart from non-allergens by {separation}, checked every {interval}.",
+        "signals": [
+          "spoiled or infested raw materials",
+          "storage readings outside limits"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(1)-2",
+      "version": "v1",
+      "content_hash": "0c1e5121e854",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(1)-2"
+    },
+    {
+      "id": "117.80(b)(1)-3",
+      "citation": "21 CFR 117.80(b)(1)",
+      "quote": "Raw materials must be washed or cleaned as necessary to remove soil or other contamination.",
+      "type": "judgment",
+      "plain": "Raw materials are washed or cleaned as far as needed to remove soil or other contamination. Which materials need it, and how, is the plant's written judgment.",
+      "decider": "Plant management, in the receiving and preparation procedures",
+      "evidence": [
+        "Which materials arrive with soil or contamination",
+        "The washing or cleaning method and its results"
+      ],
+      "settles_into": {
+        "firm_decides": "Which raw materials are washed or cleaned, by what method, and how the result is checked.",
+        "hard_rule": "{raw material} goes to processing only after {washing method} and a check that {acceptance criterion} is met.",
+        "signals": [
+          "soil or foreign matter found downstream",
+          "complaints of grit or debris"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(1)-3",
+      "version": "v1",
+      "content_hash": "a35a639813dd",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(1)-3"
+    },
+    {
+      "id": "117.80(b)(1)-4",
+      "citation": "21 CFR 117.80(b)(1)",
+      "quote": "Water used for washing, rinsing, or conveying food must be safe and of adequate sanitary quality. Water may be reused for washing, rinsing, or conveying food if it does not cause allergen cross-contact or increase the level of contamination of the food.",
+      "type": "rule",
+      "plain": "Water that washes, rinses or conveys food is safe and of sanitary quality. Reused water is allowed only when it causes no allergen cross-contact and does not raise the contamination level of the food; otherwise it is not reused.",
+      "pair": {
+        "must": "Safe, sanitary water (or reused water that adds no allergen and no contamination) must be able to be used.",
+        "must_not": "Water that is not safe and sanitary, or reused water that could cause cross-contact or more contamination, is never used on food."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.water_must",
+        "must_not": "GmpRules.Part117.S117_80.water_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.water_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Reuse flume or wash water on the basis of a validated treatment (for example a sanitizer level) rather than testing each reuse.",
+          "risk": "The treatment drifts and reused water spreads pathogens or allergens across lots.",
+          "control": "Only through the plant's documented change process, with a validated sanitizer level monitored continuously and a stop when it falls below the limit."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.80(b)(1)-4",
+      "version": "v1",
+      "content_hash": "da4b6fd53928",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(1)-4"
+    },
+    {
+      "id": "117.80(b)(2)",
+      "citation": "21 CFR 117.80(b)(2)",
+      "quote": "Raw materials and other ingredients must either not contain levels of microorganisms that may render the food injurious to the health of humans, or they must be pasteurized or otherwise treated during manufacturing operations so that they no longer contain levels that would cause the product to be adulterated.",
+      "type": "rule",
+      "plain": "A raw material with a level of microorganisms that could make the food injurious goes into food only when the process pasteurizes or otherwise treats it to a level that does not adulterate the product. Without such a step, it is not used.",
+      "pair": {
+        "must": "A material with safe microbial levels, or one the process will treat to safe levels, must be able to be used.",
+        "must_not": "No material with harmful microbial levels goes into food that has no treatment step to bring them down."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.raw_must",
+        "must_not": "GmpRules.Part117.S117_80.raw_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.raw_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(2)",
+      "version": "v1",
+      "content_hash": "1bf716717565",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(2)"
+    },
+    {
+      "id": "117.80(b)(3)",
+      "citation": "21 CFR 117.80(b)(3)",
+      "quote": "Raw materials and other ingredients susceptible to contamination with aflatoxin or other natural toxins must comply with FDA regulations for poisonous or deleterious substances before these raw materials or other ingredients are incorporated into finished food.",
+      "type": "rule",
+      "plain": "A raw material that can carry aflatoxin or another natural toxin is shown to comply with FDA's limits for poisonous or deleterious substances before it goes into finished food, not after.",
+      "pair": {
+        "must": "A susceptible material shown to comply must be able to be used.",
+        "must_not": "No susceptible material goes into finished food before it is shown to comply with FDA's toxin limits."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.raw_must",
+        "must_not": "GmpRules.Part117.S117_80.raw_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.raw_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(3)",
+      "version": "v1",
+      "content_hash": "1b2bbf9da25a",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(3)"
+    },
+    {
+      "id": "117.80(b)(4)",
+      "citation": "21 CFR 117.80(b)(4)",
+      "quote": "Raw materials, other ingredients, and rework susceptible to contamination with pests, undesirable microorganisms, or extraneous material must comply with applicable FDA regulations for natural or unavoidable defects if a manufacturer wishes to use the materials in manufacturing food.",
+      "type": "rule",
+      "plain": "A raw material, ingredient or rework that can carry pests, undesirable microorganisms or extraneous material is used only if it meets FDA's rules for natural or unavoidable defects (see 117.110). Material over a defect action level is not used, and blending it down does not cure it (117.110(b)).",
+      "pair": {
+        "must": "A susceptible material that meets the defect rules must be able to be used.",
+        "must_not": "No susceptible material that fails FDA's defect rules is used in food."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.raw_must",
+        "must_not": "GmpRules.Part117.S117_80.raw_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.raw_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(4)",
+      "version": "v1",
+      "content_hash": "402421421137",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(4)"
+    },
+    {
+      "id": "117.80(b)(5)-1",
+      "citation": "21 CFR 117.80(b)(5)",
+      "quote": "Raw materials, other ingredients, and rework must be held in bulk, or in containers designed and constructed so as to protect against allergen cross-contact and against contamination and must be held at such temperature and relative humidity and in such a manner as to prevent the food from becoming adulterated.",
+      "type": "judgment",
+      "plain": "Raw materials, ingredients and rework are held in bulk or in containers that protect them from allergen cross-contact and contamination, at a temperature and humidity that keep them from becoming adulterated.",
+      "decider": "Plant management, in the storage procedure",
+      "evidence": [
+        "Container specifications and condition",
+        "Temperature and humidity needs of each material, and the monitoring records"
+      ],
+      "settles_into": {
+        "firm_decides": "The container type for each material and the temperature and humidity limits for holding it.",
+        "hard_rule": "{material} is held only in {container type}, at {temperature range} and below {humidity}, checked every {interval}; a reading outside holds the material for a written decision.",
+        "signals": [
+          "mold, caking or infestation in held material",
+          "readings outside limits"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(5)-1",
+      "version": "v1",
+      "content_hash": "23edaf079fec",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(5)-1"
+    },
+    {
+      "id": "117.80(b)(5)-2",
+      "citation": "21 CFR 117.80(b)(5)",
+      "quote": "Material scheduled for rework must be identified as such.",
+      "type": "rule",
+      "plain": "Material scheduled for rework is identified as rework before it is held, so it is never mistaken for a raw material or finished food.",
+      "pair": {
+        "must": "Identified rework must be able to be held.",
+        "must_not": "Material scheduled for rework is never held without being identified as rework."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.held_must",
+        "must_not": "GmpRules.Part117.S117_80.held_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.held_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(5)-2",
+      "version": "v1",
+      "content_hash": "5ed4207c507e",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(5)-2"
+    },
+    {
+      "id": "117.80(b)(6)-1",
+      "citation": "21 CFR 117.80(b)(6)",
+      "quote": "Frozen raw materials and other ingredients must be kept frozen.",
+      "type": "rule",
+      "plain": "Frozen raw materials and ingredients stay frozen while held. If one thaws outside a planned thawing step, it is no longer held as frozen stock; it goes to a written decision.",
+      "pair": {
+        "must": "A frozen material must be able to be held while it is frozen.",
+        "must_not": "A frozen raw material is never held as frozen stock once it is not frozen."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.frozen_must",
+        "must_not": "GmpRules.Part117.S117_80.frozen_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.frozen_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(6)-1",
+      "version": "v1",
+      "content_hash": "27013560e1b2",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(6)-1"
+    },
+    {
+      "id": "117.80(b)(6)-2",
+      "citation": "21 CFR 117.80(b)(6)",
+      "quote": "If thawing is required prior to use, it must be done in a manner that prevents the raw materials and other ingredients from becoming adulterated.",
+      "type": "judgment",
+      "plain": "Where a frozen material must be thawed before use, it is thawed by a method that keeps it from becoming adulterated.",
+      "decider": "Plant management, in the thawing procedure",
+      "evidence": [
+        "The thawing method, time and temperature for each material",
+        "Thawing records"
+      ],
+      "settles_into": {
+        "firm_decides": "How each frozen material is thawed (refrigerated, running water, as part of cooking) and the time and temperature limits.",
+        "hard_rule": "{material} is thawed only by {method}, with its surface no warmer than {temperature} and for no longer than {time}.",
+        "signals": [
+          "microbial results high on thawed material",
+          "thawing records outside limits"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(6)-2",
+      "version": "v1",
+      "content_hash": "f6566f031174",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(6)-2"
+    },
+    {
+      "id": "117.80(b)(7)",
+      "citation": "21 CFR 117.80(b)(7)",
+      "quote": "Liquid or dry raw materials and other ingredients received and stored in bulk form must be held in a manner that protects against allergen cross-contact and against contamination.",
+      "type": "judgment",
+      "plain": "Bulk liquids and dry materials, in tanks, silos and the like, are held in a way that protects them from allergen cross-contact and contamination.",
+      "decider": "Plant management, in the bulk handling procedure",
+      "evidence": [
+        "Tank and silo design, venting, dedicated lines, and cleaning records"
+      ],
+      "settles_into": {
+        "firm_decides": "Which bulk systems are dedicated to which materials, how they are sealed, vented and cleaned.",
+        "hard_rule": "{bulk material} is received only into {dedicated tank or silo}, sealed and cleaned every {interval}.",
+        "signals": [
+          "foreign matter or allergen found in bulk material",
+          "receiving into the wrong tank"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(7)",
+      "version": "v1",
+      "content_hash": "fc6084e88d35",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(7)"
+    },
+    {
+      "id": "117.80(b)(8)",
+      "citation": "21 CFR 117.80(b)(8)",
+      "quote": "Raw materials and other ingredients that are food allergens, and rework that contains food allergens, must be identified and held in a manner that prevents allergen cross-contact.",
+      "type": "rule",
+      "plain": "Every allergen raw material, ingredient, and allergen-containing rework is identified as containing that allergen and held so it cannot cause cross-contact. None is put into storage unidentified.",
+      "pair": {
+        "must": "An identified allergen held apart must be able to be stored.",
+        "must_not": "An allergen material or allergen-containing rework is never held unidentified, or in a way that could cause cross-contact."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.held_must",
+        "must_not": "GmpRules.Part117.S117_80.held_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.held_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.80(b)(8)",
+      "version": "v1",
+      "content_hash": "1405381a00d0",
+      "url": "https://provengmp.org/rules/117/80#117.80(b)(8)"
+    },
+    {
+      "id": "117.80(c)(1)",
+      "citation": "21 CFR 117.80(c)(1)",
+      "quote": "Equipment and utensils and food containers must be maintained in an adequate condition through appropriate cleaning and sanitizing, as necessary. Insofar as necessary, equipment must be taken apart for thorough cleaning.",
+      "type": "judgment",
+      "plain": "Equipment, utensils and food containers are kept in good condition by cleaning and sanitizing as needed, and equipment is taken apart for cleaning wherever that is needed to clean it thoroughly.",
+      "decider": "The individual responsible for sanitation",
+      "evidence": [
+        "The master cleaning schedule, including which equipment is disassembled",
+        "Cleaning records and post-cleaning inspections"
+      ],
+      "settles_into": {
+        "firm_decides": "For each item of equipment, how often it is cleaned and sanitized, whether it is taken apart, and how cleanliness is verified.",
+        "hard_rule": "{equipment} is cleaned {and taken apart} every {interval}, and is not used again until {verification} is recorded as passed.",
+        "signals": [
+          "residue found at inspection",
+          "microbial positives on food-contact surfaces"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(1)",
+      "version": "v1",
+      "content_hash": "f7f0d2e1b640",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(1)"
+    },
+    {
+      "id": "117.80(c)(2)",
+      "citation": "21 CFR 117.80(c)(2)",
+      "quote": "All food manufacturing, processing, packing, and holding must be conducted under such conditions and controls as are necessary to minimize the potential for the growth of microorganisms, allergen cross-contact, contamination of food, and deterioration of food.",
+      "type": "judgment",
+      "plain": "Every food operation is run under the conditions and controls needed to keep microbial growth, allergen cross-contact, contamination and deterioration to a minimum.",
+      "decider": "Plant management",
+      "evidence": [
+        "The written process for each product, with its time, temperature and other controls"
+      ],
+      "settles_into": {
+        "firm_decides": "The controls for each process step (time, temperature, humidity, separation) and their limits.",
+        "hard_rule": "{step} runs only within {limits}; a reading outside them holds the affected food for a written decision.",
+        "signals": [
+          "deviations from process limits",
+          "spoilage or complaints"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(2)",
+      "version": "v1",
+      "content_hash": "26e6764547de",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(2)"
+    },
+    {
+      "id": "117.80(c)(3)",
+      "citation": "21 CFR 117.80(c)(3)",
+      "quote": "Food that can support the rapid growth of undesirable microorganisms must be held at temperatures that will prevent the food from becoming adulterated during manufacturing, processing, packing, and holding.",
+      "type": "judgment",
+      "plain": "Food that can support rapid microbial growth is held, at every step, at temperatures that keep it from becoming adulterated. The regulation sets no number; the plant sets its limits (for example the cold-holding and hot-holding lines it adopts) and holds to them.",
+      "decider": "Plant management, in the process controls",
+      "evidence": [
+        "Which foods support rapid growth",
+        "The temperature limits adopted and their basis; temperature records"
+      ],
+      "settles_into": {
+        "firm_decides": "The holding temperature limits for each such food at each step, and the time allowed outside them.",
+        "hard_rule": "{food} is held at or below {cold limit} or at or above {hot limit}, and out of that range for no more than {time}; anything longer goes to a written decision.",
+        "signals": [
+          "temperature excursions",
+          "spoilage or illness complaints"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(3)",
+      "version": "v1",
+      "content_hash": "f0c3dd7ce55e",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(3)"
+    },
+    {
+      "id": "117.80(c)(4)",
+      "citation": "21 CFR 117.80(c)(4)",
+      "quote": "Measures such as sterilizing, irradiating, pasteurizing, cooking, freezing, refrigerating, controlling pH, or controlling aw that are taken to destroy or prevent the growth of undesirable microorganisms must be adequate under the conditions of manufacture, handling, and distribution to prevent food from being adulterated.",
+      "type": "judgment",
+      "plain": "A kill step or growth control (sterilizing, cooking, pasteurizing, freezing, refrigerating, pH or water-activity control) actually works under real conditions of manufacture, handling and distribution. Showing that it works is the plant's job, before it is relied on.",
+      "decider": "Plant management, with a person qualified in the process (a process authority where one is required)",
+      "evidence": [
+        "Validation or scientific basis for each step's limits",
+        "Monitoring records"
+      ],
+      "settles_into": {
+        "firm_decides": "For each step, the limits that make it adequate and the evidence they work.",
+        "hard_rule": "{step} is relied on only when it runs at {validated limits}; a run outside them makes the food go to a written decision.",
+        "signals": [
+          "process deviations",
+          "microbial results on finished food",
+          "spoilage in distribution"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(4)",
+      "version": "v1",
+      "content_hash": "37a7472cff9f",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(4)"
+    },
+    {
+      "id": "117.80(c)(5)",
+      "citation": "21 CFR 117.80(c)(5)",
+      "quote": "Work-in-process and rework must be handled in a manner that protects against allergen cross-contact, contamination, and growth of undesirable microorganisms.",
+      "type": "judgment",
+      "plain": "Work-in-process and rework are handled so they are protected from allergen cross-contact, contamination and microbial growth.",
+      "decider": "Plant management",
+      "evidence": [
+        "How work-in-process and rework are covered, labeled, timed and stored"
+      ],
+      "settles_into": {
+        "firm_decides": "How long work-in-process and rework may wait, how they are covered and stored, and which products rework may go into.",
+        "hard_rule": "{rework} goes only into {same-allergen products}, within {time} of being made, covered and labeled.",
+        "signals": [
+          "undeclared allergens traced to rework",
+          "microbial results on rework"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(5)",
+      "version": "v1",
+      "content_hash": "0335aa154b05",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(5)"
+    },
+    {
+      "id": "117.80(c)(6)-1",
+      "citation": "21 CFR 117.80(c)(6)",
+      "quote": "Effective measures must be taken to protect finished food from allergen cross-contact and from contamination by raw materials, other ingredients, or refuse.",
+      "type": "judgment",
+      "plain": "Finished food is protected from allergen cross-contact and from contamination by raw materials, ingredients or refuse, by measures that work.",
+      "decider": "Plant management",
+      "evidence": [
+        "Plant layout and flow from raw to finished",
+        "Separation and covering of finished food"
+      ],
+      "settles_into": {
+        "firm_decides": "How finished food is kept apart from raw materials and refuse (rooms, times, covers, traffic).",
+        "hard_rule": "Finished food is held only in {area}, covered, and no raw material or refuse passes through {area}.",
+        "signals": [
+          "contamination found on finished food",
+          "traffic or flow breaches"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(6)-1",
+      "version": "v1",
+      "content_hash": "c8f3ca2d76af",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(6)-1"
+    },
+    {
+      "id": "117.80(c)(6)-2",
+      "citation": "21 CFR 117.80(c)(6)",
+      "quote": "When raw materials, other ingredients, or refuse are unprotected, they must not be handled simultaneously in a receiving, loading, or shipping area if that handling could result in allergen cross-contact or contaminated food.",
+      "type": "rule",
+      "plain": "In a receiving, loading or shipping area, unprotected raw materials, ingredients or refuse are never handled at the same time as food when that could cause cross-contact or contamination. If they turn up while food is there, the food handling stops until they are gone or protected.",
+      "pair": {
+        "must": "With no unprotected material that could contaminate, food must be able to be handled in the area.",
+        "must_not": "Food is never handled in a receiving, loading or shipping area while unprotected material that could cross-contact or contaminate it is handled there."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.simultaneous_must",
+        "must_not": "GmpRules.Part117.S117_80.simultaneous_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.simultaneous_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(6)-2",
+      "version": "v1",
+      "content_hash": "b5699e763b7f",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(6)-2"
+    },
+    {
+      "id": "117.80(c)(6)-3",
+      "citation": "21 CFR 117.80(c)(6)",
+      "quote": "Food transported by conveyor must be protected against allergen cross-contact and against contamination as necessary.",
+      "type": "judgment",
+      "plain": "Food on conveyors is protected from allergen cross-contact and contamination where it needs protection (covers, guards, dedicated belts).",
+      "decider": "Plant management",
+      "evidence": [
+        "Conveyor routes, what passes over or near them, and guarding"
+      ],
+      "settles_into": {
+        "firm_decides": "Which conveyors are covered or guarded, which are dedicated to allergen products, and how they are cleaned.",
+        "hard_rule": "{conveyor} carries exposed food only with {cover or guard} in place and only {allowed products}.",
+        "signals": [
+          "foreign matter traced to conveyors",
+          "allergen positives on belts"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(6)-3",
+      "version": "v1",
+      "content_hash": "59d4c5a1d190",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(6)-3"
+    },
+    {
+      "id": "117.80(c)(7)",
+      "citation": "21 CFR 117.80(c)(7)",
+      "quote": "Equipment, containers, and utensils used to convey, hold, or store raw materials and other ingredients, work-in-process, rework, or other food must be constructed, handled, and maintained during manufacturing, processing, packing, and holding in a manner that protects against allergen cross-contact and against contamination.",
+      "type": "judgment",
+      "plain": "Equipment, containers and utensils that move, hold or store food are built, handled and kept so they do not cause allergen cross-contact or contamination.",
+      "decider": "Plant management, with the individual responsible for sanitation",
+      "evidence": [
+        "Container and utensil inventory, condition and cleaning records"
+      ],
+      "settles_into": {
+        "firm_decides": "Which containers and utensils are dedicated (for example by allergen or by raw and finished, color-coded), and how damaged ones are removed.",
+        "hard_rule": "{container or utensil} is used only for {dedicated use}, and one found damaged is taken out of use at once.",
+        "signals": [
+          "damaged containers in use",
+          "cross-use of dedicated utensils"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(7)",
+      "version": "v1",
+      "content_hash": "61994c476391",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(7)"
+    },
+    {
+      "id": "117.80(c)(8)",
+      "citation": "21 CFR 117.80(c)(8)",
+      "quote": "Adequate measures must be taken to protect against the inclusion of metal or other extraneous material in food.",
+      "type": "judgment",
+      "plain": "The plant takes measures that work to keep metal and other foreign material out of food (for example screens, magnets, metal detectors, X-ray).",
+      "decider": "Plant management",
+      "evidence": [
+        "Where foreign material could enter and the control at each point",
+        "Detector challenge test records and rejects"
+      ],
+      "settles_into": {
+        "firm_decides": "Which foreign-material controls each line has, their sensitivity, and how often they are challenged.",
+        "hard_rule": "{line} runs only while {detector} rejects a {test piece size} test piece at each {interval} check; a failed check holds everything since the last good check.",
+        "signals": [
+          "foreign-material complaints",
+          "failed detector challenges",
+          "rising reject rates"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(8)",
+      "version": "v1",
+      "content_hash": "281af0baa7a9",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(8)"
+    },
+    {
+      "id": "117.80(c)(9)(i)",
+      "citation": "21 CFR 117.80(c)(9)(i)",
+      "quote": "Must be disposed of in a manner that protects against the contamination of other food; or",
+      "type": "judgment",
+      "plain": "Adulterated food, raw materials and ingredients that are not reconditioned are disposed of in a way that cannot contaminate other food.",
+      "decider": "Plant management",
+      "evidence": [
+        "How and where adulterated material is held and disposed of, and the disposal records"
+      ],
+      "settles_into": {
+        "firm_decides": "How adulterated material is marked, where it is held until disposal, and how it is disposed of.",
+        "hard_rule": "Adulterated {material} is marked and moved to {disposal area} at once and disposed of by {method} within {time}, with a record.",
+        "signals": [
+          "adulterated material found outside the disposal area",
+          "disposal later than allowed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(9)(i)",
+      "version": "v1",
+      "content_hash": "6dbe72199490",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(9)(i)"
+    },
+    {
+      "id": "117.80(c)(9)(ii)",
+      "citation": "21 CFR 117.80(c)(9)(ii)",
+      "quote": "If the adulterated food is capable of being reconditioned, it must be:",
+      "type": "rule",
+      "plain": "Adulterated food goes into other food only after it is reconditioned (where reconditioning is appropriate) and either the method is proven effective or the reconditioned food is reexamined and found not adulterated. Reconditioning by an unproven method, with no reexamination, clears nothing. Following the ProvenGMP baseline on food's decider (D12), the clearance is made in writing by the preventive controls qualified individual (PCQI) for anything a food safety plan covers, otherwise by the supervisory personnel assigned under 117.4(c).",
+      "pair": {
+        "must": "Reconditioned food shown clear by a proven method or reexamination, and cleared by food's decider, must be able to go into other food.",
+        "must_not": "Adulterated food never goes into other food without reconditioning shown effective by a proven method or a reexamination, and cleared in writing by food's decider (the PCQI, or the 117.4(c) supervisor where no food safety plan covers it)."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.adulterated_must",
+        "must_not": "GmpRules.Part117.S117_80.adulterated_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.adulterated_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_80.unproven_reconditioning_blocked",
+          "GmpRules.Part117.S117_80.uncleared_reconditioning_blocked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(9)(ii)",
+      "version": "v3",
+      "content_hash": "ea433d780c7c",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(9)(ii)"
+    },
+    {
+      "id": "117.80(c)(10)-1",
+      "citation": "21 CFR 117.80(c)(10)",
+      "quote": "Steps such as washing, peeling, trimming, cutting, sorting and inspecting, mashing, dewatering, cooling, shredding, extruding, drying, whipping, defatting, and forming must be performed so as to protect food against allergen cross-contact and against contamination.",
+      "type": "judgment",
+      "plain": "Each preparation step (washing, peeling, cutting, drying, forming and the like) is done so it protects the food from allergen cross-contact and contamination.",
+      "decider": "Plant management",
+      "evidence": [
+        "The written procedure for each step and its controls"
+      ],
+      "settles_into": {
+        "firm_decides": "The controls for each preparation step.",
+        "hard_rule": "{step} is performed only with {controls}, checked by {role} each {interval}.",
+        "signals": [
+          "contamination traced to a preparation step"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(10)-1",
+      "version": "v1",
+      "content_hash": "995c229a1008",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(10)-1"
+    },
+    {
+      "id": "117.80(c)(10)-2",
+      "citation": "21 CFR 117.80(c)(10)",
+      "quote": "Food must be protected from contaminants that may drip, drain, or be drawn into the food.",
+      "type": "judgment",
+      "plain": "Food is protected from anything that could drip, drain or be drawn into it (condensate, leaks, back-siphoning).",
+      "decider": "Plant management, with the individual responsible for sanitation",
+      "evidence": [
+        "What hangs or runs above or beside exposed food; condensate and leak inspections"
+      ],
+      "settles_into": {
+        "firm_decides": "Where exposed food is covered or shielded, how condensate and leaks are found and corrected.",
+        "hard_rule": "Exposed food is not processed under {overhead source} unless {shield} is in place; a drip found stops the line beneath it until corrected.",
+        "signals": [
+          "condensate found over exposed food",
+          "complaints traced to drips"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(10)-2",
+      "version": "v1",
+      "content_hash": "87b6c50ec57a",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(10)-2"
+    },
+    {
+      "id": "117.80(c)(11)-1",
+      "citation": "21 CFR 117.80(c)(11)",
+      "quote": "Heat blanching, when required in the preparation of food capable of supporting microbial growth, must be effected by heating the food to the required temperature, holding it at this temperature for the required time, and then either rapidly cooling the food or passing it to subsequent manufacturing without delay.",
+      "type": "rule",
+      "plain": "A required blanch counts only when the food reaches the required temperature, is held there for the required time, and is then cooled rapidly or passed on without delay. The required temperature and time are the plant's process values; the proof holds for any values it sets. A blanch one second short does not count.",
+      "pair": {
+        "must": "A blanch that met the required temperature and time and was then cooled or passed on must count.",
+        "must_not": "A blanch short of the required temperature or time, or left standing afterwards, never counts."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.blanch_must",
+        "must_not": "GmpRules.Part117.S117_80.blanch_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.blanch_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.S117_80.short_blanch_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(11)-1",
+      "version": "v1",
+      "content_hash": "65f0ba79209e",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(11)-1"
+    },
+    {
+      "id": "117.80(c)(11)-2",
+      "citation": "21 CFR 117.80(c)(11)",
+      "quote": "Growth and contamination by thermophilic microorganisms in blanchers must be minimized by the use of adequate operating temperatures and by periodic cleaning and sanitizing as necessary.",
+      "type": "judgment",
+      "plain": "Blanchers run hot enough, and are cleaned and sanitized often enough, to keep heat-loving microorganisms down.",
+      "decider": "Plant management, with the individual responsible for sanitation",
+      "evidence": [
+        "Blancher operating temperatures and cleaning records"
+      ],
+      "settles_into": {
+        "firm_decides": "The blancher's minimum operating temperature and its cleaning interval.",
+        "hard_rule": "The blancher runs at or above {temperature} and is cleaned and sanitized every {interval}.",
+        "signals": [
+          "thermophile counts rising",
+          "flat-sour spoilage"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(11)-2",
+      "version": "v1",
+      "content_hash": "6477ee254024",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(11)-2"
+    },
+    {
+      "id": "117.80(c)(12)",
+      "citation": "21 CFR 117.80(c)(12)",
+      "quote": "Batters, breading, sauces, gravies, dressings, dipping solutions, and other similar preparations that are held and used repeatedly over time must be treated or maintained in such a manner that they are protected against allergen cross-contact and against contamination, and minimizing the potential for the growth of undesirable microorganisms.",
+      "type": "judgment",
+      "plain": "Batters, breading, sauces and similar preparations used over time are kept protected from allergen cross-contact and contamination, and in a way that keeps microbial growth down.",
+      "decider": "Plant management",
+      "evidence": [
+        "Holding temperature, time limits and replacement schedule for each preparation"
+      ],
+      "settles_into": {
+        "firm_decides": "For each preparation, its holding temperature and the longest time it may be used before being discarded.",
+        "hard_rule": "{preparation} is held at {temperature} and discarded after {time}, and never topped up with fresh batch.",
+        "signals": [
+          "microbial results on held preparations",
+          "use beyond the time limit"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(12)",
+      "version": "v1",
+      "content_hash": "965e56bc2484",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(12)"
+    },
+    {
+      "id": "117.80(c)(13)",
+      "citation": "21 CFR 117.80(c)(13)",
+      "quote": "Filling, assembling, packaging, and other operations must be performed in such a way that the food is protected against allergen cross-contact, contamination and growth of undesirable microorganisms.",
+      "type": "judgment",
+      "plain": "Filling, assembling and packaging protect the food from allergen cross-contact, contamination and microbial growth.",
+      "decider": "Plant management",
+      "evidence": [
+        "Packaging line controls, label checks for allergen declarations, and environmental results"
+      ],
+      "settles_into": {
+        "firm_decides": "The controls on each filling and packaging line, including how the right label for the allergen content is verified.",
+        "hard_rule": "{line} fills only after {label verification} and {line clearance} are recorded.",
+        "signals": [
+          "wrong-label or undeclared-allergen events",
+          "packaging-area environmental positives"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(13)",
+      "version": "v1",
+      "content_hash": "55b97208259a",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(13)"
+    },
+    {
+      "id": "117.80(c)(14)",
+      "citation": "21 CFR 117.80(c)(14)",
+      "quote": "Food, such as dry mixes, nuts, intermediate moisture food, and dehydrated food, that relies principally on the control of aw for preventing the growth of undesirable microorganisms must be processed to and maintained at a safe moisture level.",
+      "type": "judgment",
+      "plain": "Food that relies mainly on low water activity to stop microbial growth is dried to, and kept at, a safe moisture level. The regulation sets no number; the plant sets the safe level for each food and holds to it.",
+      "decider": "Plant management, with a person qualified in the process",
+      "evidence": [
+        "The safe water-activity or moisture level for each food and its scientific basis",
+        "Water-activity or moisture results"
+      ],
+      "settles_into": {
+        "firm_decides": "The safe water-activity or moisture limit for each food, and how often it is measured.",
+        "hard_rule": "{food} is released only with water activity at or below {limit}, measured every {interval}.",
+        "signals": [
+          "mold or spoilage",
+          "results near the limit",
+          "packaging that lets moisture in"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(14)",
+      "version": "v1",
+      "content_hash": "a0bf6f6044db",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(14)"
+    },
+    {
+      "id": "117.80(c)(15)",
+      "citation": "21 CFR 117.80(c)(15)",
+      "quote": "Food, such as acid and acidified food, that relies principally on the control of pH for preventing the growth of undesirable microorganisms must be monitored and maintained at a pH of 4.6 or below.",
+      "type": "metric",
+      "plain": "Food that relies mainly on pH to stop microbial growth is monitored, and held only while its pH is 4.6 or below. A reading of 4.61 is over the line, and holding stops at once. Acidified foods also fall under Part 114 (117.1(c)).",
+      "measure": "The food's equilibrium pH, as monitored",
+      "threshold": "At most 4.6",
+      "lean": {
+        "at_most": "GmpRules.Part117.S117_80.pHOk",
+        "example": "GmpRules.Part117.S117_80.high_pH_stops",
+        "extra": [
+          "GmpRules.Part117.S117_80.acid_must",
+          "GmpRules.Part117.S117_80.acid_mustNot",
+          "GmpRules.Part117.S117_80.acid_doNothingFails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(15)",
+      "version": "v1",
+      "content_hash": "4693dd2bb208",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(15)"
+    },
+    {
+      "id": "117.80(c)(16)",
+      "citation": "21 CFR 117.80(c)(16)",
+      "quote": "When ice is used in contact with food, it must be made from water that is safe and of adequate sanitary quality in accordance with § 117.37(a), and must be used only if it has been manufactured in accordance with current good manufacturing practice as outlined in this part.",
+      "type": "rule",
+      "plain": "Ice touches food only when it is made from safe, sanitary water (117.37(a)) and was made under the food GMP of this part. Bought ice counts only if the plant can show both.",
+      "pair": {
+        "must": "Ice made from safe water under the food GMP must be able to be used on food.",
+        "must_not": "Ice that is not made from safe, sanitary water, or not made under the food GMP, never touches food."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.S117_80.ice_must",
+        "must_not": "GmpRules.Part117.S117_80.ice_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.S117_80.ice_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.80(c)(16)",
+      "version": "v1",
+      "content_hash": "18f701e733a6",
+      "url": "https://provengmp.org/rules/117/80#117.80(c)(16)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

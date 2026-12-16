@@ -1,0 +1,186 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.28",
+  "citation": "21 CFR 211.28",
+  "heading": "Personnel responsibilities",
+  "part": "211",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/211/28",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.28",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Personnel engaged in the manufacture, processing, packing, or holding of a drug product shall wear clean clothing appropriate for the duties they perform. Protective apparel, such as head, face, hand, and arm coverings, shall be worn as necessary to protect drug products from contamination.",
+    "(b) Personnel shall practice good sanitation and health habits.",
+    "(c) Only personnel authorized by supervisory personnel shall enter those areas of the buildings and facilities designated as limited-access areas.",
+    "(d) Any person shown at any time (either by medical examination or supervisory observation) to have an apparent illness or open lesions that may adversely affect the safety or quality of drug products shall be excluded from direct contact with components, drug product containers, closures, in-process materials, and drug products until the condition is corrected or determined by competent medical personnel not to jeopardize the safety or quality of drug products. All personnel shall be instructed to report to supervisory personnel any health conditions that may have an adverse effect on drug products."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.Personnel"
+  ],
+  "requirements": [
+    {
+      "id": "211.28(a)-1",
+      "citation": "21 CFR 211.28(a)",
+      "quote": "Personnel engaged in the manufacture, processing, packing, or holding of a drug product shall wear clean clothing appropriate for the duties they perform.",
+      "type": "judgment",
+      "plain": "People wear clean clothing suited to their job.",
+      "decider": "Quality unit, through the gowning procedure",
+      "evidence": [
+        "Gowning procedure by area and task",
+        "Observation during walk-throughs and audits"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area and duty, the clothing a person must wear there (for example a dedicated uniform or coverall), what counts as clean (laundered and unworn since, or single-use and new), and when it must be changed.",
+        "hard_rule": "Nobody performs {duty} in {area} unless wearing {the clothing the gowning procedure names for it}, clean as {the procedure defines clean}, and changed at least {each time the procedure requires}.",
+        "signals": [
+          "particles, fibers, or microbial contamination traced to clothing",
+          "people seen in production areas in street clothes or soiled garments",
+          "laundry or garment-supply failures"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Name the clothing per area and duty rather than for the site as a whole: the finer the grain, the stronger this rule."
+        },
+        {
+          "pattern": "coverage",
+          "text": "Cover visitors, contractors, maintenance staff, and laboratory and warehouse staff who enter production areas, not only operators."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.28(a)-1",
+      "version": "v2",
+      "content_hash": "8b5f3cba568e",
+      "url": "https://provengmp.org/rules/211/28#211.28(a)-1"
+    },
+    {
+      "id": "211.28(a)-2",
+      "citation": "21 CFR 211.28(a)",
+      "quote": "Protective apparel, such as head, face, hand, and arm coverings, shall be worn as necessary to protect drug products from contamination.",
+      "type": "judgment",
+      "plain": "Head, face, hand and arm coverings are worn where the product needs protecting.",
+      "decider": "Quality unit, through the gowning procedure",
+      "evidence": [
+        "Area classification and the contamination risks of each task",
+        "Gowning procedure stating which coverings each area needs"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area and task, the head, face, hand, and arm coverings required.",
+        "hard_rule": "Nobody enters {area} or performs {task} without {the coverings the gowning procedure names for it}.",
+        "signals": [
+          "hair, fibers, or skin contamination found in product",
+          "gowning lapses seen on observation",
+          "environmental monitoring excursions in gowned areas"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.28(a)-2",
+      "version": "v2",
+      "content_hash": "df62f89b5909",
+      "url": "https://provengmp.org/rules/211/28#211.28(a)-2"
+    },
+    {
+      "id": "211.28(b)",
+      "citation": "21 CFR 211.28(b)",
+      "quote": "Personnel shall practice good sanitation and health habits.",
+      "type": "judgment",
+      "plain": "People keep good hygiene and health habits.",
+      "decider": "Supervisors, with the quality unit",
+      "evidence": [
+        "Hygiene procedure and training",
+        "Observation"
+      ],
+      "settles_into": {
+        "firm_decides": "The sanitation and health habits required of personnel (for example hand washing at entry and after breaks, no eating or drinking in production areas, reporting illness), and how they are observed.",
+        "hard_rule": "Nobody enters {production or storage area} without {the hygiene steps the procedure requires at entry}, and {the prohibited practices} never occur in {those areas}.",
+        "signals": [
+          "hygiene lapses found on observation",
+          "contamination traced to personnel"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.28(b)",
+      "version": "v2",
+      "content_hash": "e1299b9aba80",
+      "url": "https://provengmp.org/rules/211/28#211.28(b)"
+    },
+    {
+      "id": "211.28(c)",
+      "citation": "21 CFR 211.28(c)",
+      "quote": "Only personnel authorized by supervisory personnel shall enter those areas of the buildings and facilities designated as limited-access areas.",
+      "type": "rule",
+      "plain": "Nobody enters a limited-access area unless a supervisor authorized them.",
+      "pair": {
+        "must": "The system must let a person a supervisor has authorized enter.",
+        "must_not": "Nobody enters a limited-access area without a supervisor's authorization, and authorization by anyone other than a supervisor does not count."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Personnel.r211_28_c_must",
+        "must_not": "GmpRules.Part211.Personnel.r211_28_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Personnel.r211_28_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Personnel.r211_28_c_only_supervisor"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.28(c)",
+      "version": "v2",
+      "content_hash": "910a80d17281",
+      "url": "https://provengmp.org/rules/211/28#211.28(c)"
+    },
+    {
+      "id": "211.28(d)-1",
+      "citation": "21 CFR 211.28(d)",
+      "quote": "Any person shown at any time (either by medical examination or supervisory observation) to have an apparent illness or open lesions that may adversely affect the safety or quality of drug products shall be excluded from direct contact with components, drug product containers, closures, in-process materials, and drug products until the condition is corrected or determined by competent medical personnel not to jeopardize the safety or quality of drug products.",
+      "type": "rule",
+      "plain": "A person with an illness or open wound that could affect the product is taken off direct contact at once, and stays off until one of the regulation's two routes back applies: the condition is corrected (it no longer exists), or competent medical personnel determine that it does not put the product at risk. Both routes are part of the rule (as the ProvenGMP baseline keeps both routes wherever the regulation itself offers two).",
+      "pair": {
+        "must": "The system must let a person be assigned to direct contact once the condition is corrected or medically cleared (or there never was one), and the person has been told to report health conditions.",
+        "must_not": "Nobody with a condition that is neither corrected nor cleared is ever in direct contact with product, and clearance by anyone other than competent medical personnel does not count."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Personnel.r211_28_d_must",
+        "must_not": "GmpRules.Part211.Personnel.r211_28_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Personnel.r211_28_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Personnel.r211_28_d_only_medical_clears",
+          "GmpRules.Part211.Personnel.corrected_condition_allows_contact"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.28(d)-1",
+      "version": "v4",
+      "content_hash": "0d8dd3585114",
+      "url": "https://provengmp.org/rules/211/28#211.28(d)-1"
+    },
+    {
+      "id": "211.28(d)-2",
+      "citation": "21 CFR 211.28(d)",
+      "quote": "All personnel shall be instructed to report to supervisory personnel any health conditions that may have an adverse effect on drug products.",
+      "type": "rule",
+      "plain": "Everyone in the firm, not only people who handle the product, is told to report to a supervisor any health condition that could affect the product. The strict reading taken here (D0) is that the instruction comes before the person is given any work at all: warehouse, laboratory, maintenance, or direct contact.",
+      "pair": {
+        "must": "The instruction is given and recorded.",
+        "must_not": "Nobody is assigned any work, with or without direct contact, before being instructed to report health conditions."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Personnel.r211_28_d_instruct_must",
+        "must_not": "GmpRules.Part211.Personnel.r211_28_d_instruct_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Personnel.r211_28_d_instruct_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.28(d)-2",
+      "version": "v2",
+      "content_hash": "06df3bba2cd7",
+      "url": "https://provengmp.org/rules/211/28#211.28(d)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

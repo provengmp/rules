@@ -1,0 +1,193 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.192",
+  "citation": "21 CFR 211.192",
+  "heading": "Production record review",
+  "part": "211",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/211/192",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.192",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "All drug product production and control records, including those for packaging and labeling, shall be reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed. Any unexplained discrepancy (including a percentage of theoretical yield exceeding the maximum or minimum percentages established in master production and control records) or the failure of a batch or any of its components to meet any of its specifications shall be thoroughly investigated, whether or not the batch has already been distributed. The investigation shall extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy. A written record of the investigation shall be made and shall include the conclusions and followup."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Vocab"
+  ],
+  "requirements": [
+    {
+      "id": "211.192-1",
+      "citation": "21 CFR 211.192",
+      "quote": "All drug product production and control records, including those for packaging and labeling, shall be reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed.",
+      "type": "rule",
+      "plain": "Before any batch is released or shipped, the quality control unit reviews and approves all its production and control records, including packaging and labeling. The reviewer is independent of the work: no one reviews and approves records of work they performed or supervised (follows the ProvenGMP baseline on independence, D8). Any discrepancy the review finds is captured and investigated under 211.192-2.",
+      "pair": {
+        "must": "The quality control unit's review is recorded on the batch.",
+        "must_not": "No batch is released before the review, nothing ships unless it was released, and a 'review' by anyone other than the quality control unit changes nothing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_192_review_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_192_review_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_192_review_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_192_distribution_mustNot",
+          "GmpRules.Part211.LotRelease.r211_192_only_qcu_reviews",
+          "GmpRules.Part211.S211_22.r211_22_a_independent_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.192-2",
+          "211.192-4",
+          "211.22(a)-3",
+          "211.100(b)-3",
+          "211.180"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.192-1",
+      "version": "v3",
+      "content_hash": "18591375f838",
+      "url": "https://provengmp.org/rules/211/192#211.192-1"
+    },
+    {
+      "id": "211.192-2",
+      "citation": "21 CFR 211.192",
+      "quote": "Any unexplained discrepancy (including a percentage of theoretical yield exceeding the maximum or minimum percentages established in master production and control records) or the failure of a batch or any of its components to meet any of its specifications shall be thoroughly investigated, whether or not the batch has already been distributed.",
+      "type": "rule",
+      "plain": "Any unexplained discrepancy or specification failure is investigated, even if the batch has already shipped. A failing result on released or shipped product raises a discrepancy automatically. The quality control unit does not release a batch while any investigation on it is still open (an OOS, a deviation, a complaint, or this one). A batch already released but not yet shipped does not ship while an investigation on it is open, and the quality control unit can still put it back on hold by rejecting it (follows the ProvenGMP baseline on open investigations, D1, and on shipping, D2).",
+      "pair": {
+        "must": "Every open discrepancy, and any other open investigation, must be investigated, and the system must let it be closed with a complete written investigation, whether or not the batch has shipped.",
+        "must_not": "The quality control unit never releases a batch while any investigation on it is open, and no released batch ships while one is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_192_investigate_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_192_openDiscrepancy_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_192_investigate_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_192_anyOpenInvestigation_mustNot",
+          "GmpRules.Part211.LotRelease.r211_192_anyInvestigation_close_must",
+          "GmpRules.Part211.LotRelease.r211_192_anyInvestigation_doNothingFails",
+          "GmpRules.Part211.LotRelease.r211_142_a_ship_openInvestigation_mustNot",
+          "GmpRules.Part211.LotRelease.r211_142_released_can_be_held"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.192-1",
+          "211.192-3",
+          "211.192-4",
+          "211.22(a)-3",
+          "211.100(b)-3",
+          "211.198",
+          "211.204",
+          "211.180"
+        ]
+      },
+      "status": "machine_checked",
+      "beyond_text": "211.192 requires investigations but does not say in words that release waits for every open investigation. ProvenGMP's baseline takes the strictest reading so that no batch is released while any question about it is unresolved.",
+      "key": "211.192-2",
+      "version": "v5",
+      "content_hash": "40d3e707a430",
+      "url": "https://provengmp.org/rules/211/192#211.192-2"
+    },
+    {
+      "id": "211.192-yield",
+      "citation": "21 CFR 211.192",
+      "quote": "a percentage of theoretical yield exceeding the maximum or minimum percentages established in master production and control records",
+      "type": "metric",
+      "plain": "Yield outside the limits in the master record is a discrepancy that must be investigated.",
+      "measure": "Percentage of theoretical yield at each phase named in the master record (210.3(b)(19))",
+      "threshold": "The minimum and maximum percentages written in the master production and control record (set by the firm under 211.186(b)(7))",
+      "lean": {
+        "at_least": "GmpRules.Vocab.YieldAtLeast",
+        "at_most": "GmpRules.Vocab.YieldAtMost",
+        "example": "GmpRules.Vocab.full_yield"
+      },
+      "status": "machine_checked",
+      "key": "211.192-yield",
+      "version": "v1",
+      "content_hash": "77a9cdaa6eb5",
+      "url": "https://provengmp.org/rules/211/192#211.192-yield"
+    },
+    {
+      "id": "211.192-3",
+      "citation": "21 CFR 211.192",
+      "quote": "The investigation shall extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy.",
+      "type": "rule",
+      "plain": "An investigation is closed only when its record covers the other batches and products that may be affected.",
+      "pair": {
+        "must": "The system must let an investigation be closed once its record covers the associated batches.",
+        "must_not": "An investigation is never closed with a record that does not reach the associated batches."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_192_investigate_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_192_record_complete",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_192_investigate_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.192-2",
+          "211.192-4",
+          "211.204",
+          "211.180"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.192-3",
+      "version": "v3",
+      "content_hash": "09eda88eca93",
+      "url": "https://provengmp.org/rules/211/192#211.192-3"
+    },
+    {
+      "id": "211.192-4",
+      "citation": "21 CFR 211.192",
+      "quote": "A written record of the investigation shall be made and shall include the conclusions and followup.",
+      "type": "rule",
+      "plain": "Every investigation has a written record with its conclusions and follow-up, and is never closed without them.",
+      "pair": {
+        "must": "The system must let an investigation be closed once it has a complete written record.",
+        "must_not": "An investigation is never shown as closed without a complete written record on file, and the record kept at closing always has conclusions, follow-up, and the associated batches."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_192_investigate_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_192_record_complete",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_192_investigate_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_192_record_mustNot"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "211.192-2",
+          "211.192-3",
+          "211.22(a)-3",
+          "211.100(b)-3",
+          "211.180"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.192-4",
+      "version": "v3",
+      "content_hash": "e7bcf3c846be",
+      "url": "https://provengmp.org/rules/211/192#211.192-4"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

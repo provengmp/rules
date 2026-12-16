@@ -1,0 +1,95 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.105",
+  "citation": "21 CFR 211.105",
+  "heading": "Equipment identification",
+  "part": "211",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/211/105",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.105",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) All compounding and storage containers, processing lines, and major equipment used during the production of a batch of a drug product shall be properly identified at all times to indicate their contents and, when necessary, the phase of processing of the batch.",
+    "(b) Major equipment shall be identified by a distinctive identification number or code that shall be recorded in the batch production record to show the specific equipment used in the manufacture of each batch of a drug product. In cases where only one of a particular type of equipment exists in a manufacturing facility, the name of the equipment may be used in lieu of a distinctive identification number or code."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_101"
+  ],
+  "requirements": [
+    {
+      "id": "211.105(a)",
+      "citation": "21 CFR 211.105(a)",
+      "quote": "All compounding and storage containers, processing lines, and major equipment used during the production of a batch of a drug product shall be properly identified at all times to indicate their contents and, when necessary, the phase of processing of the batch.",
+      "type": "rule",
+      "plain": "Every tank, drum, line, and major machine in use for a batch shows what is in it. The text asks for the phase of processing 'when necessary'. The strict reading taken here (D0) shows the phase every time, so nobody has to decide and nobody mistakes an unfinished mix for a finished one.",
+      "pair": {
+        "must": "The system must let equipment that shows its contents and the phase of processing be used.",
+        "must_not": "A container, line, or major piece of equipment is never in use for a batch without showing its contents and the phase."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_101.r211_105_a_must",
+        "must_not": "GmpRules.Part211.S211_101.r211_105_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_101.r211_105_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Leave the phase of processing off where the firm decides it is not necessary (for example, equipment used for only one phase).",
+          "risk": "Material that has not finished a step is taken forward because nothing on the container says so.",
+          "control": "Only through the firm's own documented change process: a written list of the equipment this applies to and the reason for each."
+        }
+      ],
+      "key": "211.105(a)",
+      "version": "v1",
+      "content_hash": "2d33fc641521",
+      "url": "https://provengmp.org/rules/211/105#211.105(a)"
+    },
+    {
+      "id": "211.105(b)-1",
+      "citation": "21 CFR 211.105(b)",
+      "quote": "Major equipment shall be identified by a distinctive identification number or code that shall be recorded in the batch production record to show the specific equipment used in the manufacture of each batch of a drug product.",
+      "type": "rule",
+      "plain": "Each major piece of equipment has its own identifier, shared with no other, and every batch record shows the identifier of each one used. If a machine is later found faulty, the firm can name every batch it touched. The identifier is a number or code; where the facility has only one machine of a type, its name may serve instead, because 211.105(b) offers that route itself (ProvenGMP baseline: the regulation's own routes stay in the rule, with no change control). Either way no two machines ever share an identifier.",
+      "pair": {
+        "must": "The system must let identified equipment be used for a batch, and the batch record must then show its identifier.",
+        "must_not": "No two pieces of major equipment ever share an identifier, and none is ever used for a batch without appearing in that batch's record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_101.r211_105_b_must",
+        "must_not": "GmpRules.Part211.S211_101.r211_105_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_101.r211_105_b_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "A name works only while the machine is the only one of its type. Assign a code before a second unit of that type arrives, so that older batch records still point to one machine."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.105(b)-1",
+      "version": "v3",
+      "content_hash": "7242faaa888d",
+      "url": "https://provengmp.org/rules/211/105#211.105(b)-1"
+    },
+    {
+      "id": "211.105(b)-2",
+      "citation": "21 CFR 211.105(b)",
+      "quote": "In cases where only one of a particular type of equipment exists in a manufacturing facility, the name of the equipment may be used in lieu of a distinctive identification number or code.",
+      "type": "scope",
+      "plain": "A second route: where the facility has only one machine of a type, its name may stand in for a code. The route is part of 211.105(b)-1 and needs no change control (ProvenGMP baseline); the name must still identify that one machine and no other.",
+      "status": "machine_checked",
+      "key": "211.105(b)-2",
+      "version": "v3",
+      "content_hash": "ee2d08e63431",
+      "url": "https://provengmp.org/rules/211/105#211.105(b)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

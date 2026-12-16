@@ -1,0 +1,116 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.420",
+  "citation": "21 CFR 117.420",
+  "heading": "Using approved suppliers",
+  "part": "117",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/117/420",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.420",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Approval of suppliers. The receiving facility must approve suppliers in accordance with the requirements of § 117.410(d), and document that approval, before receiving raw materials and other ingredients received from those suppliers;",
+    "(b) Written procedures for receiving raw materials and other ingredients. (1) Written procedures for receiving raw materials and other ingredients must be established and followed;",
+    "(2) The written procedures for receiving raw materials and other ingredients must ensure that raw materials and other ingredients are received only from approved suppliers (or, when necessary and appropriate, on a temporary basis from unapproved suppliers whose raw materials or other ingredients are subjected to adequate verification activities before acceptance for use); and",
+    "(3) Use of the written procedures for receiving raw materials and other ingredients must be documented."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SupplyChain"
+  ],
+  "requirements": [
+    {
+      "id": "117.420(a)",
+      "citation": "21 CFR 117.420(a)",
+      "quote": "The receiving facility must approve suppliers in accordance with the requirements of § 117.410(d), and document that approval, before receiving raw materials and other ingredients received from those suppliers;",
+      "type": "rule",
+      "plain": "The receiving facility approves each supplier, weighing the 117.410(d) factors, and documents the approval, before it receives that supplier's raw materials or other ingredients.",
+      "pair": {
+        "must": "A shipment from a supplier approved on the 117.410(d) factors and documented before receipt must be able to be received.",
+        "must_not": "No raw material or other ingredient is ever received from a supplier whose approval, on the 117.410(d) factors, was not documented before the receipt, except under the temporary route of 117.420(b)(2)."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_420_a_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_420_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_420_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.420(a)",
+      "version": "v1",
+      "content_hash": "a7ac3fe1281c",
+      "url": "https://provengmp.org/rules/117/420#117.420(a)"
+    },
+    {
+      "id": "117.420(b)(1)",
+      "citation": "21 CFR 117.420(b)(1)",
+      "quote": "Written procedures for receiving raw materials and other ingredients must be established and followed;",
+      "type": "rule",
+      "plain": "Receiving is done under written procedures that are followed every time, and each use of them is documented (117.420(b)(3)). Following the ProvenGMP baseline, \"followed\" means carried out as written: a receipt with a deviation from the procedure was not followed. The departure is recorded and handled through the separate deviation and corrective-action process (117.150), and the receipt is not counted as received under the procedure.",
+      "pair": {
+        "must": "Receiving under written procedures that were followed as written, with no deviation, and whose use is documented must be able to go ahead.",
+        "must_not": "No raw material or other ingredient is ever received except under written procedures that are followed as written and whose use is documented; a receipt with a deviation is never counted as followed."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_420_b_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_420_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_420_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SupplyChain.receiving_deviation_is_not_followed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.420(b)(1)",
+      "version": "v3",
+      "content_hash": "de761e5043ae",
+      "url": "https://provengmp.org/rules/117/420#117.420(b)(1)"
+    },
+    {
+      "id": "117.420(b)(2)",
+      "citation": "21 CFR 117.420(b)(2)",
+      "quote": "The written procedures for receiving raw materials and other ingredients must ensure that raw materials and other ingredients are received only from approved suppliers (or, when necessary and appropriate, on a temporary basis from unapproved suppliers whose raw materials or other ingredients are subjected to adequate verification activities before acceptance for use); and",
+      "type": "rule",
+      "plain": "The receiving procedures make sure materials come only from approved suppliers. The regulation's own exception stays (D9): when necessary and appropriate, material may come temporarily from an unapproved supplier, but only if it is adequately verified before it is accepted for use. The strict reading taken here (D0): the receiving record states why the temporary route was necessary, and the material is held until its verification is complete.",
+      "pair": {
+        "must": "Material from an approved supplier, or temporary material from an unapproved one that was adequately verified before use, must be able to be accepted.",
+        "must_not": "No material from an unapproved supplier is ever accepted for use unless the temporary route was necessary and the material was adequately verified before acceptance."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_420_a_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_420_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_420_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.420(b)(2)",
+      "version": "v1",
+      "content_hash": "73325d9154fd",
+      "url": "https://provengmp.org/rules/117/420#117.420(b)(2)"
+    },
+    {
+      "id": "117.420(b)(3)",
+      "citation": "21 CFR 117.420(b)(3)",
+      "quote": "Use of the written procedures for receiving raw materials and other ingredients must be documented.",
+      "type": "rule",
+      "plain": "Each time the receiving procedures are used, that use is documented (for example on the receiving log, with the supplier, its approval status, and the material).",
+      "pair": {
+        "must": "A receipt whose use of the written procedures is documented must be able to be accepted.",
+        "must_not": "No receipt is ever accepted without documentation that the written receiving procedures were used."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_420_b_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_420_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_420_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.420(b)(3)",
+      "version": "v2",
+      "content_hash": "63da8f010262",
+      "url": "https://provengmp.org/rules/117/420#117.420(b)(3)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

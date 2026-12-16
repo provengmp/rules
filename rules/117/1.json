@@ -1,0 +1,72 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.1",
+  "citation": "21 CFR 117.1",
+  "heading": "Applicability and status",
+  "part": "117",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/117/1",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.1",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The criteria and definitions in this part apply in determining whether a food is:",
+    "(1) Adulterated within the meaning of:",
+    "(i) Section 402(a)(3) of the Federal Food, Drug, and Cosmetic Act in that the food has been manufactured under such conditions that it is unfit for food; or",
+    "(ii) Section 402(a)(4) of the Federal Food, Drug, and Cosmetic Act in that the food has been prepared, packed, or held under insanitary conditions whereby it may have become contaminated with filth, or whereby it may have been rendered injurious to health; and",
+    "(2) In violation of section 361 of the Public Health Service Act (42 U.S.C. 264).",
+    "(b) The operation of a facility that manufactures, processes, packs, or holds food for sale in the United States if the owner, operator, or agent in charge of such facility is required to comply with, and is not in compliance with, section 418 of the Federal Food, Drug, and Cosmetic Act or subpart C, D, E, F, or G of this part is a prohibited act under section 301(uu) of the Federal Food, Drug, and Cosmetic Act.",
+    "(c) Food covered by specific current good manufacturing practice regulations also is subject to the requirements of those regulations."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.1(a)",
+      "citation": "21 CFR 117.1(a)",
+      "quote": "The criteria and definitions in this part apply in determining whether a food is:",
+      "type": "scope",
+      "plain": "Part 117 is the yardstick for two legal questions about a food. First, is it adulterated, either because it was made under conditions that leave it unfit for food (FD&C Act 402(a)(3)), or because it was prepared, packed or held under insanitary conditions where it may have been contaminated with filth or made injurious to health (402(a)(4))? Second, does it violate section 361 of the Public Health Service Act? Note \"may have\": food made in breach of these rules can be adulterated without proof that any single unit was actually contaminated.",
+      "status": "machine_checked",
+      "key": "117.1(a)",
+      "version": "v1",
+      "content_hash": "fe02ae90275e",
+      "url": "https://provengmp.org/rules/117/1#117.1(a)"
+    },
+    {
+      "id": "117.1(b)",
+      "citation": "21 CFR 117.1(b)",
+      "quote": "The operation of a facility that manufactures, processes, packs, or holds food for sale in the United States if the owner, operator, or agent in charge of such facility is required to comply with, and is not in compliance with, section 418 of the Federal Food, Drug, and Cosmetic Act or subpart C, D, E, F, or G of this part is a prohibited act under section 301(uu) of the Federal Food, Drug, and Cosmetic Act.",
+      "type": "scope",
+      "plain": "For a facility that Subparts C, D, E, F or G cover (hazard analysis and preventive controls, their modified and exempt forms, records, and supply chain), operating while out of compliance with them, or with FD&C Act 418, is itself a prohibited act. Unlike Subpart B, a breach of the preventive-controls rules does not have to show up as adulterated food to be a violation.",
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Decide in writing, and review each year, which of Subparts C to G apply to each facility (117.5, 117.7 and the 117.3 size tests), because the duties and the prohibited act follow that answer."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.1(b)",
+      "version": "v1",
+      "content_hash": "2b9e7900d82a",
+      "url": "https://provengmp.org/rules/117/1#117.1(b)"
+    },
+    {
+      "id": "117.1(c)",
+      "citation": "21 CFR 117.1(c)",
+      "quote": "Food covered by specific current good manufacturing practice regulations also is subject to the requirements of those regulations.",
+      "type": "scope",
+      "plain": "Part 117 is a floor, not a ceiling. A food that also has its own GMP regulation (for example acidified foods in Part 114, thermally processed low-acid foods in Part 113, infant formula in Part 106, or bottled water in Part 129) must meet both, and where the two differ the firm meets each one.",
+      "status": "machine_checked",
+      "key": "117.1(c)",
+      "version": "v1",
+      "content_hash": "6261b19b459b",
+      "url": "https://provengmp.org/rules/117/1#117.1(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

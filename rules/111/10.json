@@ -1,0 +1,166 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.10",
+  "citation": "21 CFR 111.10",
+  "heading": "What requirements apply for preventing microbial contamination from sick or infected personnel and for hygienic practices?",
+  "part": "111",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/111/10",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.10",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Preventing microbial contamination. You must take measures to exclude from any operations any person who might be a source of microbial contamination, due to a health condition, where such contamination may occur, of any material, including components, dietary supplements, and contact surfaces used in the manufacture, packaging, labeling, or holding of a dietary supplement. Such measures include the following:",
+    "(1) Excluding from working in any operations that may result in contamination any person who, by medical examination, the person's acknowledgement, or supervisory observation, is shown to have, or appears to have, an illness, infection, open lesion, or any other abnormal source of microbial contamination, that could result in microbial contamination of components, dietary supplements, or contact surfaces, until the health condition no longer exists; and",
+    "(2) Instructing your employees to notify their supervisor(s) if they have or if there is a reasonable possibility that they have a health condition described in paragraph (a)(1) of this section that could result in microbial contamination of any components, dietary supplements, or any contact surface.",
+    "(b) Hygienic practices. If you work in an operation during which adulteration of the component, dietary supplement, or contact surface could occur, you must use hygienic practices to the extent necessary to protect against such contamination of components, dietary supplements, or contact surfaces. These hygienic practices include the following:",
+    "(1) Wearing outer garments in a manner that protects against the contamination of components, dietary supplements, or any contact surface;",
+    "(2) Maintaining adequate personal cleanliness;",
+    "(3) Washing hands thoroughly (and sanitizing if necessary to protect against contamination with microorganisms) in an adequate hand-washing facility:",
+    "(i) Before starting work; and",
+    "(ii) At any time when the hands may have become soiled or contaminated;",
+    "(4) Removing all unsecured jewelry and other objects that might fall into components, dietary supplements, equipment, or packaging, and removing hand jewelry that cannot be adequately sanitized during periods in which components or dietary supplements are manipulated by hand. If hand jewelry cannot be removed, it must be covered by material that is maintained in an intact, clean, and sanitary condition and that effectively protects against contamination of components, dietary supplements, or contact surfaces;",
+    "(5) Maintaining gloves used in handling components or dietary supplements in an intact, clean, and sanitary condition. The gloves must be of an impermeable material;",
+    "(6) Wearing, where appropriate, in an effective manner, hair nets, caps, beard covers, or other effective hair restraints;",
+    "(7) Not storing clothing or other personal belongings in areas where components, dietary supplements, or any contact surfaces are exposed or where contact surfaces are washed;",
+    "(8) Not eating food, chewing gum, drinking beverages, or using tobacco products in areas where components, dietary supplements, or any contact surfaces are exposed, or where contact surfaces are washed; and",
+    "(9) Taking any other precautions necessary to protect against the contamination of components, dietary supplements, or contact surfaces with microorganisms, filth, or any other extraneous materials, including perspiration, hair, cosmetics, tobacco, chemicals, and medicines applied to the skin."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.Personnel",
+    "GmpRules.Part111.SubpartB"
+  ],
+  "requirements": [
+    {
+      "id": "111.10(a)",
+      "citation": "21 CFR 111.10(a)",
+      "quote": "You must take measures to exclude from any operations any person who might be a source of microbial contamination, due to a health condition, where such contamination may occur, of any material, including components, dietary supplements, and contact surfaces used in the manufacture, packaging, labeling, or holding of a dietary supplement.",
+      "type": "rule",
+      "plain": "Anyone who is shown to have, or appears to have, an illness, infection, open lesion, or other source that could contaminate the product is kept out of every operation where that contamination could happen, and stays out until the condition no longer exists. Any one of three things is enough to exclude the person: a medical examination, the person's own acknowledgement, or a supervisor's observation. Unlike the drug rule (211.28(d)), Part 111 has no route back for a person who still has the condition: a medical note that the condition is harmless does not return them; only the condition being gone does. If a sign appears while the person is working, the work stops at once.",
+      "pair": {
+        "must": "The system must let a person with no sign of such a condition work in operations where contamination could occur.",
+        "must_not": "Nobody who is shown to have, or appears to have, a condition that could contaminate the product is ever working in an operation where it could, until the condition no longer exists."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartB.r111_10_a_must",
+        "must_not": "GmpRules.Part111.SubpartB.r111_10_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartB.r111_10_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartB.acknowledgement_alone_excludes",
+          "GmpRules.Part111.SubpartB.appearance_alone_excludes",
+          "GmpRules.Part111.SubpartB.condition_still_there_excludes"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.10(a)",
+      "version": "v2",
+      "content_hash": "77ef2b000a3d",
+      "url": "https://provengmp.org/rules/111/10#111.10(a)"
+    },
+    {
+      "id": "111.10(a)(2)",
+      "citation": "21 CFR 111.10(a)(2)",
+      "quote": "Instructing your employees to notify their supervisor(s) if they have or if there is a reasonable possibility that they have a health condition described in paragraph (a)(1) of this section that could result in microbial contamination of any components, dietary supplements, or any contact surface.",
+      "type": "rule",
+      "plain": "Every employee is told to report a health condition to a supervisor, including one they only suspect. Nobody works around the product before getting this instruction.",
+      "pair": {
+        "must": "Every employee must be instructed to report such a condition.",
+        "must_not": "Nobody is assigned to work around the product before being instructed to report."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Personnel.r211_28_d_instruct_must",
+        "must_not": "GmpRules.Part211.Personnel.r211_28_d_instruct_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Personnel.r211_28_d_instruct_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.10(a)(2)",
+      "version": "v2",
+      "content_hash": "feb736beec15",
+      "url": "https://provengmp.org/rules/111/10#111.10(a)(2)"
+    },
+    {
+      "id": "111.10(b)",
+      "citation": "21 CFR 111.10(b)",
+      "quote": "If you work in an operation during which adulteration of the component, dietary supplement, or contact surface could occur, you must use hygienic practices to the extent necessary to protect against such contamination of components, dietary supplements, or contact surfaces.",
+      "type": "rule",
+      "plain": "Nine practices protect the product from the people around it: protective clothing, clean bodies, washed hands, no loose jewelry or objects, hand jewelry removed when it cannot be adequately sanitized (or covered when it cannot be removed), sound gloves, covered hair, no personal belongings, no food or tobacco, and any other precaution the work needs. The text says 'to the extent necessary'. The strict reading taken here (D0) is that all of them apply wherever product is exposed, and that work stops when one is lost.",
+      "pair": {
+        "must": "The system must let a person who keeps all the practices work around exposed product.",
+        "must_not": "Nobody is working around exposed product while one of the practices is not being kept."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartB.r111_10_b_must",
+        "must_not": "GmpRules.Part111.SubpartB.r111_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartB.r111_10_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Leave out a practice for an operation where it is not necessary, such as hair covers where only sealed cartons are handled. The regulation allows this.",
+          "risk": "The line between an exposed and a closed operation moves during the day, and people do not change their clothing when it does.",
+          "control": "Only through the firm's own documented change process: a written list of areas and operations with the practices each one needs, approved by quality control personnel, and signs at each entrance."
+        }
+      ],
+      "key": "111.10(b)",
+      "version": "v2",
+      "content_hash": "943d8d95ca94",
+      "url": "https://provengmp.org/rules/111/10#111.10(b)"
+    },
+    {
+      "id": "111.10(b)(4)",
+      "citation": "21 CFR 111.10(b)(4)",
+      "quote": "If hand jewelry cannot be removed, it must be covered by material that is maintained in an intact, clean, and sanitary condition and that effectively protects against contamination of components, dietary supplements, or contact surfaces;",
+      "type": "rule",
+      "plain": "While product or components are handled by hand, hand jewelry that cannot be adequately sanitized comes off. A ring that will not come off is covered, and the cover is whole, clean, and sanitary. Otherwise the person does not work with the product by hand.",
+      "pair": {
+        "must": "The system must let a person whose ring is properly covered, or whose removable jewelry is adequately sanitized, and who keeps the other practices, work.",
+        "must_not": "Nobody is working around exposed product with an uncovered ring that cannot be removed, or with removable hand jewelry that is not adequately sanitized."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartB.r111_10_b_must",
+        "must_not": "GmpRules.Part111.SubpartB.r111_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartB.r111_10_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartB.uncovered_ring_stops_work",
+          "GmpRules.Part111.SubpartB.unsanitized_removable_ring_stops_work"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.10(b)(4)",
+      "version": "v2",
+      "content_hash": "77bd4db7fb17",
+      "url": "https://provengmp.org/rules/111/10#111.10(b)(4)"
+    },
+    {
+      "id": "111.10(b)(5)",
+      "citation": "21 CFR 111.10(b)(5)",
+      "quote": "Maintaining gloves used in handling components or dietary supplements in an intact, clean, and sanitary condition. The gloves must be of an impermeable material;",
+      "type": "rule",
+      "plain": "Gloves used with the product are whole, clean, and made of a material that nothing soaks through. Cloth gloves alone do not meet the rule. A torn glove stops that person's work until it is changed.",
+      "pair": {
+        "must": "The system must let a person with sound gloves, who keeps the other practices, work.",
+        "must_not": "Nobody is working around exposed product with gloves that are torn, dirty, or permeable."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartB.r111_10_b_must",
+        "must_not": "GmpRules.Part111.SubpartB.r111_10_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartB.r111_10_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartB.torn_glove_stops_work"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.10(b)(5)",
+      "version": "v2",
+      "content_hash": "6bb7dc43d25e",
+      "url": "https://provengmp.org/rules/111/10#111.10(b)(5)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

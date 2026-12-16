@@ -1,0 +1,367 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Work done by contract manufacturers and outside labs",
+  "citation": "ProvenGMP cosmetics baseline: Work done by contract manufacturers and outside labs",
+  "heading": "Work done by contract manufacturers and outside labs",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/contract-work",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "contract-work",
+    "iso_22716": [
+      "12"
+    ],
+    "parallels": [
+      "211.22",
+      "211.34",
+      "211.56",
+      "111.310"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.ContractWork"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.contract-work-1",
+      "citation": "ProvenGMP cosmetics baseline: the written contract agreement",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "12"
+        ],
+        "parallels": [
+          "211.22(a)-4",
+          "111.310"
+        ]
+      },
+      "type": "rule",
+      "plain": "No contract manufacturing, packing, storage, or testing of the firm's product starts until a written agreement, signed by the firm (the contract giver) and the contract acceptor, is in force. The agreement says which party does each step; that the giver's own quality function releases the product; that the acceptor tells the giver of any change before making it and reports every deviation and failing result at once; that no part of the work goes to a third party without the giver's written consent; and that the giver may audit the acceptor and see every record of the work. Responsibility for the product never leaves the giver, whatever the agreement assigns (this carries the ProvenGMP baseline that responsibility stays with the firm, D4, over to cosmetics).",
+      "pair": {
+        "must": "Once a complete agreement is signed by both parties, contract work must be able to start.",
+        "must_not": "No contract work starts without a signed written agreement that covers every item listed."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ContractWork.agreement_must",
+        "must_not": "GmpRules.Cosmetics.ContractWork.agreement_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ContractWork.agreement_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Check the agreement against every step the acceptor touches, including storage, transport between sites, and testing; a step no party is named for is where product falls through."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.contract-work-1",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/contract-work#cosmetics.contract-work-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.contract-work-2",
+      "citation": "ProvenGMP cosmetics baseline: assessing a contract acceptor",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "12"
+        ],
+        "parallels": [
+          "211.34-1",
+          "111.310"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Before first use, and again at intervals, the giver's quality function assesses whether the acceptor is competent for the work: its facilities, equipment, people, procedures, and record of compliance. Whether the acceptor is competent is a judgment; how it is made, and how often, the firm writes into its procedure.",
+      "decider": "The giver's quality function",
+      "evidence": [
+        "An audit or questionnaire of the acceptor's facilities, equipment, people, procedures, and quality system, for the work it will do",
+        "The acceptor's regulatory history (inspections, warning letters, recalls) and any certification",
+        "For a laboratory: results on samples whose answer is known",
+        "Past performance: deviations, failures, complaints, and late or incomplete records on the giver's product"
+      ],
+      "settles_into": {
+        "firm_decides": "What an assessment covers for each kind of contract work (manufacturing, packing, storage, testing), what result approves an acceptor, and how often it is repeated.",
+        "hard_rule": "An acceptor is approved for {kind of work} only after an assessment under {assessment procedure} finds {approval criteria} met, and its approval lapses {interval} after the last assessment.",
+        "signals": [
+          "deviations, failing results or complaints traced to the acceptor",
+          "late or incomplete batch records from the acceptor",
+          "an inspection finding or warning letter at the acceptor",
+          "a change at the acceptor the giver learned of after the fact"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "cosmetics.contract-work-5",
+          "211.192-1",
+          "211.180"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Tie the reassessment interval to what the acceptor does with your product and to its record; an acceptor with recent failures is reassessed sooner, without waiting for the date."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.contract-work-2",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/contract-work#cosmetics.contract-work-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.contract-work-3",
+      "citation": "ProvenGMP cosmetics baseline: only approved acceptors get work",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "12"
+        ],
+        "parallels": [
+          "211.34-2",
+          "111.310"
+        ]
+      },
+      "type": "rule",
+      "plain": "Work is placed only with an acceptor that the giver assessed, that the giver's quality function approved in writing for that kind of work, whose approval has not passed its reassessment date, and whose record (name, address, the work it is approved for, and the basis of approval) is on file. An overdue approval places no work, whatever interval the firm chose.",
+      "pair": {
+        "must": "An acceptor with a current, recorded approval for the work must be able to receive it.",
+        "must_not": "No work is ever placed with an acceptor that is unassessed, unapproved, overdue for reassessment, outside its approved scope, or without a record on file."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ContractWork.acceptor_must",
+        "must_not": "GmpRules.Cosmetics.ContractWork.acceptor_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ContractWork.acceptor_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ContractWork.overdue_acceptor_gets_no_work"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.contract-work-3",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/contract-work#cosmetics.contract-work-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.contract-work-4",
+      "citation": "ProvenGMP cosmetics baseline: the giver releases contract-made product",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.22(a)-4",
+          "211.22(a)-1",
+          "211.192-2"
+        ]
+      },
+      "type": "rule",
+      "plain": "A contract-made batch is released only by an independent member of the giver's own quality function, after that person has reviewed the acceptor's batch record, the batch meets the giver's specification, and nothing on it is open. The acceptor's own release or certificate is kept on file but decides nothing. No one who made or supervised the batch at the acceptor releases or rejects it, even if the giver lists that person in its quality function. This carries 211.22(a)'s rule for contract-made drugs and the ProvenGMP baseline on independence (D8) and open investigations (D1) over to cosmetics.",
+      "pair": {
+        "must": "Once a contract-made batch is ready, an independent member of the giver's quality function must be able to release it.",
+        "must_not": "No contract-made batch is released before the giver's quality function has reviewed its record, while it fails its specification, or while anything on it is open, and never by the acceptor or by anyone who made or supervised it."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ContractWork.release_must",
+        "must_not": "GmpRules.Cosmetics.ContractWork.release_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ContractWork.release_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ContractWork.acceptor_release_decides_nothing",
+          "GmpRules.Cosmetics.ContractWork.independence_mustNot",
+          "GmpRules.Cosmetics.ContractWork.contract_topic_consistent"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "The giver accepts the acceptor's release as its own for a product line, reviewing records afterwards rather than before release.",
+          "risk": "A batch the giver would have rejected reaches consumers, and the giver learns of it only from a complaint or a later review.",
+          "control": "Only through the firm's documented change process, with the delegation written into the agreement, the acceptor's release person named and qualified by the giver, a review by the giver of every batch record within a set time, and the giver's power to recall kept intact."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.contract-work-4",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/contract-work#cosmetics.contract-work-4",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.contract-work-5",
+      "citation": "ProvenGMP cosmetics baseline: acceptor reports enter the giver's investigations",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "12"
+        ],
+        "parallels": [
+          "211.192-1",
+          "211.192-2"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every deviation, failing result, or other problem the acceptor reports on the giver's product is recorded in the giver's own investigation system, with an owner and a due date, the moment it is received. A report is never left sitting in an email or with the acceptor alone; while it is open, the batch it touches is not released (cosmetics.release-2).",
+      "pair": {
+        "must": "A report from the acceptor must open a record in the giver's system with an owner.",
+        "must_not": "No reported issue is ever left unrecorded in the giver's system, or recorded without an owner."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ContractWork.intake_must",
+        "must_not": "GmpRules.Cosmetics.ContractWork.intake_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ContractWork.intake_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.192-1",
+          "cosmetics.release-2",
+          "cosmetics.contract-work-2"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.contract-work-5",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/contract-work#cosmetics.contract-work-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.contract-work-6",
+      "citation": "ProvenGMP cosmetics baseline: changes at the acceptor",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "12"
+        ],
+        "parallels": [
+          "211.22(a)-4"
+        ]
+      },
+      "type": "rule",
+      "plain": "A change at the acceptor that can affect the giver's product (a new material source, site, equipment, method, or process) takes effect only after the acceptor has described it to the giver in writing, the giver has assessed its effect, and the giver's quality function has approved it in writing.",
+      "pair": {
+        "must": "A change the giver's quality function approved in writing after assessing it must be able to take effect.",
+        "must_not": "No change at the acceptor that can affect the giver's product takes effect without written notice, the giver's assessment, and the giver's written approval."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ContractWork.change_must",
+        "must_not": "GmpRules.Cosmetics.ContractWork.change_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ContractWork.change_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "The agreement lists minor kinds of change that the acceptor may make and report afterwards.",
+          "risk": "A change judged minor alters the product, and the giver learns of it only from a failure.",
+          "control": "Only through the firm's documented change process, with the minor kinds named in the agreement, each reported to the giver within a set time, and every report captured under cosmetics.contract-work-5."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.contract-work-6",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/contract-work#cosmetics.contract-work-6",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.contract-work-7",
+      "citation": "ProvenGMP cosmetics baseline: subcontracting",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "12"
+        ],
+        "parallels": [
+          "111.310"
+        ]
+      },
+      "type": "rule",
+      "plain": "The acceptor passes no part of the work to a third party unless the giver has consented in writing to that subcontractor for that work, the subcontractor has been assessed and approved like any acceptor, and the same agreement terms bind it.",
+      "pair": {
+        "must": "A subcontractor with the giver's written consent, approval, and the same terms must be able to do the work.",
+        "must_not": "No work is ever subcontracted without the giver's written consent, the subcontractor's approval, and the agreement's terms flowing down to it."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ContractWork.subcontract_must",
+        "must_not": "GmpRules.Cosmetics.ContractWork.subcontract_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ContractWork.subcontract_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.contract-work-7",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/contract-work#cosmetics.contract-work-7",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.contract-work-8",
+      "citation": "ProvenGMP cosmetics baseline: results from an outside laboratory",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "12"
+        ],
+        "parallels": [
+          "111.310"
+        ]
+      },
+      "type": "rule",
+      "plain": "A result from an outside laboratory is used for any decision on the giver's product only when the laboratory is on the giver's approved list for that test, a signed agreement with it is in force, the giver's quality function can see its raw data and records, and it tested by the method the giver's specification names. A certificate alone, without access to the raw data, decides nothing. This carries the ProvenGMP baseline on outside laboratories (D7) over to cosmetics; responsibility for every result stays with the giver (D4).",
+      "pair": {
+        "must": "A result from an approved laboratory, under agreement, with raw data open to the giver and by the giver's method, must be usable.",
+        "must_not": "No result from an outside laboratory is ever used if any of the four conditions is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ContractWork.labResult_must",
+        "must_not": "GmpRules.Cosmetics.ContractWork.labResult_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ContractWork.labResult_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "independence",
+          "text": "Send the laboratory samples whose answer you know from time to time; it is the only check that tests the result rather than the paperwork."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.contract-work-8",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/contract-work#cosmetics.contract-work-8",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.contract-work-9",
+      "citation": "ProvenGMP cosmetics baseline: contractors on the giver's site",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.56(d)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A contractor or temporary worker on the giver's own site (cleaning, maintenance, calibration, pest control) starts work only after training in the hygiene, sanitation, and area procedures that apply to the task, and after the area's responsible person has authorized them for that area and task. The same procedures apply to them as to the firm's own staff.",
+      "pair": {
+        "must": "A trained and authorized contractor must be able to start the work.",
+        "must_not": "No contractor starts work on the site without training in the procedures that apply and authorization for the area and task."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ContractWork.onsite_must",
+        "must_not": "GmpRules.Cosmetics.ContractWork.onsite_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ContractWork.onsite_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.contract-work-9",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/contract-work#cosmetics.contract-work-9",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

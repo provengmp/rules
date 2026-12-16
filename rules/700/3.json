@@ -1,0 +1,253 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 700.3",
+  "citation": "21 CFR 700.3",
+  "heading": "Definitions",
+  "part": "700",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/700/3",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-700.3",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "As used in this subchapter:",
+    "(a) The term act means the Federal Food, Drug, and Cosmetic Act.",
+    "(b) The term cosmetic product means a finished cosmetic the manufacture of which has been completed. Any cosmetic product which is also a drug or device or component thereof is also subject to the requirements of Chapter V of the act.",
+    "(c) The term flavor means any natural or synthetic substance or substances used solely to impart a taste to a cosmetic product.",
+    "(d) The term fragrance means any natural or synthetic substance or substances used solely to impart an odor to a cosmetic product.",
+    "(e) The term ingredient means any single chemical entity or mixture used as a component in the manufacture of a cosmetic product.",
+    "(f) The term proprietary ingredient means any cosmetic product ingredient whose name, composition, or manufacturing process is protected from competition by secrecy, patent, or copyright.",
+    "(g) The term chemical description means a concise definition of the chemical composition using standard chemical nomenclature so that the chemical structure or structures of the components of the ingredient would be clear to a practicing chemist. When the composition cannot be described chemically, the substance shall be described in terms of its source and processing.",
+    "(h) The term cosmetic raw material means any ingredient, including an ingredient that is a mixture, which is used in the manufacture of a cosmetic product for commercial distribution and is supplied to a cosmetic product manufacturer, packer, or distributor by a cosmetic raw material manufacturer or supplier.",
+    "(i) The term commercial distribution of a cosmetic product means annual gross sales in excess of $1,000 for that product.",
+    "(j) Establishment means a place of business where cosmetic products are manufactured or packaged.",
+    "(k) The term manufacture of a cosmetic product means the making of any cosmetic product by chemical, physical, biological, or other procedures, including manipulation, sampling, testing, or control procedures applied to the product.",
+    "(l) The term packaging of a cosmetic product means filling or labeling the product container, including changing the immediate container or label (but excluding changing other labeling) at any point in the distribution of the cosmetic product from the original place of manufacture to the person who makes final delivery or sale to the ultimate consumer.",
+    "(m) The term all business trading names used by the establishment means any name which is used on a cosmetic product label and owned by the cosmetic product manufacturer or packer, but is different from the principal name under which the cosmetic product manufacturer or packer is registered.",
+    "(n) The definitions and interpretations contained in sections 201, 601, and 602 of the act shall be applicable to such terms when used in the regulations in this subchapter.",
+    "(o) System of commercial distribution of a cosmetic product means any distribution outside the establishment manufacturing the product, whether for sale, to promote future sales (including free samples of the product), or to gage consumer acceptance through market testing, in excess of $1,000 in cost of goods.",
+    "(p) Filed screening procedure means a procedure that is:",
+    "(1) On file with the Food and Drug Administration and subject to public inspection;",
+    "(2) Designed to determine that there is a reasonable basis for concluding that an alleged injury did not occur in conjunction with the use of the cosmetic product; and",
+    "(3) Which is subject, upon request by the Food and Drug Administration, to an audit conducted by the Food and Drug Administration at reasonable times and, where an audit is conducted, such audit shows that the procedure is consistently being applied and that the procedure is not disregarding reportable information.",
+    "(q) Reportable experience means an experience involving any allergic reaction, or other bodily injury, alleged to be the result of the use of a cosmetic product under the conditions of use prescribed in the labeling of the product, under such conditions of use as are customary or reasonably foreseeable for the product or under conditions of misuse, that has been reported to the manufacturer, packer, or distributor of the product by the affected person or any other person having factual knowledge of the incident, other than an alleged experience which has been determined to be unfounded or spurious when evaluated by a filed screening procedure."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab700"
+  ],
+  "requirements": [
+    {
+      "id": "700.3(g)",
+      "citation": "21 CFR 700.3(g)",
+      "quote": "When the composition cannot be described chemically, the substance shall be described in terms of its source and processing.",
+      "type": "rule",
+      "plain": "A chemical description names the ingredient's chemical composition in standard nomenclature, so that a practicing chemist can tell its structure. When that is not possible (for example, a plant extract), the description gives BOTH where the substance comes from and how it is processed; one of the two alone is not a description.",
+      "pair": {
+        "must": "A description that names the chemistry, or, for a substance that cannot be described chemically, gives both its source and its processing, must be accepted as complete.",
+        "must_not": "A description of a substance that cannot be described chemically is never accepted without both its source and its processing."
+      },
+      "lean": {
+        "must": "GmpRules.Vocab700.r700_3_g_must",
+        "must_not": "GmpRules.Vocab700.r700_3_g_mustNot",
+        "do_nothing_fails": "GmpRules.Vocab700.r700_3_g_doNothingFails",
+        "extra": [
+          "GmpRules.Vocab700.source_alone_is_not_enough"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "700.3(g)",
+      "version": "v1",
+      "content_hash": "a798c0a3793e",
+      "url": "https://provengmp.org/rules/700/3#700.3(g)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.3(n)",
+      "citation": "21 CFR 700.3(n)",
+      "quote": "The definitions and interpretations contained in sections 201, 601, and 602 of the act shall be applicable to such terms when used in the regulations in this subchapter.",
+      "type": "scope",
+      "plain": "Terms defined in sections 201 (general definitions, including 'cosmetic' and 'label'), 601 (adulterated cosmetics) and 602 (misbranded cosmetics) of the Federal Food, Drug, and Cosmetic Act mean the same thing in Parts 700 to 740. Differs from 210.3(a), which brings in section 201 only; cosmetics also bring in the Act's adulteration and misbranding sections, which is how Part 700 Subpart B works.",
+      "status": "machine_checked",
+      "key": "700.3(n)",
+      "version": "v1",
+      "content_hash": "5168a0823a4f",
+      "url": "https://provengmp.org/rules/700/3#700.3(n)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Act",
+      "citation": "21 CFR 700.3(a)",
+      "lean": null,
+      "plain": "The Federal Food, Drug, and Cosmetic Act.",
+      "differs_from_210_3": "Same as 210.3(b)(1).",
+      "key": "700.3#Act",
+      "version": "v1",
+      "content_hash": "22e08850cdd1",
+      "url": "https://provengmp.org/rules/700/3#def-act"
+    },
+    {
+      "term": "Cosmetic product",
+      "citation": "21 CFR 700.3(b)",
+      "lean": null,
+      "plain": "A finished cosmetic whose manufacture is complete. A cosmetic product that is also a drug or a device (or a component of one) must also meet the Act's drug and device chapter (Chapter V), so a sunscreen moisturizer or an anti-dandruff shampoo carries both sets of rules.",
+      "differs_from_210_3": "210.3 has 'drug product' (a finished dosage form). Cosmetics have no dosage form; the cosmetic product is simply the finished article. The drug-and-cosmetic overlap is stated here and not in 210.3.",
+      "key": "700.3#Cosmetic product",
+      "version": "v1",
+      "content_hash": "79ac1e80a96f",
+      "url": "https://provengmp.org/rules/700/3#def-cosmetic-product"
+    },
+    {
+      "term": "Flavor and fragrance",
+      "citation": "21 CFR 700.3(c)-(d)",
+      "lean": "GmpRules.Vocab700.IsFragrance",
+      "plain": "A flavor is any substance used SOLELY to give a cosmetic a taste; a fragrance, solely to give it an odor. A substance that also does something else (for example preserves or colors) is not a flavor or fragrance under this definition, and Lean shows a dual-use substance does not count (dual_use_is_not_fragrance).",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "700.3#Flavor and fragrance",
+      "version": "v1",
+      "content_hash": "05ce7977c856",
+      "url": "https://provengmp.org/rules/700/3#def-flavor-and-fragrance"
+    },
+    {
+      "term": "Ingredient",
+      "citation": "21 CFR 700.3(e)",
+      "lean": null,
+      "plain": "Any single chemical or mixture used as a component in making a cosmetic product.",
+      "differs_from_210_3": "210.3 uses 'component' and splits it into active and inactive ingredients. Cosmetics have no active/inactive split. Note too that 700.18(b) treats a processing-solvent residue as NOT an ingredient for that section.",
+      "key": "700.3#Ingredient",
+      "version": "v1",
+      "content_hash": "972f6933e984",
+      "url": "https://provengmp.org/rules/700/3#def-ingredient"
+    },
+    {
+      "term": "Proprietary ingredient",
+      "citation": "21 CFR 700.3(f)",
+      "lean": null,
+      "plain": "An ingredient whose name, composition or manufacturing process is protected from competitors by secrecy, patent or copyright.",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "700.3#Proprietary ingredient",
+      "version": "v1",
+      "content_hash": "79fe18561e83",
+      "url": "https://provengmp.org/rules/700/3#def-proprietary-ingredient"
+    },
+    {
+      "term": "Chemical description",
+      "citation": "21 CFR 700.3(g)",
+      "lean": "GmpRules.Vocab700.ChemicalDescription",
+      "plain": "A concise statement of the chemical composition in standard nomenclature, clear to a practicing chemist; otherwise the source and the processing (see requirement 700.3(g)).",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "700.3#Chemical description",
+      "version": "v1",
+      "content_hash": "5b541fabae0c",
+      "url": "https://provengmp.org/rules/700/3#def-chemical-description"
+    },
+    {
+      "term": "Cosmetic raw material",
+      "citation": "21 CFR 700.3(h)",
+      "lean": null,
+      "plain": "Any ingredient, including a mixture, used in making a cosmetic product for commercial distribution and supplied to the maker, packer or distributor by a raw material manufacturer or supplier.",
+      "differs_from_210_3": "210.3 has no 'raw material'; its 'component' covers both bought-in and in-house ingredients. Here the term covers only what an outside supplier provides.",
+      "key": "700.3#Cosmetic raw material",
+      "version": "v1",
+      "content_hash": "86baff7274be",
+      "url": "https://provengmp.org/rules/700/3#def-cosmetic-raw-material"
+    },
+    {
+      "term": "Commercial distribution",
+      "citation": "21 CFR 700.3(i)",
+      "lean": "GmpRules.Vocab700.InCommercialDistribution",
+      "plain": "Annual gross sales of MORE than $1,000 for that product. Exactly $1,000 is not commercial distribution; one cent more is (thousand_dollars_is_not_commercial).",
+      "differs_from_210_3": "Not defined in 210.3; drug rules have no sales threshold.",
+      "key": "700.3#Commercial distribution",
+      "version": "v1",
+      "content_hash": "c26698c9a852",
+      "url": "https://provengmp.org/rules/700/3#def-commercial-distribution"
+    },
+    {
+      "term": "Establishment",
+      "citation": "21 CFR 700.3(j)",
+      "lean": null,
+      "plain": "A place of business where cosmetic products are made or packaged.",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "700.3#Establishment",
+      "version": "v1",
+      "content_hash": "593efd751c8a",
+      "url": "https://provengmp.org/rules/700/3#def-establishment"
+    },
+    {
+      "term": "Manufacture of a cosmetic product",
+      "citation": "21 CFR 700.3(k)",
+      "lean": null,
+      "plain": "Making a cosmetic product by any chemical, physical, biological or other procedure, including handling, sampling, testing and control of the product. Testing is part of manufacture, so a contract laboratory that tests a cosmetic takes part in its manufacture.",
+      "differs_from_210_3": "210.3(b)(12) ('manufacture, processing, packing, or holding of a drug product') likewise includes testing and quality control, and also packaging and labeling; 700.3 defines packaging separately (700.3(l)).",
+      "key": "700.3#Manufacture of a cosmetic product",
+      "version": "v1",
+      "content_hash": "eec72f14a720",
+      "url": "https://provengmp.org/rules/700/3#def-manufacture-of-a-cosmetic-product"
+    },
+    {
+      "term": "Packaging of a cosmetic product",
+      "citation": "21 CFR 700.3(l)",
+      "lean": "GmpRules.Vocab700.IsPackaging",
+      "plain": "Filling or labeling the product's container, including changing the immediate container or the label, at any point from the original place of manufacture to whoever makes the final sale. Changing other labeling (for example an insert or a display card) is not packaging (other_labeling_is_not_packaging). A distributor who relabels is therefore packaging.",
+      "differs_from_210_3": "Not defined in 210.3, whose 'manufacture, processing, packing' includes packaging and labeling operations of every kind.",
+      "key": "700.3#Packaging of a cosmetic product",
+      "version": "v1",
+      "content_hash": "843bcea1193c",
+      "url": "https://provengmp.org/rules/700/3#def-packaging-of-a-cosmetic-product"
+    },
+    {
+      "term": "All business trading names used by the establishment",
+      "citation": "21 CFR 700.3(m)",
+      "lean": null,
+      "plain": "Any name used on a product label that the maker or packer owns but that differs from the main name it is registered under.",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "700.3#All business trading names used by the establishment",
+      "version": "v1",
+      "content_hash": "f29daf9be9ae",
+      "url": "https://provengmp.org/rules/700/3#def-all-business-trading-names-used-by-the-establishment"
+    },
+    {
+      "term": "System of commercial distribution",
+      "citation": "21 CFR 700.3(o)",
+      "lean": "GmpRules.Vocab700.OutsideDistribution",
+      "plain": "Any distribution outside the making establishment, for sale, to promote future sales (free samples count), or to test the market, of more than $1,000 in cost of goods. Free samples alone can reach the line (free_samples_count).",
+      "differs_from_210_3": "Not defined in 210.3. Note the two dollar lines differ: 700.3(i) counts gross sales; 700.3(o) counts cost of goods, including goods given away.",
+      "key": "700.3#System of commercial distribution",
+      "version": "v1",
+      "content_hash": "bd6bd51922f8",
+      "url": "https://provengmp.org/rules/700/3#def-system-of-commercial-distribution"
+    },
+    {
+      "term": "Filed screening procedure",
+      "citation": "21 CFR 700.3(p)",
+      "lean": "GmpRules.Vocab700.ScreeningProcedure",
+      "plain": "A procedure that is on file with FDA and open to public inspection, designed to find whether there is a reasonable basis that an alleged injury did not occur with the product, and open to FDA audit at reasonable times; when FDA audits it, the audit shows it is applied consistently and does not disregard reportable information. All of these, or it is not a filed screening procedure.",
+      "differs_from_210_3": "Not defined in 210.3.",
+      "key": "700.3#Filed screening procedure",
+      "version": "v1",
+      "content_hash": "6273de082924",
+      "url": "https://provengmp.org/rules/700/3#def-filed-screening-procedure"
+    },
+    {
+      "term": "Reportable experience",
+      "citation": "21 CFR 700.3(q)",
+      "lean": "GmpRules.Vocab700.Experience",
+      "plain": "Any allergic reaction or other bodily injury alleged to result from using the product (as labeled, as customary or foreseeable, or even through misuse), reported to the maker, packer or distributor by the affected person or anyone with factual knowledge. Only a FILED screening procedure can take an experience out of this definition by finding it unfounded or spurious; a firm's informal dismissal leaves it reportable (informal_dismissal_stays_reportable).",
+      "differs_from_210_3": "Not defined in 210.3. The nearest drug terms are complaints (211.198) and adverse drug experiences (Part 310/314), which are not in 210.3.",
+      "key": "700.3#Reportable experience",
+      "version": "v1",
+      "content_hash": "7dec66debc52",
+      "url": "https://provengmp.org/rules/700/3#def-reportable-experience"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

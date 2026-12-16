@@ -1,0 +1,80 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.86",
+  "citation": "21 CFR 211.86",
+  "heading": "Use of approved components, drug product containers, and closures",
+  "part": "211",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/211/86",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.86",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Components, drug product containers, and closures approved for use shall be rotated so that the oldest approved stock is used first. Deviation from this requirement is permitted if such deviation is temporary and appropriate."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_86"
+  ],
+  "requirements": [
+    {
+      "id": "211.86-1",
+      "citation": "21 CFR 211.86",
+      "quote": "Components, drug product containers, and closures approved for use shall be rotated so that the oldest approved stock is used first.",
+      "type": "rule",
+      "plain": "When several approved lots of a material are in stock, the oldest one is used first. The text does not say what 'oldest' is measured from. Following the ProvenGMP baseline, the baseline is first in, first out: 'oldest' means the lot that was received first, the date every firm has for every lot. Using the lot that expires first (first-expiry-first-out) is a variation point, and the regulation's own allowance for a temporary and appropriate deviation stays in the rule (211.86-2).",
+      "pair": {
+        "must": "The system must let the oldest approved lot be used.",
+        "must_not": "A newer lot is never used while an older approved lot of the same material is waiting."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_86.r211_86_must",
+        "must_not": "GmpRules.Part211.S211_86.r211_86_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_86.r211_86_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Use the lot that expires first, instead of the lot that was received first.",
+          "risk": "The two orders can disagree. Stock received long ago may sit unused while newer stock with a shorter life is used.",
+          "control": "Only through the firm's own documented change process: a written rule for the order, an expiry or retest date on every lot, and a system that still blocks any lot past its date."
+        }
+      ],
+      "key": "211.86-1",
+      "version": "v3",
+      "content_hash": "3e4322355c20",
+      "url": "https://provengmp.org/rules/211/86#211.86-1"
+    },
+    {
+      "id": "211.86-2",
+      "citation": "21 CFR 211.86",
+      "quote": "Deviation from this requirement is permitted if such deviation is temporary and appropriate.",
+      "type": "judgment",
+      "plain": "Using a newer lot first is allowed now and then, for a good reason and for a limited time. It is still a deviation: it is recorded and justified, and it never becomes the normal way of working (follows the ProvenGMP baseline that 'followed' does not include a deviation). The model for 211.86-1 does not build this exception in.",
+      "decider": "Quality control unit, before the newer lot is used",
+      "evidence": [
+        "The written reason (for example, the older lot is under investigation or is too small for the batch)",
+        "The end date, or the event that ends it",
+        "The status and remaining life of the lot being passed over"
+      ],
+      "settles_into": {
+        "firm_decides": "The reasons that may justify using a newer lot first, the longest time such a deviation may last, and how many repeats for the same reason trigger a procedure review.",
+        "hard_rule": "No newer lot is used ahead of an older approved lot without {a recorded deviation} giving {an allowed reason} and {an end date within the limit}, approved by the quality control unit before use.",
+        "signals": [
+          "repeat deviations for the same reason",
+          "passed-over lots reaching their expiry or retest date"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.86-2",
+      "version": "v3",
+      "content_hash": "9294643f3ff6",
+      "url": "https://provengmp.org/rules/211/86#211.86-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

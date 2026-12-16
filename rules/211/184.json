@@ -1,0 +1,170 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.184",
+  "citation": "21 CFR 211.184",
+  "heading": "Component, drug product container, closure, and labeling records",
+  "part": "211",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/211/184",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.184",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "These records shall include the following:",
+    "(a) The identity and quantity of each shipment of each lot of components, drug product containers, closures, and labeling; the name of the supplier; the supplier's lot number(s) if known; the receiving code as specified in § 211.80; and the date of receipt. The name and location of the prime manufacturer, if different from the supplier, shall be listed if known.",
+    "(b) The results of any test or examination performed (including those performed as required by § 211.82(a), § 211.84(d), or § 211.122(a)) and the conclusions derived therefrom.",
+    "(c) An individual inventory record of each component, drug product container, and closure and, for each component, a reconciliation of the use of each lot of such component. The inventory record shall contain sufficient information to allow determination of any batch or lot of drug product associated with the use of each component, drug product container, and closure.",
+    "(d) Documentation of the examination and review of labels and labeling for conformity with established specifications in accord with §§ 211.122(c) and 211.130(c).",
+    "(e) The disposition of rejected components, drug product containers, closure, and labeling."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.Labeling",
+    "GmpRules.Part211.Records"
+  ],
+  "requirements": [
+    {
+      "id": "211.184(a)-1",
+      "citation": "21 CFR 211.184(a)",
+      "quote": "These records shall include the following: (a) The identity and quantity of each shipment of each lot of components, drug product containers, closures, and labeling; the name of the supplier; the supplier's lot number(s) if known; the receiving code as specified in § 211.80; and the date of receipt.",
+      "type": "rule",
+      "plain": "The record of each incoming shipment shows what it was, how much, who supplied it, the supplier's lot number if known, the firm's own receiving code, and the date it arrived. The strict reading taken here (D0) is that the record is complete before the lot is used. Completing the record and using the lot are two separate acts: a rejected lot's record can be completed (211.184(e)), but a rejected lot never goes into use.",
+      "pair": {
+        "must": "The system must let a lot that was not rejected and has a complete record go into use.",
+        "must_not": "A lot never goes into use while its receiving record has a part missing, and a rejected lot never goes into use at all."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_184_use_must",
+        "must_not": "GmpRules.Part211.Records.r211_184_use_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_184_use_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.rejected_lot_never_used"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.184(a)-1",
+      "version": "v2",
+      "content_hash": "5a30d358e1c4",
+      "url": "https://provengmp.org/rules/211/184#211.184(a)-1"
+    },
+    {
+      "id": "211.184(a)-2",
+      "citation": "21 CFR 211.184(a)",
+      "quote": "The name and location of the prime manufacturer, if different from the supplier, shall be listed if known.",
+      "type": "rule",
+      "plain": "If the supplier is not the company that made the material, and the firm knows who made it, the record names that company and where it is.",
+      "pair": {
+        "must": "The system must let a lot that was not rejected, and whose known manufacturer is on the record, go into use.",
+        "must_not": "A lot never goes into use when the firm knows who made it and the record does not say so."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_184_use_must",
+        "must_not": "GmpRules.Part211.Records.r211_184_use_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_184_use_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.known_maker_is_recorded"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.184(a)-2",
+      "version": "v2",
+      "content_hash": "4c5bf28c9c6c",
+      "url": "https://provengmp.org/rules/211/184#211.184(a)-2"
+    },
+    {
+      "id": "211.184(b)",
+      "citation": "21 CFR 211.184(b)",
+      "quote": "The results of any test or examination performed (including those performed as required by § 211.82(a), § 211.84(d), or § 211.122(a)) and the conclusions derived therefrom.",
+      "type": "rule",
+      "plain": "The record holds the result of every test and examination, and what was concluded from it. A number without a conclusion is not enough.",
+      "pair": {
+        "must": "The system must let a lot that was not rejected, with its results and conclusions on record, go into use.",
+        "must_not": "A lot never goes into use while its test results or the conclusions from them are missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_184_use_must",
+        "must_not": "GmpRules.Part211.Records.r211_184_use_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_184_use_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.184(b)",
+      "version": "v2",
+      "content_hash": "f49cdd8f7264",
+      "url": "https://provengmp.org/rules/211/184#211.184(b)"
+    },
+    {
+      "id": "211.184(c)",
+      "citation": "21 CFR 211.184(c)",
+      "quote": "The inventory record shall contain sufficient information to allow determination of any batch or lot of drug product associated with the use of each component, drug product container, and closure.",
+      "type": "rule",
+      "plain": "For each lot of an ingredient, container, or closure, the firm can list every product lot it went into. For ingredients the amounts are also reconciled: what arrived equals what was used, what was otherwise accounted for, and what is still there. A difference is explained before the record is closed.",
+      "pair": {
+        "must": "The system must let an inventory record that names every product lot and balances be closed.",
+        "must_not": "An inventory record is never closed while a product lot is missing from it or a difference has no explanation."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_184_c_must",
+        "must_not": "GmpRules.Part211.Records.r211_184_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_184_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.missing_component_stays_open"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.184(c)",
+      "version": "v1",
+      "content_hash": "d2ecadc3457a",
+      "url": "https://provengmp.org/rules/211/184#211.184(c)"
+    },
+    {
+      "id": "211.184(d)",
+      "citation": "21 CFR 211.184(d)",
+      "quote": "Documentation of the examination and review of labels and labeling for conformity with established specifications in accord with §§ 211.122(c) and 211.130(c).",
+      "type": "rule",
+      "plain": "The records show that labels were examined and compared with their specifications. This uses the same proof as 211.122(c).",
+      "pair": {
+        "must": "The system must let a shipment of labels with a complete record be used.",
+        "must_not": "A shipment of labels is never used while its examination or its decision is missing from the record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_122_c_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_122_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_122_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.184(d)",
+      "version": "v2",
+      "content_hash": "1f61bb501762",
+      "url": "https://provengmp.org/rules/211/184#211.184(d)"
+    },
+    {
+      "id": "211.184(e)",
+      "citation": "21 CFR 211.184(e)",
+      "quote": "The disposition of rejected components, drug product containers, closure, and labeling.",
+      "type": "rule",
+      "plain": "When a lot is rejected, the record shows what happened to it: returned, destroyed, or something else. A record that ends at 'rejected' is not complete. Completing it closes the record; it never lets the rejected lot go into use.",
+      "pair": {
+        "must": "The system must let the record of a lot, including a rejected lot with its disposition, be completed.",
+        "must_not": "The record of a rejected lot is never complete without saying what was done with the lot."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_184_must",
+        "must_not": "GmpRules.Part211.Records.r211_184_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_184_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.rejected_lot_never_used"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.184(e)",
+      "version": "v2",
+      "content_hash": "61b348b4985d",
+      "url": "https://provengmp.org/rules/211/184#211.184(e)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,91 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 364j",
+  "citation": "21 U.S.C. 364j",
+  "heading": "Preemption",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/364j",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) In general. No State or political subdivision of a State may establish or continue in effect any law, regulation, order, or other requirement for cosmetics that is different from or in addition to, or otherwise not identical with, any requirement applicable under this subchapter with respect to registration and product listing, good manufacturing practice, records, recalls, adverse event reporting, or safety substantiation.",
+    "(b) Limitation. Nothing in the amendments to this chapter made by the Modernization of Cosmetics Regulation Act of 2022 shall be construed to preempt any State statute, public initiative, referendum, regulation, or other State action, except as expressly provided in subsection (a). Notwithstanding subsection (a), nothing in this section shall be construed to prevent any State from prohibiting the use or limiting the amount of an ingredient in a cosmetic product, or from continuing in effect a requirement of any State that is in effect at the time of enactment of the Modernization of Cosmetics Regulation Act of 2022 for the reporting to the State of an ingredient in a cosmetic product.",
+    "(c) Savings. Nothing in the amendments to this chapter made by the Modernization of Cosmetics Regulation Act of 2022, nor any standard, rule, requirement, regulation, or adverse event report shall be construed to modify, preempt, or displace any action for damages or the liability of any person under the law of any State, whether statutory or based in common law.",
+    "(d) Rule of construction. Nothing in this section shall be construed to amend, expand, or limit the provisions under section 379s of this title."
+  ],
+  "lean_modules": [],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s364j",
+  "requirements": [
+    {
+      "id": "usc.364j(a)",
+      "citation": "21 U.S.C. 364j(a)",
+      "quote": "No State or political subdivision of a State may establish or continue in effect any law, regulation, order, or other requirement for cosmetics that is different from or in addition to, or otherwise not identical with, any requirement applicable under this subchapter with respect to registration and product listing, good manufacturing practice, records, recalls, adverse event reporting, or safety substantiation.",
+      "type": "scope",
+      "plain": "States may not set their own different or added requirements for cosmetic registration and listing, GMP, records, recalls, adverse event reporting or safety substantiation. In those six areas the federal rules are the whole rule.",
+      "status": "machine_checked",
+      "key": "usc.364j(a)",
+      "version": "v1",
+      "content_hash": "1bc4faf547b4",
+      "url": "https://provengmp.org/rules/usc/364j#usc.364j(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364j(b)",
+      "citation": "21 U.S.C. 364j(b)",
+      "quote": "Nothing in the amendments to this chapter made by the Modernization of Cosmetics Regulation Act of 2022 shall be construed to preempt any State statute, public initiative, referendum, regulation, or other State action, except as expressly provided in subsection (a). Notwithstanding subsection (a), nothing in this section shall be construed to prevent any State from prohibiting the use or limiting the amount of an ingredient in a cosmetic product, or from continuing in effect a requirement of any State that is in effect at the time of enactment of the Modernization of Cosmetics Regulation Act of 2022 for the reporting to the State of an ingredient in a cosmetic product.",
+      "type": "scope",
+      "plain": "Outside those six areas, state law stands. States may still ban or limit ingredients, and state ingredient-reporting laws in effect on 2022-12-29 continue. A firm selling in several states checks each state's ingredient bans and limits, which this rule set does not cover.",
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Keep a list of state ingredient bans and limits for every state you sell in: MoCRA leaves them in force."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364j(b)",
+      "version": "v1",
+      "content_hash": "1630ffe0914c",
+      "url": "https://provengmp.org/rules/usc/364j#usc.364j(b)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364j(c)",
+      "citation": "21 U.S.C. 364j(c)",
+      "quote": "Nothing in the amendments to this chapter made by the Modernization of Cosmetics Regulation Act of 2022, nor any standard, rule, requirement, regulation, or adverse event report shall be construed to modify, preempt, or displace any action for damages or the liability of any person under the law of any State, whether statutory or based in common law.",
+      "type": "scope",
+      "plain": "MoCRA does not shield anyone from state-law lawsuits for damages: meeting MoCRA, or filing an adverse event report, does not end liability.",
+      "status": "machine_checked",
+      "key": "usc.364j(c)",
+      "version": "v1",
+      "content_hash": "b9f7ff0091df",
+      "url": "https://provengmp.org/rules/usc/364j#usc.364j(c)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364j(d)",
+      "citation": "21 U.S.C. 364j(d)",
+      "quote": "Nothing in this section shall be construed to amend, expand, or limit the provisions under section 379s of this title.",
+      "type": "scope",
+      "plain": "The older cosmetics preemption section (21 U.S.C. 379s) is unchanged.",
+      "status": "machine_checked",
+      "key": "usc.364j(d)",
+      "version": "v1",
+      "content_hash": "cae09c04252c",
+      "url": "https://provengmp.org/rules/usc/364j#usc.364j(d)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 740.19",
+  "citation": "21 CFR 740.19",
+  "heading": "Suntanning preparations",
+  "part": "740",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/740/19",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-740.19",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "The labeling of suntanning preparations that do not contain a sunscreen ingredient must display the following warning: “Warning—This product does not contain a sunscreen and does not protect against sunburn. Repeated exposure of unprotected skin while tanning may increase the risk of skin aging, skin cancer, and other harmful effects to the skin even if you do not burn.” For purposes of this section, the term “suntanning preparations” includes gels, creams, liquids, and other topical products that are intended to provide cosmetic effects on the skin while tanning through exposure to UV radiation (e.g., moisturizing or conditioning products), or to give the appearance of a tan by imparting color to the skin through the application of approved color additives (e.g., dihydroxyacetone) without the need for exposure to UV radiation. The term “suntanning preparations” does not include products intended to provide sun protection or otherwise intended to affect the structure or any function of the body."
+  ],
+  "lean_modules": [
+    "GmpRules.Part740.Warnings"
+  ],
+  "requirements": [
+    {
+      "id": "740.19",
+      "citation": "21 CFR 740.19",
+      "quote": "The labeling of suntanning preparations that do not contain a sunscreen ingredient must display the following warning:",
+      "type": "rule",
+      "plain": "A suntanning preparation with no sunscreen ingredient displays in its labeling: 'Warning—This product does not contain a sunscreen and does not protect against sunburn. Repeated exposure of unprotected skin while tanning may increase the risk of skin aging, skin cancer, and other harmful effects to the skin even if you do not burn.' Suntanning preparations include gels, creams, liquids and other topical products meant for a cosmetic effect on the skin while tanning in UV light (such as moisturizers), and products that give the look of a tan with approved color additives such as dihydroxyacetone. Products meant to protect from the sun, or to affect the structure or function of the body, are not suntanning preparations under this section.",
+      "pair": {
+        "must": "The system must let a suntanning preparation without sunscreen ship with the warning in its labeling.",
+        "must_not": "A suntanning preparation without a sunscreen ingredient never ships without the warning in its labeling."
+      },
+      "lean": {
+        "must": "GmpRules.Part740.Warnings.r740_19_must",
+        "must_not": "GmpRules.Part740.Warnings.r740_19_mustNot",
+        "do_nothing_fails": "GmpRules.Part740.Warnings.r740_19_doNothingFails",
+        "extra": [
+          "GmpRules.Part740.Warnings.all_sections_consistent"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "740.19",
+      "version": "v1",
+      "content_hash": "61cb7a27450f",
+      "url": "https://provengmp.org/rules/740/19#740.19",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

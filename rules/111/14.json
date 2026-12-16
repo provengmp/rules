@@ -1,0 +1,78 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.14",
+  "citation": "21 CFR 111.14",
+  "heading": "Under this subpart B, what records must you make and keep?",
+  "part": "111",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/111/14",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.14",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep records required under this subpart B in accordance with subpart P of this part.",
+    "(b) You must make and keep the following records:",
+    "(1) Written procedures for fulfilling the requirements of this subpart B; and",
+    "(2) Documentation of training, including the date of the training, the type of training, and the person(s) trained."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartB"
+  ],
+  "requirements": [
+    {
+      "id": "111.14(a)",
+      "citation": "21 CFR 111.14(a)",
+      "quote": "You must make and keep records required under this subpart B in accordance with subpart P of this part.",
+      "type": "rule",
+      "plain": "Personnel records are made and then kept. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every required personnel record must be put into retention.",
+        "must_not": "A personnel record is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.14(a)",
+      "version": "v2",
+      "content_hash": "8200ab3abf3d",
+      "url": "https://provengmp.org/rules/111/14#111.14(a)"
+    },
+    {
+      "id": "111.14(b)",
+      "citation": "21 CFR 111.14(b)",
+      "quote": "You must make and keep the following records: (1) Written procedures for fulfilling the requirements of this subpart B; and (2) Documentation of training, including the date of the training, the type of training, and the person(s) trained.",
+      "type": "rule",
+      "plain": "The firm keeps its personnel procedures and a record of every training: when it was, what it was about, and who was trained. The strict reading taken here (D0) is that training with an incomplete record does not count.",
+      "pair": {
+        "must": "The system must count training that has a complete record.",
+        "must_not": "Training never counts without a record of its date, its type, and who was trained."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartB.r111_14_b_must",
+        "must_not": "GmpRules.Part111.SubpartB.r111_14_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartB.r111_14_b_doNothingFails",
+        "extra": [
+          "GmpRules.retention_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.14(b)",
+      "version": "v2",
+      "content_hash": "76834cb8e1e0",
+      "url": "https://provengmp.org/rules/111/14#111.14(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

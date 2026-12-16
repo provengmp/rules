@@ -1,0 +1,146 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.113",
+  "citation": "21 CFR 111.113",
+  "heading": "What quality control operations are required for a material review and disposition decision?",
+  "part": "111",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/111/113",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.113",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Quality control personnel must conduct a material review and make a disposition decision if:",
+    "(1) A specification established in accordance with § 111.70 is not met;",
+    "(2) A batch deviates from the master manufacturing record, including when any step established in the master manufacturing record is not completed and including any deviation from specifications;",
+    "(3) There is any unanticipated occurrence during the manufacturing operations that adulterates or may lead to adulteration of the component, dietary supplement, or packaging, or could lead to the use of a label not specified in the master manufacturing record;",
+    "(4) Calibration of an instrument or control suggests a problem that may have resulted in a failure to ensure the quality of a batch or batches of a dietary supplement; or",
+    "(5) A dietary supplement is returned.",
+    "(b)(1) When there is a deviation or unanticipated occurrence during the production and in-process control system that results in or could lead to adulteration of a component, dietary supplement, or packaging, or could lead to the use of a label not specified in the master manufacturing record, quality control personnel must reject the component, dietary supplement, packaging, or label unless it approves a treatment, an in-process adjustment, or reprocessing to correct the applicable deviation or occurrence.",
+    "(2) When a specification established in accordance with § 111.70 is not met, quality control personnel must reject the component, dietary supplement, package or label, unless quality control personnel approve a treatment, an in-process adjustment, or reprocessing, as permitted in § 111.77.",
+    "(c) The person who conducts a material review and makes the disposition decision must, at the time of performance, document that material review and disposition decision."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE",
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.113(a)",
+      "citation": "21 CFR 111.113(a)",
+      "quote": "Quality control personnel must conduct a material review and make a disposition decision if:",
+      "type": "rule",
+      "plain": "Five events call for a material review: a specification is not met; a batch departs from its master record; something unexpected happens that could contaminate or mislabel the product; a calibration shows that an instrument may have been wrong; or product is returned. After any of them, the material waits until quality control personnel have reviewed it AND made a disposition decision, both documented.",
+      "pair": {
+        "must": "The system must let material move on once the review is done, the disposition decision is made, and both are documented.",
+        "must_not": "Material never moves on after one of the five events without that review and a disposition decision."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.r111_113_must",
+        "must_not": "GmpRules.Part111.SubpartF.r111_113_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.r111_113_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartF.every_trigger_stops",
+          "GmpRules.Part111.SubpartF.review_without_decision_fails"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "111.113(c)",
+          "111.135",
+          "111.560",
+          "111.123",
+          "211.192"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.113(a)",
+      "version": "v2",
+      "content_hash": "9cec8d7edbdc",
+      "url": "https://provengmp.org/rules/111/113#111.113(a)"
+    },
+    {
+      "id": "111.113(b)(1)",
+      "citation": "21 CFR 111.113(b)(1)",
+      "quote": "quality control personnel must reject the component, dietary supplement, packaging, or label unless it approves a treatment, an in-process adjustment, or reprocessing to correct the applicable deviation or occurrence.",
+      "type": "rule",
+      "plain": "When an event could have contaminated the material or led to a wrong label, quality control personnel reject it, unless they approve a correction.",
+      "pair": {
+        "must": "Quality control personnel must reject affected material that was not corrected.",
+        "must_not": "Affected material is never used without a correction they approved, and rejected material is never used unless they have since approved its reprocessing (111.90(a))."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_77_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_77_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_77_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.113(b)(1)",
+      "version": "v2",
+      "content_hash": "4d56218c2990",
+      "url": "https://provengmp.org/rules/111/113#111.113(b)(1)"
+    },
+    {
+      "id": "111.113(b)(2)",
+      "citation": "21 CFR 111.113(b)(2)",
+      "quote": "When a specification established in accordance with § 111.70 is not met, quality control personnel must reject the component, dietary supplement, package or label, unless quality control personnel approve a treatment, an in-process adjustment, or reprocessing, as permitted in § 111.77.",
+      "type": "rule",
+      "plain": "This is the rule of 111.77 again, from the side of quality control: reject, or approve a correction where 111.77 allows one. It never allows one for a component that is the wrong ingredient.",
+      "pair": {
+        "must": "Quality control personnel must reject what failed and was not corrected.",
+        "must_not": "Failed material is never used without a permitted correction that they approved."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_77_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_77_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_77_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.wrong_identity_has_no_fix"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.113(b)(2)",
+      "version": "v2",
+      "content_hash": "5915c86d8008",
+      "url": "https://provengmp.org/rules/111/113#111.113(b)(2)"
+    },
+    {
+      "id": "111.113(c)",
+      "citation": "21 CFR 111.113(c)",
+      "quote": "The person who conducts a material review and makes the disposition decision must, at the time of performance, document that material review and disposition decision.",
+      "type": "rule",
+      "plain": "The person who does the review writes it down while doing it. A review written up later from memory does not count.",
+      "pair": {
+        "must": "The system must let material move on once its review is documented at the time.",
+        "must_not": "Material never moves on after a review that was not documented at the time."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.r111_113_must",
+        "must_not": "GmpRules.Part111.SubpartF.r111_113_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.r111_113_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "111.113(a)",
+          "111.135",
+          "211.192"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.113(c)",
+      "version": "v2",
+      "content_hash": "0702e3430ffc",
+      "url": "https://provengmp.org/rules/111/113#111.113(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

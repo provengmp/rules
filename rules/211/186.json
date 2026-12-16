@@ -1,0 +1,146 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.186",
+  "citation": "21 CFR 211.186",
+  "heading": "Master production and control records",
+  "part": "211",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/211/186",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.186",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) To assure uniformity from batch to batch, master production and control records for each drug product, including each batch size thereof, shall be prepared, dated, and signed (full signature, handwritten) by one person and independently checked, dated, and signed by a second person. The preparation of master production and control records shall be described in a written procedure and such written procedure shall be followed.",
+    "(b) Master production and control records shall include:",
+    "(1) The name and strength of the product and a description of the dosage form;",
+    "(2) The name and weight or measure of each active ingredient per dosage unit or per unit of weight or measure of the drug product, and a statement of the total weight or measure of any dosage unit;",
+    "(3) A complete list of components designated by names or codes sufficiently specific to indicate any special quality characteristic;",
+    "(4) An accurate statement of the weight or measure of each component, using the same weight system (metric, avoirdupois, or apothecary) for each component. Reasonable variations may be permitted, however, in the amount of components necessary for the preparation in the dosage form, provided they are justified in the master production and control records;",
+    "(5) A statement concerning any calculated excess of component;",
+    "(6) A statement of theoretical weight or measure at appropriate phases of processing;",
+    "(7) A statement of theoretical yield, including the maximum and minimum percentages of theoretical yield beyond which investigation according to § 211.192 is required;",
+    "(8) A description of the drug product containers, closures, and packaging materials, including a specimen or copy of each label and all other labeling signed and dated by the person or persons responsible for approval of such labeling;",
+    "(9) Complete manufacturing and control instructions, sampling and testing procedures, specifications, special notations, and precautions to be followed."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.Records"
+  ],
+  "requirements": [
+    {
+      "id": "211.186(a)-1",
+      "citation": "21 CFR 211.186(a)",
+      "quote": "To assure uniformity from batch to batch, master production and control records for each drug product, including each batch size thereof, shall be prepared, dated, and signed (full signature, handwritten) by one person and independently checked, dated, and signed by a second person.",
+      "type": "rule",
+      "plain": "Each product, in each batch size, has a master record: the recipe every batch is made from. One person prepares it and signs; a different person checks it independently and signs. Both use a full, dated, handwritten signature; initials do not count here.",
+      "pair": {
+        "must": "The system must let a master record signed by one person and checked by another take effect.",
+        "must_not": "A master record never takes effect for a batch size it was not written for, with the same person in both places, or with a signature or date missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_186_a_must",
+        "must_not": "GmpRules.Part211.Records.r211_186_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_186_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.same_person_twice_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Sign the master record electronically instead of by hand.",
+          "risk": "Someone signs with another person's account, or the record is changed after it was signed and nobody can tell.",
+          "control": "Only through the firm's own documented change process: the system meets 21 CFR Part 11 for electronic signatures, each person has their own account, and any change after signing cancels the signature and is recorded."
+        }
+      ],
+      "key": "211.186(a)-1",
+      "version": "v1",
+      "content_hash": "6bab8d42ce33",
+      "url": "https://provengmp.org/rules/211/186#211.186(a)-1"
+    },
+    {
+      "id": "211.186(a)-2",
+      "citation": "21 CFR 211.186(a)",
+      "quote": "The preparation of master production and control records shall be described in a written procedure and such written procedure shall be followed.",
+      "type": "rule",
+      "plain": "How master records are prepared is itself written down and followed as written. A departure starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A master record prepared by the written procedure is carried out and logged as followed.",
+        "must_not": "No master record is prepared without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.186(a)-2",
+      "version": "v2",
+      "content_hash": "1c567ff5cb09",
+      "url": "https://provengmp.org/rules/211/186#211.186(a)-2"
+    },
+    {
+      "id": "211.186(b)",
+      "citation": "21 CFR 211.186(b)(1)-(9)",
+      "quote": "Master production and control records shall include:",
+      "type": "rule",
+      "plain": "The master record has nine parts: (1) name, strength, and dosage form; (2) the amount of each active ingredient per dose and the total weight; (3) the full list of ingredients; (4) how much of each, in one weight system; (5) any extra added on purpose; (6) expected weights along the way; (7) the expected yield with its limits; (8) containers and packaging, with a signed and dated specimen of every label; and (9) complete instructions, tests, specifications, and precautions. If one is missing, the record does not take effect.",
+      "pair": {
+        "must": "The system must let a master record with all nine parts take effect.",
+        "must_not": "A master record never takes effect with any of the nine parts missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_186_b_must",
+        "must_not": "GmpRules.Part211.Records.r211_186_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_186_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.186(b)",
+      "version": "v1",
+      "content_hash": "24ac3923651d",
+      "url": "https://provengmp.org/rules/211/186#211.186(b)"
+    },
+    {
+      "id": "211.186(b)(4)",
+      "citation": "21 CFR 211.186(b)(4)",
+      "quote": "Reasonable variations may be permitted, however, in the amount of components necessary for the preparation in the dosage form, provided they are justified in the master production and control records;",
+      "type": "scope",
+      "plain": "The amount of an ingredient may vary a little, but only when the master record gives the range and the reason. The baseline has no variation that is not in the master record.",
+      "status": "machine_checked",
+      "key": "211.186(b)(4)",
+      "version": "v1",
+      "content_hash": "b463ef04d159",
+      "url": "https://provengmp.org/rules/211/186#211.186(b)(4)"
+    },
+    {
+      "id": "211.186(b)(7)",
+      "citation": "21 CFR 211.186(b)(7)",
+      "quote": "A statement of theoretical yield, including the maximum and minimum percentages of theoretical yield beyond which investigation according to § 211.192 is required;",
+      "type": "metric",
+      "plain": "The master record states the lowest and highest acceptable yield. A batch outside either limit is investigated. A yield that is too high is as suspicious as one that is too low, because it can mean that the wrong material or the wrong amount went in.",
+      "measure": "Percentage of theoretical yield (210.3(b)(19))",
+      "threshold": "The minimum and maximum percentages the firm writes in the master record",
+      "lean": {
+        "at_least": "GmpRules.Vocab.YieldAtLeast",
+        "at_most": "GmpRules.Vocab.YieldAtMost",
+        "example": "GmpRules.Vocab.full_yield"
+      },
+      "status": "machine_checked",
+      "key": "211.186(b)(7)",
+      "version": "v1",
+      "content_hash": "7866b4628f7f",
+      "url": "https://provengmp.org/rules/211/186#211.186(b)(7)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

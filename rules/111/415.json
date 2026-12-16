@@ -1,0 +1,57 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.415",
+  "citation": "21 CFR 111.415",
+  "heading": "What requirements apply to filling, assembling, packaging, labeling, and related operations?",
+  "part": "111",
+  "subpart": "L",
+  "url": "https://provengmp.org/rules/111/415",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.415",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must fill, assemble, package, label, and perform other related operations in a way that ensures the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record. You must do this using any effective means, including the following:",
+    "(a) Cleaning and sanitizing all filling and packaging equipment, utensils, and dietary supplement packaging, as appropriate;",
+    "(b) Protecting manufactured dietary supplements from contamination, particularly airborne contamination;",
+    "(c) Using sanitary handling procedures;",
+    "(d) Establishing physical or spatial separation of packaging and label operations from operations on other components and dietary supplements to prevent mixups;",
+    "(e) Identifying, by any effective means, filled dietary supplement containers that are set aside and held in unlabeled condition for future label operations, to prevent mixups;",
+    "(f) Assigning a batch, lot, or control number to:",
+    "(1) Each lot of packaged and labeled dietary supplement from a finished batch of dietary supplement; and,",
+    "(2) Each lot of dietary supplement, from a finished batch of dietary supplement, that you distribute to another person for packaging or labeling.",
+    "(g) Examining a representative sample of each batch of the packaged and labeled dietary supplement to determine whether the dietary supplement meets specifications established in accordance with § 111.70(g); and",
+    "(h) Suitably disposing of labels and packaging for dietary supplements that are obsolete or incorrect to ensure that they are not used in any future packaging and label operations."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartL"
+  ],
+  "requirements": [
+    {
+      "id": "111.415",
+      "citation": "21 CFR 111.415",
+      "quote": "You must fill, assemble, package, label, and perform other related operations in a way that ensures the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record. You must do this using any effective means, including the following:",
+      "type": "rule",
+      "plain": "Eight things are always done in packaging: clean the equipment; protect the product from contamination, above all from the air; handle it cleanly; keep the operation apart from others; mark filled containers that still have no label; give each lot a number; examine a sample of the finished packages; and get rid of old or wrong labels. The firm chooses how.",
+      "pair": {
+        "must": "The system must let a packaging run with all of this done be accepted.",
+        "must_not": "A packaging run is never accepted with one of the eight not done."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.r111_415_must",
+        "must_not": "GmpRules.Part111.SubpartL.r111_415_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.r111_415_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.415",
+      "version": "v1",
+      "content_hash": "1b86afec8f97",
+      "url": "https://provengmp.org/rules/111/415#111.415"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

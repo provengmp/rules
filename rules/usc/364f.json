@@ -1,0 +1,93 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 364f",
+  "citation": "21 U.S.C. 364f",
+  "heading": "Records",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/364f",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) In general. If the Secretary has a reasonable belief that a cosmetic product, including an ingredient in such cosmetic product, and any other cosmetic product that the Secretary reasonably believes is likely to be affected in a similar manner, is likely to be adulterated such that the use or exposure to such product presents a threat of serious adverse health consequences or death to humans, each responsible person and facility shall, at the request of an officer or employee duly designated by the Secretary, permit such officer or employee, upon presentation of appropriate credentials and a written notice to such person, at reasonable times and within reasonable limits and in a reasonable manner, to have access to and copy all records relating to such cosmetic product, and to any other cosmetic product that the Secretary reasonably believes is likely to be affected in a similar manner, that are needed to assist the Secretary in determining whether the cosmetic product is adulterated and presents a threat of serious adverse health consequences or death to humans. This subsection shall not be construed to extend to recipes or formulas for cosmetics, financial data, pricing data, personnel data (other than data as to qualification of technical and professional personnel performing functions subject to this chapter), research data (other than safety substantiation data for cosmetic products and their ingredients), or sales data (other than shipment data regarding sales).",
+    "(b) Rule of construction. Nothing in this section shall be construed to limit the authority of the Secretary to inspect records or require establishment and maintenance of records under any other provision of this chapter, including section 364a or 364b of this title."
+  ],
+  "lean_modules": [
+    "GmpRules.Mocra.Duties"
+  ],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s364f",
+  "requirements": [
+    {
+      "id": "usc.364f(a)",
+      "citation": "21 U.S.C. 364f(a)",
+      "quote": "If the Secretary has a reasonable belief that a cosmetic product, including an ingredient in such cosmetic product, and any other cosmetic product that the Secretary reasonably believes is likely to be affected in a similar manner, is likely to be adulterated such that the use or exposure to such product presents a threat of serious adverse health consequences or death to humans, each responsible person and facility shall, at the request of an officer or employee duly designated by the Secretary, permit such officer or employee, upon presentation of appropriate credentials and a written notice to such person, at reasonable times and within reasonable limits and in a reasonable manner, to have access to and copy all records relating to such cosmetic product, and to any other cosmetic product that the Secretary reasonably believes is likely to be affected in a similar manner, that are needed to assist the Secretary in determining whether the cosmetic product is adulterated and presents a threat of serious adverse health consequences or death to humans.",
+      "type": "rule",
+      "plain": "When FDA reasonably believes a cosmetic product (or an ingredient, or a similarly affected product) is likely adulterated in a way that threatens serious harm or death, every responsible person and facility lets a designated FDA officer, who shows credentials and a written notice, see and copy all records about that product (and any similarly affected product) needed to decide the question, at reasonable times and in a reasonable manner. What the statute forbids is refusing an officer who meets all three conditions (designation, credentials, written notice). A request without them is outside this duty. The strict reading (D0): records are kept so that they can be produced promptly, and safety substantiation data and shipment data are included (see usc.364f(a)-2 for what is not).",
+      "pair": {
+        "must": "The system must give a designated officer with credentials and a written notice access to, and copies of, the records requested.",
+        "must_not": "A request from a designated officer who showed credentials and a written notice is never closed with access or copies refused."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364f_must",
+        "must_not": "GmpRules.Mocra.Duties.r364f_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364f_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.refusing_valid_request_fails"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep records by product and by ingredient lot so that 'all records relating to such cosmetic product' can be pulled in hours, including those held by contract manufacturers."
+        },
+        {
+          "pattern": "who_decides",
+          "text": "Check the officer's designation, credentials and written notice before opening records under 364f, and log who saw and copied what."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364f(a)",
+      "version": "v2",
+      "content_hash": "1fc63f5de8e5",
+      "url": "https://provengmp.org/rules/usc/364f#usc.364f(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364f(a)-2",
+      "citation": "21 U.S.C. 364f(a)",
+      "quote": "This subsection shall not be construed to extend to recipes or formulas for cosmetics, financial data, pricing data, personnel data (other than data as to qualification of technical and professional personnel performing functions subject to this chapter), research data (other than safety substantiation data for cosmetic products and their ingredients), or sales data (other than shipment data regarding sales).",
+      "type": "scope",
+      "plain": "364f access does not reach recipes or formulas, financial, pricing or sales data, personnel data, or research data. But it DOES reach the qualifications of technical and professional staff, safety substantiation data for products and ingredients, and shipment data. A firm may decline the excluded categories under 364f, never the included ones.",
+      "status": "machine_checked",
+      "key": "usc.364f(a)-2",
+      "version": "v1",
+      "content_hash": "5c57d9dd26fc",
+      "url": "https://provengmp.org/rules/usc/364f#usc.364f(a)-2",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364f(b)",
+      "citation": "21 U.S.C. 364f(b)",
+      "quote": "Nothing in this section shall be construed to limit the authority of the Secretary to inspect records or require establishment and maintenance of records under any other provision of this chapter, including section 364a or 364b of this title.",
+      "type": "scope",
+      "plain": "364f does not narrow FDA's other records powers: adverse event records under 364a (usc.364a(e)(2)(A)) and GMP records under the coming 364b rule stay open to FDA on their own terms.",
+      "status": "machine_checked",
+      "key": "usc.364f(b)",
+      "version": "v1",
+      "content_hash": "b5f22f92ec92",
+      "url": "https://provengmp.org/rules/usc/364f#usc.364f(b)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

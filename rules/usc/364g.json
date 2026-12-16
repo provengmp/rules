@@ -1,0 +1,229 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 364g",
+  "citation": "21 U.S.C. 364g",
+  "heading": "Mandatory recall authority",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/364g",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) In general. If the Secretary determines that there is a reasonable probability that a cosmetic is adulterated under section 361 of this title or misbranded under section 362 of this title and the use of or exposure to such cosmetic will cause serious adverse health consequences or death, the Secretary shall provide the responsible person with an opportunity to voluntarily cease distribution and recall such article. If the responsible person refuses to or does not voluntarily cease distribution or recall such cosmetic within the time and manner prescribed by the Secretary (if so prescribed), the Secretary may, by order, require, as the Secretary determines necessary, such person to immediately cease distribution of such article.",
+    "(b) Hearing. The Secretary shall provide the responsible person who is subject to an order under subsection (a) with an opportunity for an informal hearing, to be held not later than 10 days after the date of issuance of the order, on whether adequate evidence exists to justify the order.",
+    "(c) Order resolution. After an order is issued according to the process under subsections (a) and (b), the Secretary shall, except as provided in subsection (d)—",
+    "(1) vacate the order, if the Secretary determines that inadequate grounds exist to support the actions required by the order;",
+    "(2) continue the order ceasing distribution of the cosmetic until a date specified in such order; or",
+    "(3) amend the order to require a recall of the cosmetic, including any requirements to notify appropriate persons, a timetable for the recall to occur, and a schedule for updates to be provided to the Secretary regarding such recall.",
+    "(d) Action following order. Any person who is subject to an order pursuant to paragraph (2) or (3) of subsection (c) shall immediately cease distribution of or recall, as applicable, the cosmetic and provide notification as required by such order.",
+    "(e) Notice to persons affected. If the Secretary determines necessary, the Secretary may require the person subject to an order pursuant to subsection (a) or an amended order pursuant to paragraph (2) or (3) of subsection (c) to provide either a notice of a recall order for, or an order to cease distribution of, such cosmetic, as applicable, under this section to appropriate persons, including persons who manufacture, distribute, import, or offer for sale such product that is the subject of an order and to the public.",
+    "(f) Public notification. In conducting a recall under this section, the Secretary shall—",
+    "(1) ensure that a press release is published regarding the recall, and that alerts and public notices are issued, as appropriate, in order to provide notification—",
+    "(A) of the recall to consumers and retailers to whom such cosmetic was, or may have been, distributed; and",
+    "(B) that includes, at a minimum—",
+    "(i) the name of the cosmetic subject to the recall;",
+    "(ii) a description of the risk associated with such article; and",
+    "(iii) to the extent practicable, information for consumers about similar cosmetics that are not affected by the recall; and",
+    "(2) ensure publication, as appropriate, on the website of the Food and Drug Administration of an image of the cosmetic that is the subject of the press release described in paragraph (1), if available.",
+    "(g) No delegation. The authority conferred by this section to order a recall or vacate a recall order shall not be delegated to any officer or employee other than the Commissioner.",
+    "(h) Effect. Nothing in this section shall affect the authority of the Secretary to request or participate in a voluntary recall, or to issue an order to cease distribution or to recall under any other provision of this subchapter."
+  ],
+  "lean_modules": [
+    "GmpRules.Mocra.Duties"
+  ],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s364g",
+  "requirements": [
+    {
+      "id": "usc.364g(a)",
+      "citation": "21 U.S.C. 364g(a)",
+      "quote": "If the Secretary determines that there is a reasonable probability that a cosmetic is adulterated under section 361 of this title or misbranded under section 362 of this title and the use of or exposure to such cosmetic will cause serious adverse health consequences or death, the Secretary shall provide the responsible person with an opportunity to voluntarily cease distribution and recall such article.",
+      "type": "scope",
+      "plain": "When FDA finds a reasonable probability that a cosmetic is adulterated or misbranded and will cause serious harm or death, it first offers the responsible person the chance to stop distribution and recall voluntarily. It binds FDA. For the firm, this is the moment to act: a voluntary recall run through the firm's own recall procedure (cosmetics complaints-recalls baseline) keeps control with the firm.",
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "Have a written recall procedure with a tested mock recall before FDA ever calls: the voluntary window may be short, and the firm needs its distribution records to act in it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364g(a)",
+      "version": "v1",
+      "content_hash": "76bd465aaaed",
+      "url": "https://provengmp.org/rules/usc/364g#usc.364g(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364g(a)-2",
+      "citation": "21 U.S.C. 364g(a)",
+      "quote": "If the responsible person refuses to or does not voluntarily cease distribution or recall such cosmetic within the time and manner prescribed by the Secretary (if so prescribed), the Secretary may, by order, require, as the Secretary determines necessary, such person to immediately cease distribution of such article.",
+      "type": "rule",
+      "plain": "If the responsible person does not stop or recall voluntarily, FDA may order it to cease distribution immediately. Once such an order is issued, no unit it covers ships. The strict reading (D0): 'immediately' means the order reaches the shipping door the day it is received, and every unit it covers is held from then on. If FDA also requires notice of the order under 364g(e), holding the stock is not enough: the notice to the trade and the public is usc.364g(e).",
+      "pair": {
+        "must": "The system must let a unit that no FDA order covers pass this gate.",
+        "must_not": "No unit covered by an FDA order to cease distribution ever ships."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364g_d_must",
+        "must_not": "GmpRules.Mocra.Duties.r364g_d_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364g_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "usc.364g(a)-2",
+      "version": "v2",
+      "content_hash": "441bb18a4237",
+      "url": "https://provengmp.org/rules/usc/364g#usc.364g(a)-2",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364g(b)",
+      "citation": "21 U.S.C. 364g(b)",
+      "quote": "The Secretary shall provide the responsible person who is subject to an order under subsection (a) with an opportunity for an informal hearing, to be held not later than 10 days after the date of issuance of the order, on whether adequate evidence exists to justify the order.",
+      "type": "scope",
+      "plain": "FDA offers an informal hearing within 10 days of the order on whether the evidence justifies it. It binds FDA. The order stands while the hearing is pending.",
+      "status": "machine_checked",
+      "key": "usc.364g(b)",
+      "version": "v1",
+      "content_hash": "242fd14404eb",
+      "url": "https://provengmp.org/rules/usc/364g#usc.364g(b)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364g(c)",
+      "citation": "21 U.S.C. 364g(c)",
+      "quote": "After an order is issued according to the process under subsections (a) and (b), the Secretary shall, except as provided in subsection (d)— (1) vacate the order, if the Secretary determines that inadequate grounds exist to support the actions required by the order; (2) continue the order ceasing distribution of the cosmetic until a date specified in such order; or (3) amend the order to require a recall of the cosmetic, including any requirements to notify appropriate persons, a timetable for the recall to occur, and a schedule for updates to be provided to the Secretary regarding such recall.",
+      "type": "scope",
+      "plain": "After the hearing FDA vacates the order, continues it to a set date, or amends it to require a recall with notifications, a timetable and a schedule of updates to FDA. It binds FDA.",
+      "status": "machine_checked",
+      "key": "usc.364g(c)",
+      "version": "v1",
+      "content_hash": "415c09d1f56c",
+      "url": "https://provengmp.org/rules/usc/364g#usc.364g(c)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364g(d)",
+      "citation": "21 U.S.C. 364g(d)",
+      "quote": "Any person who is subject to an order pursuant to paragraph (2) or (3) of subsection (c) shall immediately cease distribution of or recall, as applicable, the cosmetic and provide notification as required by such order.",
+      "type": "rule",
+      "plain": "A person under a continued or amended order immediately stops distributing, or recalls, the cosmetic as the order says, and sends the notifications the order requires. The firm's response to the order is a record that closes only when all of these hold: distribution has stopped; no covered unit shipped after the order arrived (the strict reading of 'immediately', D0); the recall is done if the order requires one, every step of it by the timetable the amended order sets, with every update the order's schedule calls for sent to FDA on time (364g(c)(3) puts the timetable and the update schedule in the order itself, so they are part of what the order requires); and the notifications the order requires are sent. Holding the stock without recalling, recalling late, recalling without the updates to FDA, or recalling without the notifications never closes the response. A firm that does nothing never closes it. No unit covered by the order ships while the order stands (the same shipping gate as usc.364g(a)-2). Any notice FDA requires under 364g(e) is usc.364g(e).",
+      "pair": {
+        "must": "The system must close the response to an order once distribution stopped at once, the ordered recall is done on the order's timetable with every scheduled update sent to FDA, and the ordered notifications were sent.",
+        "must_not": "The response to a continued or amended order never closes while a covered unit shipped after the order, distribution has not stopped, an ordered recall is not done, a recall step missed the order's timetable, a scheduled update to FDA was not sent, or an ordered notification was not sent."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364g_d_response_must",
+        "must_not": "GmpRules.Mocra.Duties.r364g_d_response_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364g_d_response_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.r364g_d_mustNot",
+          "GmpRules.Mocra.Duties.r364g_d_must",
+          "GmpRules.Mocra.Duties.r364g_d_doNothingFails",
+          "GmpRules.Mocra.Duties.stopping_alone_does_not_close_recall",
+          "GmpRules.Mocra.Duties.no_notice_no_close",
+          "GmpRules.Mocra.Duties.late_stop_does_not_close",
+          "GmpRules.Mocra.Duties.late_recall_does_not_close",
+          "GmpRules.Mocra.Duties.no_updates_no_close"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the order's timetable and update schedule as tasks with owners and due dates, like any feedback-loop item, so no update to FDA is missed."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364g(d)",
+      "version": "v3",
+      "content_hash": "ab87b1482fa4",
+      "url": "https://provengmp.org/rules/usc/364g#usc.364g(d)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364g(e)",
+      "citation": "21 U.S.C. 364g(e)",
+      "quote": "If the Secretary determines necessary, the Secretary may require the person subject to an order pursuant to subsection (a) or an amended order pursuant to paragraph (2) or (3) of subsection (c) to provide either a notice of a recall order for, or an order to cease distribution of, such cosmetic, as applicable, under this section to appropriate persons, including persons who manufacture, distribute, import, or offer for sale such product that is the subject of an order and to the public.",
+      "type": "rule",
+      "plain": "When FDA requires it, the person under an order, whether the first order to cease distribution under 364g(a) or a continued or amended order under 364g(c), gives notice of the order to the appropriate persons, including those who manufacture, distribute, import or offer the product for sale, and to the public. The strict reading (D0): when FDA requires notice, it goes to both the trade and the public, and the response to the order does not close until both are given. Holding stock alone never satisfies a first order that came with a notice requirement.",
+      "pair": {
+        "must": "The system must let the response to an order close when every notice FDA required has gone to the trade and to the public.",
+        "must_not": "The response to an order with a notice requirement never closes while the notice has not gone to the persons who make, distribute, import or sell the product, or to the public."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364g_e_must",
+        "must_not": "GmpRules.Mocra.Duties.r364g_e_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364g_e_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.trade_only_notice_fails"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the distribution list from the firm's recall procedure current, so a required notice can reach every customer the day FDA asks."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364g(e)",
+      "version": "v1",
+      "content_hash": "01c0ea7f32a2",
+      "url": "https://provengmp.org/rules/usc/364g#usc.364g(e)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364g(f)",
+      "citation": "21 U.S.C. 364g(f)",
+      "quote": "In conducting a recall under this section, the Secretary shall—",
+      "type": "scope",
+      "plain": "In a mandatory recall FDA publishes a press release and alerts naming the product, its risk and, where practicable, similar products that are not affected, and an image of the product on FDA's website if available. It binds FDA.",
+      "status": "machine_checked",
+      "key": "usc.364g(f)",
+      "version": "v1",
+      "content_hash": "3f0ffd843373",
+      "url": "https://provengmp.org/rules/usc/364g#usc.364g(f)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364g(g)",
+      "citation": "21 U.S.C. 364g(g)",
+      "quote": "The authority conferred by this section to order a recall or vacate a recall order shall not be delegated to any officer or employee other than the Commissioner.",
+      "type": "scope",
+      "plain": "Only the Commissioner of Food and Drugs may order or vacate a recall under this section. It binds FDA.",
+      "status": "machine_checked",
+      "key": "usc.364g(g)",
+      "version": "v1",
+      "content_hash": "2198bf998429",
+      "url": "https://provengmp.org/rules/usc/364g#usc.364g(g)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364g(h)",
+      "citation": "21 U.S.C. 364g(h)",
+      "quote": "Nothing in this section shall affect the authority of the Secretary to request or participate in a voluntary recall, or to issue an order to cease distribution or to recall under any other provision of this subchapter.",
+      "type": "scope",
+      "plain": "FDA keeps its other recall powers, voluntary recalls included.",
+      "status": "machine_checked",
+      "key": "usc.364g(h)",
+      "version": "v1",
+      "content_hash": "bcb9ce4262f4",
+      "url": "https://provengmp.org/rules/usc/364g#usc.364g(h)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

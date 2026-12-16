@@ -1,0 +1,134 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.12",
+  "citation": "21 CFR 111.12",
+  "heading": "What personnel qualification requirements apply?",
+  "part": "111",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/111/12",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.12",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must have qualified employees who manufacture, package, label, or hold dietary supplements.",
+    "(b) You must identify who is responsible for your quality control operations. Each person who is identified to perform quality control operations must be qualified to do so and have distinct and separate responsibilities related to performing such operations from those responsibilities that the person otherwise has when not performing such operations.",
+    "(c) Each person engaged in manufacturing, packaging, labeling, or holding, or in performing any quality control operations, must have the education, training, or experience to perform the person's assigned functions."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab111",
+    "GmpRules.Part111.SubpartB"
+  ],
+  "requirements": [
+    {
+      "id": "111.12(a)",
+      "citation": "21 CFR 111.12(a)",
+      "quote": "You must have qualified employees who manufacture, package, label, or hold dietary supplements.",
+      "type": "judgment",
+      "plain": "The people who make, package, label, and store supplements are qualified for that work. Someone decides for each person, and the reason is on file.",
+      "decider": "The firm's management, with the person's supervisor",
+      "evidence": [
+        "Job descriptions that say what each job needs",
+        "Education, training, and experience records for each person",
+        "Observation of the person doing the work"
+      ],
+      "settles_into": {
+        "firm_decides": "For each job that makes, packages, labels, or holds supplements, the qualifications it needs (education, training, experience, demonstrated skill) and who confirms that a person has them.",
+        "hard_rule": "Nobody is assigned to {job} until {confirming role} has recorded that the person meets {the job's written qualifications}.",
+        "signals": [
+          "Errors, deviations, or complaints traced to a person who was new to the job",
+          "People found doing a job whose qualification record is missing or out of date"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Write qualifications per job, not one list for the whole plant. A blender operator and a label checker need different things."
+        },
+        {
+          "pattern": "records",
+          "text": "Keep the qualification decision with the date and the name of the person who made it, so an inspector can see who was judged qualified, when, and on what."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.12(a)",
+      "version": "v2",
+      "content_hash": "eab7f6efb43f",
+      "url": "https://provengmp.org/rules/111/12#111.12(a)"
+    },
+    {
+      "id": "111.12(b)",
+      "citation": "21 CFR 111.12(b)",
+      "quote": "You must identify who is responsible for your quality control operations. Each person who is identified to perform quality control operations must be qualified to do so and have distinct and separate responsibilities related to performing such operations from those responsibilities that the person otherwise has when not performing such operations.",
+      "type": "rule",
+      "plain": "The firm names the people who perform quality control operations, and nobody else performs them. Each is qualified, and their quality control duties are distinct and separate from any other duties they have. Following the ProvenGMP baseline (the quality control decision maker is independent of production), the baseline is that quality control personnel have no production duties, and nobody approves or rejects work they performed or supervised. The person may come from outside the firm (follows the ProvenGMP baseline; 111.3 says so in words).",
+      "pair": {
+        "must": "The system must let a named, qualified person with separate duties, who did not perform or supervise the work, perform a quality control operation on it.",
+        "must_not": "Nobody performs a quality control operation without being named for it, qualified for it, and holding separate duties; nobody with production duties performs one; and nobody approves or rejects work they performed or supervised."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartB.r111_12_b_must",
+        "must_not": "GmpRules.Part111.SubpartB.r111_12_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartB.r111_12_b_doNothingFails",
+        "extra": [
+          "GmpRules.Vocab111.outside_person_can_fill",
+          "GmpRules.Part111.SubpartB.own_work_never_approved",
+          "GmpRules.Part111.SubpartB.production_duties_exclude_qc"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "In a very small firm, one person holds both production and quality control duties (FDA's September 2006 Quality Systems guidance describes this as a very limited case).",
+          "risk": "The person approves work they made or supervised, and nobody independent ever looks at it, so their own errors pass unseen.",
+          "control": "Only through the firm's own documented change process: a written justification of why separation is not possible, and a periodic review of the quality control work by a qualified person not involved in production, with each review recorded."
+        }
+      ],
+      "key": "111.12(b)",
+      "version": "v3",
+      "content_hash": "3017b1c89ca6",
+      "url": "https://provengmp.org/rules/111/12#111.12(b)"
+    },
+    {
+      "id": "111.12(c)",
+      "citation": "21 CFR 111.12(c)",
+      "quote": "Each person engaged in manufacturing, packaging, labeling, or holding, or in performing any quality control operations, must have the education, training, or experience to perform the person's assigned functions.",
+      "type": "judgment",
+      "plain": "Each person has the background that their own tasks need. The text says education, training, 'or' experience, so one of them can be enough if it really covers the task.",
+      "decider": "The person's supervisor; for quality control operations, the person responsible for quality control",
+      "evidence": [
+        "The list of tasks assigned to the person",
+        "Training records with date, type, and person (111.14(b)(2))",
+        "Education or work history that covers the tasks"
+      ],
+      "settles_into": {
+        "firm_decides": "For each assigned function, including quality control operations, which education, training, or experience is enough to perform it, and how that is shown.",
+        "hard_rule": "A person performs {function} only when their record shows {the education, training, or experience the firm set for that function}.",
+        "signals": [
+          "A function added to a person's duties without a matching training or qualification entry",
+          "Repeated errors in one function by people who met the firm's stated background"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Tie the background to each task the person is given, not to a job title. When a task is added, the check runs again."
+        },
+        {
+          "pattern": "who_decides",
+          "text": "For quality control operations, let the person responsible for quality control confirm the background, not the person's production supervisor."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.12(c)",
+      "version": "v2",
+      "content_hash": "a0bce8a28518",
+      "url": "https://provengmp.org/rules/111/12#111.12(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

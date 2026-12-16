@@ -1,0 +1,122 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.208",
+  "citation": "21 CFR 211.208",
+  "heading": "Drug product salvaging",
+  "part": "211",
+  "subpart": "K",
+  "url": "https://provengmp.org/rules/211/208",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.208",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Drug products that have been subjected to improper storage conditions including extremes in temperature, humidity, smoke, fumes, pressure, age, or radiation due to natural disasters, fires, accidents, or equipment failures shall not be salvaged and returned to the marketplace. Whenever there is a question whether drug products have been subjected to such conditions, salvaging operations may be conducted only if there is (a) evidence from laboratory tests and assays (including animal feeding studies where applicable) that the drug products meet all applicable standards of identity, strength, quality, and purity and (b) evidence from inspection of the premises that the drug products and their associated packaging were not subjected to improper storage conditions as a result of the disaster or accident. Organoleptic examinations shall be acceptable only as supplemental evidence that the drug products meet appropriate standards of identity, strength, quality, and purity. Records including name, lot number, and disposition shall be maintained for drug products subject to this section."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_204"
+  ],
+  "requirements": [
+    {
+      "id": "211.208-1",
+      "citation": "21 CFR 211.208",
+      "quote": "Drug products that have been subjected to improper storage conditions including extremes in temperature, humidity, smoke, fumes, pressure, age, or radiation due to natural disasters, fires, accidents, or equipment failures shall not be salvaged and returned to the marketplace.",
+      "type": "rule",
+      "plain": "A product that went through a fire, a flood, a failed freezer, or a similar event is never sold. No test result brings it back.",
+      "pair": {
+        "must": "The system must let a lot go back to the market when both kinds of evidence show that it was not exposed.",
+        "must_not": "A lot that was subjected to improper storage conditions never goes back to the market, whatever its test results."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_204.r211_208_must",
+        "must_not": "GmpRules.Part211.S211_204.r211_208_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_204.r211_208_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_204.abused_lot_never_returns"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.208-1",
+      "version": "v1",
+      "content_hash": "eba82fdf7dad",
+      "url": "https://provengmp.org/rules/211/208#211.208-1"
+    },
+    {
+      "id": "211.208-2",
+      "citation": "21 CFR 211.208",
+      "quote": "Whenever there is a question whether drug products have been subjected to such conditions, salvaging operations may be conducted only if there is (a) evidence from laboratory tests and assays (including animal feeding studies where applicable) that the drug products meet all applicable standards of identity, strength, quality, and purity and (b) evidence from inspection of the premises that the drug products and their associated packaging were not subjected to improper storage conditions as a result of the disaster or accident.",
+      "type": "rule",
+      "plain": "When nobody is sure whether the product was exposed, it can be salvaged only with both kinds of evidence: laboratory tests that show it meets every standard, and an inspection of the place that shows neither the product nor its packaging was exposed. One of the two is not enough.",
+      "pair": {
+        "must": "The system must let a lot in question go back to the market when both kinds of evidence are there.",
+        "must_not": "A lot in question never goes back to the market with only one kind of evidence."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_204.r211_208_must",
+        "must_not": "GmpRules.Part211.S211_204.r211_208_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_204.r211_208_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_204.lab_tests_alone_fail"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.208-2",
+      "version": "v1",
+      "content_hash": "6a241693ead1",
+      "url": "https://provengmp.org/rules/211/208#211.208-2"
+    },
+    {
+      "id": "211.208-3",
+      "citation": "21 CFR 211.208",
+      "quote": "Organoleptic examinations shall be acceptable only as supplemental evidence that the drug products meet appropriate standards of identity, strength, quality, and purity.",
+      "type": "rule",
+      "plain": "Looking at, smelling, or tasting the product can add to the evidence. It never replaces the laboratory tests or the inspection.",
+      "pair": {
+        "must": "The system must let a lot with both required kinds of evidence go back to the market.",
+        "must_not": "A lot never goes back to the market because it looks, smells, or tastes normal."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_204.r211_208_must",
+        "must_not": "GmpRules.Part211.S211_204.r211_208_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_204.r211_208_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_204.normal_look_is_not_evidence"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.208-3",
+      "version": "v1",
+      "content_hash": "94b5dc1449ac",
+      "url": "https://provengmp.org/rules/211/208#211.208-3"
+    },
+    {
+      "id": "211.208-4",
+      "citation": "21 CFR 211.208",
+      "quote": "Records including name, lot number, and disposition shall be maintained for drug products subject to this section.",
+      "type": "rule",
+      "plain": "For every lot this section touches, the record shows the product, the lot number, and what was done with it. This holds whatever the disposition is: a lot that was destroyed needs its record as much as a lot that went back to the market. A lot's salvage case is not closed until the record is complete.",
+      "pair": {
+        "must": "The system must let the salvage case of a lot with a complete record (name, lot number, disposition) be closed, whatever the disposition.",
+        "must_not": "No lot this section touches, whether returned to the market, destroyed, or otherwise disposed of, has its case closed without a record of its name, lot number, and disposition."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_204.r211_208_record_must",
+        "must_not": "GmpRules.Part211.S211_204.r211_208_record_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_204.r211_208_record_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_204.r211_208_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.208-4",
+      "version": "v2",
+      "content_hash": "0ad40df5ea63",
+      "url": "https://provengmp.org/rules/211/208#211.208-4"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

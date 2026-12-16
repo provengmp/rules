@@ -1,0 +1,753 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 701.13",
+  "citation": "21 CFR 701.13",
+  "heading": "Declaration of net quantity of contents",
+  "part": "701",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/701/13",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-701.13",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The label of a cosmetic in package form shall bear a declaration of the net quantity of contents. This shall be expressed in terms of weight, measure, numerical count, or a combination of numerical count and weight or measure. The statement shall be in terms of fluid measure if the cosmetic is liquid or in terms of weight if the cosmetic is solid, semisolid, or viscous, or a mixture of solid and liquid. If there is a firmly established, general consumer usage and trade custom of declaring the net quantity of a cosmetic by numerical count, linear measure, or measure of area, such respective term may be used. If there is a firmly established, general consumer usage and trade custom of declaring the contents of a liquid cosmetic by weight, or a solid, semisolid, or viscous cosmetic by fluid measure, it may be used. Whenever the Commissioner determines for a specific packaged cosmetic that an existing practice of declaring net quantity of contents by weight, measure, numerical count, or a combination of these does not facilitate value comparisons by consumers, he shall by regulation designate the appropriate term or terms to be used for such cosmetic.",
+    "(b) Statements of weight shall be in terms of avoirdupois pound and ounce. Statements of fluid measure shall be in terms of the U.S. gallon of 231 cubic inches and quart, pint, and fluid-ounce subdivisions thereof and shall express the volume at 68 °F. (20 °C.).",
+    "(c) When the declaration of quantity of contents by numerical count, linear measure, or measure of area does not give accurate information as to the quantity of cosmetic in the package, it shall be augmented by such statement of weight, measure, or size of the individual units or the total weight or measure of the cosmetic as will give such information.",
+    "(d) The declaration may contain common or decimal fractions. A common fraction shall be in terms of halves, quarters, eighths, sixteenths, or thirty-seconds; except that if there exists a firmly established, general consumer usage and trade custom of employing different common fractions in the net quantity declaration of a particular commodity they may be employed. A common fraction shall be reduced to its lowest terms; a decimal fraction shall not be carried out to more than two places. A statement that includes small fractions of an ounce shall be deemed to permit smaller variations than one which does not include such fractions.",
+    "(e) The declaration shall be located on the principal display panel of the label; with respect to packages bearing alternate principal display panels, it shall be duplicated on each principal display panel: Provided, That:",
+    "(1) The principal display panel of a cosmetic marketed in a “boudoir-type” container including decorative cosmetic containers of the “cartridge,” “pill box,” “compact,” or “pencil” variety, and those with a capacity of one-fourth ounce or less, may be considered to be a tear-away tag or tape affixed to the decorative container and bearing the mandatory label information as required by this part, but the type size of the net quantity of contents statement shall be governed by the dimensions of the decorative container; and",
+    "(2) The principal display panel of a cosmetic marketed on a display card to which the immediate container is affixed may be considered to be the display panel of the card, and the type size of the net quantity of content statement is governed by the dimensions of the display card.",
+    "(f) The declaration shall appear as a distinct item on the principal display panel, shall be separated (by at least a space equal to the height of the lettering used in the declaration) from other printed label information appearing above or below the declaration and (by at least a space equal to twice the width of the letter “N” of the style of type used in the quantity of contents statement) from other printed label information appearing to the left or right of the declaration. It shall not include any term qualifying a unit of weight, measure, or count (such as “giant pint” and “full quart”) that tends to exaggerate the amount of the cosmetic in the container. It shall be placed on the principal display panel within the bottom 30 percent of the area of the label panel in line generally parallel to the base on which the package rests as it is designed to be displayed: Provided, That:",
+    "(1) On packages having a principal display panel of 5 square inches or less, the requirement for placement within the bottom 30 percent of the area of the label panel shall not apply when the declaration of net quantity of contents meets the other requirements of this part; and",
+    "(2) In the case of a cosmetic that is marketed with both outer and inner retail containers bearing the mandatory label information required by this part, and the inner container is not intended to be sold separately, the net quantity of contents placement requirement of this section applicable to such inner containers is waived.",
+    "(g) The declaration shall accurately reveal the quantity of cosmetic in the package exclusive of wrappers and other material packed therewith: Provided, That:",
+    "(1) In the case of cosmetics packed in containers designed to deliver the cosmetic under pressure, the declaration shall state the net quantity of the contents that will be expelled when the instructions for use as shown on the container are followed. The propellant is included in the net quantity declaration; and",
+    "(2) In the case of a package which contains the integral components making up a complete kit, and which is designed to deliver the components in the manner of an application (for example, a home permanent wave kit), the declaration may state the net quantity of the contents in nondeceptive terms of the number of applications available in the kit when the instructions for use as shown on the container are followed.",
+    "(h) The declaration shall appear in conspicuous and easily legible boldface print or type in distinct contrast (by typography, layout, color, embossing, or molding) to other matter on the package; except that a declaration of net quantity blown, embossed, or molded on a glass or plastic surface is permissible when all label information is so formed on the surface. Requirements of conspicuousness and legibility shall include the specifications that:",
+    "(1) The ratio of height to width (of the letter) shall not exceed a differential of 3 units to 1 unit (no more than 3 times as high as it is wide).",
+    "(2) Letter heights pertain to upper case or capital letters. When upper and lower case or all lower case letters are used, it is the lower case letter “o” or its equivalent that shall meet the minimum standards.",
+    "(3) When fractions are used, each component numeral shall meet one-half the minimum height standards.",
+    "(i) The declaration shall be in letters and numerals in a type size established in relationship to the area of the principal display panel of the package and shall be uniform for all packages of substantially the same size by complying with the following type specifications:",
+    "(1) Not less than one-sixteenth inch in height on packages the principal display panel of which has an area of 5 square inches or less.",
+    "(2) Not less than one-eighth inch in height on packages the principal display panel of which has an area of more than 5 but not more than 25 square inches.",
+    "(3) Not less than three-sixteenths inch in height on packages the principal display panel of which has an area of more than 25 but not more than 100 square inches.",
+    "(4) Not less than one-fourth inch in height on packages the principal display panel of which has an area of more than 100 square inches, except not less than one-half inch in height if the area is more than 400 square inches.",
+    "(j) On packages containing less than 4 pounds or 1 gallon and labeled in terms of weight or fluid measure:",
+    "(1) The declaration shall be expressed both in ounces, with identification by weight or by liquid measure and, if applicable (1 pound or 1 pint or more), followed in parentheses by a declaration in pounds for weight units, with any remainder in terms of ounces or common or decimal fractions of the pound (as set forth in paragraphs (m)(1) and (2) of this section), or in the case of liquid measure, in the largest whole units (quarts, quarts and pints, or pints, as appropriate) with any remainder in terms of fluid ounces or common or decimal fractions of the pint or quart (as set forth in paragraphs (m)(3) and (4) of this section). Net weight or fluid measure of less than 1 ounce shall be expressed in common or decimal fractions of the respective ounce and not in drams.",
+    "(2) The declaration may appear in more than one line. The term “net weight” shall be used when stating the net quantity of contents in terms of weight. Use of the terms “net” or “net contents” in terms of fluid measure or numerical count is optional. It is sufficient to distinguish avoirdupois ounce from fluid ounce through association of terms; for example, “Net wt. 6 oz.” or “6 oz. net wt.” and “Net contents 6 fl. oz.” or “6 fl. oz.”",
+    "(k) On packages containing 4 pounds or 1 gallon or more and labeled in terms of weight or fluid measure, the declaration shall be expressed in pounds for weight units with any remainder in terms of ounces or common or decimal fractions of the pound; in the case of fluid measure, it shall be expressed in the largest whole unit (gallons, followed by common or decimal fractions of a gallon or by the next smaller whole unit or units (quarts or quarts and pints)) with any remainder in terms of fluid ounces or common or decimal fractions of the pint or quart (as set forth in paragraph (m)(5) of this section).",
+    "(l) [Reserved]",
+    "(m) Examples: (1) A declaration of 1 1/2 pounds weight shall be expressed as “Net wt. 24 oz. (1 lb. 8 oz.)”, “Net wt. 24 oz. (1 1/2 lb.)”, or “Net wt. 24 oz. (1.5 lb.)”.",
+    "(2) A declaration of three-fourths pound avoirdupois weight shall be expressed as “Net wt. 12 oz.”",
+    "(3) A declaration of 1 quart liquid measure shall be expressed as “Net contents 32 fl. oz. (1 qt.)”.",
+    "(4) A declaration of 1 3/4 quarts liquid measure shall be expressed as “Net contents 56 fl. oz. (1 qt. 1 1/2 pt.)” or “Net contents 56 fl. oz. (1 qt. 1 pt. 8 oz.)” but not in terms of quart and ounce such as “Net content 56 fl. oz. (1 qt. 24 oz.)”.",
+    "(5) A declaration of 2 1/2 gallons liquid measure shall be expressed in the alternative as “Net contents 2 gal. 2 qt.” and not as “2 gal. 4 pt.”",
+    "(n) For quantities, the following abbreviations and none other may be employed (periods and plural forms are optional):",
+    "(o) On packages labeled in terms of linear measure, the declaration shall be expressed both in terms of inches and, if applicable (1 foot or more), the largest whole units (yards, yards and feet, feet). The declaration in terms of the largest whole units shall be in parentheses following the declaration in terms of inches and any remainder shall be in terms of inches or common or decimal fractions of the foot or yard. Examples are “86 inches (2 yd. 1 ft. 2 inches)”, “90 inches (2 1/2 yd.)”, “30 inches (2.5 ft.)”, etc.",
+    "(p) On packages labeled in terms of area measure, the declaration shall be expressed in terms of square inches and, if applicable (1 square foot or more), the largest whole square unit (square yards, square yards and square feet, square feet). The declaration in terms of the largest whole units shall be in parentheses following the declaration in terms of square inches and any remainder shall be in terms of square inches or common or decimal fractions of the square foot or square yard; for example, “158 sq. inches (1 sq. ft. 14 sq. inches)”, etc.",
+    "(q) Nothing in this section shall prohibit supplemental statements at locations other than the principal display panel(s) describing in nondeceptive terms the net quantity of contents, provided that such supplemental statements of net quantity of contents shall not include any term qualifying a unit of weight, measure, or count that tends to exaggerate the amount of the cosmetic contained in the package; for example, “giant pint” and “full quart.” Dual or combination declarations of net quantity of contents as provided for in paragraphs (a), (c), and (j) of this section (for example, a combination of net weight plus numerical count) are not regarded as supplemental net quantity statements and shall be located on the principal display panel.",
+    "(r) A separate statement of the net quantity of contents in terms of the metric system is not regarded as a supplemental statement and an accurate statement of the net quantity of contents in terms of the metric system of weight or measure may also appear on the principal display panel or on other panels.",
+    "(s) The declaration of net quantity of contents shall express an accurate statement of the quantity of contents of the package. Reasonable variations caused by loss or gain of moisture during the course of good distribution practice or by unavoidable deviations in good manufacturing practice will be recognized. Variations from stated quantity of contents shall not be unreasonably large.",
+    "Where the declaration is blown, embossed, or molded on a glass or plastic surface rather than by printing, typing, or coloring, the lettering sizes specified in paragraphs (i)(1) through (4) of this section shall be increased by one-sixteenth of an inch."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab700",
+    "GmpRules.Part701.Labeling"
+  ],
+  "requirements": [
+    {
+      "id": "701.13(a)",
+      "citation": "21 CFR 701.13(a)",
+      "quote": "The label of a cosmetic in package form shall bear a declaration of the net quantity of contents. This shall be expressed in terms of weight, measure, numerical count, or a combination of numerical count and weight or measure. The statement shall be in terms of fluid measure if the cosmetic is liquid or in terms of weight if the cosmetic is solid, semisolid, or viscous, or a mixture of solid and liquid.",
+      "type": "rule",
+      "plain": "Every package label states the net quantity of contents: by fluid measure for a liquid, by weight for a solid, semisolid, viscous product, or a mix of solid and liquid. Count, length, or area may be used only where a firmly established consumer usage and trade custom exists, and the same custom is the only way a liquid may be stated by weight or a solid by fluid measure.",
+      "pair": {
+        "must": "The system must let a package ship when its label declares the net quantity in the right kind of unit.",
+        "must_not": "A cosmetic in package form never ships without a net quantity declaration, or with one in a kind of unit the regulation does not allow for that product."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(a)",
+      "version": "v1",
+      "content_hash": "317f2ba1c8d6",
+      "url": "https://provengmp.org/rules/701/13#701.13(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(a)-commissioner",
+      "citation": "21 CFR 701.13(a)",
+      "quote": "Whenever the Commissioner determines for a specific packaged cosmetic that an existing practice of declaring net quantity of contents by weight, measure, numerical count, or a combination of these does not facilitate value comparisons by consumers, he shall by regulation designate the appropriate term or terms to be used for such cosmetic.",
+      "type": "scope",
+      "plain": "FDA may, by regulation, name the unit a specific cosmetic must use when the usual practice does not let consumers compare value. A firm then uses that unit.",
+      "status": "machine_checked",
+      "key": "701.13(a)-commissioner",
+      "version": "v1",
+      "content_hash": "aec5ccbdc225",
+      "url": "https://provengmp.org/rules/701/13#701.13(a)-commissioner",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(b)",
+      "citation": "21 CFR 701.13(b)",
+      "quote": "Statements of weight shall be in terms of avoirdupois pound and ounce. Statements of fluid measure shall be in terms of the U.S. gallon of 231 cubic inches and quart, pint, and fluid-ounce subdivisions thereof and shall express the volume at",
+      "type": "rule",
+      "plain": "Weight is stated in avoirdupois pounds and ounces; fluid measure in U.S. gallons (231 cubic inches), quarts, pints, and fluid ounces, as the volume at 68 °F (20 °C). A metric statement may be added (701.13(r)).",
+      "pair": {
+        "must": "The system must let a package ship when its weight or fluid measure uses these U.S. units, with volume at 68 °F.",
+        "must_not": "A package never ships with its weight or fluid measure stated only in other units, or with volume not at 68 °F."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(b)",
+      "version": "v1",
+      "content_hash": "780344a6d163",
+      "url": "https://provengmp.org/rules/701/13#701.13(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(c)",
+      "citation": "21 CFR 701.13(c)",
+      "quote": "When the declaration of quantity of contents by numerical count, linear measure, or measure of area does not give accurate information as to the quantity of cosmetic in the package, it shall be augmented by such statement of weight, measure, or size of the individual units or the total weight or measure of the cosmetic as will give such information.",
+      "type": "rule",
+      "plain": "If a count, a length, or an area does not tell the shopper how much product there is, the label adds the weight, measure, or size of the units, or the total weight or measure.",
+      "pair": {
+        "must": "The system must let a package ship when a count, length, or area that does not inform alone is augmented.",
+        "must_not": "A package never ships with a count, length, or area that does not give accurate information and is not augmented."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Whether a count alone 'gives accurate information' is decided by the labeling approver; when the units differ in size, add the weight or measure."
+        }
+      ],
+      "key": "701.13(c)",
+      "version": "v1",
+      "content_hash": "883c9e13c578",
+      "url": "https://provengmp.org/rules/701/13#701.13(c)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(d)",
+      "citation": "21 CFR 701.13(d)",
+      "quote": "A common fraction shall be in terms of halves, quarters, eighths, sixteenths, or thirty-seconds; except that if there exists a firmly established, general consumer usage and trade custom of employing different common fractions in the net quantity declaration of a particular commodity they may be employed. A common fraction shall be reduced to its lowest terms; a decimal fraction shall not be carried out to more than two places. A statement that includes small fractions of an ounce shall be deemed to permit smaller variations than one which does not include such fractions.",
+      "type": "rule",
+      "plain": "Fractions are halves, quarters, eighths, sixteenths, or thirty-seconds (others only by firmly established custom), always in lowest terms; decimals have at most two places. A declaration stated to small fractions of an ounce promises a closer fill, so it allows smaller variations (701.13(s)).",
+      "pair": {
+        "must": "The system must let a package ship when its fractions are of the allowed kinds, in lowest terms, and decimals have at most two places.",
+        "must_not": "A package never ships with a fraction of another kind (without established custom), not in lowest terms, or a decimal of more than two places."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(d)",
+      "version": "v1",
+      "content_hash": "d18e29d63dd6",
+      "url": "https://provengmp.org/rules/701/13#701.13(d)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(e)",
+      "citation": "21 CFR 701.13(e)",
+      "quote": "The declaration shall be located on the principal display panel of the label; with respect to packages bearing alternate principal display panels, it shall be duplicated on each principal display panel: Provided, That:",
+      "type": "rule",
+      "plain": "The net quantity is on the principal display panel, and on each alternate one. For small decorative containers (cartridge, pill box, compact, pencil, or a quarter ounce or less), the panel may be a tear-away tag or tape; for products on a display card, it may be the card.",
+      "pair": {
+        "must": "The system must let a package ship when the net quantity is on its principal display panel and each alternate one.",
+        "must_not": "A package never ships with the net quantity missing from its principal display panel or from an alternate one."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_place_must",
+        "must_not": "GmpRules.Part701.r701_13_place_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_place_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(e)",
+      "version": "v1",
+      "content_hash": "741fbe920364",
+      "url": "https://provengmp.org/rules/701/13#701.13(e)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(e)(1)",
+      "citation": "21 CFR 701.13(e)(1)",
+      "quote": "but the type size of the net quantity of contents statement shall be governed by the dimensions of the decorative container; and",
+      "type": "rule",
+      "plain": "When a tear-away tag or tape serves as the panel of a decorative container, the type size of the net quantity still follows the size of the container, not the tag.",
+      "pair": {
+        "must": "The system must let a decorative container ship when its net quantity type size follows the container's dimensions.",
+        "must_not": "A decorative container never ships with its net quantity type size set from the tag instead of the container."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_type_must",
+        "must_not": "GmpRules.Part701.r701_13_type_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_type_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(e)(1)",
+      "version": "v1",
+      "content_hash": "a2eb3abaa275",
+      "url": "https://provengmp.org/rules/701/13#701.13(e)(1)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(f)",
+      "citation": "21 CFR 701.13(f)",
+      "quote": "The declaration shall appear as a distinct item on the principal display panel, shall be separated (by at least a space equal to the height of the lettering used in the declaration) from other printed label information appearing above or below the declaration and (by at least a space equal to twice the width of the letter “N” of the style of type used in the quantity of contents statement) from other printed label information appearing to the left or right of the declaration. It shall not include any term qualifying a unit of weight, measure, or count (such as “giant pint” and “full quart”) that tends to exaggerate the amount of the cosmetic in the container. It shall be placed on the principal display panel within the bottom 30 percent of the area of the label panel in line generally parallel to the base on which the package rests as it is designed to be displayed: Provided, That:",
+      "type": "rule",
+      "plain": "The net quantity stands apart: a space at least as high as its letters above and below it, and at least twice the width of an 'N' to its left and right. It never says 'giant pint', 'full quart', or anything else that makes the amount seem bigger. It sits in the bottom 30 percent of the panel, except on a panel of 5 square inches or less, or on an inner container not sold separately (701.13(f)(1)-(2)). It always runs in line generally parallel to the base the package rests on as designed to be displayed: 701.13(f)(1) lifts only the bottom-30-percent placement, so a small panel keeps the parallel line. 701.13(f)(2) waives 'the net quantity of contents placement requirement' for such inner containers; the strict reading (D0) taken here is that this too lifts only the bottom-30-percent placement, and the parallel line stays.",
+      "pair": {
+        "must": "The system must let a package ship when its net quantity is a distinct, well-spaced item, parallel to the base, in the bottom 30 percent (or exempt from that placement), with no exaggerating term.",
+        "must_not": "A package never ships with its net quantity crowded, carrying an exaggerating term, not parallel to the base (whatever the panel size), or outside the bottom 30 percent without one of the regulation's exemptions."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_place_must",
+        "must_not": "GmpRules.Part701.r701_13_place_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_place_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.exaggeration_blocks",
+          "GmpRules.Part701.small_panel_still_parallel"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.13(f)",
+      "version": "v2",
+      "content_hash": "0096ac1f9be0",
+      "url": "https://provengmp.org/rules/701/13#701.13(f)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(f)(1)",
+      "citation": "21 CFR 701.13(f)(1)",
+      "quote": "On packages having a principal display panel of 5 square inches or less, the requirement for placement within the bottom 30 percent of the area of the label panel shall not apply when the declaration of net quantity of contents meets the other requirements of this part; and",
+      "type": "scope",
+      "plain": "On a principal display panel of 5 square inches or less, the bottom-30-percent placement does not apply, as long as every other net quantity requirement is met. The statement still runs parallel to the base (701.13(f)).",
+      "status": "machine_checked",
+      "key": "701.13(f)(1)",
+      "version": "v2",
+      "content_hash": "b11a8b704259",
+      "url": "https://provengmp.org/rules/701/13#701.13(f)(1)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(g)",
+      "citation": "21 CFR 701.13(g)",
+      "quote": "The declaration shall accurately reveal the quantity of cosmetic in the package exclusive of wrappers and other material packed therewith: Provided, That:",
+      "type": "rule",
+      "plain": "The declaration states how much cosmetic is in the package, not counting wrappers or anything else packed with it. A kit may state the number of applications instead (701.13(g)(2)).",
+      "pair": {
+        "must": "The system must let a package ship when its declaration accurately states the cosmetic alone.",
+        "must_not": "A package never ships with a declaration that counts wrappers or other packed material, or misstates the quantity."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(g)",
+      "version": "v1",
+      "content_hash": "e99d56697447",
+      "url": "https://provengmp.org/rules/701/13#701.13(g)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(g)(1)",
+      "citation": "21 CFR 701.13(g)(1)",
+      "quote": "In the case of cosmetics packed in containers designed to deliver the cosmetic under pressure, the declaration shall state the net quantity of the contents that will be expelled when the instructions for use as shown on the container are followed. The propellant is included in the net quantity declaration; and",
+      "type": "rule",
+      "plain": "For an aerosol or other pressurized container, the declaration states how much comes out when the directions are followed, propellant included, not what is left inside.",
+      "pair": {
+        "must": "The system must let a pressurized container ship when its declaration states the amount expelled by following the directions.",
+        "must_not": "A pressurized container never ships declaring anything other than the amount that will be expelled, propellant included."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(g)(1)",
+      "version": "v1",
+      "content_hash": "e24536caec65",
+      "url": "https://provengmp.org/rules/701/13#701.13(g)(1)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(h)",
+      "citation": "21 CFR 701.13(h)",
+      "quote": "The declaration shall appear in conspicuous and easily legible boldface print or type in distinct contrast (by typography, layout, color, embossing, or molding) to other matter on the package; except that a declaration of net quantity blown, embossed, or molded on a glass or plastic surface is permissible when all label information is so formed on the surface. Requirements of conspicuousness and legibility shall include the specifications that:",
+      "type": "rule",
+      "plain": "The net quantity is in conspicuous, easily read boldface, in distinct contrast with everything else on the package. Blown, embossed, or molded lettering is allowed only when all the label information is formed that way.",
+      "pair": {
+        "must": "The system must let a package ship when its net quantity is bold, legible, and in distinct contrast.",
+        "must_not": "A package never ships with a net quantity that is not bold, not legible, or not in distinct contrast."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_type_must",
+        "must_not": "GmpRules.Part701.r701_13_type_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_type_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(h)",
+      "version": "v1",
+      "content_hash": "079cc6e18144",
+      "url": "https://provengmp.org/rules/701/13#701.13(h)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(h)(1)",
+      "citation": "21 CFR 701.13(h)(1)",
+      "quote": "The ratio of height to width (of the letter) shall not exceed a differential of 3 units to 1 unit (no more than 3 times as high as it is wide).",
+      "type": "rule",
+      "plain": "No letter of the net quantity is more than three times as high as it is wide.",
+      "pair": {
+        "must": "The system must let a package ship when its net quantity letters are at most 3 times as high as wide.",
+        "must_not": "A package never ships with net quantity letters more than 3 times as high as wide."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_type_must",
+        "must_not": "GmpRules.Part701.r701_13_type_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_type_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(h)(1)",
+      "version": "v1",
+      "content_hash": "be59ad181929",
+      "url": "https://provengmp.org/rules/701/13#701.13(h)(1)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(h)(2)",
+      "citation": "21 CFR 701.13(h)(2)",
+      "quote": "When upper and lower case or all lower case letters are used, it is the lower case letter “o” or its equivalent that shall meet the minimum standards.",
+      "type": "rule",
+      "plain": "Letter heights are measured on the capitals; when lower-case letters are used, the lower-case 'o' (or its equivalent) meets the minimum height.",
+      "pair": {
+        "must": "The system must let a package ship when the measured letter meets the minimum height.",
+        "must_not": "A package using lower-case letters never ships with a lower-case 'o' below the minimum height."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_type_must",
+        "must_not": "GmpRules.Part701.r701_13_type_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_type_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(h)(2)",
+      "version": "v1",
+      "content_hash": "42e35c0cae19",
+      "url": "https://provengmp.org/rules/701/13#701.13(h)(2)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(h)(3)",
+      "citation": "21 CFR 701.13(h)(3)",
+      "quote": "When fractions are used, each component numeral shall meet one-half the minimum height standards.",
+      "type": "rule",
+      "plain": "Each numeral of a fraction is at least half the minimum letter height.",
+      "pair": {
+        "must": "The system must let a package ship when every fraction numeral is at least half the minimum height.",
+        "must_not": "A package never ships with a fraction numeral below half the minimum height."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_type_must",
+        "must_not": "GmpRules.Part701.r701_13_type_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_type_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(h)(3)",
+      "version": "v1",
+      "content_hash": "e390e23d984b",
+      "url": "https://provengmp.org/rules/701/13#701.13(h)(3)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(i)",
+      "citation": "21 CFR 701.13(i)",
+      "quote": "The declaration shall be in letters and numerals in a type size established in relationship to the area of the principal display panel of the package and shall be uniform for all packages of substantially the same size by complying with the following type specifications:",
+      "type": "metric",
+      "plain": "The smallest height of the net quantity letters depends on the area of the principal display panel (measured as 701.10 says): 1/16 inch for 5 square inches or less; 1/8 inch for over 5 to 25; 3/16 inch for over 25 to 100; 1/4 inch for over 100; 1/2 inch for over 400. Blown, embossed, or molded lettering is 1/16 inch taller still.",
+      "measure": "Height of the net quantity letters, against the area of the principal display panel",
+      "threshold": "At least 1/16, 1/8, 3/16, 1/4, or 1/2 inch by panel area (5, 25, 100, 400 square inches), plus 1/16 inch when molded",
+      "lean": {
+        "definition": "GmpRules.Part701.minNetQtyHeight64",
+        "example": "GmpRules.Part701.sixteen_sq_in_needs_eighth",
+        "example2": "GmpRules.Part701.five_sq_in_molded"
+      },
+      "status": "machine_checked",
+      "key": "701.13(i)",
+      "version": "v1",
+      "content_hash": "da92539da8dd",
+      "url": "https://provengmp.org/rules/701/13#701.13(i)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13-molded",
+      "citation": "21 CFR 701.13 (closing paragraph)",
+      "quote": "Where the declaration is blown, embossed, or molded on a glass or plastic surface rather than by printing, typing, or coloring, the lettering sizes specified in paragraphs (i)(1) through (4) of this section shall be increased by one-sixteenth of an inch.",
+      "type": "metric",
+      "plain": "Blown, embossed, or molded lettering is 1/16 inch taller than the printed minimum for its panel size.",
+      "measure": "Height of molded net quantity letters",
+      "threshold": "The 701.13(i) minimum plus 1/16 inch",
+      "lean": {
+        "definition": "GmpRules.Part701.minNetQtyHeight64",
+        "example": "GmpRules.Part701.five_sq_in_molded"
+      },
+      "status": "machine_checked",
+      "key": "701.13-molded",
+      "version": "v1",
+      "content_hash": "b047472cb7b0",
+      "url": "https://provengmp.org/rules/701/13#701.13-molded",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(j)(1)",
+      "citation": "21 CFR 701.13(j)(1)",
+      "quote": "Net weight or fluid measure of less than 1 ounce shall be expressed in common or decimal fractions of the respective ounce and not in drams.",
+      "type": "rule",
+      "plain": "On packages under 4 pounds or 1 gallon labeled by weight or fluid measure, the quantity is in ounces (net weight or fluid ounces), followed in parentheses by pounds, or by quarts and pints, once it is 1 pound or 1 pint or more, with any remainder as 701.13(m) shows. Less than 1 ounce is a fraction of an ounce, never drams.",
+      "pair": {
+        "must": "The system must let such a package ship when its quantity is in ounces, with the larger units in parentheses where required.",
+        "must_not": "Such a package never ships with its quantity not in ounces, missing the larger units where required, or in drams."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(j)(1)",
+      "version": "v1",
+      "content_hash": "eca2bb88fd4c",
+      "url": "https://provengmp.org/rules/701/13#701.13(j)(1)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(j)(1)-format",
+      "citation": "21 CFR 701.13(j)(1)",
+      "quote": "The declaration shall be expressed both in ounces, with identification by weight or by liquid measure",
+      "type": "rule",
+      "plain": "On packages under 4 pounds or 1 gallon labeled by weight or fluid measure, the quantity is stated in ounces, identified as weight or as liquid measure.",
+      "pair": {
+        "must": "The system must let such a package ship when its quantity is in ounces, identified as weight or liquid measure.",
+        "must_not": "Such a package never ships without its quantity in ounces identified as weight or liquid measure."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(j)(1)-format",
+      "version": "v1",
+      "content_hash": "7cbecee17c54",
+      "url": "https://provengmp.org/rules/701/13#701.13(j)(1)-format",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(j)(2)",
+      "citation": "21 CFR 701.13(j)(2)",
+      "quote": "The term “net weight” shall be used when stating the net quantity of contents in terms of weight.",
+      "type": "rule",
+      "plain": "A quantity by weight says 'net weight' (for example 'Net wt. 6 oz.').",
+      "pair": {
+        "must": "The system must let a package ship when a weight declaration says 'net weight'.",
+        "must_not": "A package never ships with a weight declaration that does not say 'net weight'."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(j)(2)",
+      "version": "v1",
+      "content_hash": "b6469c344c52",
+      "url": "https://provengmp.org/rules/701/13#701.13(j)(2)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(k)",
+      "citation": "21 CFR 701.13(k)",
+      "quote": "On packages containing 4 pounds or 1 gallon or more and labeled in terms of weight or fluid measure, the declaration shall be expressed in pounds for weight units with any remainder in terms of ounces or common or decimal fractions of the pound; in the case of fluid measure, it shall be expressed in the largest whole unit",
+      "type": "rule",
+      "plain": "On packages of 4 pounds or 1 gallon or more, weight is in pounds (remainder in ounces or fractions of a pound) and fluid measure in the largest whole unit, gallons first (remainder as 701.13(m)(5) shows).",
+      "pair": {
+        "must": "The system must let such a package ship when its quantity is in pounds, or in the largest whole fluid unit.",
+        "must_not": "Such a package never ships with its quantity in smaller units than the regulation requires."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(k)",
+      "version": "v1",
+      "content_hash": "407fca073954",
+      "url": "https://provengmp.org/rules/701/13#701.13(k)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(m)(1)",
+      "citation": "21 CFR 701.13(m)(1)",
+      "quote": "A declaration of 1 1/2 pounds weight shall be expressed as",
+      "type": "scope",
+      "plain": "Worked example of 701.13(j): 1 1/2 pounds is 'Net wt. 24 oz. (1 lb. 8 oz.)', '(1 1/2 lb.)', or '(1.5 lb.)'.",
+      "status": "machine_checked",
+      "key": "701.13(m)(1)",
+      "version": "v1",
+      "content_hash": "4be7a7dedddd",
+      "url": "https://provengmp.org/rules/701/13#701.13(m)(1)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(m)(2)",
+      "citation": "21 CFR 701.13(m)(2)",
+      "quote": "A declaration of three-fourths pound avoirdupois weight shall be expressed as",
+      "type": "scope",
+      "plain": "Worked example of 701.13(j): three-fourths of a pound is 'Net wt. 12 oz.'",
+      "status": "machine_checked",
+      "key": "701.13(m)(2)",
+      "version": "v1",
+      "content_hash": "b9988d1685d1",
+      "url": "https://provengmp.org/rules/701/13#701.13(m)(2)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(m)(3)",
+      "citation": "21 CFR 701.13(m)(3)",
+      "quote": "A declaration of 1 quart liquid measure shall be expressed as",
+      "type": "scope",
+      "plain": "Worked example of 701.13(j): 1 quart is 'Net contents 32 fl. oz. (1 qt.)'.",
+      "status": "machine_checked",
+      "key": "701.13(m)(3)",
+      "version": "v1",
+      "content_hash": "be6428533389",
+      "url": "https://provengmp.org/rules/701/13#701.13(m)(3)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(m)(4)",
+      "citation": "21 CFR 701.13(m)(4)",
+      "quote": "A declaration of 1 3/4 quarts liquid measure shall be expressed as",
+      "type": "scope",
+      "plain": "Worked example of 701.13(j): 1 3/4 quarts is 'Net contents 56 fl. oz. (1 qt. 1 1/2 pt.)' or '(1 qt. 1 pt. 8 oz.)', never quarts and ounces such as '(1 qt. 24 oz.)'.",
+      "status": "machine_checked",
+      "key": "701.13(m)(4)",
+      "version": "v1",
+      "content_hash": "f4153246949a",
+      "url": "https://provengmp.org/rules/701/13#701.13(m)(4)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(m)(5)",
+      "citation": "21 CFR 701.13(m)(5)",
+      "quote": "A declaration of 2 1/2 gallons liquid measure shall be expressed in the alternative as",
+      "type": "scope",
+      "plain": "Worked example of 701.13(k): 2 1/2 gallons is 'Net contents 2 gal. 2 qt.', not '2 gal. 4 pt.'",
+      "status": "machine_checked",
+      "key": "701.13(m)(5)",
+      "version": "v1",
+      "content_hash": "6b6f8487fe22",
+      "url": "https://provengmp.org/rules/701/13#701.13(m)(5)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(n)",
+      "citation": "21 CFR 701.13(n)",
+      "quote": "For quantities, the following abbreviations and none other may be employed (periods and plural forms are optional):",
+      "type": "rule",
+      "plain": "A net quantity statement abbreviates a unit only with an abbreviation 701.13(n) lists, and with no other; periods and plural forms are optional. The list itself is not in the source text on file for this rule set (source/part-701.json carries only the lead-in sentence of 701.13(n)), so the firm checks each abbreviation against the current eCFR text of 701.13(n) until the list is added here. The examples elsewhere in 701.13 use 'wt.', 'oz.', 'lb.', 'fl. oz.', 'qt.', 'pt.', 'gal.', 'yd.', 'ft.' and 'sq.'.",
+      "pair": {
+        "must": "The system must let a package ship when every abbreviation in its net quantity statement is one 701.13(n) lists.",
+        "must_not": "A package never ships with a net quantity statement that uses an abbreviation 701.13(n) does not list."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.unlisted_abbreviation_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.13(n)",
+      "version": "v1",
+      "content_hash": "307006dfdae5",
+      "url": "https://provengmp.org/rules/701/13#701.13(n)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(o)",
+      "citation": "21 CFR 701.13(o)",
+      "quote": "On packages labeled in terms of linear measure, the declaration shall be expressed both in terms of inches and, if applicable (1 foot or more), the largest whole units (yards, yards and feet, feet). The declaration in terms of the largest whole units shall be in parentheses following the declaration in terms of inches and any remainder shall be in terms of inches or common or decimal fractions of the foot or yard.",
+      "type": "rule",
+      "plain": "A length is in inches, followed in parentheses by the largest whole units (yards, feet) once it is 1 foot or more, for example '86 inches (2 yd. 1 ft. 2 inches)'.",
+      "pair": {
+        "must": "The system must let a package ship when its length is in inches with the larger units in parentheses where required.",
+        "must_not": "A package labeled by length never ships without inches, or without the larger units in parentheses where required."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(o)",
+      "version": "v1",
+      "content_hash": "8d12f7261a2a",
+      "url": "https://provengmp.org/rules/701/13#701.13(o)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(p)",
+      "citation": "21 CFR 701.13(p)",
+      "quote": "On packages labeled in terms of area measure, the declaration shall be expressed in terms of square inches and, if applicable (1 square foot or more), the largest whole square unit (square yards, square yards and square feet, square feet). The declaration in terms of the largest whole units shall be in parentheses following the declaration in terms of square inches and any remainder shall be in terms of square inches or common or decimal fractions of the square foot or square yard;",
+      "type": "rule",
+      "plain": "An area is in square inches, followed in parentheses by the largest whole square units once it is 1 square foot or more, for example '158 sq. inches (1 sq. ft. 14 sq. inches)'.",
+      "pair": {
+        "must": "The system must let a package ship when its area is in square inches with the larger units in parentheses where required.",
+        "must_not": "A package labeled by area never ships without square inches, or without the larger units in parentheses where required."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(p)",
+      "version": "v1",
+      "content_hash": "2db51f604791",
+      "url": "https://provengmp.org/rules/701/13#701.13(p)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(q)",
+      "citation": "21 CFR 701.13(q)",
+      "quote": "Nothing in this section shall prohibit supplemental statements at locations other than the principal display panel(s) describing in nondeceptive terms the net quantity of contents, provided that such supplemental statements of net quantity of contents shall not include any term qualifying a unit of weight, measure, or count that tends to exaggerate the amount of the cosmetic contained in the package; for example, “giant pint” and “full quart.” Dual or combination declarations of net quantity of contents as provided for in paragraphs (a), (c), and (j) of this section (for example, a combination of net weight plus numerical count) are not regarded as supplemental net quantity statements and shall be located on the principal display panel.",
+      "type": "rule",
+      "plain": "Other panels may describe the quantity in honest terms, but never with 'giant pint', 'full quart', or another exaggerating term. A dual or combined declaration (such as net weight plus count) is part of the declaration and goes on the principal display panel.",
+      "pair": {
+        "must": "The system must let a package ship with honest supplemental quantity statements and its combined declarations on the principal display panel.",
+        "must_not": "A package never ships with an exaggerating quantity term anywhere, or with a dual or combined declaration off the principal display panel."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_place_must",
+        "must_not": "GmpRules.Part701.r701_13_place_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_place_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.exaggeration_blocks"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.13(q)",
+      "version": "v1",
+      "content_hash": "0826c653d86c",
+      "url": "https://provengmp.org/rules/701/13#701.13(q)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(s)-1",
+      "citation": "21 CFR 701.13(s)",
+      "quote": "The declaration of net quantity of contents shall express an accurate statement of the quantity of contents of the package.",
+      "type": "rule",
+      "plain": "The declared quantity is accurate.",
+      "pair": {
+        "must": "The system must let a package ship when its declared quantity is accurate.",
+        "must_not": "A package never ships with an inaccurate quantity declaration."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_13_content_must",
+        "must_not": "GmpRules.Part701.r701_13_content_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_13_content_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.13(s)-1",
+      "version": "v1",
+      "content_hash": "a9acf1272600",
+      "url": "https://provengmp.org/rules/701/13#701.13(s)-1",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.13(s)-2",
+      "citation": "21 CFR 701.13(s)",
+      "quote": "Variations from stated quantity of contents shall not be unreasonably large.",
+      "type": "judgment",
+      "plain": "FDA recognizes reasonable variations from moisture loss or gain in good distribution, and from unavoidable deviations in good manufacturing practice, but not unreasonably large ones. What is reasonable is a judgment the firm makes in advance and checks with fill data.",
+      "decider": "The person responsible for filling and the firm's quality function",
+      "evidence": [
+        "Fill weight or volume data for each lot",
+        "Moisture loss or gain studies for the product in its package"
+      ],
+      "settles_into": {
+        "firm_decides": "The fill target and the largest shortfall from the declared quantity the firm accepts for each product and package, with its basis.",
+        "hard_rule": "No lot ships unless its fill data show {the average at or above the declared quantity} and no unit short by more than {the firm's limit}.",
+        "signals": [
+          "Complaints of short fill, or checks by weights and measures officials",
+          "Fill data drifting toward the limit over several lots"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.13(s)-2",
+      "version": "v1",
+      "content_hash": "0125b003a332",
+      "url": "https://provengmp.org/rules/701/13#701.13(s)-2",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

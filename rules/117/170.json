@@ -1,0 +1,199 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.170",
+  "citation": "21 CFR 117.170",
+  "heading": "Reanalysis",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/170",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.170",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must conduct a reanalysis of the food safety plan as a whole at least once every 3 years;",
+    "(b) You must conduct a reanalysis of the food safety plan as a whole, or the applicable portion of the food safety plan:",
+    "(1) Whenever a significant change in the activities conducted at your facility creates a reasonable potential for a new hazard or creates a significant increase in a previously identified hazard;",
+    "(2) Whenever you become aware of new information about potential hazards associated with the food;",
+    "(3) Whenever appropriate after an unanticipated food safety problem in accordance with § 117.150(b); and",
+    "(4) Whenever you find that a preventive control, combination of preventive controls, or the food safety plan as a whole is ineffective.",
+    "(c) You must complete the reanalysis required by paragraphs (a) and (b) of this section and validate, as appropriate to the nature of the preventive control and its role in the facility's food safety system, any additional preventive controls needed to address the hazard identified:",
+    "(1) Before any change in activities (including any change in preventive control) at the facility is operative; or",
+    "(2) When necessary to demonstrate the control measures can be implemented as designed:",
+    "(i) Within 90 calendar days after production of the applicable food first begins; or",
+    "(ii) Within a reasonable timeframe, provided that the preventive controls qualified individual prepares (or oversees the preparation of) a written justification for a timeframe that exceeds 90-calendar days after production of the applicable food first begins.",
+    "(d) You must revise the written food safety plan if a significant change in the activities conducted at your facility creates a reasonable potential for a new hazard or a significant increase in a previously identified hazard or document the basis for the conclusion that no revisions are needed.",
+    "(e) A preventive controls qualified individual must perform (or oversee) the reanalysis.",
+    "(f) You must conduct a reanalysis of the food safety plan when FDA determines it is necessary to respond to new hazards and developments in scientific understanding."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Verification",
+    "GmpRules.Part117.Management",
+    "GmpRules.Part117.QualityLoop"
+  ],
+  "requirements": [
+    {
+      "id": "117.170(a)",
+      "citation": "21 CFR 117.170(a)",
+      "quote": "You must conduct a reanalysis of the food safety plan as a whole at least once every 3 years;",
+      "type": "metric",
+      "plain": "The whole food safety plan is reanalyzed at least once every 3 years, counted from the completion of the last whole-plan reanalysis (or the first plan). A reanalysis of one part, done because of a trigger in 117.170(b), does not restart the 3-year clock for the whole plan. Following the ProvenGMP baseline, the whole-plan reanalysis is one of the food plant's reviews on the shared feedback-loop model: every closed corrective action record reaches it, and a review day never passes without the review.",
+      "measure": "Months since the last reanalysis of the food safety plan as a whole",
+      "threshold": "At most 36 months",
+      "lean": {
+        "at_most": "GmpRules.Part117.Verification.ReanalysisCurrent",
+        "example": "GmpRules.Part117.Verification.month_37_is_overdue",
+        "extra": [
+          "GmpRules.Part117.QualityLoop.r117_loop_review_must",
+          "GmpRules.Part117.QualityLoop.r117_loop_review_mustNot",
+          "GmpRules.Part117.QualityLoop.r117_loop_review_doNothingFails"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "117.170(b)",
+          "117.165(a)-1",
+          "211.180(e)-1"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.170(a)",
+      "version": "v3",
+      "content_hash": "f6dfd54424ff",
+      "url": "https://provengmp.org/rules/117/170#117.170(a)"
+    },
+    {
+      "id": "117.170(b)",
+      "citation": "21 CFR 117.170(b)",
+      "quote": "You must conduct a reanalysis of the food safety plan as a whole, or the applicable portion of the food safety plan:",
+      "type": "rule",
+      "plain": "The plan, or the part of it that applies, is reanalyzed whenever: (1) a significant change in the facility's activities creates a reasonable potential for a new hazard or a significant increase in a known one; (2) the firm learns of new information about potential hazards in the food; (3) an unanticipated food safety problem under 117.150(b) calls for it; or (4) a preventive control, a combination of controls, or the whole plan is found ineffective. Until the reanalysis is done, the affected part of the plan is not relied on as it stands. The regulation's own second route (117.170(c)(2)) stays in the rule (ProvenGMP baseline): where a control has to run in production to show it can be implemented as designed, the plan may be relied on while the reanalysis is finished, within 90 calendar days after production of the food first begins, or within a longer time a PCQI justifies in writing, and not after that. This is the same window, with the same conditions, that 117.160 uses for validation and revalidation and 117.170(c) uses for a change, so on any given day the three rules give the same answer. A reanalysis that FDA has determined is necessary (117.170(f)) is not covered by 117.170(c) and gets no window. Following the ProvenGMP baseline, the decision that a trigger calls for reanalysis, and the closing of that trigger's record, rest with the food decider on the shared feedback-loop model: the PCQI, who performs or oversees every reanalysis (117.170(e)).",
+      "pair": {
+        "must": "A plan whose triggers have all been answered by a reanalysis, or whose reanalysis is still inside the regulation's window, must be able to be relied on.",
+        "must_not": "No food safety plan is ever relied on while a reanalysis trigger (a significant change, new hazard information, an unanticipated problem that calls for it, or a control found ineffective) has no reanalysis, unless a control has to run in production to be shown to work and it is still within 90 calendar days of the start of production or the longer time a PCQI justified in writing."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_170_b_must",
+        "must_not": "GmpRules.Part117.Verification.r117_170_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_170_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Verification.change_rules_agree",
+          "GmpRules.Part117.QualityLoop.r117_loop_close_mustNot",
+          "GmpRules.Part117.QualityLoop.r117_loop_close_must",
+          "GmpRules.Part117.QualityLoop.pcqi_decides_planned"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "117.150(b)(2)",
+          "117.165(a)-1",
+          "117.170(c)"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.170(b)",
+      "version": "v4",
+      "content_hash": "cc5c1fcc103e",
+      "url": "https://provengmp.org/rules/117/170#117.170(b)"
+    },
+    {
+      "id": "117.170(c)",
+      "citation": "21 CFR 117.170(c)",
+      "quote": "You must complete the reanalysis required by paragraphs (a) and (b) of this section and validate, as appropriate to the nature of the preventive control and its role in the facility's food safety system, any additional preventive controls needed to address the hazard identified:",
+      "type": "rule",
+      "plain": "The reanalysis is finished, and any new preventive control it calls for is validated (as 117.160 requires), before the change in activities, including a change in a preventive control, becomes operative. The regulation's second route stays in the rule (ProvenGMP baseline): where a control has to run in production to show it works as designed, the reanalysis and validation may finish within 90 calendar days after production of the food begins, or within a longer time a PCQI justifies in writing, and not after that. 117.160 (validation and revalidation after a change) and 117.170(b) (relying on the plan while a trigger is open) use the same window with the same conditions, so on any given day the three rules give the same answer.",
+      "pair": {
+        "must": "A change whose reanalysis and validation are complete, or that is still inside the allowed window, must be able to become operative.",
+        "must_not": "No change in activities ever becomes operative before its reanalysis and any needed validation are complete, unless the control must run to be shown to work and the change is still within 90 days of the start of production or the longer time a PCQI justified in writing."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_170_c_must",
+        "must_not": "GmpRules.Part117.Verification.r117_170_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_170_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Verification.change_rules_agree"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.170(c)",
+      "version": "v3",
+      "content_hash": "da0ab00b1473",
+      "url": "https://provengmp.org/rules/117/170#117.170(c)"
+    },
+    {
+      "id": "117.170(d)",
+      "citation": "21 CFR 117.170(d)",
+      "quote": "You must revise the written food safety plan if a significant change in the activities conducted at your facility creates a reasonable potential for a new hazard or a significant increase in a previously identified hazard or document the basis for the conclusion that no revisions are needed.",
+      "type": "rule",
+      "plain": "After a significant change that could bring a new hazard or make a known one significantly worse, the firm either revises the written plan or documents why no revision is needed. Silence is not an option.",
+      "pair": {
+        "must": "A significant change followed by a revised plan, or by a documented basis for no revision, must be able to be closed.",
+        "must_not": "No significant change is ever closed without either a revision of the written plan or a documented basis for concluding that no revision is needed."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_170_d_must",
+        "must_not": "GmpRules.Part117.Verification.r117_170_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_170_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.170(d)",
+      "version": "v1",
+      "content_hash": "11d361834e9d",
+      "url": "https://provengmp.org/rules/117/170#117.170(d)"
+    },
+    {
+      "id": "117.170(e)",
+      "citation": "21 CFR 117.170(e)",
+      "quote": "A preventive controls qualified individual must perform (or oversee) the reanalysis.",
+      "type": "rule",
+      "plain": "A qualified PCQI performs every reanalysis or oversees it. A reanalysis by anyone else does not count.",
+      "pair": {
+        "must": "A reanalysis performed or overseen by a qualified PCQI must be able to be accepted.",
+        "must_not": "No reanalysis is ever accepted unless a qualified PCQI performed or oversaw it."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_180_a_must",
+        "must_not": "GmpRules.Part117.Verification.r117_180_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_180_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.170(e)",
+      "version": "v1",
+      "content_hash": "fd8b63593e1d",
+      "url": "https://provengmp.org/rules/117/170#117.170(e)"
+    },
+    {
+      "id": "117.170(f)",
+      "citation": "21 CFR 117.170(f)",
+      "quote": "You must conduct a reanalysis of the food safety plan when FDA determines it is necessary to respond to new hazards and developments in scientific understanding.",
+      "type": "rule",
+      "plain": "When FDA determines that a reanalysis is needed to respond to new hazards and new scientific understanding, the firm reanalyzes its plan, and the affected part of the plan is not relied on as it stands until it does. The 90-day window of 117.170(c)(2) covers only the reanalyses of 117.170(a) and (b), so it does not apply here.",
+      "pair": {
+        "must": "A plan reanalyzed after FDA's determination must be able to be relied on.",
+        "must_not": "No food safety plan is ever relied on after FDA has determined a reanalysis is necessary, until the reanalysis is done."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Verification.r117_170_b_must",
+        "must_not": "GmpRules.Part117.Verification.r117_170_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Verification.r117_170_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Verification.fda_determined_no_window"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.170(f)",
+      "version": "v2",
+      "content_hash": "b9fb892cd80e",
+      "url": "https://provengmp.org/rules/117/170#117.170(f)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

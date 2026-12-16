@@ -1,0 +1,38 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.3",
+  "citation": "21 CFR 211.3",
+  "heading": "Definitions",
+  "part": "211",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/211/3",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.3",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "The definitions set forth in § 210.3 of this chapter apply in this part."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab"
+  ],
+  "requirements": [
+    {
+      "id": "211.3",
+      "citation": "21 CFR 211.3",
+      "quote": "The definitions set forth in § 210.3 of this chapter apply in this part.",
+      "type": "scope",
+      "plain": "Words defined in 210.3 (batch, lot, component, quality control unit, and the rest) have those same meanings everywhere in Part 211. A firm's own procedure may not give one of these words a different meaning. This rule set keeps one shared vocabulary for both parts, so the ProvenGMP baseline on the quality control unit (it may be staffed from outside the firm) and on fiber (length at least three times the width) carry into Part 211.",
+      "status": "machine_checked",
+      "key": "211.3",
+      "version": "v2",
+      "content_hash": "01567d361bbf",
+      "url": "https://provengmp.org/rules/211/3#211.3"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,482 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: The testing laboratory",
+  "citation": "ProvenGMP cosmetics baseline: The testing laboratory",
+  "heading": "The testing laboratory",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/laboratory",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "laboratory",
+    "iso_22716": [
+      "9"
+    ],
+    "parallels": [
+      "211.160",
+      "211.166",
+      "211.167",
+      "211.170",
+      "211.194",
+      "111.75",
+      "111.80",
+      "111.83",
+      "111.110",
+      "111.303",
+      "111.310",
+      "111.315",
+      "111.320",
+      "111.325"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Laboratory"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.laboratory-1",
+      "citation": "ProvenGMP cosmetics baseline: approved specifications and test methods",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "9"
+        ],
+        "parallels": [
+          "211.160(a)-1",
+          "111.303"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every specification, sampling plan and test method the laboratory uses is written down, and it takes effect only after a member of the firm's quality function approves it. The quality function is the person or group the firm designates in writing; cosmetics law names no quality control unit, so the firm names its own. A change, however small, needs a new approval of the changed version, and the approver did not draft the document. This carries the ProvenGMP baseline on independence (D8) over to cosmetics.",
+      "pair": {
+        "must": "A written laboratory document approved by an independent member of the quality function, for the version in hand, must be able to take effect.",
+        "must_not": "No specification, sampling plan or test method, and no change to one, ever takes effect unless it is written and approved for that very version by a member of the quality function who did not draft it."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Laboratory.doc_must",
+        "must_not": "GmpRules.Cosmetics.Laboratory.doc_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Laboratory.doc_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-1",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.laboratory-2",
+      "citation": "ProvenGMP cosmetics baseline: sound specifications and suitable methods",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "9"
+        ],
+        "parallels": [
+          "211.160(b)-1",
+          "111.75(h)",
+          "111.320"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The specifications and test methods make scientific sense for the product: the limits protect the consumer and the product's claims, and each method is shown to work on this product (validated, or verified where it is a recognized method) before its results are used. Whether a limit or a method is good enough is a scientific judgment that no proof can settle.",
+      "decider": "The quality function, with the laboratory",
+      "evidence": [
+        "The written reason for each limit and each test",
+        "Method validation or verification data for each product the method is used on",
+        "Results, complaints and stability failures that the tests did not catch"
+      ],
+      "settles_into": {
+        "firm_decides": "For each product: the tests and limits in its specification, which method each test uses, and what validation or verification each method needs before first use and after a change.",
+        "hard_rule": "{product} is tested for {tests} against {limits}, each by {method}, and no method's result is used until its {validation or verification} for {product} is complete and approved.",
+        "signals": [
+          "complaints about product that passed every test",
+          "out-of-specification results traced to the method",
+          "stability failures the release tests did not predict"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "When a complaint shows a defect the release tests passed, ask which test would have caught it, and add it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-2",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.laboratory-3",
+      "citation": "ProvenGMP cosmetics baseline: laboratory departures",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "9"
+        ],
+        "parallels": [
+          "211.160(a)-2",
+          "211.160(a)-3",
+          "111.303"
+        ]
+      },
+      "type": "rule",
+      "plain": "Laboratory work follows the approved written method. Any departure from a specification, sampling plan or method is recorded as a deviation when it happens and stays open until the quality function justifies it in writing. A departure is never counted as following the method. This carries the ProvenGMP baseline that \"followed\" does not include a deviation (D6) over to cosmetics. An open deviation holds release of the batch it touches (cosmetics.release-2, D1).",
+      "pair": {
+        "must": "An open laboratory deviation must be able to close once it is justified in writing.",
+        "must_not": "No departure from a written laboratory document ever goes unrecorded, and a justification that is not written closes nothing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Laboratory.justify_must",
+        "must_not": "GmpRules.Cosmetics.Laboratory.lab_departure_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Laboratory.justify_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Laboratory.departure_mustNot",
+          "GmpRules.Cosmetics.Laboratory.departure_is_not_followed",
+          "GmpRules.Cosmetics.Laboratory.departure_is_recorded",
+          "GmpRules.Cosmetics.Laboratory.unwritten_justification_closes_nothing"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.160(a)-3",
+          "211.192-2",
+          "211.100(b)-3",
+          "cosmetics.release-2"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-3",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.laboratory-4",
+      "citation": "ProvenGMP cosmetics baseline: sampling",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "9"
+        ],
+        "parallels": [
+          "211.160(b)(1)-sample",
+          "111.80"
+        ]
+      },
+      "type": "rule",
+      "plain": "A sample is tested only when it was taken as the written sampling plan says and it is identified: the product, the batch number, the container it came from, the date it was taken and who took it.",
+      "pair": {
+        "must": "A sample taken by the written plan and fully identified must be able to go to testing.",
+        "must_not": "No sample is ever tested unless it was taken by the written sampling plan and carries every identifying item."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Laboratory.sample_must",
+        "must_not": "GmpRules.Cosmetics.Laboratory.sample_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Laboratory.sample_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Sample from the beginning, middle and end of a fill, not only one container: a mixing or filling problem often shows at one end of the run."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-4",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.laboratory-5",
+      "citation": "ProvenGMP cosmetics baseline: calibrated instruments",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "9",
+          "5"
+        ],
+        "parallels": [
+          "211.160(b)(4)-1",
+          "111.310"
+        ]
+      },
+      "type": "rule",
+      "plain": "A laboratory instrument gives a result only when its last calibration met its limits and its next calibration is not yet due. An instrument past its due date, or one that failed calibration, is out of use until it is calibrated again.",
+      "pair": {
+        "must": "An instrument with a passing calibration that is not past due must be able to be used for a result.",
+        "must_not": "No result is ever taken on an instrument whose calibration failed or is past due."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Laboratory.instrument_must",
+        "must_not": "GmpRules.Cosmetics.Laboratory.instrument_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Laboratory.instrument_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "When an instrument fails calibration, look back at every result it gave since its last good calibration: those results may be wrong too."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-5",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.laboratory-6",
+      "citation": "ProvenGMP cosmetics baseline: complete laboratory records",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "9",
+          "17"
+        ],
+        "parallels": [
+          "211.194(a)",
+          "211.194(a)(8)",
+          "111.325(a)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A laboratory result counts (toward release or any other decision) only when its record is complete: the sample is described, the approved method is named, the raw data and the calculations are kept, the result is stated against its specification, the analyst signed and dated it, and a second person from the quality function who is not the analyst reviewed it. This carries the ProvenGMP baseline on independence (D8) over to the second-person review. Every result, passing or failing, stays on the record; a failing result goes to the out-of-specification procedure (cosmetics.out-of-specification), where the ProvenGMP baseline on retests (D3) applies.",
+      "pair": {
+        "must": "A result with a complete record, reviewed by a second person from the quality function, must be able to count.",
+        "must_not": "No laboratory result ever counts if any part of its record is missing or it was not reviewed by a member of the quality function other than the analyst."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Laboratory.record_must",
+        "must_not": "GmpRules.Cosmetics.Laboratory.record_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Laboratory.record_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "In a very small laboratory, the analyst's own result is released without a second-person review.",
+          "risk": "Transcription and calculation errors, and selective reporting, go unseen.",
+          "control": "Only through the firm's documented change process, with a written justification, an automated or instrument-printed record of the raw data, and a periodic review of a sample of results by a qualified person not involved in testing."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-6",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-6",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.laboratory-7",
+      "citation": "ProvenGMP cosmetics baseline: reference standards",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.194(c)",
+          "111.320"
+        ]
+      },
+      "type": "rule",
+      "plain": "A reference standard is used in a test only when it comes from a recognized source or the firm has characterized it in writing, it is within its expiry date, it was stored as specified, and its receipt and use are recorded.",
+      "pair": {
+        "must": "A traceable, in-date, properly stored and recorded reference standard must be able to be used.",
+        "must_not": "No reference standard is ever used unless it is traceable or characterized, in date, stored as specified, and recorded."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Laboratory.standard_must",
+        "must_not": "GmpRules.Cosmetics.Laboratory.standard_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Laboratory.standard_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-7",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-7",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.laboratory-8",
+      "citation": "ProvenGMP cosmetics baseline: retained samples",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "9"
+        ],
+        "parallels": [
+          "211.170(b)-1",
+          "211.170(a)-quantity",
+          "111.83(b)",
+          "111.83(b)(3)-time"
+        ]
+      },
+      "type": "rule",
+      "plain": "A retained sample of every finished batch is set aside: enough for at least two full sets of the release tests, identified with its batch number, held in the container the product is sold in (or one with the same protective properties), and stored as the label says. It is kept until at least one year after the end of the batch's shelf life (its expiry date, or for a product with a period-after-opening mark, the date the firm assigns as the end of its shelf life) and never destroyed before. This is the strict reading taken from the drug rule (211.170(b)) and the supplement rule (111.83), under D0.",
+      "pair": {
+        "must": "A retained sample of sufficient quantity, identified and stored as labeled, must be taken for every batch.",
+        "must_not": "No retained sample is ever destroyed before one year after the end of its batch's shelf life, and a sample too small for two full tests never counts as retained."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Laboratory.retain_must",
+        "must_not": "GmpRules.Cosmetics.Laboratory.retain_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Laboratory.retain_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Laboratory.too_small_is_not_retained"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Keep retained samples only until the end of shelf life, not a year beyond it.",
+          "risk": "A complaint or adverse event reported late in the product's life finds no sample left to test.",
+          "control": "Only through the firm's documented change process, with a written review of when complaints arrive after sale, and a longer period for any product with a history of late complaints."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-8",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-8",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.laboratory-9",
+      "citation": "ProvenGMP cosmetics baseline: stability and shelf life",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "9"
+        ],
+        "parallels": [
+          "211.166(a)-1",
+          "211.166(a)-2",
+          "111.75(c)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Each product's expiry date or period-after-opening is backed by stability data on the product in the container it is sold in, under the storage conditions on its label. The data cover the properties that can change: appearance, odor, viscosity, pH, preservation, and the container's effect on the product. How much data is enough is a judgment.",
+      "decider": "The quality function, with product development",
+      "evidence": [
+        "The written stability program and protocol for each product",
+        "Stability results in the marketed container and at the labeled storage conditions",
+        "Results after any change in formula, supplier or container"
+      ],
+      "settles_into": {
+        "firm_decides": "For each product: which properties are tested, at which time points and conditions, in which container, and how the expiry date or period-after-opening follows from the results.",
+        "hard_rule": "{product} carries an expiry date or period-after-opening no longer than {supported period}, shown by stability testing of {properties} at {conditions} in {container}; a formula, supplier or container change restarts stability testing before the new version ships.",
+        "signals": [
+          "complaints of separation, discoloration, odor or contamination before the end of shelf life",
+          "stability results trending toward a limit",
+          "retained samples that fail on retest"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-9",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-9",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.laboratory-10",
+      "citation": "ProvenGMP cosmetics baseline: microbiological testing",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.160(b)-1",
+          "211.167(a)-1",
+          "111.75(c)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every batch of a product that can support microbial growth (for example, any product containing water) is released only after a microbiological test by a method shown to recover organisms from that product finds every count within its limit and none of the organisms the specification excludes, with the record complete. The baseline tests every batch; which products can support growth is decided in writing by the quality function, and a product is left off the list only on a written risk assessment (D0).",
+      "pair": {
+        "must": "A batch with a complete, passing microbiological test by a suitable method must be able to be cleared.",
+        "must_not": "No batch of a product that can support microbial growth is ever cleared without a passing microbiological test by a suitable method and a complete record."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Laboratory.micro_must",
+        "must_not": "GmpRules.Cosmetics.Laboratory.micro_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Laboratory.micro_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Test only some batches (skip-lot testing) for a product with a long record of clean results.",
+          "risk": "A contamination event in an untested batch reaches consumers; eye and baby products carry the most risk.",
+          "control": "Only through the firm's documented change process, with a written history of passing results, environmental and water monitoring that would detect a change, a return to every-batch testing after any failure, and never for eye-area or baby products."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-10",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-10",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.laboratory-11",
+      "citation": "ProvenGMP cosmetics baseline: preservative efficacy",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.166(a)-1"
+        ]
+      },
+      "type": "judgment",
+      "plain": "A product that relies on a preservative system is shown, by a challenge test, to resist the microbes it may meet in use before it is first sold and again after any change to its formula or container. Which products need the test, the method and the pass criteria are judgments.",
+      "decider": "The quality function, with product development",
+      "evidence": [
+        "The product's formula, water activity and pH",
+        "Challenge test results in the final formula and container",
+        "Changes to formula, preservative, supplier or container since the last test"
+      ],
+      "settles_into": {
+        "firm_decides": "Which products rely on a preservative system, the challenge-test method and its pass criteria, and which changes trigger a new test.",
+        "hard_rule": "{product} is first sold, and sold after any {triggering change}, only after a challenge test by {method} meets {criteria}.",
+        "signals": [
+          "microbial complaints in use",
+          "microbial failures on stability",
+          "a preservative or supplier change without a new test"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-11",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-11",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.laboratory-12",
+      "citation": "ProvenGMP cosmetics baseline: outside laboratories",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.160(b)-2",
+          "111.310"
+        ]
+      },
+      "type": "rule",
+      "plain": "A result from an outside laboratory counts only when the firm has qualified that laboratory in writing, has a written quality agreement with it, can see its raw data and records, and the laboratory used the firm's approved method. The firm's quality function still owns every result. This carries the ProvenGMP baseline on third-party laboratories (D7) over to cosmetics.",
+      "pair": {
+        "must": "A result from a qualified outside laboratory under a quality agreement, with raw-data access and the approved method, must be able to count.",
+        "must_not": "No outside laboratory's result ever counts without the firm's written qualification, a written quality agreement, access to its raw data, and the firm's approved method."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Laboratory.outside_must",
+        "must_not": "GmpRules.Cosmetics.Laboratory.outside_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Laboratory.outside_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.laboratory-12",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/laboratory#cosmetics.laboratory-12",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,80 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.465",
+  "citation": "21 CFR 111.465",
+  "heading": "What requirements apply to holding reserve samples of dietary supplements?",
+  "part": "111",
+  "subpart": "M",
+  "url": "https://provengmp.org/rules/111/465",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.465",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must hold reserve samples of dietary supplements in a manner that protects against contamination and deterioration. This includes:",
+    "(1) Holding the reserve samples under conditions consistent with product labels or, if no storage conditions are recommended on the label, under ordinary storage conditions; and",
+    "(2) Using the same container-closure system in which the packaged and labeled dietary supplement is distributed, or if distributing dietary supplements to be packaged and labeled, using a container-closure system that provides essentially the same characteristics to protect against contamination or deterioration as the one in which you distribute the dietary supplement for packaging and labeling elsewhere.",
+    "(b) You must retain reserve samples for 1 year past the shelf life date (if shelf life dating is used), or for 2 years from the date of distribution of the last batch of dietary supplements associated with the reserve samples, for use in appropriate investigations."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartE",
+    "GmpRules.Part111.SubpartL"
+  ],
+  "requirements": [
+    {
+      "id": "111.465(a)",
+      "citation": "21 CFR 111.465(a)",
+      "quote": "You must hold reserve samples of dietary supplements in a manner that protects against contamination and deterioration.",
+      "type": "rule",
+      "plain": "Reserve samples are stored as the label says, or under ordinary conditions if the label says nothing, in the same kind of container the product is sold in.",
+      "pair": {
+        "must": "The system must let a suitable storage place be used for reserve samples.",
+        "must_not": "Reserve samples are never held in a place that does not protect them."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.storage_must",
+        "must_not": "GmpRules.Part111.SubpartL.storage_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.storage_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.r111_83_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.465(a)",
+      "version": "v1",
+      "content_hash": "89fa28542d45",
+      "url": "https://provengmp.org/rules/111/465#111.465(a)"
+    },
+    {
+      "id": "111.465(b)",
+      "citation": "21 CFR 111.465(b)",
+      "quote": "You must retain reserve samples for 1 year past the shelf life date (if shelf life dating is used), or for 2 years from the date of distribution of the last batch of dietary supplements associated with the reserve samples, for use in appropriate investigations.",
+      "type": "rule",
+      "plain": "Reserve samples are kept for one year past the shelf life date, or for two years after the last related batch was distributed when no such date is used. This is the same time as in 111.83(b)(3).",
+      "pair": {
+        "must": "The reserve sample must be put into retention.",
+        "must_not": "The reserve sample is never thrown away before its time is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused",
+          "GmpRules.Part111.SubpartE.one_year_after_shipping_is_short"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.465(b)",
+      "version": "v2",
+      "content_hash": "3d0a9022ef9f",
+      "url": "https://provengmp.org/rules/111/465#111.465(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

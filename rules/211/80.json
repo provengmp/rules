@@ -1,0 +1,195 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.80",
+  "citation": "21 CFR 211.80",
+  "heading": "General requirements",
+  "part": "211",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/211/80",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.80",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) There shall be written procedures describing in sufficient detail the receipt, identification, storage, handling, sampling, testing, and approval or rejection of components and drug product containers and closures; such written procedures shall be followed.",
+    "(b) Components and drug product containers and closures shall at all times be handled and stored in a manner to prevent contamination.",
+    "(c) Bagged or boxed components of drug product containers, or closures shall be stored off the floor and suitably spaced to permit cleaning and inspection.",
+    "(d) Each container or grouping of containers for components or drug product containers, or closures shall be identified with a distinctive code for each lot in each shipment received. This code shall be used in recording the disposition of each lot. Each lot shall be appropriately identified as to its status (i.e., quarantined, approved, or rejected)."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_80"
+  ],
+  "requirements": [
+    {
+      "id": "211.80(a)-1",
+      "citation": "21 CFR 211.80(a)",
+      "quote": "There shall be written procedures describing in sufficient detail the receipt, identification, storage, handling, sampling, testing, and approval or rejection of components and drug product containers and closures",
+      "type": "rule",
+      "plain": "Written procedures cover incoming materials from the loading dock to the decision: receipt, identification, storage, handling, sampling, testing, and approval or rejection. If any of the seven is missing, the procedures do not take effect.",
+      "pair": {
+        "must": "The system must let procedures that cover all seven topics take effect.",
+        "must_not": "The procedures for incoming materials never take effect with one of the seven topics missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_80.r211_80_a_must",
+        "must_not": "GmpRules.Part211.S211_80.r211_80_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_80.r211_80_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.80(a)-1",
+      "version": "v1",
+      "content_hash": "80cec7d9302e",
+      "url": "https://provengmp.org/rules/211/80#211.80(a)-1"
+    },
+    {
+      "id": "211.80(a)-2",
+      "citation": "21 CFR 211.80(a)",
+      "quote": "such written procedures shall be followed",
+      "type": "rule",
+      "plain": "Incoming materials are handled as the procedures say. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Work done by its written procedure is carried out and logged as followed.",
+        "must_not": "No such work is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.80(a)-2",
+      "version": "v2",
+      "content_hash": "d093f3b6ec0f",
+      "url": "https://provengmp.org/rules/211/80#211.80(a)-2"
+    },
+    {
+      "id": "211.80(b)",
+      "citation": "21 CFR 211.80(b)",
+      "quote": "Components and drug product containers and closures shall at all times be handled and stored in a manner to prevent contamination.",
+      "type": "judgment",
+      "plain": "From arrival until use, materials are handled and stored so that nothing contaminates them. 'At all times' includes the loading dock, the sampling room, and a half-empty drum that goes back to the warehouse.",
+      "decider": "Quality control unit, with warehouse management",
+      "evidence": [
+        "Storage conditions and how opened containers are resealed",
+        "Observation of receiving, sampling, dispensing, and returns to stock",
+        "Contamination findings and complaints traced to stored material"
+      ],
+      "settles_into": {
+        "firm_decides": "For each material, its storage conditions, how an opened container is closed again, and the handling steps from receiving through sampling, dispensing, and return to stock.",
+        "hard_rule": "No {material} is stored outside {its conditions}, and no opened container goes back to stock unless {it is resealed as the procedure says} and labeled as opened.",
+        "signals": [
+          "contamination findings traced to stored material",
+          "storage-condition excursions",
+          "unsealed containers found in stock"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.80(b)",
+      "version": "v2",
+      "content_hash": "c0b051b887f9",
+      "url": "https://provengmp.org/rules/211/80#211.80(b)"
+    },
+    {
+      "id": "211.80(c)",
+      "citation": "21 CFR 211.80(c)",
+      "quote": "Bagged or boxed components of drug product containers, or closures shall be stored off the floor and suitably spaced to permit cleaning and inspection.",
+      "type": "rule",
+      "plain": "Bags and boxes are kept off the floor, with enough space around them to clean and inspect. The printed text reads 'components of drug product containers', which taken literally could leave out bagged drug components. The strict reading taken here (D0) covers every bagged or boxed component, container, and closure.",
+      "pair": {
+        "must": "The system must let bags and boxes be stored in a position that is off the floor with space around it.",
+        "must_not": "Bags and boxes are never stored on the floor, or so close together that nobody can clean or inspect around them."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_80.r211_80_c_must",
+        "must_not": "GmpRules.Part211.S211_80.r211_80_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_80.r211_80_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.80(c)",
+      "version": "v1",
+      "content_hash": "25b3b6a05d42",
+      "url": "https://provengmp.org/rules/211/80#211.80(c)"
+    },
+    {
+      "id": "211.80(d)-1",
+      "citation": "21 CFR 211.80(d)",
+      "quote": "Each container or grouping of containers for components or drug product containers, or closures shall be identified with a distinctive code for each lot in each shipment received.",
+      "type": "rule",
+      "plain": "Every lot in every shipment gets its own code. When one supplier lot arrives in two shipments, each shipment gets a different code. No code is ever used twice.",
+      "pair": {
+        "must": "The system must let an arriving lot be registered under a code nobody has used.",
+        "must_not": "No code ever stands for two different lots, or for the same lot in two shipments."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_80.r211_80_d_code_must",
+        "must_not": "GmpRules.Part211.S211_80.r211_80_d_code_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_80.r211_80_d_code_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.80(d)-1",
+      "version": "v1",
+      "content_hash": "431b5c3d4cbb",
+      "url": "https://provengmp.org/rules/211/80#211.80(d)-1"
+    },
+    {
+      "id": "211.80(d)-2",
+      "citation": "21 CFR 211.80(d)",
+      "quote": "This code shall be used in recording the disposition of each lot.",
+      "type": "rule",
+      "plain": "When a lot is approved, rejected, returned, or destroyed, the decision is recorded under that lot's own code, so the record always points to one lot in one shipment.",
+      "pair": {
+        "must": "The system must let a registered lot's disposition be recorded under its code.",
+        "must_not": "A disposition is never recorded under a code that identifies no received lot."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_80.r211_80_d_disposition_must",
+        "must_not": "GmpRules.Part211.S211_80.r211_80_d_disposition_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_80.r211_80_d_disposition_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.80(d)-2",
+      "version": "v1",
+      "content_hash": "18b8e6d309b1",
+      "url": "https://provengmp.org/rules/211/80#211.80(d)-2"
+    },
+    {
+      "id": "211.80(d)-3",
+      "citation": "21 CFR 211.80(d)",
+      "quote": "Each lot shall be appropriately identified as to its status (i.e., quarantined, approved, or rejected).",
+      "type": "rule",
+      "plain": "Every lot always shows its real status: quarantined, approved, or rejected. When the status changes, what the lot shows changes in the same act, so nobody picks a lot on yesterday's label.",
+      "pair": {
+        "must": "A lot showing no status, or the wrong one, must be given its correct status.",
+        "must_not": "A lot never comes to show the wrong status or no status."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_80.r211_80_d_status_must",
+        "must_not": "GmpRules.Part211.S211_80.r211_80_d_status_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_80.r211_80_d_status_doNothingFails"
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Show the status only in a computer system, with no label on the container.",
+          "risk": "Someone standing in front of the pallet cannot tell rejected stock from approved stock, and during an outage nobody can.",
+          "control": "Only through the firm's own documented change process: a validated system (211.68) that blocks picking of any lot that is not approved, a scan required at every move, and a written procedure for outages."
+        }
+      ],
+      "key": "211.80(d)-3",
+      "version": "v1",
+      "content_hash": "53dc93bc6cf2",
+      "url": "https://provengmp.org/rules/211/80#211.80(d)-3"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

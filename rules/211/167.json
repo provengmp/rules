@@ -1,0 +1,176 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.167",
+  "citation": "21 CFR 211.167",
+  "heading": "Special testing requirements",
+  "part": "211",
+  "subpart": "I",
+  "url": "https://provengmp.org/rules/211/167",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.167",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) For each batch of drug product purporting to be sterile and/or pyrogen-free, there shall be appropriate laboratory testing to determine conformance to such requirements. The test procedures shall be in writing and shall be followed.",
+    "(b) For each batch of ophthalmic ointment, there shall be appropriate testing to determine conformance to specifications regarding the presence of foreign particles and harsh or abrasive substances. The test procedures shall be in writing and shall be followed.",
+    "(c) For each batch of controlled-release dosage form, there shall be appropriate laboratory testing to determine conformance to the specifications for the rate of release of each active ingredient. The test procedures shall be in writing and shall be followed."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.Laboratory"
+  ],
+  "requirements": [
+    {
+      "id": "211.167(a)-1",
+      "citation": "21 CFR 211.167(a)",
+      "quote": "For each batch of drug product purporting to be sterile and/or pyrogen-free, there shall be appropriate laboratory testing to determine conformance to such requirements.",
+      "type": "rule",
+      "plain": "If the product says it is sterile, every batch passes a sterility test before it can be released. If it says it is free of pyrogens (substances that cause fever), every batch passes that test too.",
+      "pair": {
+        "must": "The system must let a batch that passed every special test that applies to it go forward to release.",
+        "must_not": "A batch that claims to be sterile or pyrogen-free never goes forward to release without passing the test for each claim."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_167_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_167_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_167_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Laboratory.sterile_claim_needs_test"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.167(a)-1",
+      "version": "v1",
+      "content_hash": "82f7947428e5",
+      "url": "https://provengmp.org/rules/211/167#211.167(a)-1"
+    },
+    {
+      "id": "211.167(a)-2",
+      "citation": "21 CFR 211.167(a)",
+      "quote": "to determine conformance to such requirements. The test procedures shall be in writing and shall be followed.",
+      "type": "rule",
+      "plain": "The sterility and pyrogen test procedures are written and followed as written. A departure is not 'following' them: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A test done by its written procedure is carried out and logged as followed.",
+        "must_not": "No such test is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.167(a)-2",
+      "version": "v2",
+      "content_hash": "d7f09c7937db",
+      "url": "https://provengmp.org/rules/211/167#211.167(a)-2"
+    },
+    {
+      "id": "211.167(b)-1",
+      "citation": "21 CFR 211.167(b)",
+      "quote": "For each batch of ophthalmic ointment, there shall be appropriate testing to determine conformance to specifications regarding the presence of foreign particles and harsh or abrasive substances.",
+      "type": "rule",
+      "plain": "Every batch of eye ointment is tested for foreign particles and for anything harsh or abrasive, because it goes directly onto the eye.",
+      "pair": {
+        "must": "The system must let an eye ointment batch that passed its particle test go forward to release.",
+        "must_not": "An eye ointment batch never goes forward to release without passing that test."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_167_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_167_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_167_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Laboratory.ointment_needs_particle_test"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.167(b)-1",
+      "version": "v1",
+      "content_hash": "926724a2baf7",
+      "url": "https://provengmp.org/rules/211/167#211.167(b)-1"
+    },
+    {
+      "id": "211.167(b)-2",
+      "citation": "21 CFR 211.167(b)",
+      "quote": "foreign particles and harsh or abrasive substances. The test procedures shall be in writing and shall be followed.",
+      "type": "rule",
+      "plain": "The eye ointment test procedures are written and followed as written. A departure starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A test done by its written procedure is carried out and logged as followed.",
+        "must_not": "No such test is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.167(b)-2",
+      "version": "v2",
+      "content_hash": "eed137add34e",
+      "url": "https://provengmp.org/rules/211/167#211.167(b)-2"
+    },
+    {
+      "id": "211.167(c)-1",
+      "citation": "21 CFR 211.167(c)",
+      "quote": "For each batch of controlled-release dosage form, there shall be appropriate laboratory testing to determine conformance to the specifications for the rate of release of each active ingredient.",
+      "type": "rule",
+      "plain": "A controlled-release product gives its dose slowly. Every batch is tested to show that each active ingredient comes out at the right speed, because a day's dose released at once can harm the patient.",
+      "pair": {
+        "must": "The system must let a controlled-release batch that passed its release-rate test go forward to release.",
+        "must_not": "A controlled-release batch never goes forward to release without passing the release-rate test for each active ingredient."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_167_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_167_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_167_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Laboratory.controlled_release_needs_rate"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.167(c)-1",
+      "version": "v1",
+      "content_hash": "58e74b8b17d2",
+      "url": "https://provengmp.org/rules/211/167#211.167(c)-1"
+    },
+    {
+      "id": "211.167(c)-2",
+      "citation": "21 CFR 211.167(c)",
+      "quote": "the rate of release of each active ingredient. The test procedures shall be in writing and shall be followed.",
+      "type": "rule",
+      "plain": "The release-rate test procedures are written and followed as written. A departure starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A test done by its written procedure is carried out and logged as followed.",
+        "must_not": "No such test is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.167(c)-2",
+      "version": "v2",
+      "content_hash": "9feb2cffba1c",
+      "url": "https://provengmp.org/rules/211/167#211.167(c)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

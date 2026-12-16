@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.355",
+  "citation": "21 CFR 111.355",
+  "heading": "What are the design requirements for manufacturing operations?",
+  "part": "111",
+  "subpart": "K",
+  "url": "https://provengmp.org/rules/111/355",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.355",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must design or select manufacturing processes to ensure that product specifications are consistently met."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "111.355",
+      "citation": "21 CFR 111.355",
+      "quote": "You must design or select manufacturing processes to ensure that product specifications are consistently met.",
+      "type": "judgment",
+      "plain": "The process gives a good batch every time, and the firm has reasons to believe it. The supplement rule does not ask for process validation by name, as the drug rule does in 211.110(a). It does ask for the same result: specifications met consistently.",
+      "decider": "Quality control personnel",
+      "evidence": [
+        "Results from many batches, and how much they differ",
+        "Why each step, time, temperature, and piece of equipment was chosen",
+        "How evenly the ingredients are mixed, above all those used in tiny amounts"
+      ],
+      "settles_into": {
+        "firm_decides": "What evidence shows that a process consistently meets its product specifications: the number of batches, the steps and settings that are fixed, and the tests that confirm it.",
+        "hard_rule": "A manufacturing process is used for routine production only after {n} consecutive batches made with its fixed settings {settings} have met every product specification, as shown by {tests}, and quality control personnel have approved that evidence; any change to a fixed setting repeats this before routine use.",
+        "signals": [
+          "A batch that fails a specification, or results drifting toward a limit",
+          "Rework or reprocessing that becomes routine",
+          "Variation between batches larger than the firm's own data predicted"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.355",
+      "version": "v2",
+      "content_hash": "eb0d2409f761",
+      "url": "https://provengmp.org/rules/111/355#111.355"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

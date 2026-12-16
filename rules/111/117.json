@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.117",
+  "citation": "21 CFR 111.117",
+  "heading": "What quality control operations are required for equipment, instruments, and controls?",
+  "part": "111",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/111/117",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.117",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Quality control operations for equipment, instruments, and controls must include:",
+    "(a) Reviewing and approving all processes for calibrating instruments and controls;",
+    "(b) Periodically reviewing all records for calibration of instruments and controls;",
+    "(c) Periodically reviewing all records for calibrations, inspections, and checks of automated, mechanical, or electronic equipment; and",
+    "(d) Reviewing and approving controls to ensure that automated, mechanical, or electronic equipment functions in accordance with its intended use."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.117",
+      "citation": "21 CFR 111.117",
+      "quote": "Quality control operations for equipment, instruments, and controls must include:",
+      "type": "rule",
+      "plain": "Quality control personnel approve how instruments are calibrated and how automated equipment is controlled, and they review the calibration and inspection records from time to time. The strict reading taken here (D0) is that equipment is not used while an approval is missing or a review is overdue.",
+      "pair": {
+        "must": "The system must let equipment be used when its approvals are in place and its reviews are up to date.",
+        "must_not": "Equipment is never put into use with an approval missing or a review overdue."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.r111_117_must",
+        "must_not": "GmpRules.Part111.SubpartF.r111_117_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.r111_117_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.117",
+      "version": "v1",
+      "content_hash": "7c248ad45752",
+      "url": "https://provengmp.org/rules/111/117#111.117"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

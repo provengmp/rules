@@ -1,0 +1,53 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.425",
+  "citation": "21 CFR 117.425",
+  "heading": "Determining appropriate supplier verification activities (including determining the frequency of conducting the activity)",
+  "part": "117",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/117/425",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.425",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Appropriate supplier verification activities (including the frequency of conducting the activity) must be determined in accordance with the requirements of § 117.410(d)."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SupplyChain"
+  ],
+  "requirements": [
+    {
+      "id": "117.425",
+      "citation": "21 CFR 117.425",
+      "quote": "Appropriate supplier verification activities (including the frequency of conducting the activity) must be determined in accordance with the requirements of § 117.410(d).",
+      "type": "rule",
+      "plain": "For each supplier and ingredient, the verification activities and their frequency are chosen by weighing the 117.410(d) factors, and that weighing is recorded. Which activities and what frequency follow is the firm's decision within 117.430.",
+      "pair": {
+        "must": "A choice of activities and frequency that weighed every 117.410(d) factor must be able to be adopted.",
+        "must_not": "No supplier verification activity or frequency is ever adopted without weighing the 117.410(d) factors."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplyChain.r117_410_d_must",
+        "must_not": "GmpRules.Part117.SupplyChain.r117_410_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplyChain.r117_410_d_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Write the frequency as a number (every lot, every quarter, every year) for each supplier and ingredient, not \"periodically\", so that a missed verification can be seen."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.425",
+      "version": "v1",
+      "content_hash": "f07e02736e58",
+      "url": "https://provengmp.org/rules/117/425#117.425"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

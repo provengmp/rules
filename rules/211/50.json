@@ -1,0 +1,58 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.50",
+  "citation": "21 CFR 211.50",
+  "heading": "Sewage and refuse",
+  "part": "211",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/211/50",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.50",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Sewage, trash, and other refuse in and from the building and immediate premises shall be disposed of in a safe and sanitary manner."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "211.50",
+      "citation": "21 CFR 211.50",
+      "quote": "Sewage, trash, and other refuse in and from the building and immediate premises shall be disposed of in a safe and sanitary manner.",
+      "type": "judgment",
+      "plain": "Sewage, trash, and other waste leave the building and the grounds in a way that does not contaminate product, attract pests, or harm people. 'Immediate premises' reaches outdoors: dumpsters, loading docks, and the ground around the building count.",
+      "decider": "Quality control unit, with facilities management",
+      "evidence": [
+        "Waste-handling procedure: where waste is held, how it is moved, and how often it is removed",
+        "Inspection of dumpsters, docks, and grounds",
+        "Pest-control findings near waste areas",
+        "Records of sewage backups and how they were handled"
+      ],
+      "settles_into": {
+        "firm_decides": "Where each kind of waste is held, in what closed container, the longest it may stay in a production area and in the outdoor holding area, and the route it takes out.",
+        "hard_rule": "No {kind of waste} stays in {a production area or the outdoor holding area} longer than {its time limit}, and waste is held only in {its named closed containers and places}.",
+        "signals": [
+          "waste found past its time limit",
+          "pest findings near waste areas",
+          "sewage backups"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "The time limits the firm sets turn this judgment into a metric: track the oldest waste found on each walk-through."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.50",
+      "version": "v2",
+      "content_hash": "72a5622cb319",
+      "url": "https://provengmp.org/rules/211/50#211.50"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

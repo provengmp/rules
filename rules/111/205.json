@@ -1,0 +1,101 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.205",
+  "citation": "21 CFR 111.205",
+  "heading": "What is the requirement to establish a master manufacturing record?",
+  "part": "111",
+  "subpart": "H",
+  "url": "https://provengmp.org/rules/111/205",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.205",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must prepare and follow a written master manufacturing record for each unique formulation of dietary supplement that you manufacture, and for each batch size, to ensure uniformity in the finished batch from batch to batch.",
+    "(b) The master manufacturing record must:",
+    "(1) Identify specifications for the points, steps, or stages in the manufacturing process where control is necessary to ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record; and",
+    "(2) Establish controls and procedures to ensure that each batch of dietary supplement that you manufacture meets the specifications identified in accordance with paragraph (b)(1) of this section.",
+    "(c) You must make and keep master manufacturing records in accordance with subpart P of this part."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartH"
+  ],
+  "requirements": [
+    {
+      "id": "111.205(a)",
+      "citation": "21 CFR 111.205(a)",
+      "quote": "You must prepare and follow a written master manufacturing record for each unique formulation of dietary supplement that you manufacture, and for each batch size, to ensure uniformity in the finished batch from batch to batch.",
+      "type": "rule",
+      "plain": "There is one written master record for each formula and each batch size, and production follows it. Doubling the batch needs its own master record, because a bigger batch mixes differently.",
+      "pair": {
+        "must": "The system must let a batch begin when a master record exists for its formula and its size.",
+        "must_not": "No batch ever begins without a master record for exactly that formula and that size."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartH.r111_205_a_must",
+        "must_not": "GmpRules.Part111.SubpartH.r111_205_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartH.r111_205_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartH.double_batch_needs_its_own",
+          "GmpRules.Part111.SubpartH.r111_255_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.205(a)",
+      "version": "v1",
+      "content_hash": "1276a05f2d8a",
+      "url": "https://provengmp.org/rules/111/205#111.205(a)"
+    },
+    {
+      "id": "111.205(b)",
+      "citation": "21 CFR 111.205(b)",
+      "quote": "The master manufacturing record must:",
+      "type": "rule",
+      "plain": "The master record names the specifications for every step that needs control, and sets the controls and procedures that make each batch meet them.",
+      "pair": {
+        "must": "The system must let a complete master record take effect.",
+        "must_not": "A master record never takes effect without its specifications or its controls."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartH.r111_210_must",
+        "must_not": "GmpRules.Part111.SubpartH.r111_210_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartH.r111_210_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.205(b)",
+      "version": "v1",
+      "content_hash": "ded92c99c4d8",
+      "url": "https://provengmp.org/rules/111/205#111.205(b)"
+    },
+    {
+      "id": "111.205(c)",
+      "citation": "21 CFR 111.205(c)",
+      "quote": "You must make and keep master manufacturing records in accordance with subpart P of this part.",
+      "type": "rule",
+      "plain": "Master records are kept, including old versions that batches were made from. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every master record must be put into retention.",
+        "must_not": "A master record is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.205(c)",
+      "version": "v2",
+      "content_hash": "ecf0bd53b263",
+      "url": "https://provengmp.org/rules/111/205#111.205(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

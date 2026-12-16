@@ -1,0 +1,49 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.455",
+  "citation": "21 CFR 111.455",
+  "heading": "What requirements apply to holding components, dietary supplements, packaging, and labels?",
+  "part": "111",
+  "subpart": "M",
+  "url": "https://provengmp.org/rules/111/455",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.455",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must hold components and dietary supplements under appropriate conditions of temperature, humidity, and light so that the identity, purity, strength, and composition of the components and dietary supplements are not affected.",
+    "(b) You must hold packaging and labels under appropriate conditions so that the packaging and labels are not adversely affected.",
+    "(c) You must hold components, dietary supplements, packaging, and labels under conditions that do not lead to the mixup, contamination, or deterioration of components, dietary supplements, packaging, and labels."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartL"
+  ],
+  "requirements": [
+    {
+      "id": "111.455",
+      "citation": "21 CFR 111.455(a)-(c)",
+      "quote": "You must hold components and dietary supplements under appropriate conditions of temperature, humidity, and light so that the identity, purity, strength, and composition of the components and dietary supplements are not affected. (b) You must hold packaging and labels under appropriate conditions so that the packaging and labels are not adversely affected. (c) You must hold components, dietary supplements, packaging, and labels under conditions that do not lead to the mixup, contamination, or deterioration of components, dietary supplements, packaging, and labels.",
+      "type": "rule",
+      "plain": "Everything is stored at the right temperature, humidity, and light, kept clean, and marked so it cannot be confused with something else. The firm writes down the right range for each material; the model checks that the storage place is inside it.",
+      "pair": {
+        "must": "The system must let a suitable storage place be used.",
+        "must_not": "A place outside the right conditions, or one that allows mixups or contamination, is never used."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.storage_must",
+        "must_not": "GmpRules.Part111.SubpartL.storage_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.storage_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.455",
+      "version": "v1",
+      "content_hash": "e0682f708fa2",
+      "url": "https://provengmp.org/rules/111/455#111.455"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

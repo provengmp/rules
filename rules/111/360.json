@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.360",
+  "citation": "21 CFR 111.360",
+  "heading": "What are the requirements for sanitation?",
+  "part": "111",
+  "subpart": "K",
+  "url": "https://provengmp.org/rules/111/360",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.360",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must conduct all manufacturing operations in accordance with adequate sanitation principles."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "111.360",
+      "citation": "21 CFR 111.360",
+      "quote": "You must conduct all manufacturing operations in accordance with adequate sanitation principles.",
+      "type": "judgment",
+      "plain": "All manufacturing is done under adequate sanitation. The detailed rules are in 111.10 (people), 111.15 (buildings), 111.27 (equipment), and 111.365 (precautions). Whether all of it together is adequate for this product is a judgment.",
+      "decider": "Quality control personnel, with the supervisor of sanitation named under 111.15",
+      "evidence": [
+        "Cleaning records, and results of tests on cleaned surfaces",
+        "Microbiological results for components and finished batches",
+        "What inspections and complaints have shown"
+      ],
+      "settles_into": {
+        "firm_decides": "The written sanitation program for manufacturing: what is cleaned and sanitized, how, how often, how completion is checked, and the microbiological limits for surfaces, components, and finished batches.",
+        "hard_rule": "No manufacturing step starts until {the sanitation tasks the program assigns to it} are recorded as done and checked, and no batch proceeds while {a surface or product result} exceeds {the firm's limit}.",
+        "signals": [
+          "surface or product microbiological results near or over the limit",
+          "cleaning recorded late or missed",
+          "complaints of contamination"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.360",
+      "version": "v2",
+      "content_hash": "d3854c662474",
+      "url": "https://provengmp.org/rules/111/360#111.360"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

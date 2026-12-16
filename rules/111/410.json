@@ -1,0 +1,123 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.410",
+  "citation": "21 CFR 111.410",
+  "heading": "What requirements apply to packaging and labels?",
+  "part": "111",
+  "subpart": "L",
+  "url": "https://provengmp.org/rules/111/410",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.410",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must take necessary actions to determine whether packaging for dietary supplements meets specifications so that the condition of the packaging will ensure the quality of your dietary supplements;",
+    "(b) You must control the issuance and use of packaging and labels and reconciliation of any issuance and use discrepancies. Label reconciliation is not required for cut or rolled labels if a 100-percent examination for correct labels is performed by appropriate electronic or electromechanical equipment during or after completion of finishing operations; and",
+    "(c) You must examine, before packaging and labeling operations, packaging and labels for each batch of dietary supplement to determine whether the packaging and labels conform to the master manufacturing record; and",
+    "(d) You must be able to determine the complete manufacturing history and control of the packaged and labeled dietary supplement through distribution."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartL"
+  ],
+  "requirements": [
+    {
+      "id": "111.410(a)",
+      "citation": "21 CFR 111.410(a)",
+      "quote": "You must take necessary actions to determine whether packaging for dietary supplements meets specifications so that the condition of the packaging will ensure the quality of your dietary supplements;",
+      "type": "rule",
+      "plain": "The firm finds out whether the packaging meets its specifications, and a batch does not go forward in packaging that does not.",
+      "pair": {
+        "must": "The system must let a batch whose packaging and labels are in order go forward.",
+        "must_not": "A batch never goes forward in packaging that was not shown to meet its specifications."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.r111_410_must",
+        "must_not": "GmpRules.Part111.SubpartL.r111_410_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.r111_410_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.410(a)",
+      "version": "v2",
+      "content_hash": "d526986a99ff",
+      "url": "https://provengmp.org/rules/111/410#111.410(a)"
+    },
+    {
+      "id": "111.410(b)",
+      "citation": "21 CFR 111.410(b)",
+      "quote": "You must control the issuance and use of packaging and labels and reconciliation of any issuance and use discrepancies.",
+      "type": "rule",
+      "plain": "Labels are handed out under control and counted, and every difference between labels issued and labels used is explained. One label that nobody can account for holds the batch. The strict reading taken here (D0) is that every label is counted, except where the regulation itself waives the count: cut or rolled labels whose every label is examined for correctness by appropriate electronic or electromechanical equipment during or after finishing. That waiver is part of the rule and needs no change control (ProvenGMP baseline, applied here as in 211.125(c)); issuance is still controlled (full_machine_check_waives_count).",
+      "pair": {
+        "must": "The system must let a batch with every label accounted for, or with cut or rolled labels every one of which equipment examined, go forward.",
+        "must_not": "A batch never goes forward with a difference in the label count that nobody has explained, unless its cut or rolled labels were every one examined by equipment."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.r111_410_must",
+        "must_not": "GmpRules.Part111.SubpartL.r111_410_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.r111_410_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartL.one_missing_label_holds",
+          "GmpRules.Part111.SubpartL.full_machine_check_waives_count"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "Without a count, nothing shows that the equipment missed a wrong label. Challenging the equipment with wrong labels before each run, and seeing it reject them, keeps the waiver honest."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.410(b)",
+      "version": "v3",
+      "content_hash": "4424caf63deb",
+      "url": "https://provengmp.org/rules/111/410#111.410(b)"
+    },
+    {
+      "id": "111.410(c)",
+      "citation": "21 CFR 111.410(c)",
+      "quote": "You must examine, before packaging and labeling operations, packaging and labels for each batch of dietary supplement to determine whether the packaging and labels conform to the master manufacturing record; and",
+      "type": "rule",
+      "plain": "Before packaging starts, someone compares the packaging and labels with the master record for that batch.",
+      "pair": {
+        "must": "The system must let a batch whose packaging and labels are in order go forward.",
+        "must_not": "A batch never goes forward with packaging or labels that were not compared with the master record, or do not match it."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.r111_410_must",
+        "must_not": "GmpRules.Part111.SubpartL.r111_410_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.r111_410_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.410(c)",
+      "version": "v2",
+      "content_hash": "df1900828d8f",
+      "url": "https://provengmp.org/rules/111/410#111.410(c)"
+    },
+    {
+      "id": "111.410(d)",
+      "citation": "21 CFR 111.410(d)",
+      "quote": "You must be able to determine the complete manufacturing history and control of the packaged and labeled dietary supplement through distribution.",
+      "type": "rule",
+      "plain": "For any bottle, the firm can tell what went into it, how it was made and packaged, and where the lot was sent. The strict reading taken here (D0) is that a lot with a gap in that history is not distributed.",
+      "pair": {
+        "must": "The system must let a lot with a complete history be distributed.",
+        "must_not": "A lot with a gap in its history is never distributed."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.r111_410_d_must",
+        "must_not": "GmpRules.Part111.SubpartL.r111_410_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.r111_410_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.410(d)",
+      "version": "v1",
+      "content_hash": "8eb9dcefc42c",
+      "url": "https://provengmp.org/rules/111/410#111.410(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

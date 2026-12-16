@@ -1,0 +1,498 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: People: training, hygiene, and who is responsible",
+  "citation": "ProvenGMP cosmetics baseline: People: training, hygiene, and who is responsible",
+  "heading": "People: training, hygiene, and who is responsible",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/personnel",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "personnel",
+    "iso_22716": [
+      "3"
+    ],
+    "parallels": [
+      "211.22",
+      "211.25",
+      "211.28",
+      "211.34",
+      "111.8",
+      "111.10",
+      "111.12",
+      "111.13",
+      "111.14"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Personnel"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.personnel-1",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.22(d)-1",
+          "111.13(a)"
+        ]
+      },
+      "plain": "The firm has a written organization chart and a written description of each job that affects product quality, and every responsibility for making, packing, testing, storing, releasing or shipping cosmetics is given to a named person (with a named deputy for absences). A responsibility is given to someone only after it is written down, and no work runs while the responsibility for it is unassigned.",
+      "pair": {
+        "must": "A responsibility that is written into a job description and held by a named person must be assignable.",
+        "must_not": "No responsibility is ever assigned, or carried out, while it is unwritten or held by no named person."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Personnel.responsibility_must",
+        "must_not": "GmpRules.Cosmetics.Personnel.responsibility_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Personnel.responsibility_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-1",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-2",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.22(a)-1",
+          "211.22(a)-2",
+          "111.12(b)"
+        ]
+      },
+      "plain": "The firm designates in writing its quality function: the person or group that alone approves or rejects raw materials, packaging, batches and finished product (cosmetics law names no quality unit, so the firm names its own; every cosmetics topic calls it the quality function). The quality function is independent of production: no one approves or rejects work they performed or supervised, even as a member of the quality function. This carries over the ProvenGMP baseline (independence of the quality decision maker). The quality function may be staffed from outside the firm, for example by a consultant or a parent company, but responsibility for every decision stays with the firm (carries over the ProvenGMP baseline). It is not the same as MoCRA's \"responsible person\" (the manufacturer, packer or distributor named on the label).",
+      "pair": {
+        "must": "A member of the quality function who did not perform or supervise the work must be able to approve or reject it.",
+        "must_not": "No approve-or-reject decision is ever made by someone outside the quality function, or by someone who performed or supervised that work."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Personnel.independence_must",
+        "must_not": "GmpRules.Cosmetics.Personnel.independence_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Personnel.independence_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Personnel.own_work_never_approved"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "In a very small firm, one person does both production and quality work.",
+          "risk": "The same person approves work they did or supervised, and their own mistakes go unseen.",
+          "control": "Only through the firm's own documented change process, with a written justification, the person never approving a batch they made on the same day without a second look, and a periodic review of the quality decisions by a qualified person not involved in production (as for drugs under D8)."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "independence",
+          "text": "Write down, for each batch, who made it and who supervised it, next to who approved it; independence is only provable when all three names are on the same record."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-2",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-2",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.personnel-3",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.25(c)"
+        ]
+      },
+      "plain": "There are enough qualified people to do, supervise and check every operation, so that no step is skipped, rushed or left unchecked for lack of people.",
+      "decider": "Site management, with the quality function",
+      "evidence": [
+        "The staffing plan for each shift and area, against the production schedule",
+        "Overtime, missed checks and late records, by area",
+        "Deviations whose cause was lack of people or time"
+      ],
+      "settles_into": {
+        "firm_decides": "The minimum number of qualified people for each operation, shift and line, including the quality checks.",
+        "hard_rule": "An operation runs only when at least {minimum qualified staff for that operation} are present, including {required checkers}; otherwise it does not start.",
+        "signals": [
+          "Checks signed late or in batches at the end of a shift",
+          "Deviations citing workload or missing staff"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-3",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-4",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.25(a)-1",
+          "111.12(a)",
+          "111.12(c)"
+        ]
+      },
+      "plain": "Each person who makes, packs, tests, stores, releases or ships cosmetics, including laboratory and quality staff, is qualified by education, training or experience for the specific tasks they are given. Someone decides this for each person and each task, and the reason is on file before the person starts.",
+      "decider": "The person's supervisor, with the quality function",
+      "evidence": [
+        "The person's education, training and experience record",
+        "The written requirements of the job description",
+        "A practical check of the person doing the task"
+      ],
+      "settles_into": {
+        "firm_decides": "For each job, the education, training and experience that qualify a person, and how competence is checked.",
+        "hard_rule": "A person is assigned {task} only after {qualification requirements for that task} are met and a competence check is signed by {qualified assessor}.",
+        "signals": [
+          "Errors or deviations traced to a person new to the task"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Qualify people task by task, not job by job: the finer the grain, the clearer it is who may do what."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-4",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-5",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.25(a)-2",
+          "111.12(a)",
+          "111.14(b)"
+        ]
+      },
+      "plain": "Nobody performs an operation until they have been trained in the operation itself, in good manufacturing practice and the firm's written procedures for that work, and in hygiene, and the training is recorded with its date, subject, trainee and trainer. Training in the operation alone, or training with no record, does not count (half_training_fails), and a person whose GMP refresher has run out stops until it is done.",
+      "pair": {
+        "must": "A person who is qualified, trained in the operation, GMP and hygiene, with the training recorded and current, must be assignable to the operation.",
+        "must_not": "Nobody is ever assigned an operation while any of that training, or its record, is missing or out of date."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Personnel.assignment_must",
+        "must_not": "GmpRules.Cosmetics.Personnel.assignment_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Personnel.assignment_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Personnel.half_training_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-5",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-6",
+      "type": "metric",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.25(a)-4"
+        ]
+      },
+      "plain": "GMP training is repeated on a schedule the firm sets in writing. The measure is the days since each person's last GMP training; one day past the firm's interval, the person is no longer current, whatever interval the firm chose (refresher_lapses).",
+      "measure": "Days since each person's last GMP training",
+      "threshold": "At most the interval the firm sets in its training procedure",
+      "lean": {
+        "current": "GmpRules.Cosmetics.Personnel.RefresherCurrent",
+        "example": "GmpRules.Cosmetics.Personnel.refresher_lapses"
+      },
+      "settles_into": {
+        "firm_decides": "How often GMP training is repeated, and what triggers extra training (a new procedure, a deviation, a long absence).",
+        "hard_rule": "Each person repeats GMP training at least every {refresher interval} days, and before resuming work after {trigger events}.",
+        "lean": "GmpRules.Cosmetics.Personnel.refresher_lapses",
+        "signals": [
+          "Repeat deviations of the same kind by trained people"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-6",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-6",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-7",
+      "type": "judgment",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.25(a)-3"
+        ]
+      },
+      "plain": "Whoever gives GMP or task training is qualified to give it: they know the subject and the procedure, and they can teach it.",
+      "decider": "The quality function",
+      "evidence": [
+        "The trainer's own training and experience record",
+        "The training materials, approved before use"
+      ],
+      "settles_into": {
+        "firm_decides": "What qualifies a person to train others on each subject.",
+        "hard_rule": "Training on {subject} is given only by a person who meets {trainer qualification for that subject}; training by anyone else is not recorded as training."
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-7",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-7",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.personnel-8",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.25(b)",
+          "111.13(a)",
+          "111.13(b)"
+        ]
+      },
+      "plain": "Every operation has a supervisor who is qualified both for the work and to supervise it; being good at the work is not the same as being able to supervise it. Work does not go on without one: an operation starts, or goes on, only while a qualified supervisor is assigned to it and on duty, and if the supervisor is away, another qualified supervisor is assigned first (unsupervised_operation_blocked).",
+      "pair": {
+        "must": "A person qualified for the work and to supervise must be assignable as supervisor, and an operation with a qualified supervisor on duty must be able to run.",
+        "must_not": "Nobody is ever made supervisor who is not qualified to supervise, and no operation runs without a qualified supervisor on duty."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Personnel.supervisor_must",
+        "must_not": "GmpRules.Cosmetics.Personnel.supervisor_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Personnel.supervisor_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Personnel.unsupervised_operation_blocked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-8",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-8",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-9",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.28(d)-1",
+          "111.10(a)"
+        ]
+      },
+      "plain": "A person with an illness, infection, open wound or other condition that could contaminate the product is kept away from any work where product, raw materials, packaging or contact surfaces are exposed, at once, whether the condition was found by medical examination, reported by the person or seen by a supervisor. They return only when the condition is gone, or when competent medical personnel judge that it puts the product at no risk. Both routes back are kept, as the ProvenGMP baseline keeps both routes the drug rule offers. A supervisor's say-so is not a medical clearance (condition_without_clearance_blocks).",
+      "pair": {
+        "must": "A person whose condition is gone, or who has a medical clearance, must be allowed back on exposed-product work.",
+        "must_not": "Nobody with such a condition ever works around exposed product without a medical clearance."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Personnel.health_must",
+        "must_not": "GmpRules.Cosmetics.Personnel.health_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Personnel.health_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Personnel.condition_without_clearance_blocks"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-9",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-9",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-10",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.28(d)-2",
+          "111.10(a)(2)"
+        ]
+      },
+      "plain": "Everyone in the firm, not only people who handle the product, is told to report to a supervisor any health condition that could affect the product, including one they only suspect. The instruction comes before the person is given any work at all (the strict reading carried over from 211.28(d)-2).",
+      "pair": {
+        "must": "A person who has been told to report health conditions, and meets the other training rules, must be assignable.",
+        "must_not": "Nobody is given any work before being told to report health conditions."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Personnel.assignment_must",
+        "must_not": "GmpRules.Cosmetics.Personnel.assignment_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Personnel.assignment_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-10",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-10",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.personnel-11",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.28(a)-1",
+          "211.28(a)-2",
+          "211.28(b)",
+          "111.10(b)",
+          "111.10(b)(4)",
+          "111.10(b)(5)"
+        ]
+      },
+      "plain": "Before entering an area where product, raw materials or open packaging are exposed, a person wears clean clothing suited to the work, covers hair and beard, washes and sanitizes hands, and takes off hand jewelry that cannot be sanitized (or covers jewelry that will not come off). Nobody brings food, drink, tobacco or medicine into these areas, and nobody eats, drinks or smokes outside the places set for it. Gloves used with the product are whole and clean. The person is also one allowed into the area (cosmetics.personnel-13). Anyone missing one item does not enter (damaged_gloves_blocked).",
+      "pair": {
+        "must": "A person who meets every item of the entry checklist must be able to enter.",
+        "must_not": "Nobody ever enters an exposed-product area with any item of the checklist missing, including whole and clean gloves."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Personnel.entry_must",
+        "must_not": "GmpRules.Cosmetics.Personnel.entry_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Personnel.entry_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Personnel.damaged_gloves_blocked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-11",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-11",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-12",
+      "type": "judgment",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.28(a)-1",
+          "211.28(a)-2"
+        ]
+      },
+      "plain": "The clothing and protective coverings for each area are suited to the work and to what the product needs protecting from (for example, a filling room for eye products needs more than a warehouse).",
+      "decider": "The quality function, with production",
+      "evidence": [
+        "The written dress code for each area",
+        "Microbiological results for the area and the product",
+        "Observations of how the dress code is followed"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area, the clothing and coverings required, and how often they are changed and laundered.",
+        "hard_rule": "In {area}, people wear {required clothing and coverings}, changed at least every {change interval} and whenever soiled.",
+        "signals": [
+          "Hair, fibers or skin flora found in product or on contact surfaces"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-12",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-12",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-13",
+      "type": "rule",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "3"
+        ],
+        "parallels": [
+          "211.28(c)"
+        ]
+      },
+      "plain": "Nobody enters a production, storage or laboratory area unless they are an employee assigned there, or a visitor or untrained person who has been authorized, told the hygiene and dress rules beforehand, and is escorted. All three are needed: a correctly dressed visitor who lacks any one of authorization, the briefing or an escort does not enter (unescorted_visitor_blocked).",
+      "pair": {
+        "must": "An assigned employee, or an authorized, briefed and escorted visitor who meets the entry checklist, must be able to enter.",
+        "must_not": "No visitor or untrained person ever enters without authorization, a briefing and an escort."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Personnel.entry_must",
+        "must_not": "GmpRules.Cosmetics.Personnel.entry_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Personnel.entry_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Personnel.unescorted_visitor_blocked"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-13",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-13",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.personnel-14",
+      "type": "rule",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.34-1",
+          "211.34-2"
+        ]
+      },
+      "plain": "A consultant who advises on making, packing, testing, storing or releasing cosmetics is qualified in the subject they are hired for, and is never engaged without a record of their name, address, qualifications and the type of service they provide.",
+      "pair": {
+        "must": "A consultant with a complete record must be engageable.",
+        "must_not": "No consultant is ever engaged while any of the four items is missing from the record."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Personnel.consultant_must",
+        "must_not": "GmpRules.Cosmetics.Personnel.consultant_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Personnel.consultant_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.personnel-14",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/personnel#cosmetics.personnel-14",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

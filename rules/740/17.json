@@ -1,0 +1,83 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 740.17",
+  "citation": "21 CFR 740.17",
+  "heading": "Foaming detergent bath products",
+  "part": "740",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/740/17",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-740.17",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) For the purpose of this section, a foaming detergent bath product is any product intended to be added to a bath for the purpose of producing foam that contains a surface-active agent serving as a detergent or foaming ingredient.",
+    "(b) The label of foaming detergent bath products within the meaning of paragraph (a) of this section, except for those products that are labeled as intended for use exclusively by adults, shall bear adequate directions for safe use and the following caution:",
+    "Caution—Use only as directed. Excessive use or prolonged exposure may cause irritation to skin and urinary tract. Discontinue use if rash, redness, or itching occurs. Consult your physician if irritation persists. Keep out of reach of children.",
+    "(c) In the case of products intended for use by children, the phrase “except under adult supervision” may be added at the end of the last sentence in the caution required by paragraph (b) of this section."
+  ],
+  "lean_modules": [
+    "GmpRules.Part740.Warnings"
+  ],
+  "requirements": [
+    {
+      "id": "740.17(b)-1",
+      "citation": "21 CFR 740.17(b)",
+      "quote": "The label of foaming detergent bath products within the meaning of paragraph (a) of this section, except for those products that are labeled as intended for use exclusively by adults, shall bear adequate directions for safe use and the following caution:",
+      "type": "rule",
+      "plain": "A foaming detergent bath product (anything added to a bath to make foam with a detergent or foaming surface-active agent, 740.17(a)) carries directions for safe use and the caution: 'Caution—Use only as directed. Excessive use or prolonged exposure may cause irritation to skin and urinary tract. Discontinue use if rash, redness, or itching occurs. Consult your physician if irritation persists. Keep out of reach of children.' For products intended for children, 'except under adult supervision' may be added at the end. The only exception is a product labeled as intended for use exclusively by adults.",
+      "pair": {
+        "must": "The system must let a foaming bath product ship with the caution and directions for safe use, or labeled for adults only.",
+        "must_not": "A foaming bath product not labeled for adults only never ships without both the caution and directions for safe use."
+      },
+      "lean": {
+        "must": "GmpRules.Part740.Warnings.r740_17_must",
+        "must_not": "GmpRules.Part740.Warnings.r740_17_mustNot",
+        "do_nothing_fails": "GmpRules.Part740.Warnings.r740_17_doNothingFails",
+        "extra": [
+          "GmpRules.Part740.Warnings.caution_without_directions_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "740.17(b)-1",
+      "version": "v1",
+      "content_hash": "d74973dfd36f",
+      "url": "https://provengmp.org/rules/740/17#740.17(b)-1",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "740.17(b)-2",
+      "citation": "21 CFR 740.17(b)",
+      "quote": "shall bear adequate directions for safe use",
+      "type": "judgment",
+      "plain": "The directions tell the user how much to use, how long to stay in the bath, and anything else needed to avoid irritation. Whether they are 'adequate' is the firm's judgment.",
+      "decider": "The firm's qualified safety assessor, with the person responsible for labeling",
+      "evidence": [
+        "The safety assessment, including irritation data at the intended and excessive use levels",
+        "Who uses the product, especially children",
+        "Complaints of skin or urinary tract irritation"
+      ],
+      "settles_into": {
+        "firm_decides": "What the directions for safe use must say (amount per bath, time in the bath, use by children) for each foaming bath product.",
+        "hard_rule": "No foaming bath product ships unless its label carries {the directions the safety assessor approved} for that product.",
+        "signals": [
+          "Complaints of skin or urinary tract irritation",
+          "Reports of use beyond the directions"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "740.17(b)-2",
+      "version": "v1",
+      "content_hash": "8c709f570c68",
+      "url": "https://provengmp.org/rules/740/17#740.17(b)-2",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

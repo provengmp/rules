@@ -1,0 +1,92 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.570",
+  "citation": "21 CFR 111.570",
+  "heading": "Under this subpart O, what records must you make and keep?",
+  "part": "111",
+  "subpart": "O",
+  "url": "https://provengmp.org/rules/111/570",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.570",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep the records required under this subpart O in accordance with subpart P of this part.",
+    "(b) You must make and keep the following records:",
+    "(1) Written procedures for fulfilling the requirements of this subpart,",
+    "(2) A written record of every product complaint that is related to good manufacturing practice,",
+    "(i) The person who performs the requirements of this subpart must document, at the time of performance, that the requirement was performed.",
+    "(ii) The written record of the product complaint must include the following:",
+    "(A) The name and description of the dietary supplement;",
+    "(B) The batch, lot, or control number of the dietary supplement, if available;",
+    "(C) The date the complaint was received and the name, address, or telephone number of the complainant, if available;",
+    "(D) The nature of the complaint including, if known, how the product was used;",
+    "(E) The reply to the complainant, if any; and",
+    "(F) Findings of the investigation and followup action taken when an investigation is performed."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartN"
+  ],
+  "requirements": [
+    {
+      "id": "111.570(a)",
+      "citation": "21 CFR 111.570(a)-(b)",
+      "quote": "You must make and keep the records required under this subpart O in accordance with subpart P of this part. (b) You must make and keep the following records:",
+      "type": "rule",
+      "plain": "The complaint procedures are kept, with a record of every complaint that has to do with good manufacturing practice. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every required complaint record must be put into retention.",
+        "must_not": "A complaint record is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.570(a)",
+      "version": "v2",
+      "content_hash": "716322eb1b06",
+      "url": "https://provengmp.org/rules/111/570#111.570(a)"
+    },
+    {
+      "id": "111.570(b)(2)",
+      "citation": "21 CFR 111.570(b)(2)(i)-(ii)",
+      "quote": "The person who performs the requirements of this subpart must document, at the time of performance, that the requirement was performed. (ii) The written record of the product complaint must include the following:",
+      "type": "rule",
+      "plain": "The person who does the work records it while doing it. The complaint record has the product, the lot number, the date and who complained, what the complaint was, the reply, and the findings if there was an investigation. The text asks for some of these only 'if available'; the strict reading taken here (D0) is that a missing one is written down as asked for and not obtained.",
+      "pair": {
+        "must": "The system must let a complete complaint record be accepted.",
+        "must_not": "A complaint record is never accepted with one of these parts missing and not explained, or when it was written later."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_570_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_570_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_570_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "111.560",
+          "111.135",
+          "111.553"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.570(b)(2)",
+      "version": "v2",
+      "content_hash": "b649558e9bd2",
+      "url": "https://provengmp.org/rules/111/570#111.570(b)(2)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

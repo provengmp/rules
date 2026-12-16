@@ -1,0 +1,135 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 364e",
+  "citation": "21 U.S.C. 364e",
+  "heading": "Labeling",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/364e",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) General requirement. Each cosmetic product shall bear a label that includes a domestic address, domestic phone number, or electronic contact information, which may include a website, through which the responsible person can receive adverse event reports with respect to such cosmetic product.",
+    "(b) Fragrance allergens. The responsible person shall identify on the label of a cosmetic product each fragrance allergen included in such cosmetic product. Substances that are fragrance allergens for purposes of this subsection shall be determined by the Secretary by regulation. The Secretary shall issue a notice of proposed rulemaking promulgating the regulation implementing this requirement not later than 18 months after December 29, 2022, and not later than 180 days after the date on which the public comment period on the proposed rulemaking closes, shall issue a final rulemaking. In promulgating regulations implementing this subsection, the Secretary shall consider international, State, and local requirements for allergen disclosure, including the substance and format of requirements in the European Union, and may establish threshold levels of amounts of substances subject to disclosure pursuant to such regulations.",
+    "(c) Cosmetic products for professional use.",
+    "(1) Definition of professional. For purposes of this subsection, the term “professional” means an individual who is licensed by an official State authority to practice in the field of cosmetology, nail care, barbering, or esthetics.",
+    "(2) Professional use labeling. A cosmetic product introduced into interstate commerce and intended to be used only by a professional shall bear a label that—",
+    "(A) contains a clear and prominent statement that the product shall be administered or used only by licensed professionals; and",
+    "(B) is in conformity with the requirements of the Secretary for cosmetics labeling under this chapter and section 1453(a) of title 15."
+  ],
+  "lean_modules": [
+    "GmpRules.Mocra.Duties"
+  ],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s364e",
+  "requirements": [
+    {
+      "id": "usc.364e(a)",
+      "citation": "21 U.S.C. 364e(a)",
+      "quote": "Each cosmetic product shall bear a label that includes a domestic address, domestic phone number, or electronic contact information, which may include a website, through which the responsible person can receive adverse event reports with respect to such cosmetic product.",
+      "type": "rule",
+      "plain": "Every cosmetic product's label includes a domestic address, a domestic phone number, or electronic contact information (a website counts) through which the responsible person can receive adverse event reports about that product. A contact that cannot actually receive reports does not count; usc.364a(d) adds that the responsible person really receives them there.",
+      "pair": {
+        "must": "The system must accept a label that carries a working contact for adverse event reports.",
+        "must_not": "No cosmetic product ships with a label lacking a domestic address, domestic phone number or electronic contact through which adverse event reports reach the responsible person."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364e_a_must",
+        "must_not": "GmpRules.Mocra.Duties.r364e_a_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364e_a_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "usc.364a(d)",
+          "usc.364a(a)"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "usc.364e(a)",
+      "version": "v1",
+      "content_hash": "083047b3c6d1",
+      "url": "https://provengmp.org/rules/usc/364e#usc.364e(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364e(b)",
+      "citation": "21 U.S.C. 364e(b)",
+      "quote": "The responsible person shall identify on the label of a cosmetic product each fragrance allergen included in such cosmetic product. Substances that are fragrance allergens for purposes of this subsection shall be determined by the Secretary by regulation.",
+      "type": "rule",
+      "plain": "The label names every fragrance allergen the product contains. Which substances are fragrance allergens is set by FDA regulation, so the rule is written for whatever list FDA sets: every listed substance in the product is named on its label (the Lean proves it for any list). Until FDA's final rule exists, no substance is on the list and the duty asks nothing; on the day it takes effect, every label is checked against it.",
+      "pair": {
+        "must": "The system must accept a label that names every substance on FDA's fragrance allergen list that the product contains.",
+        "must_not": "No cosmetic product ships with a substance on FDA's fragrance allergen list in it that its label does not name."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364e_b_must",
+        "must_not": "GmpRules.Mocra.Duties.r364e_b_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364e_b_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.empty_list_asks_nothing",
+          "GmpRules.Mocra.Duties.unnamed_allergen_fails"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Get the full fragrance composition (or a supplier's allergen statement) for every fragrance now, so that labels can be checked the day FDA's list takes effect."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364e(b)",
+      "version": "v1",
+      "content_hash": "fd9c211232e5",
+      "url": "https://provengmp.org/rules/usc/364e#usc.364e(b)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364e(b)-2",
+      "citation": "21 U.S.C. 364e(b)",
+      "quote": "The Secretary shall issue a notice of proposed rulemaking promulgating the regulation implementing this requirement not later than 18 months after December 29, 2022, and not later than 180 days after the date on which the public comment period on the proposed rulemaking closes, shall issue a final rulemaking. In promulgating regulations implementing this subsection, the Secretary shall consider international, State, and local requirements for allergen disclosure, including the substance and format of requirements in the European Union, and may establish threshold levels of amounts of substances subject to disclosure pursuant to such regulations.",
+      "type": "scope",
+      "plain": "FDA's duties: propose the allergen rule by mid-2024 and finalize it within 180 days after comments close, considering international, state and local disclosure rules, the European Union's included; it may set thresholds. It binds FDA.",
+      "status": "machine_checked",
+      "key": "usc.364e(b)-2",
+      "version": "v1",
+      "content_hash": "79de1a1293ae",
+      "url": "https://provengmp.org/rules/usc/364e#usc.364e(b)-2",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364e(c)(2)",
+      "citation": "21 U.S.C. 364e(c)(2)",
+      "quote": "A cosmetic product introduced into interstate commerce and intended to be used only by a professional shall bear a label that— (A) contains a clear and prominent statement that the product shall be administered or used only by licensed professionals; and (B) is in conformity with the requirements of the Secretary for cosmetics labeling under this chapter and section 1453(a) of title 15.",
+      "type": "rule",
+      "plain": "A cosmetic meant to be used only by a professional (someone licensed by a state in cosmetology, nail care, barbering or esthetics, 364e(c)(1)) carries a clear and prominent statement that it is to be administered or used only by licensed professionals, AND otherwise meets all cosmetic labeling rules. Being for professionals does not excuse any other labeling requirement.",
+      "pair": {
+        "must": "The system must accept a professional-only product's label that carries the statement and meets every other labeling rule.",
+        "must_not": "A professional-only product never ships without the clear and prominent licensed-professionals statement, or with a label that otherwise fails cosmetic labeling rules."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r364e_c_must",
+        "must_not": "GmpRules.Mocra.Duties.r364e_c_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r364e_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "usc.364e(c)(2)",
+      "version": "v1",
+      "content_hash": "eb6352f66851",
+      "url": "https://provengmp.org/rules/usc/364e#usc.364e(c)(2)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

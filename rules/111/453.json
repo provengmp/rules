@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.453",
+  "citation": "21 CFR 111.453",
+  "heading": "What are the requirements under this subpart for M written procedures?",
+  "part": "111",
+  "subpart": "M",
+  "url": "https://provengmp.org/rules/111/453",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.453",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must establish and follow written procedures for holding and distributing operations."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_22"
+  ],
+  "requirements": [
+    {
+      "id": "111.453",
+      "citation": "21 CFR 111.453",
+      "quote": "You must establish and follow written procedures for holding and distributing operations.",
+      "type": "rule",
+      "plain": "Storage and shipping are done by written procedures, and they are followed as written. A departure is not 'following' them: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)). The distributing procedures never let a lot ship before quality control personnel released it (follows the ProvenGMP baseline; the rule itself is 111.470).",
+      "pair": {
+        "must": "Storage and shipping work done by its written procedure is carried out and logged as followed.",
+        "must_not": "No storage or shipping work is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.453",
+      "version": "v3",
+      "content_hash": "04f3ccc59f5d",
+      "url": "https://provengmp.org/rules/111/453#111.453"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

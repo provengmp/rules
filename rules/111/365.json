@@ -1,0 +1,98 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.365",
+  "citation": "21 CFR 111.365",
+  "heading": "What precautions must you take to prevent contamination?",
+  "part": "111",
+  "subpart": "K",
+  "url": "https://provengmp.org/rules/111/365",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.365",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must take all the necessary precautions during the manufacture of a dietary supplement to prevent contamination of components or dietary supplements. These precautions include:",
+    "(a) Performing manufacturing operations under conditions and controls that protect against the potential for growth of microorganisms and the potential for contamination;",
+    "(b) Washing or cleaning components that contain soil or other contaminants;",
+    "(c) Using water that, at a minimum, complies with the applicable Federal, State, and local requirements and does not contaminate the dietary supplement when the water may become a component of the finished batch of dietary supplement;",
+    "(d) Performing chemical, microbiological, or other testing, as necessary to prevent the use of contaminated components;",
+    "(e) Sterilizing, pasteurizing, freezing, refrigerating, controlling hydrogen-ion concentration (pH), controlling humidity, controlling water activity (aw), or using any other effective means to remove, destroy, or prevent the growth of microorganisms and prevent decomposition;",
+    "(f) Holding components and dietary supplements that can support the rapid growth of microorganisms of public health significance in a manner that prevents the components and dietary supplements from becoming adulterated;",
+    "(g) Identifying and holding any components or dietary supplements, for which a material review and disposition decision is required, in a manner that protects components or dietary supplements that are not under a material review against contamination and mixups with those that are under a material review;",
+    "(h) Performing mechanical manufacturing steps (such as cutting, sorting, inspecting, shredding, drying, grinding, blending, and sifting) by any effective means to protect the dietary supplements against contamination, by, for example:",
+    "(1) Cleaning and sanitizing contact surfaces;",
+    "(2) Using temperature controls; and",
+    "(3) Using time controls.",
+    "(i) Using effective measures to protect against the inclusion of metal or other foreign material in components or dietary supplements, by, for example:",
+    "(1) Filters or strainers,",
+    "(2) Traps,",
+    "(3) Magnets, or",
+    "(4) Electronic metal detectors.",
+    "(j) Segregating and identifying all containers for a specific batch of dietary supplements to identify their contents and, when necessary, the phase of manufacturing; and",
+    "(k) Identifying all processing lines and major equipment used during manufacturing to indicate their contents, including the name of the dietary supplement and the specific batch or lot number and, when necessary, the phase of manufacturing."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartJ"
+  ],
+  "requirements": [
+    {
+      "id": "111.365",
+      "citation": "21 CFR 111.365",
+      "quote": "You must take all the necessary precautions during the manufacture of a dietary supplement to prevent contamination of components or dietary supplements.",
+      "type": "judgment",
+      "plain": "The firm takes every precaution this product needs. The eleven in the list are the least; 'all the necessary' can mean more, and which ones is a judgment.",
+      "decider": "Quality control personnel",
+      "evidence": [
+        "A step-by-step look at how contamination could get in, and what stops it",
+        "Contamination found in the past, and what was changed afterward",
+        "Allergens and strong ingredients that share the same equipment"
+      ],
+      "settles_into": {
+        "firm_decides": "From a step-by-step review of how contamination could enter, the precautions each manufacturing step needs beyond the eleven in 111.365(a)-(k), written into the master manufacturing record or the procedures.",
+        "hard_rule": "No manufacturing step runs without {the precautions the firm's contamination review assigned to it} in place and recorded.",
+        "signals": [
+          "contamination found in components or batches",
+          "allergen or cross-contact findings on shared equipment",
+          "a new ingredient or process step not yet in the contamination review"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Repeat the contamination review whenever a new ingredient, product, or piece of shared equipment comes in."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.365",
+      "version": "v2",
+      "content_hash": "ad6e47cc307d",
+      "url": "https://provengmp.org/rules/111/365#111.365"
+    },
+    {
+      "id": "111.365(a)-(k)",
+      "citation": "21 CFR 111.365(a)-(k)",
+      "quote": "These precautions include:",
+      "type": "rule",
+      "plain": "Eleven precautions are always in place: protected conditions; clean components; safe water; testing; control of microorganisms; safe holding of what can spoil; keeping material under review apart; safe mechanical steps; protection against metal and other foreign material; labeled containers; and labeled lines and equipment. The strict reading taken here (D0) is that manufacturing does not begin with one of them missing.",
+      "pair": {
+        "must": "The system must let manufacturing begin when all eleven are in place.",
+        "must_not": "Manufacturing never begins with one of the eleven missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartJ.r111_365_must",
+        "must_not": "GmpRules.Part111.SubpartJ.r111_365_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartJ.r111_365_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.365(a)-(k)",
+      "version": "v1",
+      "content_hash": "619e56d8d8ba",
+      "url": "https://provengmp.org/rules/111/365#111.365(a)-(k)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

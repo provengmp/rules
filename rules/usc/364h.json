@@ -1,0 +1,67 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 364h",
+  "citation": "21 U.S.C. 364h",
+  "heading": "Small businesses",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/364h",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) In general. Responsible persons, and owners and operators of facilities, whose average gross annual sales in the United States of cosmetic products for the previous 3-year period is less than $1,000,000, adjusted for inflation, and who do not engage in the manufacturing or processing of the cosmetic products described in subsection (b), shall be considered small businesses and not subject to the requirements of section 364b or 364c of this title.",
+    "(b) Requirements applicable to all manufacturers and processors of cosmetics. The exemptions under subsection (a) shall not apply to any responsible person or facility engaged in the manufacturing or processing of any of the following products:",
+    "(1) Cosmetic products that regularly come into contact with mucus membrane of the eye under conditions of use that are customary or usual.",
+    "(2) Cosmetic products that are injected.",
+    "(3) Cosmetic products that are intended for internal use.",
+    "(4) Cosmetic products that are intended to alter appearance for more than 24 hours under conditions of use that are customary or usual and removal by the consumer is not part of such conditions of use that are customary or usual."
+  ],
+  "lean_modules": [
+    "GmpRules.Mocra.Vocab"
+  ],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s364h",
+  "requirements": [
+    {
+      "id": "usc.364h(a)",
+      "citation": "21 U.S.C. 364h(a)",
+      "quote": "Responsible persons, and owners and operators of facilities, whose average gross annual sales in the United States of cosmetic products for the previous 3-year period is less than $1,000,000, adjusted for inflation, and who do not engage in the manufacturing or processing of the cosmetic products described in subsection (b), shall be considered small businesses and not subject to the requirements of section 364b or 364c of this title.",
+      "type": "scope",
+      "plain": "A responsible person or facility owner whose average U.S. cosmetic sales over the previous 3 years are under $1,000,000 (adjusted for inflation), and who makes or processes none of the 364h(b) products, is a small business. It is exempt from FDA's GMP rule (364b) and from registration and listing (364c), and from NOTHING else: it still reports serious adverse events (364a), keeps adverse event records (3 years, not 6), labels a contact (364e), substantiates safety (364d), opens records (364f) and obeys recall orders (364g). The Lean proves a small business still reports and still substantiates, for any inflation limit.",
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Recalculate the 3-year sales average every year and keep the calculation: a firm that grows past the limit owes registration and listing from then on."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.364h(a)",
+      "version": "v1",
+      "content_hash": "cea6398ba844",
+      "url": "https://provengmp.org/rules/usc/364h#usc.364h(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.364h(b)",
+      "citation": "21 U.S.C. 364h(b)",
+      "quote": "The exemptions under subsection (a) shall not apply to any responsible person or facility engaged in the manufacturing or processing of any of the following products:",
+      "type": "scope",
+      "plain": "No small-business exemption for anyone who makes or processes: products that regularly touch the mucous membrane of the eye in customary use; injected products; products for internal use; or products meant to change appearance for more than 24 hours where the consumer does not remove them in customary use (such as some tattoo-like or long-wear products). Making even one of these ends the exemption for the whole firm (high_risk_never_small).",
+      "status": "machine_checked",
+      "key": "usc.364h(b)",
+      "version": "v1",
+      "content_hash": "e6c81792431a",
+      "url": "https://provengmp.org/rules/usc/364h#usc.364h(b)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

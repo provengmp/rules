@@ -1,0 +1,85 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.103",
+  "citation": "21 CFR 211.103",
+  "heading": "Calculation of yield",
+  "part": "211",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/211/103",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.103",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Actual yields and percentages of theoretical yield shall be determined at the conclusion of each appropriate phase of manufacturing, processing, packaging, or holding of the drug product. Such calculations shall either be performed by one person and independently verified by a second person, or, if the yield is calculated by automated equipment under § 211.68, be independently verified by one person."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab",
+    "GmpRules.Part211.TwoPerson",
+    "GmpRules.Part211.S211_101"
+  ],
+  "requirements": [
+    {
+      "id": "211.103-1",
+      "citation": "21 CFR 211.103",
+      "quote": "Actual yields and percentages of theoretical yield shall be determined at the conclusion of each appropriate phase of manufacturing, processing, packaging, or holding of the drug product.",
+      "type": "rule",
+      "plain": "At the end of each phase, someone works out how much product there is and what percentage that is of the amount there should be. The strict reading taken here (D0) is that the batch does not move to the next phase until this is done, so a loss or a mix-up is found where it happened. Yield outside the limits is a discrepancy and is investigated (211.192). The firm lists the 'appropriate' phases in the master production record; the strict reading taken here (D0) is every phase where material could be lost, gained, or mixed up, including packaging.",
+      "pair": {
+        "must": "The system must let a batch move on once the phase's yield has been worked out and verified.",
+        "must_not": "A batch never moves on from a phase before its actual yield and its percentage of theoretical yield have been determined."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_101.r211_103_must",
+        "must_not": "GmpRules.Part211.S211_101.r211_103_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_101.r211_103_doNothingFails",
+        "extra": [
+          "GmpRules.Vocab.full_yield"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Determine yield only at a few major phases (for example, after blending and after packaging), not at every phase where material could be lost or mixed up.",
+          "risk": "A loss or mix-up in an unchecked phase is found only later, when it can no longer be traced to where it happened.",
+          "control": "Only through the firm's own documented change process: a written assessment, approved by the quality control unit, showing that each skipped phase cannot lose, gain, or mix up material, kept with the master production record."
+        }
+      ],
+      "key": "211.103-1",
+      "version": "v2",
+      "content_hash": "203f92036d88",
+      "url": "https://provengmp.org/rules/211/103#211.103-1"
+    },
+    {
+      "id": "211.103-2",
+      "citation": "21 CFR 211.103",
+      "quote": "Such calculations shall either be performed by one person and independently verified by a second person, or, if the yield is calculated by automated equipment under § 211.68, be independently verified by one person.",
+      "type": "rule",
+      "plain": "One person calculates the yield, and a different person independently verifies it. When automated equipment that meets 211.68 calculates it, one person verifies. 'Independently' is read strictly (D0): the second person works it out again from the source numbers and does not simply read over the first person's arithmetic.",
+      "pair": {
+        "must": "The system must accept a yield calculated by one person, or by conforming equipment, and verified by another person.",
+        "must_not": "A yield is never accepted when nobody verified it, when a person verified their own calculation, or when the equipment does not meet 211.68."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.TwoPerson.twoPerson_must",
+        "must_not": "GmpRules.Part211.TwoPerson.twoPerson_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.TwoPerson.twoPerson_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.TwoPerson.no_self_check",
+          "GmpRules.Part211.TwoPerson.machine_needs_211_68",
+          "GmpRules.Part211.TwoPerson.machine_needs_a_person"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.103-2",
+      "version": "v1",
+      "content_hash": "f22192646ae1",
+      "url": "https://provengmp.org/rules/211/103#211.103-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

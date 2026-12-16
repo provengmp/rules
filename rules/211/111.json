@@ -1,0 +1,100 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.111",
+  "citation": "21 CFR 211.111",
+  "heading": "Time limitations on production",
+  "part": "211",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/211/111",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.111",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "When appropriate, time limits for the completion of each phase of production shall be established to assure the quality of the drug product. Deviation from established time limits may be acceptable if such deviation does not compromise the quality of the drug product. Such deviation shall be justified and documented."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_110"
+  ],
+  "requirements": [
+    {
+      "id": "211.111-1",
+      "citation": "21 CFR 211.111",
+      "quote": "When appropriate, time limits for the completion of each phase of production shall be established to assure the quality of the drug product.",
+      "type": "judgment",
+      "plain": "Someone decides how long each phase of production may take before the product could suffer. The strict reading taken here (D0) is that every phase has a time limit, including the time material waits between phases, unless a written reason says time does not matter there.",
+      "decider": "Quality control unit, with production",
+      "evidence": [
+        "Studies of how the material changes while it waits (moisture, breakdown, microbial growth, settling)",
+        "The longest times actually tested during process validation",
+        "The written reason for each phase with no limit"
+      ],
+      "settles_into": {
+        "firm_decides": "For each phase of production, and each wait between phases, the time limit backed by hold studies or validation, or the written reason it needs none.",
+        "hard_rule": "No phase or hold runs longer than {its time limit}; material past its limit does not go on until the quality control unit has assessed it as a deviation.",
+        "signals": [
+          "phases or holds over their limit",
+          "quality changes in material held near its limit"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "211.111-2 makes the limits binding once set; this judgment decides which phases get one and how long it is."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.111-1",
+      "version": "v2",
+      "content_hash": "f0ede9b9b69c",
+      "url": "https://provengmp.org/rules/211/111#211.111-1"
+    },
+    {
+      "id": "211.111-2",
+      "citation": "21 CFR 211.111",
+      "quote": "Deviation from established time limits may be acceptable if such deviation does not compromise the quality of the drug product. Such deviation shall be justified and documented.",
+      "type": "rule",
+      "plain": "A batch that goes over a time limit stops there. It moves on only after the overrun is documented as a deviation and justified with evidence that the product was not harmed. Writing the overrun down is not enough; the justification must be there too. The batch is not released while the deviation is open (follows the ProvenGMP baseline on open investigations).",
+      "pair": {
+        "must": "The system must let a batch move on when the phase finished within its limit, or when an overrun has been documented and justified.",
+        "must_not": "A batch that went over its time limit never moves on without a documented and justified deviation."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_110.r211_111_must",
+        "must_not": "GmpRules.Part211.S211_110.r211_111_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_110.r211_111_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_110.overrun_without_record_waits",
+          "GmpRules.Part211.S211_110.recorded_is_not_justified"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.111-2",
+      "version": "v2",
+      "content_hash": "cac7f43ac646",
+      "url": "https://provengmp.org/rules/211/111#211.111-2"
+    },
+    {
+      "id": "211.111-metric",
+      "citation": "21 CFR 211.111",
+      "quote": "time limits for the completion of each phase of production",
+      "type": "metric",
+      "plain": "The time each phase took is compared with its limit, for every batch.",
+      "measure": "Time taken for each phase, and for each wait between phases",
+      "threshold": "At most the limit set for that phase in the master production record",
+      "lean": {
+        "within": "GmpRules.Part211.S211_110.WithinLimit"
+      },
+      "status": "machine_checked",
+      "key": "211.111-metric",
+      "version": "v1",
+      "content_hash": "6a47ef158cb1",
+      "url": "https://provengmp.org/rules/211/111#211.111-metric"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

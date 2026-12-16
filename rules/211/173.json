@@ -1,0 +1,73 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.173",
+  "citation": "21 CFR 211.173",
+  "heading": "Laboratory animals",
+  "part": "211",
+  "subpart": "I",
+  "url": "https://provengmp.org/rules/211/173",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.173",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Animals used in testing components, in-process materials, or drug products for compliance with established specifications shall be maintained and controlled in a manner that assures their suitability for their intended use. They shall be identified, and adequate records shall be maintained showing the history of their use."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.Laboratory"
+  ],
+  "requirements": [
+    {
+      "id": "211.173-1",
+      "citation": "21 CFR 211.173",
+      "quote": "Animals used in testing components, in-process materials, or drug products for compliance with established specifications shall be maintained and controlled in a manner that assures their suitability for their intended use.",
+      "type": "judgment",
+      "plain": "Animals used for testing are cared for so that their condition does not distort the test. Someone who knows animals decides whether they are fit for the test.",
+      "decider": "The person responsible for the animal facility, with the laboratory",
+      "evidence": [
+        "Housing, feeding, and health records",
+        "What each test requires of the animal: species, weight, age, and rest time since its last use",
+        "Veterinary checks"
+      ],
+      "settles_into": {
+        "firm_decides": "For each animal test, the species, weight and age range, the rest time since last use, and the health checks an animal must pass.",
+        "hard_rule": "No animal is used in {a test} unless it is within {that test's species, weight, and age range}, has rested {the required time}, and passed {its health check}.",
+        "signals": [
+          "invalid or repeated animal tests",
+          "health findings in test animals"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.173-1",
+      "version": "v2",
+      "content_hash": "61e7292e3ab0",
+      "url": "https://provengmp.org/rules/211/173#211.173-1"
+    },
+    {
+      "id": "211.173-2",
+      "citation": "21 CFR 211.173",
+      "quote": "They shall be identified, and adequate records shall be maintained showing the history of their use.",
+      "type": "rule",
+      "plain": "Each animal is identified, and records show every test it has been used in. An animal with no identity or no history is not used, because an earlier test may change its reaction to the next one.",
+      "pair": {
+        "must": "The system must let an identified animal with its history on record be used in a test.",
+        "must_not": "An animal is never used in a test without an identity and a record of its past use."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_173_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_173_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_173_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.173-2",
+      "version": "v1",
+      "content_hash": "7e4439f3000c",
+      "url": "https://provengmp.org/rules/211/173#211.173-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,82 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.180",
+  "citation": "21 CFR 111.180",
+  "heading": "Under this subpart G, what records must you make and keep?",
+  "part": "111",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/111/180",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.180",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep records required under this subpart G in accordance with subpart P of this part.",
+    "(b) You must make and keep the following records:",
+    "(1) Written procedures for fulfilling the requirements of this subpart.",
+    "(2) Receiving records (including records such as certificates of analysis, suppliers' invoices, and suppliers' guarantees) for components, packaging, and labels and for products that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier); and",
+    "(3) Documentation that the requirements of this subpart were met.",
+    "(i) The person who performs the required operation must document, at the time of performance, that the required operation was performed.",
+    "(ii) The documentation must include:",
+    "(A) The date that the components, packaging, labels, or products that you receive for packaging or labeling as a dietary supplement were received;",
+    "(B) The initials of the person performing the required operation;",
+    "(C) The results of any tests or examinations conducted on components, packaging, or labels, and of any visual examination of product that you receive for packaging or labeling as a dietary supplement; and",
+    "(D) Any material review and disposition decision conducted on components, packaging, labels, or products that you receive for packaging or labeling as a dietary supplement."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention",
+    "GmpRules.Part111.SubpartG"
+  ],
+  "requirements": [
+    {
+      "id": "111.180(a)",
+      "citation": "21 CFR 111.180(a)-(b)",
+      "quote": "You must make and keep records required under this subpart G in accordance with subpart P of this part. (b) You must make and keep the following records:",
+      "type": "rule",
+      "plain": "The firm keeps its receiving procedures, its receiving records (certificates of analysis, invoices, and guarantees), and proof that this subpart was followed. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every required receiving record must be put into retention.",
+        "must_not": "A receiving record is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.180(a)",
+      "version": "v2",
+      "content_hash": "82b8e7372fce",
+      "url": "https://provengmp.org/rules/111/180#111.180(a)"
+    },
+    {
+      "id": "111.180(b)(3)",
+      "citation": "21 CFR 111.180(b)(3)(i)-(ii)",
+      "quote": "The person who performs the required operation must document, at the time of performance, that the required operation was performed. (ii) The documentation must include:",
+      "type": "rule",
+      "plain": "The person who did the work writes it down while doing it, with the date received, their initials, the results, and any material review and its decision.",
+      "pair": {
+        "must": "The system must let a complete entry be accepted.",
+        "must_not": "An entry is never accepted when someone else wrote it, when it was written later, or when a part is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.r111_180_must",
+        "must_not": "GmpRules.Part111.SubpartG.r111_180_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.r111_180_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.180(b)(3)",
+      "version": "v1",
+      "content_hash": "dcbef960ce58",
+      "url": "https://provengmp.org/rules/111/180#111.180(b)(3)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,100 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.210",
+  "citation": "21 CFR 111.210",
+  "heading": "What must the master manufacturing record include?",
+  "part": "111",
+  "subpart": "H",
+  "url": "https://provengmp.org/rules/111/210",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.210",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "The master manufacturing record must include:",
+    "(a) The name of the dietary supplement to be manufactured and the strength, concentration, weight, or measure of each dietary ingredient for each batch size;",
+    "(b) A complete list of components to be used;",
+    "(c) An accurate statement of the weight or measure of each component to be used;",
+    "(d) The identity and weight or measure of each dietary ingredient that will be declared on the Supplement Facts label and the identity of each ingredient that will be declared on the ingredients list of the dietary supplement;",
+    "(e) A statement of any intentional overage amount of a dietary ingredient;",
+    "(f) A statement of theoretical yield of a manufactured dietary supplement expected at each point, step, or stage of the manufacturing process where control is needed to ensure the quality of the dietary supplement, and the expected yield when you finish manufacturing the dietary supplement, including the maximum and minimum percentages of theoretical yield beyond which a deviation investigation of a batch is necessary and material review is conducted and disposition decision is made;",
+    "(g) A description of packaging and a representative label, or a cross-reference to the physical location of the actual or representative label;",
+    "(h) Written instructions, including the following:",
+    "(1) Specifications for each point, step, or stage in the manufacturing process where control is necessary to ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record;",
+    "(2) Procedures for sampling and a cross-reference to procedures for tests or examinations;",
+    "(3) Specific actions necessary to perform and verify points, steps, or stages in the manufacturing process where control is necessary to ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record.",
+    "(i) Such specific actions must include verifying the weight or measure of any component and verifying the addition of any component; and",
+    "(ii) For manual operations, such specific actions must include:",
+    "(A) One person weighing or measuring a component and another person verifying the weight or measure; and",
+    "(B) One person adding the component and another person verifying the addition.",
+    "(4) Special notations and precautions to be followed; and",
+    "(5) Corrective action plans for use when a specification is not met."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.TwoPerson",
+    "GmpRules.Part111.SubpartH"
+  ],
+  "requirements": [
+    {
+      "id": "111.210",
+      "citation": "21 CFR 111.210",
+      "quote": "The master manufacturing record must include:",
+      "type": "rule",
+      "plain": "The master record holds the whole recipe: the name and strength, every component and its amount, what the label will declare, any intentional extra amount (overage), the expected yield with its limits, the packaging and label, and the written instructions. The instructions cover specifications, sampling, checks, precautions, and what to do when something fails.",
+      "pair": {
+        "must": "The system must let a complete master record take effect.",
+        "must_not": "A master record never takes effect with one of these parts missing, and never with an overage that is not stated."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartH.r111_210_must",
+        "must_not": "GmpRules.Part111.SubpartH.r111_210_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartH.r111_210_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartH.hidden_overage_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.210",
+      "version": "v1",
+      "content_hash": "45dbb98ab4fe",
+      "url": "https://provengmp.org/rules/111/210#111.210"
+    },
+    {
+      "id": "111.210(h)(3)",
+      "citation": "21 CFR 111.210(h)(3)(i)-(ii)",
+      "quote": "Such specific actions must include verifying the weight or measure of any component and verifying the addition of any component; and (ii) For manual operations, such specific actions must include: (A) One person weighing or measuring a component and another person verifying the weight or measure; and (B) One person adding the component and another person verifying the addition.",
+      "type": "rule",
+      "plain": "Every weighing and every addition is verified. When people do it by hand, the one who verifies is a different person. For automated work, the text asks for verification and does not say by whom. The strict reading taken here (D0) is that a person verifies it and that the equipment meets its own requirements.",
+      "pair": {
+        "must": "The system must let a weighing or an addition that another person verified be accepted.",
+        "must_not": "A weighing or an addition is never accepted without a check, and nobody checks their own work."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.TwoPerson.twoPerson_must",
+        "must_not": "GmpRules.Part211.TwoPerson.twoPerson_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.TwoPerson.twoPerson_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.TwoPerson.no_self_check",
+          "GmpRules.Part211.TwoPerson.machine_needs_a_person"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Let a second automated system, and no person, verify automated weighing or addition.",
+          "risk": "Both systems share the same wrong setting, and nobody notices that every batch is off.",
+          "control": "Only through the firm's own documented change process: the two systems are independent, each one is calibrated and checked under 111.30 and 111.35, and a person reviews the results of every batch before release."
+        }
+      ],
+      "key": "111.210(h)(3)",
+      "version": "v1",
+      "content_hash": "a02a7a3a32d1",
+      "url": "https://provengmp.org/rules/111/210#111.210(h)(3)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

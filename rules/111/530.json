@@ -1,0 +1,57 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.530",
+  "citation": "21 CFR 111.530",
+  "heading": "When must an investigation be conducted of your manufacturing processes and other batches?",
+  "part": "111",
+  "subpart": "N",
+  "url": "https://provengmp.org/rules/111/530",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.530",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "If the reason for a dietary supplement being returned implicates other batches, you must conduct an investigation of your manufacturing processes and each of those other batches to determine compliance with specifications."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartN"
+  ],
+  "requirements": [
+    {
+      "id": "111.530",
+      "citation": "21 CFR 111.530",
+      "quote": "If the reason for a dietary supplement being returned implicates other batches, you must conduct an investigation of your manufacturing processes and each of those other batches to determine compliance with specifications.",
+      "type": "rule",
+      "plain": "When the reason for a return could be true of other batches too, the firm investigates the process and every one of those batches. The return is not closed until that is done, and while that investigation is open the return does not go back on sale (follows the ProvenGMP baseline). ProvenGMP's strict reading (D0), beyond the regulation's words: a single return is enough; whenever its reason could have come from manufacturing, it implicates the other batches made the same way.",
+      "pair": {
+        "must": "The system must let a return be closed when every batch it points at was investigated.",
+        "must_not": "A return that points at other batches is never closed without investigating the process and each of them, and never goes back on sale while that investigation is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_530_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_530_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_530_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartN.open_investigation_blocks_restock"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Investigate other batches only after a set number of returns for the same reason, or only when the reason is confirmed.",
+          "risk": "A manufacturing failure shared by several batches stays on the market while the firm waits for more returns.",
+          "control": "Only through the firm's own documented change process, with a written trigger, a trend review of every return reason, and quality control personnel's approval of each decision not to investigate."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.530",
+      "version": "v3",
+      "content_hash": "b64f6c11dba8",
+      "url": "https://provengmp.org/rules/111/530#111.530"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

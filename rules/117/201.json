@@ -1,0 +1,312 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.201",
+  "citation": "21 CFR 117.201",
+  "heading": "Modified requirements that apply to a qualified facility",
+  "part": "117",
+  "subpart": "D",
+  "url": "https://provengmp.org/rules/117/201",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.201",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Attestations to be submitted. A qualified facility must submit the following attestations to FDA:",
+    "(1) An attestation that the facility is a qualified facility as defined in § 117.3. For the purpose of determining whether a facility satisfies the definition of qualified facility, the baseline year for calculating the adjustment for inflation is 2011; and",
+    "(2)(i) An attestation that you have identified the potential hazards associated with the food being produced, are implementing preventive controls to address the hazards, and are monitoring the performance of the preventive controls to ensure that such controls are effective; or",
+    "(ii) An attestation that the facility is in compliance with State, local, county, tribal, or other applicable non-Federal food safety law, including relevant laws and regulations of foreign countries, including an attestation based on licenses, inspection reports, certificates, permits, credentials, certification by an appropriate agency (such as a State department of agriculture), or other evidence of oversight.",
+    "(b) Procedure for submission. The attestations required by paragraph (a) of this section must be submitted to FDA by one of the following means:",
+    "(1) Electronic submission. To submit electronically, go to http://www.fda.gov/furls and follow the instructions. This Web site is available from wherever the Internet is accessible, including libraries, copy centers, schools, and Internet cafes. FDA encourages electronic submission.",
+    "(2) Submission by mail. (i) You must use Form FDA 3942a. You may obtain a copy of this form by any of the following mechanisms:",
+    "(A) Download it from http://www.fda.gov/pchfrule;",
+    "(B) Write to the U.S. Food and Drug Administration (HFS-681), 5001 Campus Dr., College Park, MD 20740; or",
+    "(C) Request a copy of this form by phone at 1-800-216-7331 or 301-575-0156.",
+    "(ii) Send a paper Form FDA 3942a to the U.S. Food and Drug Administration (HFS-681), 5001 Campus Dr., College Park, MD 20740. We recommend that you submit a paper copy only if your facility does not have reasonable access to the Internet.",
+    "(c) Frequency of determination of status and submission. (1) A facility must determine and document its status as a qualified facility on an annual basis no later than July 1 of each calendar year.",
+    "(2) The attestations required by paragraph (a) of this section must be:",
+    "(i) Submitted to FDA initially:",
+    "(A) By December 17, 2018, for a facility that begins manufacturing, processing, packing, or holding food before September 17, 2018;",
+    "(B) Before beginning operations, for a facility that begins manufacturing, processing, packing, or holding food after September 17, 2018; or",
+    "(C) By July 31 of the applicable calendar year, when the status of a facility changes from “not a qualified facility” to “qualified facility” based on the annual determination required by paragraph (c)(1) of this section; and",
+    "(ii) Beginning in 2020, submitted to FDA every 2 years during the period beginning on October 1 and ending on December 31.",
+    "(3) When the status of a facility changes from “qualified facility” to “not a qualified facility” based on the annual determination required by paragraph (c)(1) of this section, the facility must notify FDA of that change in status using Form 3942a by July 31 of the applicable calendar year.",
+    "(d) Timeframe for compliance with subparts C and G of this part when the facility status changes to “not a qualified facility.” When the status of a facility changes from “qualified facility” to “not a qualified facility,” the facility must comply with subparts C and G of this part no later than December 31 of the applicable calendar year unless otherwise agreed to by FDA and the facility.",
+    "(e) Notification to consumers. A qualified facility that does not submit attestations under paragraph (a)(2)(i) of this section must provide notification to consumers as to the name and complete business address of the facility where the food was manufactured or processed (including the street address or P.O. box, city, state, and zip code for domestic facilities, and comparable full address information for foreign facilities), as follows:",
+    "(1) If a food packaging label is required, the notification required by paragraph (e) of this section must appear prominently and conspicuously on the label of the food.",
+    "(2) If a food packaging label is not required, the notification required by paragraph (e) of this section must appear prominently and conspicuously, at the point of purchase, on a label, poster, sign, placard, or documents delivered contemporaneously with the food in the normal course of business, or in an electronic notice, in the case of Internet sales.",
+    "(f) Records. (1) A qualified facility must maintain those records relied upon to support the attestations that are required by paragraph (a) of this section.",
+    "(2) The records that a qualified facility must maintain are subject to the requirements of subpart F of this part."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartD"
+  ],
+  "requirements": [
+    {
+      "id": "117.201(a)",
+      "citation": "21 CFR 117.201(a)",
+      "quote": "A qualified facility must submit the following attestations to FDA:",
+      "type": "rule",
+      "plain": "A qualified facility (117.3: a very small business, or one whose sales are mostly to qualified end users and below the dollar limit) is exempt from Subparts C and G only once it has submitted to FDA two attestations: (1) that it is a qualified facility (the inflation adjustment uses 2011 as its baseline year); and (2) either (i) that it has identified the potential hazards in its food, is implementing preventive controls for them, and is monitoring those controls to make sure they work, or (ii) that it complies with State, local, county, tribal, foreign, or other non-Federal food safety law, which may rest on licenses, inspection reports, certificates, permits, or other evidence of oversight. Both routes in (2) are the regulation's own and stay in the rule (ProvenGMP baseline).",
+      "pair": {
+        "must": "A facility that has submitted its status attestation and one of the two (a)(2) attestations must be able to operate under the modified requirements.",
+        "must_not": "No facility ever operates under the qualified facility modified requirements without having submitted both its status attestation and one of the (a)(2) attestations."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_a_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.201(a)",
+      "version": "v2",
+      "content_hash": "228f6b8038ca",
+      "url": "https://provengmp.org/rules/117/201#117.201(a)"
+    },
+    {
+      "id": "117.201(b)",
+      "citation": "21 CFR 117.201(b)",
+      "quote": "The attestations required by paragraph (a) of this section must be submitted to FDA by one of the following means:",
+      "type": "rule",
+      "plain": "The attestations go to FDA either electronically (through FDA's online system, which FDA encourages) or by mail on Form FDA 3942a. Both routes are the regulation's own (D9). FDA recommends paper only where the facility has no reasonable Internet access.",
+      "pair": {
+        "must": "Attestations submitted electronically, or by mail on Form FDA 3942a, must be able to count as submitted.",
+        "must_not": "No attestation ever counts as submitted unless it went electronically or by mail on Form FDA 3942a."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_b_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.201(b)",
+      "version": "v1",
+      "content_hash": "2c62699ebef9",
+      "url": "https://provengmp.org/rules/117/201#117.201(b)"
+    },
+    {
+      "id": "117.201(b)(2)(i)",
+      "citation": "21 CFR 117.201(b)(2)(i)",
+      "quote": "You must use Form FDA 3942a.",
+      "type": "rule",
+      "plain": "A paper submission uses Form FDA 3942a, which can be downloaded from FDA, requested in writing, or requested by phone. A letter in another format does not count.",
+      "pair": {
+        "must": "A mailed submission on Form FDA 3942a must be able to count.",
+        "must_not": "No mailed attestation ever counts unless it is on Form FDA 3942a."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_b_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.201(b)(2)(i)",
+      "version": "v1",
+      "content_hash": "630373574212",
+      "url": "https://provengmp.org/rules/117/201#117.201(b)(2)(i)"
+    },
+    {
+      "id": "117.201(c)(1)",
+      "citation": "21 CFR 117.201(c)(1)",
+      "quote": "A facility must determine and document its status as a qualified facility on an annual basis no later than July 1 of each calendar year.",
+      "type": "rule",
+      "plain": "Every calendar year, by July 1, the facility works out whether it is still a qualified facility and writes the determination down. The strict reading taken here (D0): a facility that has not documented this year's determination by July 1 does not rely on qualified status after that date.",
+      "pair": {
+        "must": "A facility whose status for the year is determined and documented by July 1 must be able to rely on it.",
+        "must_not": "No facility ever relies on qualified status after July 1 of a year without a documented determination of its status for that year."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_c1_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_c1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_c1_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the sales and inventory figures for the three preceding years, and any affiliates', with the determination, since the 117.3 tests are three-year averages."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.201(c)(1)",
+      "version": "v1",
+      "content_hash": "75d2809c43ac",
+      "url": "https://provengmp.org/rules/117/201#117.201(c)(1)"
+    },
+    {
+      "id": "117.201(c)(2)",
+      "citation": "21 CFR 117.201(c)(2)",
+      "quote": "The attestations required by paragraph (a) of this section must be:",
+      "type": "rule",
+      "plain": "The attestations are filed first: by December 17, 2018 for a facility operating before September 17, 2018; before operations begin for a facility starting after that; or by July 31 of the year when the yearly determination changes the facility's status to qualified. After that, beginning in 2020, they are filed again every 2 years, between October 1 and December 31. A facility whose filing is late does not rely on qualified status until it files.",
+      "pair": {
+        "must": "A facility whose initial and 2-yearly attestations were filed on time must be able to rely on qualified status.",
+        "must_not": "No facility ever relies on qualified status while its initial attestation or its latest 2-yearly attestation is late."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_c2_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_c2_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_c2_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Put the October to December filing window of every even year in the compliance calendar."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.201(c)(2)",
+      "version": "v1",
+      "content_hash": "1ecbd1007819",
+      "url": "https://provengmp.org/rules/117/201#117.201(c)(2)"
+    },
+    {
+      "id": "117.201(c)(3)",
+      "citation": "21 CFR 117.201(c)(3)",
+      "quote": "When the status of a facility changes from “qualified facility” to “not a qualified facility” based on the annual determination required by paragraph (c)(1) of this section, the facility must notify FDA of that change in status using Form 3942a by July 31 of the applicable calendar year.",
+      "type": "rule",
+      "plain": "When the yearly determination shows the facility is no longer qualified, it tells FDA on Form 3942a by July 31 of that year.",
+      "pair": {
+        "must": "A facility that lost its status and told FDA on Form 3942a by July 31 must be able to close the change.",
+        "must_not": "No loss of qualified status is ever left unreported to FDA on Form 3942a past July 31 of that year."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_c3_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_c3_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_c3_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.201(c)(3)",
+      "version": "v1",
+      "content_hash": "9b21277455e6",
+      "url": "https://provengmp.org/rules/117/201#117.201(c)(3)"
+    },
+    {
+      "id": "117.201(d)",
+      "citation": "21 CFR 117.201(d)",
+      "quote": "When the status of a facility changes from “qualified facility” to “not a qualified facility,” the facility must comply with subparts C and G of this part no later than December 31 of the applicable calendar year unless otherwise agreed to by FDA and the facility.",
+      "type": "rule",
+      "plain": "A facility that stops being qualified meets all of Subparts C and G (the food safety plan and the supply-chain program) by December 31 of that year, or by another date that FDA and the facility have agreed. An agreed date only moves the deadline: once that date has passed, a facility that still does not comply does not operate.",
+      "pair": {
+        "must": "A facility that lost its status and complies with Subparts C and G, or whose deadline (December 31, or the date FDA agreed) has not yet passed, must be able to keep operating.",
+        "must_not": "No facility that lost qualified status ever operates after its deadline (December 31 of that year, or the date FDA and the facility agreed instead) without complying with Subparts C and G."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_d_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartD.agreed_date_binds",
+          "GmpRules.Part117.SubpartD.dec31_binds"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.201(d)",
+      "version": "v2",
+      "content_hash": "e95d61aac279",
+      "url": "https://provengmp.org/rules/117/201#117.201(d)"
+    },
+    {
+      "id": "117.201(e)",
+      "citation": "21 CFR 117.201(e)",
+      "quote": "A qualified facility that does not submit attestations under paragraph (a)(2)(i) of this section must provide notification to consumers as to the name and complete business address of the facility where the food was manufactured or processed (including the street address or P.O. box, city, state, and zip code for domestic facilities, and comparable full address information for foreign facilities), as follows:",
+      "type": "rule",
+      "plain": "A qualified facility that attested to non-Federal food safety law (route (a)(2)(ii)) instead of to preventive controls tells consumers the name and complete business address of the facility where the food was made: street address or P.O. box, city, state, and zip code (or the full foreign equivalent). A partial address does not count.",
+      "pair": {
+        "must": "Food with a prominent notice of the facility's name and complete address, in the required place, must be able to be sold.",
+        "must_not": "No food from a qualified facility that did not attest under (a)(2)(i) is ever sold without a prominent notice of the facility's name and complete business address in the required place."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_e_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_e_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.201(e)",
+      "version": "v1",
+      "content_hash": "943a09119b5f",
+      "url": "https://provengmp.org/rules/117/201#117.201(e)"
+    },
+    {
+      "id": "117.201(e)(1)",
+      "citation": "21 CFR 117.201(e)(1)",
+      "quote": "If a food packaging label is required, the notification required by paragraph (e) of this section must appear prominently and conspicuously on the label of the food.",
+      "type": "rule",
+      "plain": "When the food needs a packaging label, the notice is on that label, prominent and conspicuous. A sign at the store does not replace it.",
+      "pair": {
+        "must": "A labeled food whose label carries the notice prominently must be able to be sold.",
+        "must_not": "No food that needs a packaging label is ever sold with the notice anywhere but prominently on its label."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_e_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_e_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartD.labeled_food_needs_label_notice"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.201(e)(1)",
+      "version": "v1",
+      "content_hash": "250ec826b657",
+      "url": "https://provengmp.org/rules/117/201#117.201(e)(1)"
+    },
+    {
+      "id": "117.201(e)(2)",
+      "citation": "21 CFR 117.201(e)(2)",
+      "quote": "If a food packaging label is not required, the notification required by paragraph (e) of this section must appear prominently and conspicuously, at the point of purchase, on a label, poster, sign, placard, or documents delivered contemporaneously with the food in the normal course of business, or in an electronic notice, in the case of Internet sales.",
+      "type": "rule",
+      "plain": "When the food needs no packaging label, the notice appears prominently at the point of purchase: on a label, poster, sign, placard, or documents delivered with the food, or in an electronic notice for Internet sales.",
+      "pair": {
+        "must": "An unlabeled food with the notice prominently at the point of purchase must be able to be sold.",
+        "must_not": "No food without a required label is ever sold without the notice appearing prominently at the point of purchase or with the food."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_e_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_e_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.201(e)(2)",
+      "version": "v1",
+      "content_hash": "110763eac17f",
+      "url": "https://provengmp.org/rules/117/201#117.201(e)(2)"
+    },
+    {
+      "id": "117.201(f)(1)",
+      "citation": "21 CFR 117.201(f)(1)",
+      "quote": "A qualified facility must maintain those records relied upon to support the attestations that are required by paragraph (a) of this section.",
+      "type": "rule",
+      "plain": "The facility keeps the records it relied on for its attestations: the sales figures behind its status, and the evidence behind its (a)(2) attestation (hazard and control records, or licenses, inspection reports, and permits).",
+      "pair": {
+        "must": "An attestation whose supporting records are kept must be able to stand.",
+        "must_not": "No attestation is ever submitted or relied on while the records behind it are not kept."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_201_f1_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_201_f1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_201_f1_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.201(f)(1)",
+      "version": "v1",
+      "content_hash": "2c375e12e808",
+      "url": "https://provengmp.org/rules/117/201#117.201(f)(1)"
+    },
+    {
+      "id": "117.201(f)(2)",
+      "citation": "21 CFR 117.201(f)(2)",
+      "quote": "The records that a qualified facility must maintain are subject to the requirements of subpart F of this part.",
+      "type": "scope",
+      "plain": "These records follow the record rules of Subpart F, including their contents (117.305) and retention (117.315).",
+      "status": "machine_checked",
+      "key": "117.201(f)(2)",
+      "version": "v1",
+      "content_hash": "6cf853b242d8",
+      "url": "https://provengmp.org/rules/117/201#117.201(f)(2)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

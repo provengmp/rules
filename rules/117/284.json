@@ -1,0 +1,36 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.284",
+  "citation": "21 CFR 117.284",
+  "heading": "Final agency action",
+  "part": "117",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/117/284",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.284",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Confirmation of a withdrawal order by the presiding officer is considered a final agency action for purposes of 5 U.S.C. 702."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "117.284",
+      "citation": "21 CFR 117.284",
+      "quote": "Confirmation of a withdrawal order by the presiding officer is considered a final agency action for purposes of 5 U.S.C. 702.",
+      "type": "scope",
+      "plain": "Once the presiding officer confirms a withdrawal order, it is final agency action, so the facility may seek review in court under 5 U.S.C. 702. It places no duty on the firm.",
+      "status": "machine_checked",
+      "key": "117.284",
+      "version": "v1",
+      "content_hash": "c9aa6df0d33b",
+      "url": "https://provengmp.org/rules/117/284#117.284"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

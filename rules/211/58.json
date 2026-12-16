@@ -1,0 +1,57 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.58",
+  "citation": "21 CFR 211.58",
+  "heading": "Maintenance",
+  "part": "211",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/211/58",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.58",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Any building used in the manufacture, processing, packing, or holding of a drug product shall be maintained in a good state of repair."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "211.58",
+      "citation": "21 CFR 211.58",
+      "quote": "Any building used in the manufacture, processing, packing, or holding of a drug product shall be maintained in a good state of repair.",
+      "type": "judgment",
+      "plain": "Buildings are kept in good repair: no leaking roofs, peeling paint, cracked floors, broken ceiling tiles, or doors that do not close. The strict reading taken here (D0) is that every known defect has an owner and a due date, and a defect above or beside exposed product is dealt with before work goes on there.",
+      "decider": "Quality control unit, with facilities management",
+      "evidence": [
+        "Scheduled building inspections and their findings",
+        "The list of open repairs, how old each one is, and which are in production or storage areas",
+        "The quality control unit's assessment of any defect near exposed product or materials"
+      ],
+      "settles_into": {
+        "firm_decides": "How often buildings are inspected, the classes of defect by how close they are to product, and the longest time each class may stay open.",
+        "hard_rule": "Every known defect has {an owner} and {a due date within its class limit}; no open-product work goes on in an area with an open defect above or beside exposed product.",
+        "signals": [
+          "repairs past their due date",
+          "defects found above or beside exposed product",
+          "contamination traced to building condition"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "The open question already names the metric: the longest time to repair, set by how close the defect is to product."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.58",
+      "version": "v2",
+      "content_hash": "7ded2180de23",
+      "url": "https://provengmp.org/rules/211/58#211.58"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

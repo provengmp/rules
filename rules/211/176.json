@@ -1,0 +1,74 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.176",
+  "citation": "21 CFR 211.176",
+  "heading": "Penicillin contamination",
+  "part": "211",
+  "subpart": "I",
+  "url": "https://provengmp.org/rules/211/176",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.176",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "If a reasonable possibility exists that a non-penicillin drug product has been exposed to cross-contamination with penicillin, the non-penicillin drug product shall be tested for the presence of penicillin. Such drug product shall not be marketed if detectable levels are found when tested according to procedures specified in ‘Procedures for Detecting and Measuring Penicillin Contamination in Drugs,’ which is incorporated by reference. Copies are available from the Division of Research and Testing (HFD-470), Center for Drug Evaluation and Research, Food and Drug Administration, 5001 Campus Dr., College Park, MD 20740, or available for inspection at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.Laboratory"
+  ],
+  "requirements": [
+    {
+      "id": "211.176-1",
+      "citation": "21 CFR 211.176",
+      "quote": "If a reasonable possibility exists that a non-penicillin drug product has been exposed to cross-contamination with penicillin, the non-penicillin drug product shall be tested for the presence of penicillin.",
+      "type": "rule",
+      "plain": "If penicillin could reasonably have reached another product, that product is tested for penicillin before it can be sold. A tiny amount can cause a severe reaction in someone who is allergic.",
+      "pair": {
+        "must": "The system must let a lot be marketed when it was tested and no penicillin was found, or when there was no reasonable possibility of exposure.",
+        "must_not": "A lot that may have been exposed to penicillin is never marketed untested."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_176_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_176_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_176_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Laboratory.untested_exposure_waits"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.176-1",
+      "version": "v1",
+      "content_hash": "6a6f7d6ccd66",
+      "url": "https://provengmp.org/rules/211/176#211.176-1"
+    },
+    {
+      "id": "211.176-2",
+      "citation": "21 CFR 211.176",
+      "quote": "Such drug product shall not be marketed if detectable levels are found when tested according to procedures specified in ‘Procedures for Detecting and Measuring Penicillin Contamination in Drugs,’ which is incorporated by reference.",
+      "type": "rule",
+      "plain": "If the test finds any penicillin, the lot is not sold. There is no safe amount in the rule: what counts is whether the named test procedures can detect it.",
+      "pair": {
+        "must": "The system must let a lot be marketed when it was tested and no penicillin was found.",
+        "must_not": "A lot in which penicillin was detected is never marketed."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Laboratory.r211_176_must",
+        "must_not": "GmpRules.Part211.Laboratory.r211_176_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Laboratory.r211_176_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Laboratory.detected_is_never_marketed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.176-2",
+      "version": "v1",
+      "content_hash": "ddf7fb117d9d",
+      "url": "https://provengmp.org/rules/211/176#211.176-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.310",
+  "citation": "21 CFR 117.310",
+  "heading": "Additional requirements applying to the food safety plan",
+  "part": "117",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/117/310",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.310",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "The owner, operator, or agent in charge of the facility must sign and date the food safety plan:",
+    "(a) Upon initial completion; and",
+    "(b) Upon any modification."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "117.310",
+      "citation": "21 CFR 117.310",
+      "quote": "The owner, operator, or agent in charge of the facility must sign and date the food safety plan:",
+      "type": "rule",
+      "plain": "The owner, operator, or agent in charge of the facility signs and dates the food safety plan when it is first completed and again on every change. The strict reading taken here (D0): a version of the plan is not in force until it carries that signature and date; a PCQI's signature alone does not meet this rule.",
+      "pair": {
+        "must": "A version of the plan signed and dated by the owner, operator, or agent in charge must be able to be put in force.",
+        "must_not": "No version of the food safety plan, first or modified, is ever put in force without the signature and date of the owner, operator, or agent in charge."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartF.r117_310_must",
+        "must_not": "GmpRules.Part117.SubpartF.r117_310_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartF.r117_310_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.310",
+      "version": "v1",
+      "content_hash": "acf97b4f000a",
+      "url": "https://provengmp.org/rules/117/310#117.310"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

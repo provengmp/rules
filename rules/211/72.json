@@ -1,0 +1,135 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.72",
+  "citation": "21 CFR 211.72",
+  "heading": "Filters",
+  "part": "211",
+  "subpart": "D",
+  "url": "https://provengmp.org/rules/211/72",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.72",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Filters for liquid filtration used in the manufacture, processing, or packing of injectable drug products intended for human use shall not release fibers into such products. Fiber-releasing filters may be used when it is not possible to manufacture such products without the use of these filters. If use of a fiber-releasing filter is necessary, an additional nonfiber-releasing filter having a maximum nominal pore size rating of 0.2 micron (0.45 micron if the manufacturing conditions so dictate) shall subsequently be used to reduce the content of particles in the injectable drug product. The use of an asbestos-containing filter is prohibited."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab",
+    "GmpRules.Part211.S211_72"
+  ],
+  "requirements": [
+    {
+      "id": "211.72-1",
+      "citation": "21 CFR 211.72",
+      "quote": "Filters for liquid filtration used in the manufacture, processing, or packing of injectable drug products intended for human use shall not release fibers into such products.",
+      "type": "rule",
+      "plain": "Filters used for injectable drugs for people do not shed fibers into the product. A fiber is a particle at least three times as long as it is wide (follows the ProvenGMP baseline on the definition of 'fiber' in 210.3). The only exception is the next requirement, 211.72-2.",
+      "pair": {
+        "must": "The system must let an injectable be filtered through filters that release no fibers and contain no asbestos.",
+        "must_not": "An injectable for human use is never filtered through a fiber-releasing filter unless every condition of the exception is met."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_72.r211_72_must",
+        "must_not": "GmpRules.Part211.S211_72.r211_72_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_72.r211_72_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.72-1",
+      "version": "v2",
+      "content_hash": "f5d288e153de",
+      "url": "https://provengmp.org/rules/211/72#211.72-1"
+    },
+    {
+      "id": "211.72-2",
+      "citation": "21 CFR 211.72",
+      "quote": "Fiber-releasing filters may be used when it is not possible to manufacture such products without the use of these filters.",
+      "type": "rule",
+      "plain": "A fiber-releasing filter is used only when the product cannot be made without it. 'Not possible' is read strictly (D0): the firm shows in writing that no other filter works. Cost and convenience do not count.",
+      "pair": {
+        "must": "The system must let a fiber-releasing filter be used when its necessity is shown in writing and a safe filter follows it.",
+        "must_not": "A fiber-releasing filter is never used without a written showing that the product cannot be made without it."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_72.r211_72_must",
+        "must_not": "GmpRules.Part211.S211_72.fiber_filter_conditions",
+        "do_nothing_fails": "GmpRules.Part211.S211_72.r211_72_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.72-2",
+      "version": "v1",
+      "content_hash": "1fd404902f4d",
+      "url": "https://provengmp.org/rules/211/72#211.72-2"
+    },
+    {
+      "id": "211.72-3",
+      "citation": "21 CFR 211.72",
+      "quote": "If use of a fiber-releasing filter is necessary, an additional nonfiber-releasing filter having a maximum nominal pore size rating of 0.2 micron (0.45 micron if the manufacturing conditions so dictate) shall subsequently be used to reduce the content of particles in the injectable drug product.",
+      "type": "rule",
+      "plain": "When a fiber-releasing filter has to be used, another filter comes after it. That last filter releases no fibers itself and has pores of 0.2 micron or smaller (0.45 micron or smaller where the manufacturing conditions are shown in writing to dictate it; see 211.72-pore and the ProvenGMP baseline). Order matters: a fine filter placed before the fiber-releasing one does not help.",
+      "pair": {
+        "must": "The system must let the product be filtered when a 0.2 micron filter that releases no fibers comes last.",
+        "must_not": "A fiber-releasing filter is never used unless a filter that releases no fibers, rated 0.2 micron or finer (or 0.45 micron or finer where the conditions are shown to dictate it), comes after it as the last filter."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_72.r211_72_must",
+        "must_not": "GmpRules.Part211.S211_72.fiber_filter_conditions",
+        "do_nothing_fails": "GmpRules.Part211.S211_72.r211_72_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.72-3",
+      "version": "v3",
+      "content_hash": "d2147efc37aa",
+      "url": "https://provengmp.org/rules/211/72#211.72-3"
+    },
+    {
+      "id": "211.72-pore",
+      "citation": "21 CFR 211.72",
+      "quote": "a maximum nominal pore size rating of 0.2 micron (0.45 micron if the manufacturing conditions so dictate)",
+      "type": "metric",
+      "plain": "The filter after a fiber-releasing one is rated 0.2 micron or smaller, or 0.45 micron or smaller when the manufacturing conditions so dictate. The 0.45 route is the regulation's own, so it is part of the rule and needs no change control (ProvenGMP baseline). The strict reading of 'so dictate' (D0): the firm shows in writing, approved by the quality control unit, the manufacturing condition that rules out 0.2 micron for that product (for example, the liquid is too thick to pass); without that showing, 0.2 micron applies (point_four_five_needs_conditions).",
+      "measure": "The maximum nominal pore size rating of the last filter, in microns",
+      "threshold": "0.2 micron or smaller; 0.45 micron or smaller where the manufacturing conditions are shown in writing to dictate it",
+      "lean": {
+        "fine_enough": "GmpRules.Part211.S211_72.FineEnough",
+        "example": "GmpRules.Part211.S211_72.point_four_five_needs_conditions"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "A 0.45 micron filter lets more and larger particles through to an injected product and does not hold back the smallest bacteria. Keep particle test results with the 0.45 micron filter beside the written showing, and look again at the showing when the formula or the process changes."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.72-pore",
+      "version": "v3",
+      "content_hash": "e75b9f666161",
+      "url": "https://provengmp.org/rules/211/72#211.72-pore"
+    },
+    {
+      "id": "211.72-asbestos",
+      "citation": "21 CFR 211.72",
+      "quote": "The use of an asbestos-containing filter is prohibited.",
+      "type": "rule",
+      "plain": "No filter that contains asbestos is used, anywhere in the process, for any reason. The exception for fiber-releasing filters does not reach asbestos.",
+      "pair": {
+        "must": "The system must let an injectable be filtered through filters that meet the rule, so banning asbestos does not stop filtration.",
+        "must_not": "A set of filters with even one asbestos-containing filter in it is never used."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_72.r211_72_must",
+        "must_not": "GmpRules.Part211.S211_72.asbestos_always_refused",
+        "do_nothing_fails": "GmpRules.Part211.S211_72.r211_72_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.72-asbestos",
+      "version": "v1",
+      "content_hash": "60d45a7e4e8e",
+      "url": "https://provengmp.org/rules/211/72#211.72-asbestos"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

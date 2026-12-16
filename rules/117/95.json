@@ -1,0 +1,198 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.95",
+  "citation": "21 CFR 117.95",
+  "heading": "Holding and distribution of human food by-products for use as animal food",
+  "part": "117",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/117/95",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.95",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Human food by-products held for distribution as animal food without additional manufacturing or processing by the human food processor, as identified in § 507.12 of this chapter, must be held under conditions that will protect against contamination, including the following:",
+    "(1) Containers and equipment used to convey or hold human food by-products for use as animal food before distribution must be designed, constructed of appropriate material, cleaned as necessary, and maintained to protect against the contamination of human food by-products for use as animal food;",
+    "(2) Human food by-products for use as animal food held for distribution must be held in a way to protect against contamination from sources such as trash; and",
+    "(3) During holding, human food by-products for use as animal food must be accurately identified.",
+    "(b) Labeling that identifies the by-product by the common or usual name must be affixed to or accompany human food by-products for use as animal food when distributed.",
+    "(c) Shipping containers (e.g., totes, drums, and tubs) and bulk vehicles used to distribute human food by-products for use as animal food must be examined prior to use to protect against contamination of the human food by-products for use as animal food from the container or vehicle when the facility is responsible for transporting the human food by-products for use as animal food itself or arranges with a third party to transport the human food by-products for use as animal food."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Holding"
+  ],
+  "requirements": [
+    {
+      "id": "117.95(a)",
+      "citation": "21 CFR 117.95(a)",
+      "quote": "Human food by-products held for distribution as animal food without additional manufacturing or processing by the human food processor, as identified in § 507.12 of this chapter, must be held under conditions that will protect against contamination, including the following:",
+      "type": "judgment",
+      "plain": "A human food plant that sends its by-products (peels, trimmings, spent grain, bakery waste and the like) straight to animal feed, without processing them further itself (the 507.12 route), holds them under conditions that protect them against contamination. The three paragraphs below are part of what those conditions must include, not the whole of it.",
+      "decider": "The person the firm makes responsible for by-product handling, with the food safety function's approval of the written holding conditions",
+      "evidence": [
+        "Each by-product stream, where it is collected and held, and for how long",
+        "What could contaminate it in holding: trash, chemicals, pests, glass, metal, other waste streams",
+        "Inspection records of by-product holding areas and containers"
+      ],
+      "settles_into": {
+        "firm_decides": "For each by-product stream: where and in what it is held, how it is kept apart from trash and other waste, the longest it may be held, and how holding areas are inspected.",
+        "hard_rule": "{by-product} is held only in {designated containers or area}, apart from trash and {other waste}, for no more than {hours or days}, and the area is inspected every {interval}.",
+        "signals": [
+          "animal feed customers reporting foreign material or spoilage",
+          "trash or chemical containers found in by-product holding areas",
+          "pest activity at by-product holding"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.95(a)",
+      "version": "v1",
+      "content_hash": "cbb7781af74d",
+      "url": "https://provengmp.org/rules/117/95#117.95(a)"
+    },
+    {
+      "id": "117.95(a)(1)",
+      "citation": "21 CFR 117.95(a)(1)",
+      "quote": "Containers and equipment used to convey or hold human food by-products for use as animal food before distribution must be designed, constructed of appropriate material, cleaned as necessary, and maintained to protect against the contamination of human food by-products for use as animal food;",
+      "type": "judgment",
+      "plain": "Containers and equipment that carry or hold by-products before they leave are designed, built of suitable material, cleaned as necessary, and maintained so they do not contaminate the by-product. The regulation does not itself require dedicated containers. The strict reading taken here (D0) is that containers are dedicated to by-products and a container that has ever held trash or chemicals is never used for them, because such a container can carry residue that cleaning does not remove. Using a shared or former trash or chemical container after cleaning is the variation point below.",
+      "decider": "The person responsible for by-product handling, with maintenance",
+      "evidence": [
+        "The containers and conveyors in use, and what they are made of",
+        "Cleaning and maintenance records for them",
+        "Whether any container is shared with trash, chemicals or other waste"
+      ],
+      "settles_into": {
+        "firm_decides": "Which containers and equipment are approved for by-products, how often each is cleaned and inspected, and what condition takes one out of service.",
+        "hard_rule": "By-products are conveyed and held only in {approved containers and equipment}, each cleaned every {interval} and inspected before use; a container that is damaged, dirty, or has held trash or chemicals is not used.",
+        "signals": [
+          "damaged or corroded by-product containers",
+          "residue or foreign material found in containers before filling"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Use a container or piece of equipment for by-products that is shared with other uses, or that once held trash or chemicals, after cleaning it.",
+          "risk": "Chemical residue or trash contamination survives the cleaning and reaches animal feed; a shared container is filled with by-product before it is cleaned.",
+          "control": "Only through the firm's own documented change process: a written list of which containers may be shared and what they may have held (never pesticides or other toxic chemicals), a written cleaning method shown to remove the residue, and an inspection recorded before each by-product use."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "Mark by-product containers by color or label so they cannot be swapped with trash bins; the most common failure is a trash bin pressed into by-product service."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.95(a)(1)",
+      "version": "v2",
+      "content_hash": "329eefec1a45",
+      "url": "https://provengmp.org/rules/117/95#117.95(a)(1)"
+    },
+    {
+      "id": "117.95(a)(2)",
+      "citation": "21 CFR 117.95(a)(2)",
+      "quote": "Human food by-products for use as animal food held for distribution must be held in a way to protect against contamination from sources such as trash; and",
+      "type": "judgment",
+      "plain": "By-products waiting for distribution are held so trash and other sources cannot contaminate them: apart from trash, covered where that is needed, and away from chemicals and pests.",
+      "decider": "The person responsible for by-product handling",
+      "evidence": [
+        "Where by-products are held relative to trash, compactors, chemicals and drains",
+        "Whether holding containers are covered, and whether they need to be",
+        "Inspection records of the holding area"
+      ],
+      "settles_into": {
+        "firm_decides": "The minimum separation from trash and other sources, which by-products must be covered, and how the area is checked.",
+        "hard_rule": "By-products are held at least {distance or barrier} from trash and {other sources}, covered when {condition}, and the area is checked every {interval}.",
+        "signals": [
+          "trash found in by-product containers",
+          "complaints from feed customers about foreign material"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.95(a)(2)",
+      "version": "v1",
+      "content_hash": "8faa6ae72bee",
+      "url": "https://provengmp.org/rules/117/95#117.95(a)(2)"
+    },
+    {
+      "id": "117.95(a)(3)",
+      "citation": "21 CFR 117.95(a)(3)",
+      "quote": "During holding, human food by-products for use as animal food must be accurately identified.",
+      "type": "rule",
+      "plain": "Every by-product in holding is identified, and the identification matches what is actually in the container or area. Nothing goes into by-product holding unidentified.",
+      "pair": {
+        "must": "An accurately identified by-product must be able to be placed in holding.",
+        "must_not": "No by-product is ever placed in holding without an identification that matches what it is."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Holding.r117_95_a3_must",
+        "must_not": "GmpRules.Part117.Holding.r117_95_a3_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Holding.r117_95_a3_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.95(a)(3)",
+      "version": "v1",
+      "content_hash": "4d05540ec7ba",
+      "url": "https://provengmp.org/rules/117/95#117.95(a)(3)"
+    },
+    {
+      "id": "117.95(b)",
+      "citation": "21 CFR 117.95(b)",
+      "quote": "Labeling that identifies the by-product by the common or usual name must be affixed to or accompany human food by-products for use as animal food when distributed.",
+      "type": "rule",
+      "plain": "No by-product leaves for animal feed without labeling, on it or travelling with it, that names it by its common or usual name (for example \"brewers spent grain\" or \"bakery waste\", not just \"feed\").",
+      "pair": {
+        "must": "A by-product whose labeling names it by its common or usual name must be able to be distributed.",
+        "must_not": "No by-product is distributed without labeling, affixed or accompanying, that identifies it by its common or usual name."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Holding.r117_95_b_must",
+        "must_not": "GmpRules.Part117.Holding.r117_95_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Holding.r117_95_b_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Adding \"not for human consumption\" to the by-product's labeling is not required by 117.95(b), but it guards against a load being diverted to food use."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.95(b)",
+      "version": "v1",
+      "content_hash": "49c7748d7782",
+      "url": "https://provengmp.org/rules/117/95#117.95(b)"
+    },
+    {
+      "id": "117.95(c)",
+      "citation": "21 CFR 117.95(c)",
+      "quote": "Shipping containers (e.g., totes, drums, and tubs) and bulk vehicles used to distribute human food by-products for use as animal food must be examined prior to use to protect against contamination of the human food by-products for use as animal food from the container or vehicle when the facility is responsible for transporting the human food by-products for use as animal food itself or arranges with a third party to transport the human food by-products for use as animal food.",
+      "type": "rule",
+      "plain": "When the facility hauls its by-products itself or arranges the haulage, every tote, drum, tub, or bulk vehicle is examined before it is loaded, and it is loaded only if the examination found it will not contaminate the by-product. When the buyer collects with its own vehicle and the facility arranges nothing, the duty sits with the buyer.",
+      "pair": {
+        "must": "A container or vehicle that was examined and found fit must be able to be loaded.",
+        "must_not": "When the facility transports or arranges transport, nothing is loaded into a container or vehicle that was not examined before use and found fit."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Holding.r117_95_c_must",
+        "must_not": "GmpRules.Part117.Holding.r117_95_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Holding.r117_95_c_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Record each pre-loading examination (container or vehicle, what was checked, who, when), so a later contamination complaint can be traced to the load."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.95(c)",
+      "version": "v1",
+      "content_hash": "864ea9b40ac8",
+      "url": "https://provengmp.org/rules/117/95#117.95(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

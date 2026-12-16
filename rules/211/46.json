@@ -1,0 +1,180 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.46",
+  "citation": "21 CFR 211.46",
+  "heading": "Ventilation, air filtration, air heating and cooling",
+  "part": "211",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/211/46",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.46",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Adequate ventilation shall be provided.",
+    "(b) Equipment for adequate control over air pressure, micro-organisms, dust, humidity, and temperature shall be provided when appropriate for the manufacture, processing, packing, or holding of a drug product.",
+    "(c) Air filtration systems, including prefilters and particulate matter air filters, shall be used when appropriate on air supplies to production areas. If air is recirculated to production areas, measures shall be taken to control recirculation of dust from production. In areas where air contamination occurs during production, there shall be adequate exhaust systems or other systems adequate to control contaminants.",
+    "(d) Air-handling systems for the manufacture, processing, and packing of penicillin shall be completely separate from those for other drug products for human use."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_46",
+    "GmpRules.Part211.Penicillin"
+  ],
+  "requirements": [
+    {
+      "id": "211.46(a)",
+      "citation": "21 CFR 211.46(a)",
+      "quote": "Adequate ventilation shall be provided.",
+      "type": "judgment",
+      "plain": "There is enough fresh or treated air for the people, the product, and the process.",
+      "decider": "Quality control unit, with engineering",
+      "evidence": [
+        "Ventilation design for each area, including air changes",
+        "Airflow measurements, and complaints of heat, odor, or dust"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area, the ventilation it needs (for example air changes per hour) and how often airflow is measured.",
+        "hard_rule": "No {area} is used while its measured ventilation is below {the firm's set rate}, measured at least every {interval}.",
+        "signals": [
+          "complaints of heat, odor, or dust",
+          "airflow measurements below the set rate"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.46(a)",
+      "version": "v2",
+      "content_hash": "f448837a0a3c",
+      "url": "https://provengmp.org/rules/211/46#211.46(a)"
+    },
+    {
+      "id": "211.46(b)",
+      "citation": "21 CFR 211.46(b)",
+      "quote": "Equipment for adequate control over air pressure, micro-organisms, dust, humidity, and temperature shall be provided when appropriate for the manufacture, processing, packing, or holding of a drug product.",
+      "type": "judgment",
+      "plain": "For each area and product, someone decides which of five things need control (air pressure, microorganisms, dust, humidity, and temperature) and provides equipment that controls them well enough. The strict reading taken here (D0) is that all five are considered for every area, and each one left uncontrolled has a written reason.",
+      "decider": "Quality control unit, with engineering",
+      "evidence": [
+        "A written assessment of all five factors for each area, with the reason for any left uncontrolled",
+        "Product and material requirements (moisture-sensitive, heat-sensitive, sterile)",
+        "Qualification of the air-handling equipment, and monitoring records with alarm limits"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area, which of air pressure, microorganisms, dust, humidity, and temperature are controlled, the limits for each, and the written reason for any left uncontrolled.",
+        "hard_rule": "No {product} is made, processed, packed, or held in {area} while {a controlled factor} is outside {its limit}; an excursion is a deviation.",
+        "signals": [
+          "alarm excursions",
+          "product failures linked to moisture, heat, or particles"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.46(b)",
+      "version": "v2",
+      "content_hash": "82216305f0d9",
+      "url": "https://provengmp.org/rules/211/46#211.46(b)"
+    },
+    {
+      "id": "211.46(c)-1",
+      "citation": "21 CFR 211.46(c)",
+      "quote": "Air filtration systems, including prefilters and particulate matter air filters, shall be used when appropriate on air supplies to production areas.",
+      "type": "judgment",
+      "plain": "Air going to production areas is filtered when the product or process needs it. The strict reading taken here (D0) is that every production area's air supply is filtered unless a written reason says it does not need to be.",
+      "decider": "Quality control unit, with engineering",
+      "evidence": [
+        "The cleanliness each production area needs, and the filter grade chosen for it",
+        "Filter change and integrity-test records",
+        "Pressure drop across the filters, compared with the limit for changing them"
+      ],
+      "settles_into": {
+        "firm_decides": "For each production area's air supply, the filter grade, the integrity-test frequency, and the pressure-drop limit at which filters are changed, or the written reason the area needs no filtration.",
+        "hard_rule": "No production area runs on an air supply whose filters are not {the grade the firm set}, have failed integrity testing, or exceed {pressure-drop limit}.",
+        "signals": [
+          "filter integrity failures",
+          "pressure drop at or over the limit",
+          "particle counts rising"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.46(c)-1",
+      "version": "v2",
+      "content_hash": "f02c0fcddfaf",
+      "url": "https://provengmp.org/rules/211/46#211.46(c)-1"
+    },
+    {
+      "id": "211.46(c)-2",
+      "citation": "21 CFR 211.46(c)",
+      "quote": "If air is recirculated to production areas, measures shall be taken to control recirculation of dust from production.",
+      "type": "rule",
+      "plain": "Air from inside the plant goes back to a production area only while a dust-control measure (such as a filter on the return air) is in place and working. If the measure fails, recirculation stops until it is fixed.",
+      "pair": {
+        "must": "The system must let recirculated air be supplied while the dust control is working.",
+        "must_not": "Recirculated air never reaches a production area while the dust-control measure is missing or not working."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_46.r211_46_c_recirculation_must",
+        "must_not": "GmpRules.Part211.S211_46.r211_46_c_recirculation_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_46.r211_46_c_recirculation_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.46(c)-2",
+      "version": "v1",
+      "content_hash": "e25aa096c537",
+      "url": "https://provengmp.org/rules/211/46#211.46(c)-2"
+    },
+    {
+      "id": "211.46(c)-3",
+      "citation": "21 CFR 211.46(c)",
+      "quote": "In areas where air contamination occurs during production, there shall be adequate exhaust systems or other systems adequate to control contaminants.",
+      "type": "judgment",
+      "plain": "Where production puts dust, vapor, or other contaminants into the air (for example, dispensing, milling, or coating), an exhaust or another system removes or contains them well enough to protect other products.",
+      "decider": "Quality control unit, with engineering",
+      "evidence": [
+        "A list of the operations that release contaminants into the air",
+        "Capture tests or airborne-dust measurements while each operation runs",
+        "Cross-contamination results and cleaning findings in neighboring areas"
+      ],
+      "settles_into": {
+        "firm_decides": "The operations that release contaminants into the air, the exhaust or containment system for each, and the capture or airborne measurement that shows it works.",
+        "hard_rule": "No {operation that releases airborne contaminants} runs unless {its exhaust or containment system} is operating and {its capture test or airborne measurement} is within {limit}.",
+        "signals": [
+          "cross-contamination found in neighboring areas",
+          "airborne dust above the limit during an operation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.46(c)-3",
+      "version": "v2",
+      "content_hash": "99ddbc4232a5",
+      "url": "https://provengmp.org/rules/211/46#211.46(c)-3"
+    },
+    {
+      "id": "211.46(d)",
+      "citation": "21 CFR 211.46(d)",
+      "quote": "Air-handling systems for the manufacture, processing, and packing of penicillin shall be completely separate from those for other drug products for human use.",
+      "type": "rule",
+      "plain": "An air-handling system that serves penicillin never serves any other human drug. 'Completely separate' is read strictly (D0): no shared fans, ducts, returns, or filters, and a system once used for penicillin does not later serve another human drug. This stands beside 211.42(d), which separates the facilities.",
+      "pair": {
+        "must": "The system must let an air-handling system that has never served another human drug serve penicillin.",
+        "must_not": "No air-handling system ever serves both penicillin and another drug product for human use, at the same time or one after the other."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Penicillin.penicillin_must",
+        "must_not": "GmpRules.Part211.Penicillin.penicillin_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Penicillin.penicillin_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Penicillin.new_facility_never_mixed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.46(d)",
+      "version": "v1",
+      "content_hash": "63afebb086f6",
+      "url": "https://provengmp.org/rules/211/46#211.46(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

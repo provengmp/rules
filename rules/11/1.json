@@ -1,0 +1,283 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.1",
+  "citation": "21 CFR 11.1",
+  "heading": "Scope",
+  "part": "11",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/11/1",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.1",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "(a) The regulations in this part set forth the criteria under which the agency considers electronic records, electronic signatures, and handwritten signatures executed to electronic records to be trustworthy, reliable, and generally equivalent to paper records and handwritten signatures executed on paper.",
+    "(b) This part applies to records in electronic form that are created, modified, maintained, archived, retrieved, or transmitted, under any records requirements set forth in agency regulations. This part also applies to electronic records submitted to the agency under requirements of the Federal Food, Drug, and Cosmetic Act and the Public Health Service Act, even if such records are not specifically identified in agency regulations. However, this part does not apply to paper records that are, or have been, transmitted by electronic means.",
+    "(c) Where electronic signatures and their associated electronic records meet the requirements of this part, the agency will consider the electronic signatures to be equivalent to full handwritten signatures, initials, and other general signings as required by agency regulations, unless specifically excepted by regulation(s) effective on or after August 20, 1997.",
+    "(d) Electronic records that meet the requirements of this part may be used in lieu of paper records, in accordance with § 11.2, unless paper records are specifically required.",
+    "(e) Computer systems (including hardware and software), controls, and attendant documentation maintained under this part shall be readily available for, and subject to, FDA inspection.",
+    "(f) This part does not apply to records required to be established or maintained by §§ 1.326 through 1.368 of this chapter. Records that satisfy the requirements of part 1, subpart J of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+    "(g) This part does not apply to electronic signatures obtained under § 101.11(d) of this chapter.",
+    "(h) This part does not apply to electronic signatures obtained under § 101.8(d) of this chapter.",
+    "(i) This part does not apply to records required to be established or maintained by part 117 of this chapter. Records that satisfy the requirements of part 117 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+    "(j) This part does not apply to records required to be established or maintained by part 507 of this chapter. Records that satisfy the requirements of part 507 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+    "(k) This part does not apply to records required to be established or maintained by part 112 of this chapter. Records that satisfy the requirements of part 112 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+    "(l) This part does not apply to records required to be established or maintained by subpart L of part 1 of this chapter. Records that satisfy the requirements of subpart L of part 1 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+    "(m) This part does not apply to records required to be established or maintained by subpart M of part 1 of this chapter. Records that satisfy the requirements of subpart M of part 1 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+    "(n) This part does not apply to records required to be established or maintained by subpart O of part 1 of this chapter. Records that satisfy the requirements of subpart O of part 1 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+    "(o) This part does not apply to records required to be established or maintained by part 121 of this chapter. Records that satisfy the requirements of part 121 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+    "(p) This part does not apply to records required to be established or maintained by subpart R of part 1 of this chapter. Records that satisfy the requirements of subpart R of part 1 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab11",
+    "GmpRules.Part11.S11_1"
+  ],
+  "requirements": [
+    {
+      "id": "11.1(a)",
+      "citation": "21 CFR 11.1(a)",
+      "quote": "The regulations in this part set forth the criteria under which the agency considers electronic records, electronic signatures, and handwritten signatures executed to electronic records to be trustworthy, reliable, and generally equivalent to paper records and handwritten signatures executed on paper.",
+      "type": "scope",
+      "plain": "Part 11 sets the conditions under which FDA treats electronic records, electronic signatures, and handwritten signatures applied to electronic records as trustworthy, reliable, and equal to paper records signed by hand. Part 11 is not a product rule: its duties attach to computer systems and signatures, and it applies to drugs, dietary supplements and cosmetics alike wherever a required record or signature is electronic.",
+      "status": "machine_checked",
+      "key": "11.1(a)",
+      "version": "v1",
+      "content_hash": "bda58d54017d",
+      "url": "https://provengmp.org/rules/11/1#11.1(a)"
+    },
+    {
+      "id": "11.1(b)",
+      "citation": "21 CFR 11.1(b)",
+      "quote": "This part applies to records in electronic form that are created, modified, maintained, archived, retrieved, or transmitted, under any records requirements set forth in agency regulations. This part also applies to electronic records submitted to the agency under requirements of the Federal Food, Drug, and Cosmetic Act and the Public Health Service Act, even if such records are not specifically identified in agency regulations. However, this part does not apply to paper records that are, or have been, transmitted by electronic means.",
+      "type": "scope",
+      "plain": "Part 11 applies to every record that an FDA regulation requires (the 'predicate rule', such as Part 211, Part 111 or Part 701) whenever it is created, changed, kept, archived, retrieved or sent in electronic form, and to every electronic record submitted to FDA under the FD&C Act or the Public Health Service Act. A paper record that is only faxed or scanned and sent is outside it. Strict reading used here (D0): a required record that exists in electronic form is in scope even when the firm also prints and signs a paper copy (a 'hybrid' record), because the electronic version can still be changed, lost or relied on.",
+      "lean": {
+        "extra": [
+          "GmpRules.Part11.S11_1.required_electronic_in_scope",
+          "GmpRules.Part11.S11_1.faxed_paper_outside",
+          "GmpRules.Part11.S11_1.unrequired_outside",
+          "GmpRules.Part11.S11_1.submission_in_scope"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Start from the predicate rules, not from the computer systems: list every record your GMP regulation requires, then mark which of them exist in electronic form at any point in their life (created, kept, sent). Every marked record's system is in scope."
+        },
+        {
+          "pattern": "coverage",
+          "text": "Instrument data, spreadsheets, e-mail approvals and scanned batch records are the records most often missed in a Part 11 inventory."
+        }
+      ],
+      "variation_points": [
+        {
+          "change": "Apply FDA's narrower reading of scope (FDA guidance 'Part 11, Electronic Records; Electronic Signatures: Scope and Application', August 2003): treat a record as outside Part 11 where the firm keeps and relies on the signed paper record and the computer only produces it.",
+          "risk": "The electronic data behind the paper (for example the instrument data behind a printed chromatogram) can be changed, deleted or re-processed with no audit trail, and the paper no longer shows what really happened.",
+          "control": "Only through the firm's own documented change process, with a written determination for each record of which form is the record relied on, procedures that make the paper the record used for every regulated decision, and the predicate rule's own requirements still met for the electronic data."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.1(b)",
+      "version": "v1",
+      "content_hash": "4747efabba7e",
+      "url": "https://provengmp.org/rules/11/1#11.1(b)"
+    },
+    {
+      "id": "11.1(c)",
+      "citation": "21 CFR 11.1(c)",
+      "quote": "Where electronic signatures and their associated electronic records meet the requirements of this part, the agency will consider the electronic signatures to be equivalent to full handwritten signatures, initials, and other general signings as required by agency regulations, unless specifically excepted by regulation(s) effective on or after August 20, 1997.",
+      "type": "scope",
+      "plain": "An electronic signature on an electronic record that both meet Part 11 counts as a full handwritten signature, initials, or any other signing a regulation requires, unless a regulation effective on or after August 20, 1997 says otherwise. An electronic signature on a record that does not meet Part 11 earns no such equivalence.",
+      "status": "machine_checked",
+      "key": "11.1(c)",
+      "version": "v1",
+      "content_hash": "d08f4d23e211",
+      "url": "https://provengmp.org/rules/11/1#11.1(c)"
+    },
+    {
+      "id": "11.1(d)",
+      "citation": "21 CFR 11.1(d)",
+      "quote": "Electronic records that meet the requirements of this part may be used in lieu of paper records, in accordance with § 11.2, unless paper records are specifically required.",
+      "type": "scope",
+      "plain": "An electronic record that meets Part 11 may replace a paper record, under 11.2, except where a regulation specifically requires paper.",
+      "status": "machine_checked",
+      "key": "11.1(d)",
+      "version": "v1",
+      "content_hash": "fab7a613b7e0",
+      "url": "https://provengmp.org/rules/11/1#11.1(d)"
+    },
+    {
+      "id": "11.1(e)",
+      "citation": "21 CFR 11.1(e)",
+      "quote": "Computer systems (including hardware and software), controls, and attendant documentation maintained under this part shall be readily available for, and subject to, FDA inspection.",
+      "type": "rule",
+      "plain": "Every computer system that holds Part 11 records (its hardware and software), its controls, and its documentation (validation, procedures, system manuals) are readily available for FDA to inspect. A system is not used for Part 11 records unless all three can be shown on request, including when a vendor hosts or supports the system. Strict reading used here (D0): this holds for as long as the system holds records the firm must keep.",
+      "pair": {
+        "must": "A system whose hardware and software, controls and documentation can all be shown to FDA on request must be able to go into use for Part 11 records.",
+        "must_not": "No system holds Part 11 records while its hardware and software, its controls, or its documentation could not be shown to FDA on request."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_1.r11_1_e_must",
+        "must_not": "GmpRules.Part11.S11_1.r11_1_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_1.r11_1_e_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep one system inventory that, for each system, names where its validation package, procedures and configuration records are, and who can produce them during an inspection."
+        },
+        {
+          "pattern": "scope",
+          "text": "A system hosted by a vendor is still the firm's to show: put FDA access to the system and its documentation into the vendor agreement."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.1(e)",
+      "version": "v1",
+      "content_hash": "ffd1cc599682",
+      "url": "https://provengmp.org/rules/11/1#11.1(e)"
+    },
+    {
+      "id": "11.1(f)",
+      "citation": "21 CFR 11.1(f)",
+      "quote": "This part does not apply to records required to be established or maintained by §§ 1.326 through 1.368 of this chapter. Records that satisfy the requirements of part 1, subpart J of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+      "type": "scope",
+      "plain": "Records required only by 21 CFR 1.326 to 1.368 (Part 1, Subpart J: the food records that identify the immediate previous source and immediate subsequent recipient) are outside Part 11. A record that another rule also requires stays in Part 11. The same pattern holds for every exclusion in (f) to (p).",
+      "lean": {
+        "extra": [
+          "GmpRules.Part11.S11_1.excluded_part_outside"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "11.1(f)",
+      "version": "v1",
+      "content_hash": "29836a38033a",
+      "url": "https://provengmp.org/rules/11/1#11.1(f)"
+    },
+    {
+      "id": "11.1(g)",
+      "citation": "21 CFR 11.1(g)",
+      "quote": "This part does not apply to electronic signatures obtained under § 101.11(d) of this chapter.",
+      "type": "scope",
+      "plain": "Electronic signatures obtained under 21 CFR 101.11(d) (voluntary registration for menu labeling) are outside Part 11.",
+      "status": "machine_checked",
+      "key": "11.1(g)",
+      "version": "v1",
+      "content_hash": "9f5c05d9580d",
+      "url": "https://provengmp.org/rules/11/1#11.1(g)"
+    },
+    {
+      "id": "11.1(h)",
+      "citation": "21 CFR 11.1(h)",
+      "quote": "This part does not apply to electronic signatures obtained under § 101.8(d) of this chapter.",
+      "type": "scope",
+      "plain": "Electronic signatures obtained under 21 CFR 101.8(d) (voluntary registration for vending machine labeling) are outside Part 11.",
+      "status": "machine_checked",
+      "key": "11.1(h)",
+      "version": "v1",
+      "content_hash": "005c925df85a",
+      "url": "https://provengmp.org/rules/11/1#11.1(h)"
+    },
+    {
+      "id": "11.1(i)",
+      "citation": "21 CFR 11.1(i)",
+      "quote": "This part does not apply to records required to be established or maintained by part 117 of this chapter. Records that satisfy the requirements of part 117 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+      "type": "scope",
+      "plain": "Records that only Part 117 (human food: current good manufacturing practice, hazard analysis and preventive controls) requires are outside Part 11; 117.305 sets its own rules for electronic food records. A record that another rule also requires stays in Part 11. So the food rules in this rule set do not carry Part 11 duties unless another rule requires the same record.",
+      "status": "machine_checked",
+      "key": "11.1(i)",
+      "version": "v1",
+      "content_hash": "5e64ba32075e",
+      "url": "https://provengmp.org/rules/11/1#11.1(i)"
+    },
+    {
+      "id": "11.1(j)",
+      "citation": "21 CFR 11.1(j)",
+      "quote": "This part does not apply to records required to be established or maintained by part 507 of this chapter. Records that satisfy the requirements of part 507 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+      "type": "scope",
+      "plain": "Records that only Part 507 (animal food) requires are outside Part 11; a record another rule also requires stays in.",
+      "status": "machine_checked",
+      "key": "11.1(j)",
+      "version": "v1",
+      "content_hash": "40407d79ddb4",
+      "url": "https://provengmp.org/rules/11/1#11.1(j)"
+    },
+    {
+      "id": "11.1(k)",
+      "citation": "21 CFR 11.1(k)",
+      "quote": "This part does not apply to records required to be established or maintained by part 112 of this chapter. Records that satisfy the requirements of part 112 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+      "type": "scope",
+      "plain": "Records that only Part 112 (produce safety) requires are outside Part 11; a record another rule also requires stays in.",
+      "status": "machine_checked",
+      "key": "11.1(k)",
+      "version": "v1",
+      "content_hash": "53b6dd35c6d2",
+      "url": "https://provengmp.org/rules/11/1#11.1(k)"
+    },
+    {
+      "id": "11.1(l)",
+      "citation": "21 CFR 11.1(l)",
+      "quote": "This part does not apply to records required to be established or maintained by subpart L of part 1 of this chapter. Records that satisfy the requirements of subpart L of part 1 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+      "type": "scope",
+      "plain": "Records that only Part 1, Subpart L (foreign supplier verification programs) requires are outside Part 11; a record another rule also requires stays in.",
+      "status": "machine_checked",
+      "key": "11.1(l)",
+      "version": "v1",
+      "content_hash": "864e3dce0785",
+      "url": "https://provengmp.org/rules/11/1#11.1(l)"
+    },
+    {
+      "id": "11.1(m)",
+      "citation": "21 CFR 11.1(m)",
+      "quote": "This part does not apply to records required to be established or maintained by subpart M of part 1 of this chapter. Records that satisfy the requirements of subpart M of part 1 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+      "type": "scope",
+      "plain": "Records that only Part 1, Subpart M (accredited third-party certification) requires are outside Part 11; a record another rule also requires stays in.",
+      "status": "machine_checked",
+      "key": "11.1(m)",
+      "version": "v1",
+      "content_hash": "a06761f9a3f5",
+      "url": "https://provengmp.org/rules/11/1#11.1(m)"
+    },
+    {
+      "id": "11.1(n)",
+      "citation": "21 CFR 11.1(n)",
+      "quote": "This part does not apply to records required to be established or maintained by subpart O of part 1 of this chapter. Records that satisfy the requirements of subpart O of part 1 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+      "type": "scope",
+      "plain": "Records that only Part 1, Subpart O (sanitary transportation of food) requires are outside Part 11; a record another rule also requires stays in.",
+      "status": "machine_checked",
+      "key": "11.1(n)",
+      "version": "v1",
+      "content_hash": "2e07c412e8b7",
+      "url": "https://provengmp.org/rules/11/1#11.1(n)"
+    },
+    {
+      "id": "11.1(o)",
+      "citation": "21 CFR 11.1(o)",
+      "quote": "This part does not apply to records required to be established or maintained by part 121 of this chapter. Records that satisfy the requirements of part 121 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+      "type": "scope",
+      "plain": "Records that only Part 121 (mitigation strategies against intentional adulteration of food) requires are outside Part 11; a record another rule also requires stays in.",
+      "status": "machine_checked",
+      "key": "11.1(o)",
+      "version": "v1",
+      "content_hash": "fdabc75a4b29",
+      "url": "https://provengmp.org/rules/11/1#11.1(o)"
+    },
+    {
+      "id": "11.1(p)",
+      "citation": "21 CFR 11.1(p)",
+      "quote": "This part does not apply to records required to be established or maintained by subpart R of part 1 of this chapter. Records that satisfy the requirements of subpart R of part 1 of this chapter, but that also are required under other applicable statutory provisions or regulations, remain subject to this part.",
+      "type": "scope",
+      "plain": "Records that only Part 1, Subpart R (laboratory analysis of foods) requires are outside Part 11; a record another rule also requires stays in.",
+      "status": "machine_checked",
+      "key": "11.1(p)",
+      "version": "v1",
+      "content_hash": "2897893234eb",
+      "url": "https://provengmp.org/rules/11/1#11.1(p)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

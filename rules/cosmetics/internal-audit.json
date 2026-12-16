@@ -1,0 +1,345 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Checking the system from inside (internal audit)",
+  "citation": "ProvenGMP cosmetics baseline: Checking the system from inside (internal audit)",
+  "heading": "Checking the system from inside (internal audit)",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/internal-audit",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "internal-audit",
+    "iso_22716": [
+      "16"
+    ],
+    "parallels": []
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.InternalAudit"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.internal-audit-1",
+      "citation": "ProvenGMP cosmetics baseline: the written audit programme",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "16"
+        ],
+        "parallels": [
+          "211.180(e)-1"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The firm has a written internal audit programme that covers every area of its GMP (people, buildings, equipment, materials, production, release, the laboratory, failures, waste, contract work, deviations, complaints and recalls, changes, and records) and audits each area at an interval the firm sets in writing. No GMP area is left out of the programme, and an area is never left unaudited past its interval. How often each area is audited is the firm's judgment; that every area is audited on that schedule is not.",
+      "decider": "The head of the quality function, who approves the audit programme",
+      "evidence": [
+        "The list of GMP areas and the interval set for each",
+        "Past audit results, deviations, complaints and changes in each area",
+        "The audit schedule and the dates each area was last audited"
+      ],
+      "settles_into": {
+        "firm_decides": "The list of GMP areas the programme covers, the audit interval for each area, and what makes an extra audit due (for example a serious complaint, a recall, or a major change).",
+        "hard_rule": "Every GMP area in {the firm's area list} is audited at least every {interval for that area}, and an extra audit of {area} is held within {days} after {trigger event}; an area past its interval is reported to {head of the quality function} at once.",
+        "signals": [
+          "an area found overdue for audit",
+          "a recall, serious complaint or repeat deviation in an area whose last audit found nothing",
+          "the same finding raised in two audits running"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Check the programme against this rule set's cosmetics topics: an area with no line in the programme is an area nobody is checking."
+        },
+        {
+          "pattern": "frequency",
+          "text": "An area with recent failures, complaints or changes is the one to audit sooner, not later."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.internal-audit-1",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/internal-audit#cosmetics.internal-audit-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.internal-audit-2",
+      "citation": "ProvenGMP cosmetics baseline: independent auditors",
+      "basis": "practice",
+      "derived_from": {
+        "iso_22716": [
+          "16"
+        ],
+        "parallels": [
+          "211.22(a)-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "No one audits an area they work in or are responsible for; an audit by such a person does not count, however good its report. This carries the ProvenGMP baseline on independence (D8: no one approves their own work) over to internal audits. The auditor may be anyone trained in auditing, with that training on record, from inside the firm or outside it, as long as they have no part in the audited area. An audit by someone not trained in auditing does not count either, even from outside the area.",
+      "pair": {
+        "must": "An audit by a trained person who does not work in the audited area, with its written report and recorded findings, must be able to count as done.",
+        "must_not": "No audit ever counts as done when the auditor is not trained in auditing, or works in, or is responsible for, the area audited."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.InternalAudit.audit_must",
+        "must_not": "GmpRules.Cosmetics.InternalAudit.audit_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.InternalAudit.audit_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.InternalAudit.untrained_auditor_does_not_count"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "In a very small firm, a person audits an area they also work in.",
+          "risk": "The auditor misses or excuses their own mistakes, and the audit finds nothing it should.",
+          "control": "Only through the firm's documented change process, with a written justification, and with that area audited by an outside auditor at least once in each programme cycle."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.internal-audit-2",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/internal-audit#cosmetics.internal-audit-2",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.internal-audit-3",
+      "citation": "ProvenGMP cosmetics baseline: the written audit report",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "16"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every internal audit ends in a written report: the area and scope, the date, the auditor, what was seen, and each finding. An audit counts as done only when its area is in the written programme, its auditor is trained and independent (cosmetics.internal-audit-2), its report is written, and every finding in it is recorded as a finding item (cosmetics.internal-audit-4). An audit with no report did not happen, as far as the programme is concerned.",
+      "pair": {
+        "must": "An audit of an area in the programme, with its written report and every finding recorded, must be able to count as done.",
+        "must_not": "No audit counts as done without a written report, or with a finding in the report that was never recorded as a finding item."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.InternalAudit.audit_must",
+        "must_not": "GmpRules.Cosmetics.InternalAudit.audit_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.InternalAudit.audit_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Write each finding as the requirement, what was seen, and where, so the owner can act on it without asking the auditor."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.internal-audit-3",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/internal-audit#cosmetics.internal-audit-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.internal-audit-4",
+      "citation": "ProvenGMP cosmetics baseline: each finding has an owner and a due date",
+      "basis": "practice",
+      "derived_from": {
+        "iso_22716": [
+          "16"
+        ],
+        "parallels": [
+          "211.192-1",
+          "211.180(e)-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every audit finding is recorded as its own item the moment it is raised, and at that moment it gets a named owner and a due date for its corrective action. A finding is never left without an owner or a due date. How many days a finding has is the firm's choice; the rule holds whatever number it picks.",
+      "pair": {
+        "must": "Raising a finding must give it an owner and a due date.",
+        "must_not": "No finding ever exists without a named owner and a due date."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.InternalAudit.capture_must",
+        "must_not": "GmpRules.Cosmetics.InternalAudit.capture_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.InternalAudit.capture_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.InternalAudit.findings_consistent"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "The firm sets in its audit procedure how many days a finding has, by how serious it is; the rule here holds for whatever number it sets. Due dates that keep being extended are a sign the number does not fit the work."
+        }
+      ],
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.192",
+          "211.180(e)-1",
+          "cosmetics.internal-audit-5",
+          "cosmetics.internal-audit-6"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.internal-audit-4",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/internal-audit#cosmetics.internal-audit-4",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.internal-audit-5",
+      "citation": "ProvenGMP cosmetics baseline: findings close in writing after a verified action",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "16"
+        ],
+        "parallels": [
+          "211.192-4"
+        ]
+      },
+      "type": "rule",
+      "plain": "A finding closes only on a written close-out decision by an independent member of the quality function: someone in the function the firm designates in writing who is not the finding's owner. The decision is made only after the corrective action is done and recorded and a follow-up, done by someone other than the finding's owner, has verified that the action worked. An action the follow-up finds not to work leaves the finding open. A close-out that is not written, or made by the owner or by anyone outside the quality function, closes nothing. This carries the ProvenGMP baseline on independence (D8: no one approves or closes their own work) over to audit findings, as cosmetics.deviations-5 and cosmetics.complaints-recalls-4 do for deviations and complaints.",
+      "pair": {
+        "must": "A finding whose corrective action is done, verified by a follow-up from someone other than its owner, and decided in writing by an independent member of the quality function must be able to close.",
+        "must_not": "No finding is ever closed without a recorded corrective action, a follow-up by someone other than its owner that verified it, and a written close-out decision by a member of the quality function who is not the finding's owner."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.InternalAudit.close_must",
+        "must_not": "GmpRules.Cosmetics.InternalAudit.close_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.InternalAudit.close_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.InternalAudit.decide_must",
+          "GmpRules.Cosmetics.InternalAudit.decide_doNothingFails",
+          "GmpRules.Cosmetics.InternalAudit.owner_cannot_close",
+          "GmpRules.Cosmetics.InternalAudit.owner_cannot_verify",
+          "GmpRules.Cosmetics.InternalAudit.outsider_decision_ignored",
+          "GmpRules.Cosmetics.InternalAudit.unwritten_decision_ignored"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "In a very small firm, the finding's owner, who is also the firm's quality person, verifies and closes the finding.",
+          "risk": "Nobody independent checks that the action worked, and a finding is closed on the word of the person who was to fix it.",
+          "control": "Only through the firm's documented change process, with a written justification, the follow-up evidence kept on the record, and every such close-out reviewed by the auditor or another qualified person not involved, at the next audit of the area."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "independence",
+          "text": "The auditor who raised the finding is often the best person to do the follow-up: they know what was seen and can check it again on the floor."
+        }
+      ],
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "211.192",
+          "cosmetics.internal-audit-4"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.internal-audit-5",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/internal-audit#cosmetics.internal-audit-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.internal-audit-6",
+      "citation": "ProvenGMP cosmetics baseline: late findings are escalated",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.180(f)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A finding still open after its due date is escalated to the head of the quality function and to management, the day it becomes late. Whatever due date the firm sets, no open finding is ever past due without having been escalated.",
+      "pair": {
+        "must": "When an open finding passes its due date, it must be escalated.",
+        "must_not": "No open finding is ever past its due date without being escalated."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.InternalAudit.escalate_must",
+        "must_not": "GmpRules.Cosmetics.InternalAudit.escalate_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.InternalAudit.escalate_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Extend a finding's due date instead of escalating it.",
+          "risk": "Findings roll from one date to the next and never close, and management never hears of them.",
+          "control": "Only through the firm's documented change process: an extension is approved in writing by the head of the quality function before the due date, with the reason, and every extension appears in the management review."
+        }
+      ],
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "escalate",
+        "related": [
+          "211.180(f)",
+          "cosmetics.internal-audit-4",
+          "cosmetics.internal-audit-7"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.internal-audit-6",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/internal-audit#cosmetics.internal-audit-6",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.internal-audit-7",
+      "citation": "ProvenGMP cosmetics baseline: audit results reach management review",
+      "basis": "practice",
+      "derived_from": {
+        "iso_22716": [
+          "16"
+        ],
+        "parallels": [
+          "211.180(e)-1",
+          "211.180(f)"
+        ]
+      },
+      "type": "rule",
+      "plain": "The results of internal audits go to management in a periodic review. The review is signed off only when it includes every audit report issued since the last review, the status of every finding raised since then or still open, every escalated finding by name, and the decisions taken, with owners and dates.",
+      "pair": {
+        "must": "A management review that includes every audit report, every finding's status, every escalated finding, and the decisions taken must be able to be signed off.",
+        "must_not": "No management review is signed off while an audit report, a finding's status, or an escalated finding is missing from it."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.InternalAudit.review_must",
+        "must_not": "GmpRules.Cosmetics.InternalAudit.review_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.InternalAudit.review_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "The firm sets in writing how often management reviews audit results and who attends; a review held late, or the same open finding carried through several reviews, says the interval or the follow-up is not working."
+        }
+      ],
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "211.180(e)-1",
+          "211.180(f)",
+          "cosmetics.internal-audit-6"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.internal-audit-7",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/internal-audit#cosmetics.internal-audit-7",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

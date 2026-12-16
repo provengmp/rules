@@ -1,0 +1,312 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.165",
+  "citation": "21 CFR 211.165",
+  "heading": "Testing and release for distribution",
+  "part": "211",
+  "subpart": "I",
+  "url": "https://provengmp.org/rules/211/165",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.165",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) For each batch of drug product, there shall be appropriate laboratory determination of satisfactory conformance to final specifications for the drug product, including the identity and strength of each active ingredient, prior to release. Where sterility and/or pyrogen testing are conducted on specific batches of shortlived radiopharmaceuticals, such batches may be released prior to completion of sterility and/or pyrogen testing, provided such testing is completed as soon as possible.",
+    "(b) There shall be appropriate laboratory testing, as necessary, of each batch of drug product required to be free of objectionable microorganisms.",
+    "(c) Any sampling and testing plans shall be described in written procedures that shall include the method of sampling and the number of units per batch to be tested; such written procedure shall be followed.",
+    "(d) Acceptance criteria for the sampling and testing conducted by the quality control unit shall be adequate to assure that batches of drug products meet each appropriate specification and appropriate statistical quality control criteria as a condition for their approval and release. The statistical quality control criteria shall include appropriate acceptance levels and/or appropriate rejection levels.",
+    "(e) The accuracy, sensitivity, specificity, and reproducibility of test methods employed by the firm shall be established and documented. Such validation and documentation may be accomplished in accordance with § 211.194(a)(2).",
+    "(f) Drug products failing to meet established standards or specifications and any other relevant quality control criteria shall be rejected. Reprocessing may be performed. Prior to acceptance and use, reprocessed material must meet appropriate standards, specifications, and any other relevant criteria."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_165",
+    "GmpRules.Part211.S211_22"
+  ],
+  "requirements": [
+    {
+      "id": "211.165(a)-1",
+      "citation": "21 CFR 211.165(a)",
+      "quote": "For each batch of drug product, there shall be appropriate laboratory determination of satisfactory conformance to final specifications for the drug product, including the identity and strength of each active ingredient, prior to release.",
+      "type": "rule",
+      "plain": "No batch is released until the lab shows it meets its final specifications, including identity and strength of every active ingredient. A failing (out-of-specification) result stands and opens an investigation. A passing retest can support release only after the quality control unit has invalidated the failing result on a documented assignable cause; the release record then shows every result and the unit's written basis. Retesting until a result passes, or averaging a failing result with retests, is never a path to release. Each failing result needs its own invalidation; one invalidation never clears several failures. Release also waits until the OOS investigation, and any other investigation on the batch, is closed (follows the ProvenGMP baseline on retests, D3, and on open investigations, D1). A determination made by a third-party laboratory counts only when the firm has qualified the lab, has a written quality agreement with it, and the quality control unit can see its raw data; the firm's quality control unit still owns the result (D7, D4).",
+      "pair": {
+        "must": "A conforming batch whose records were reviewed must be released when the quality control unit releases it, and the unit must be able to invalidate a failing result on a documented assignable cause, with every result and its basis on the record.",
+        "must_not": "No batch is released without a passing lab determination; a failing result that was not invalidated on a documented assignable cause blocks release however many retests pass; no batch is released while its OOS investigation or any other investigation on it is open; and a retested batch is never released with a result left off the record or without a written basis."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_165_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_165_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_165_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.failed_retest_blocks_release",
+          "GmpRules.Part211.LotRelease.r211_165_oos_mustNot",
+          "GmpRules.Part211.LotRelease.r211_165_oos_invalidate_must",
+          "GmpRules.Part211.LotRelease.r211_165_oos_invalidate_doNothingFails",
+          "GmpRules.Part211.LotRelease.failing_result_stands",
+          "GmpRules.Part211.LotRelease.passing_retest_keeps_failure",
+          "GmpRules.Part211.LotRelease.no_cause_no_invalidation",
+          "GmpRules.Part211.LotRelease.only_qcu_invalidates",
+          "GmpRules.Part211.LotRelease.r211_165_retest_mustNot",
+          "GmpRules.Part211.LotRelease.r211_165_retest_must",
+          "GmpRules.Part211.LotRelease.r211_165_retest_doNothingFails",
+          "GmpRules.Part211.LotRelease.new_result_needs_new_basis",
+          "GmpRules.Part211.LotRelease.only_qcu_documents",
+          "GmpRules.Part211.LotRelease.one_invalidation_per_failure",
+          "GmpRules.Part211.LotRelease.r211_192_anyOpenInvestigation_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Release a batch despite an OOS result that was NOT invalidated, after a full investigation concludes the result does not reflect the batch's quality (FDA's OOS guidance describes this rarer path).",
+          "risk": "Releasing a nonconforming batch; the path is easy to misuse as testing into compliance. FDA: such a decision 'should come only after a full investigation has shown that the OOS result does not reflect the quality of the batch,' and the quality unit 'should always err on the side of caution.'",
+          "control": "Only through the firm's own documented change process: a written OOS procedure that defines the full-investigation criteria, quality-unit approval of each use, every individual result on the record, and no averaging of the OOS result with retests."
+        }
+      ],
+      "beyond_text": "Part 211 does not spell out how retest results are treated. The baseline follows FDA's guidance on out-of-specification results: a failing result stands unless an investigation documents an assignable cause that invalidates it.",
+      "key": "211.165(a)-1",
+      "version": "v6",
+      "content_hash": "0b65f580f4b5",
+      "url": "https://provengmp.org/rules/211/165#211.165(a)-1"
+    },
+    {
+      "id": "211.165(a)-2",
+      "citation": "21 CFR 211.165(a)",
+      "quote": "Where sterility and/or pyrogen testing are conducted on specific batches of shortlived radiopharmaceuticals, such batches may be released prior to completion of sterility and/or pyrogen testing, provided such testing is completed as soon as possible.",
+      "type": "judgment",
+      "plain": "The regulation's own exception for short-lived radiopharmaceuticals: a batch may be released before its sterility or pyrogen testing is complete, provided that testing is completed as soon as possible. Because the regulation itself grants this route, it is part of the rule, not a variation point, and it carries its condition (follows the ProvenGMP baseline on two routes, D9). Every other release condition of 211.165(a)-1 still applies. How soon 'as soon as possible' is, is the firm's call, written into its SOP.",
+      "decider": "Quality control unit, in the radiopharmaceutical release procedure",
+      "evidence": [
+        "The written list of short-lived radiopharmaceuticals the early-release route applies to, with each one's half-life",
+        "For each early-released batch: the release time, the time sterility and pyrogen testing were completed, and the results",
+        "What the firm does when a test completed after release fails (recall assessment, notice to users)"
+      ],
+      "settles_into": {
+        "firm_decides": "Which products may use early release, the longest time allowed between release and completed sterility and pyrogen testing for each, and what happens when a result completed after release fails.",
+        "hard_rule": "A batch of {product} released before its sterility or pyrogen testing is complete has that testing completed within {hours} of release, and a failing result starts {action} within {hours} of the result.",
+        "signals": [
+          "tests completed after the firm's own limit",
+          "an early-released batch whose late result failed",
+          "early release used for a product not on the list"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "List the products by name. A route that applies to 'short-lived products' in general invites drift to products that are not."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.165(a)-2",
+      "version": "v3",
+      "content_hash": "6ca30de06e24",
+      "url": "https://provengmp.org/rules/211/165#211.165(a)-2"
+    },
+    {
+      "id": "211.165(b)",
+      "citation": "21 CFR 211.165(b)",
+      "quote": "There shall be appropriate laboratory testing, as necessary, of each batch of drug product required to be free of objectionable microorganisms.",
+      "type": "judgment",
+      "plain": "Batches that must be free of objectionable microorganisms are tested for them as needed.",
+      "decider": "Quality control unit",
+      "evidence": [
+        "Product risk assessment (dosage form, route, water activity)",
+        "Microbial specifications and test methods"
+      ],
+      "settles_into": {
+        "firm_decides": "For each product required to be free of objectionable microorganisms, the microbial tests, how often batches are tested, and the written reason for any batch not tested.",
+        "hard_rule": "No batch of {listed product} is released without {its microbial test} meeting {its specification}, unless {the written reduced-testing basis} covers that batch.",
+        "signals": [
+          "microbial test failures",
+          "objectionable organisms found in product",
+          "complaints of infection or spoilage"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "211.113(a) supplies the list of objectionable organisms these tests look for."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.165(b)",
+      "version": "v2",
+      "content_hash": "bf53ae6bb4a5",
+      "url": "https://provengmp.org/rules/211/165#211.165(b)"
+    },
+    {
+      "id": "211.165(c)-1",
+      "citation": "21 CFR 211.165(c)",
+      "quote": "Any sampling and testing plans shall be described in written procedures that shall include the method of sampling and the number of units per batch to be tested",
+      "type": "rule",
+      "plain": "Every sampling and testing plan is written down and states how samples are taken and how many units per batch are tested.",
+      "pair": {
+        "must": "The system must let a complete written plan be used.",
+        "must_not": "No batch is sampled and tested under a plan that is unwritten or leaves out the sampling method or the number of units."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_165.r211_165_c_must",
+        "must_not": "GmpRules.Part211.S211_165.r211_165_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_165.r211_165_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_165.r211_165_c_missing_units"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.165(c)-1",
+      "version": "v2",
+      "content_hash": "05d872f0fed0",
+      "url": "https://provengmp.org/rules/211/165#211.165(c)-1"
+    },
+    {
+      "id": "211.165(c)-2",
+      "citation": "21 CFR 211.165(c)",
+      "quote": "such written procedure shall be followed",
+      "type": "rule",
+      "plain": "The written plan is followed as written. A departure is not 'following' it: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Work done by the written procedure is carried out and logged as followed.",
+        "must_not": "Nothing is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.165(c)-2",
+      "version": "v2",
+      "content_hash": "c79cfddde0d6",
+      "url": "https://provengmp.org/rules/211/165#211.165(c)-2"
+    },
+    {
+      "id": "211.165(d)-1",
+      "citation": "21 CFR 211.165(d)",
+      "quote": "Acceptance criteria for the sampling and testing conducted by the quality control unit shall be adequate to assure that batches of drug products meet each appropriate specification and appropriate statistical quality control criteria as a condition for their approval and release.",
+      "type": "judgment",
+      "plain": "The acceptance criteria are strong enough to give real assurance that a released batch meets every specification.",
+      "decider": "Quality control unit",
+      "evidence": [
+        "Statistical rationale for the sampling plan and acceptance criteria",
+        "Process capability and batch history"
+      ],
+      "settles_into": {
+        "firm_decides": "For each product, the acceptance criteria and statistical acceptance or rejection levels, with the written statistical rationale.",
+        "hard_rule": "No batch is released unless its results meet {each specification} and {the statistical acceptance level}; a batch at {the rejection level} is rejected.",
+        "signals": [
+          "released batches later found out of specification",
+          "process capability falling"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.165(d)-1",
+      "version": "v2",
+      "content_hash": "8764c5b8593c",
+      "url": "https://provengmp.org/rules/211/165#211.165(d)-1"
+    },
+    {
+      "id": "211.165(d)-2",
+      "citation": "21 CFR 211.165(d)",
+      "quote": "The statistical quality control criteria shall include appropriate acceptance levels and/or appropriate rejection levels.",
+      "type": "rule",
+      "plain": "The statistical criteria state an acceptance level, a rejection level, or both.",
+      "pair": {
+        "must": "The system must let criteria with at least one level be approved.",
+        "must_not": "Criteria with neither an acceptance nor a rejection level are never approved."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_165.r211_165_d_must",
+        "must_not": "GmpRules.Part211.S211_165.r211_165_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_165.r211_165_d_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.165(d)-2",
+      "version": "v2",
+      "content_hash": "be15a4ce06b7",
+      "url": "https://provengmp.org/rules/211/165#211.165(d)-2"
+    },
+    {
+      "id": "211.165(e)",
+      "citation": "21 CFR 211.165(e)",
+      "quote": "The accuracy, sensitivity, specificity, and reproducibility of test methods employed by the firm shall be established and documented.",
+      "type": "rule",
+      "plain": "A test method is used for release only after its accuracy, sensitivity, specificity and reproducibility are established and written down. This holds for a method a third-party laboratory runs for the firm: the firm's quality control unit holds, or can see, that documentation, as part of qualifying the lab under a written quality agreement (follows the ProvenGMP baseline on third-party labs, D7).",
+      "pair": {
+        "must": "The system must let a validated, documented method be used.",
+        "must_not": "A method missing any of the four, or undocumented, is never used for release testing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_165.r211_165_e_must",
+        "must_not": "GmpRules.Part211.S211_165.r211_165_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_165.r211_165_e_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.165(e)",
+      "version": "v4",
+      "content_hash": "a64c6c3e96d6",
+      "url": "https://provengmp.org/rules/211/165#211.165(e)"
+    },
+    {
+      "id": "211.165(f)-1",
+      "citation": "21 CFR 211.165(f)",
+      "quote": "Drug products failing to meet established standards or specifications and any other relevant quality control criteria shall be rejected.",
+      "type": "rule",
+      "plain": "A failing batch is rejected. This holds after release too: a released batch that fails a later test is held and does not ship while the failing result stands, even once its investigations are closed. The failing result stands until the quality control unit invalidates it on a documented assignable cause (follows the ProvenGMP baseline on retests, D3); until then the batch can only stay held or be rejected, and the quality control unit can reject a released batch that has not shipped.",
+      "pair": {
+        "must": "A failing batch in quarantine is rejected when the quality control unit rejects it, and a released batch that has not shipped is put back on hold (rejected) when the quality control unit rejects it.",
+        "must_not": "A failing batch is never released, and a batch never ships while its latest result fails or while a failing result on it stands that the quality control unit has not invalidated on a documented cause."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_165_f_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_165_f_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_165_f_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_165_f_ship_mustNot",
+          "GmpRules.Part211.LotRelease.r211_165_oos_mustNot",
+          "GmpRules.Part211.LotRelease.r211_142_released_can_be_held",
+          "GmpRules.Part211.LotRelease.r211_142_a_ship_openInvestigation_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.165(f)-1",
+      "version": "v3",
+      "content_hash": "7ceba96ab390",
+      "url": "https://provengmp.org/rules/211/165#211.165(f)-1"
+    },
+    {
+      "id": "211.165(f)-2",
+      "citation": "21 CFR 211.165(f)",
+      "quote": "Reprocessing may be performed. Prior to acceptance and use, reprocessed material must meet appropriate standards, specifications, and any other relevant criteria.",
+      "type": "rule",
+      "plain": "A rejected batch may be reprocessed, but only with the quality control unit's review and approval, under written, approved reprocessing procedures (211.115). Reprocessing sends it back to quarantine with no passing result, so it must be tested and pass again before release. The earlier failing results stay on the record, and the release record must still show every result. It is not reprocessed while any investigation on it is open, including the 211.192 investigation of an unexplained discrepancy (211.115(b)).",
+      "pair": {
+        "must": "The system must let a rejected batch be reprocessed back into quarantine once the quality control unit approves the reprocessing and no investigation on it is open.",
+        "must_not": "Reprocessed material is never released on its old results (it starts untested), and nobody but the quality control unit can send a rejected batch to reprocessing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_165_f_reprocess_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_165_f_reprocess_retests",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_165_f_reprocess_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_115_b_mustNot",
+          "GmpRules.Part211.LotRelease.reprocess_keeps_history"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.165(f)-2",
+      "version": "v4",
+      "content_hash": "a2eec7f06519",
+      "url": "https://provengmp.org/rules/211/165#211.165(f)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

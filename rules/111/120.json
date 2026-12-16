@@ -1,0 +1,59 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.120",
+  "citation": "21 CFR 111.120",
+  "heading": "What quality control operations are required for components, packaging, and labels before use in the manufacture of a dietary supplement?",
+  "part": "111",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/111/120",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.120",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Quality control operations for components, packaging, and labels before use in the manufacture of a dietary supplement must include:",
+    "(a) Reviewing all receiving records for components, packaging, and labels;",
+    "(b) Determining whether all components, packaging, and labels conform to specifications established under § 111.70 (b) and (d);",
+    "(c) Conducting any required material review and making any required disposition decision;",
+    "(d) Approving or rejecting any treatment and in-process adjustments of components, packaging, or labels to make them suitable for use in the manufacture of a dietary supplement; and",
+    "(e) Approving, and releasing from quarantine, all components, packaging, and labels before they are used."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE",
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.120",
+      "citation": "21 CFR 111.120",
+      "quote": "Quality control operations for components, packaging, and labels before use in the manufacture of a dietary supplement must include:",
+      "type": "rule",
+      "plain": "Every lot of components, packaging, and labels stays in quarantine until quality control personnel have reviewed its receiving records, determined that it meets its specifications, and released it. They also make every decision about a lot that failed and every decision to treat or adjust one. A lot is never released while any investigation or material review on it is open (follows the ProvenGMP baseline on open investigations), and nobody approves or releases a lot they handled or supervised (follows the ProvenGMP baseline).",
+      "pair": {
+        "must": "The system must let a lot that was reviewed, conforms, and was approved by independent quality control personnel leave quarantine.",
+        "must_not": "No lot is ever used before quality control personnel have reviewed, approved, and released it, and never while an investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.qcItem_must",
+        "must_not": "GmpRules.Part111.SubpartF.qcItem_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.qcItem_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartF.production_approval_fails",
+          "GmpRules.Part111.SubpartF.open_investigation_blocks",
+          "GmpRules.Part111.SubpartF.self_approval_fails",
+          "GmpRules.Part111.SubpartE.only_qc_approves_fix"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.120",
+      "version": "v3",
+      "content_hash": "c3dfc18cc683",
+      "url": "https://provengmp.org/rules/111/120#111.120"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

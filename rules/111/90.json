@@ -1,0 +1,101 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.90",
+  "citation": "21 CFR 111.90",
+  "heading": "What requirements apply to treatments, in-process adjustments, and reprocessing when there is a deviation or unanticipated occurrence or when a specification established in accordance with § 111.70 is not met?",
+  "part": "111",
+  "subpart": "E",
+  "url": "https://provengmp.org/rules/111/90",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.90",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must not reprocess a rejected dietary supplement or treat or provide an in-process adjustment to a component, packaging, or label to make it suitable for use in the manufacture of a dietary supplement unless:",
+    "(1) Quality control personnel conduct a material review and make a disposition decision to approve the reprocessing, treatment, or in-process adjustment; and",
+    "(2) The reprocessing, treatment, or in-process adjustment is permitted by § 111.77;",
+    "(b) You must not reprocess any dietary supplement or treat or provide an in-process adjustment to a component to make it suitable for use in the manufacture of a dietary supplement, unless:",
+    "(1) Quality control personnel conduct a material review and make a disposition decision that is based on a scientifically valid reason and approves the reprocessing, treatment, or in-process adjustment; and",
+    "(2) The reprocessing, treatment or in-process adjustment is permitted by § 111.77;",
+    "(c) Any batch of dietary supplement that is reprocessed, that contains components that you have treated, or to which you have made in-process adjustments to make them suitable for use in the manufacture of the dietary supplement must be approved by quality control personnel and comply with § 111.123(b) before releasing for distribution."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab111",
+    "GmpRules.Part111.SubpartE"
+  ],
+  "requirements": [
+    {
+      "id": "111.90(a)",
+      "citation": "21 CFR 111.90(a)",
+      "quote": "You must not reprocess a rejected dietary supplement or treat or provide an in-process adjustment to a component, packaging, or label to make it suitable for use in the manufacture of a dietary supplement unless:",
+      "type": "rule",
+      "plain": "Rejected product is not reworked, and failed material is not corrected, until quality control personnel have reviewed it and approved the correction, and only if 111.77 allows a correction for that failure. Contaminated material can never be reprocessed, because the definition in 111.3 leaves it out. Nobody approves the correction of work they performed or supervised (follows the ProvenGMP baseline on independence from production).",
+      "pair": {
+        "must": "The system must let a correction that quality control personnel reviewed and approved go ahead.",
+        "must_not": "No reprocessing, treatment, or adjustment ever goes ahead without their review and approval, or where 111.77 does not permit it."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_90_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_90_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_90_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartE.production_cannot_decide",
+          "GmpRules.Part111.SubpartE.self_review_cannot_decide",
+          "GmpRules.Vocab111.contaminated_is_not_reprocessing"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.90(a)",
+      "version": "v3",
+      "content_hash": "3f664d929647",
+      "url": "https://provengmp.org/rules/111/90#111.90(a)"
+    },
+    {
+      "id": "111.90(b)",
+      "citation": "21 CFR 111.90(b)",
+      "quote": "You must not reprocess any dietary supplement or treat or provide an in-process adjustment to a component to make it suitable for use in the manufacture of a dietary supplement, unless:",
+      "type": "rule",
+      "plain": "This paragraph repeats (a) for any supplement or component, rejected or not, and adds one thing: the decision has a scientifically valid reason. The strict reading taken here (D0) is that every correction needs that reason, including the ones in (a).",
+      "pair": {
+        "must": "The system must let an approved correction with a scientific reason go ahead.",
+        "must_not": "No correction ever goes ahead without a scientifically valid reason."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_90_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_90_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_90_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.90(b)",
+      "version": "v2",
+      "content_hash": "783eb0a2e2ad",
+      "url": "https://provengmp.org/rules/111/90#111.90(b)"
+    },
+    {
+      "id": "111.90(c)",
+      "citation": "21 CFR 111.90(c)",
+      "quote": "Any batch of dietary supplement that is reprocessed, that contains components that you have treated, or to which you have made in-process adjustments to make them suitable for use in the manufacture of the dietary supplement must be approved by quality control personnel and comply with § 111.123(b) before releasing for distribution.",
+      "type": "rule",
+      "plain": "A batch that was corrected in any way is approved again by quality control personnel and meets the full release rule in 111.123(b) before it is sold.",
+      "pair": {
+        "must": "The system must let a corrected batch that is approved and meets 111.123(b) be released.",
+        "must_not": "A corrected batch is never released without that approval or without meeting 111.123(b)."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartE.r111_90_c_must",
+        "must_not": "GmpRules.Part111.SubpartE.r111_90_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartE.r111_90_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.90(c)",
+      "version": "v1",
+      "content_hash": "44cf932ae71a",
+      "url": "https://provengmp.org/rules/111/90#111.90(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

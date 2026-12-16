@@ -1,0 +1,107 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.435",
+  "citation": "21 CFR 117.435",
+  "heading": "Onsite audit",
+  "part": "117",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/117/435",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.435",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) An onsite audit of a supplier must be performed by a qualified auditor.",
+    "(b) If the raw material or other ingredient at the supplier is subject to one or more FDA food safety regulations, an onsite audit must consider such regulations and include a review of the supplier's written plan (e.g., Hazard Analysis and Critical Control Point (HACCP) plan or other food safety plan), if any, and its implementation, for the hazard being controlled (or, when applicable, an onsite audit may consider relevant laws and regulations of a country whose food safety system FDA has officially recognized as comparable or has determined to be equivalent to that of the United States).",
+    "(c)(1) The following may be substituted for an onsite audit, provided that the inspection was conducted within 1 year of the date that the onsite audit would have been required to be conducted:",
+    "(i) The written results of an appropriate inspection of the supplier for compliance with applicable FDA food safety regulations by FDA, by representatives of other Federal Agencies (such as the United States Department of Agriculture), or by representatives of State, local, tribal, or territorial agencies; or",
+    "(ii) For a foreign supplier, the written results of an inspection by FDA or the food safety authority of a country whose food safety system FDA has officially recognized as comparable or has determined to be equivalent to that of the United States.",
+    "(2) For inspections conducted by the food safety authority of a country whose food safety system FDA has officially recognized as comparable or determined to be equivalent, the food that is the subject of the onsite audit must be within the scope of the official recognition or equivalence determination, and the foreign supplier must be in, and under the regulatory oversight of, such country.",
+    "(d) If the onsite audit is solely conducted to meet the requirements of this subpart by an audit agent of a certification body that is accredited in accordance with regulations in part 1, subpart M of this chapter, the audit is not subject to the requirements in those regulations."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SupplierVerification"
+  ],
+  "requirements": [
+    {
+      "id": "117.435(a)",
+      "citation": "21 CFR 117.435(a)",
+      "quote": "An onsite audit of a supplier must be performed by a qualified auditor.",
+      "type": "rule",
+      "plain": "Every onsite audit of a supplier is performed by a qualified auditor (117.180(c)(2)). An audit by anyone else is not an onsite audit under Subpart G.",
+      "pair": {
+        "must": "An onsite audit by a qualified auditor that covers what 117.435(b) requires must be able to count.",
+        "must_not": "No onsite audit ever counts unless a qualified auditor performed it."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplierVerification.r117_435_must",
+        "must_not": "GmpRules.Part117.SupplierVerification.r117_435_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplierVerification.r117_435_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.435(a)",
+      "version": "v1",
+      "content_hash": "b55036b10d86",
+      "url": "https://provengmp.org/rules/117/435#117.435(a)"
+    },
+    {
+      "id": "117.435(b)",
+      "citation": "21 CFR 117.435(b)",
+      "quote": "If the raw material or other ingredient at the supplier is subject to one or more FDA food safety regulations, an onsite audit must consider such regulations and include a review of the supplier's written plan (e.g., Hazard Analysis and Critical Control Point (HACCP) plan or other food safety plan), if any, and its implementation, for the hazard being controlled (or, when applicable, an onsite audit may consider relevant laws and regulations of a country whose food safety system FDA has officially recognized as comparable or has determined to be equivalent to that of the United States).",
+      "type": "rule",
+      "plain": "When the material is subject to FDA food safety regulations, the audit considers those regulations and reviews the supplier's written plan (HACCP or food safety plan), if it has one, and how the plan is carried out, for the hazard being controlled. For a supplier in a country FDA recognizes as comparable or equivalent, the audit may consider that country's laws instead.",
+      "pair": {
+        "must": "An audit that considered the applicable regulations and reviewed the supplier's plan and its implementation must be able to count.",
+        "must_not": "No onsite audit of material subject to FDA food safety regulations ever counts unless it considered those regulations and reviewed the supplier's written plan, if any, and its implementation for the hazard."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplierVerification.r117_435_must",
+        "must_not": "GmpRules.Part117.SupplierVerification.r117_435_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplierVerification.r117_435_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.435(b)",
+      "version": "v1",
+      "content_hash": "7275cb1d90e2",
+      "url": "https://provengmp.org/rules/117/435#117.435(b)"
+    },
+    {
+      "id": "117.435(c)",
+      "citation": "21 CFR 117.435(c)(2)",
+      "quote": "For inspections conducted by the food safety authority of a country whose food safety system FDA has officially recognized as comparable or determined to be equivalent, the food that is the subject of the onsite audit must be within the scope of the official recognition or equivalence determination, and the foreign supplier must be in, and under the regulatory oversight of, such country.",
+      "type": "rule",
+      "plain": "The written results of an appropriate inspection may stand in for an onsite audit if the inspection was done within 1 year of when the audit would have been due, by FDA, another Federal agency (such as USDA), or a State, local, tribal, or territorial agency; or, for a foreign supplier, by FDA or by the food safety authority of a country FDA recognizes as comparable or equivalent. In that last case, the food must be within the scope of the recognition or equivalence, and the supplier must be in, and overseen by, that country. This route is the regulation's own (D9).",
+      "pair": {
+        "must": "Written results of an appropriate inspection within 1 year, by an eligible authority, with the foreign scope met where it applies, must be able to stand in for the audit.",
+        "must_not": "No inspection ever stands in for an onsite audit unless its written results are from an eligible authority, it was within 1 year of when the audit was due, and, for a recognized foreign authority, the food is within the recognition and the supplier is in and overseen by that country."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SupplierVerification.r117_435_c_must",
+        "must_not": "GmpRules.Part117.SupplierVerification.r117_435_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SupplierVerification.r117_435_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.435(c)",
+      "version": "v1",
+      "content_hash": "d8c90a747a83",
+      "url": "https://provengmp.org/rules/117/435#117.435(c)"
+    },
+    {
+      "id": "117.435(d)",
+      "citation": "21 CFR 117.435(d)",
+      "quote": "If the onsite audit is solely conducted to meet the requirements of this subpart by an audit agent of a certification body that is accredited in accordance with regulations in part 1, subpart M of this chapter, the audit is not subject to the requirements in those regulations.",
+      "type": "scope",
+      "plain": "An audit done only for Subpart G by an audit agent of a certification body accredited under Part 1, Subpart M is not subject to the Subpart M rules.",
+      "status": "machine_checked",
+      "key": "117.435(d)",
+      "version": "v1",
+      "content_hash": "86f3122b89e4",
+      "url": "https://provengmp.org/rules/117/435#117.435(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

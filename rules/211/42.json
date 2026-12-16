@@ -1,0 +1,315 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.42",
+  "citation": "21 CFR 211.42",
+  "heading": "Design and construction features",
+  "part": "211",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/211/42",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.42",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Any building or buildings used in the manufacture, processing, packing, or holding of a drug product shall be of suitable size, construction and location to facilitate cleaning, maintenance, and proper operations.",
+    "(b) Any such building shall have adequate space for the orderly placement of equipment and materials to prevent mixups between different components, drug product containers, closures, labeling, in-process materials, or drug products, and to prevent contamination. The flow of components, drug product containers, closures, labeling, in-process materials, and drug products through the building or buildings shall be designed to prevent contamination.",
+    "(c) Operations shall be performed within specifically defined areas of adequate size. There shall be separate or defined areas or such other control systems for the firm's operations as are necessary to prevent contamination or mixups during the course of the following procedures:",
+    "(1) Receipt, identification, storage, and withholding from use of components, drug product containers, closures, and labeling, pending the appropriate sampling, testing, or examination by the quality control unit before release for manufacturing or packaging;",
+    "(2) Holding rejected components, drug product containers, closures, and labeling before disposition;",
+    "(3) Storage of released components, drug product containers, closures, and labeling;",
+    "(4) Storage of in-process materials;",
+    "(5) Manufacturing and processing operations;",
+    "(6) Packaging and labeling operations;",
+    "(7) Quarantine storage before release of drug products;",
+    "(8) Storage of drug products after release;",
+    "(9) Control and laboratory operations;",
+    "(10) Aseptic processing, which includes as appropriate:",
+    "(i) Floors, walls, and ceilings of smooth, hard surfaces that are easily cleanable;",
+    "(ii) Temperature and humidity controls;",
+    "(iii) An air supply filtered through high-efficiency particulate air filters under positive pressure, regardless of whether flow is laminar or nonlaminar;",
+    "(iv) A system for monitoring environmental conditions;",
+    "(v) A system for cleaning and disinfecting the room and equipment to produce aseptic conditions;",
+    "(vi) A system for maintaining any equipment used to control the aseptic conditions.",
+    "(d) Operations relating to the manufacture, processing, and packing of penicillin shall be performed in facilities separate from those used for other drug products for human use."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.S211_42",
+    "GmpRules.Part211.Penicillin"
+  ],
+  "requirements": [
+    {
+      "id": "211.42(a)",
+      "citation": "21 CFR 211.42(a)",
+      "quote": "Any building or buildings used in the manufacture, processing, packing, or holding of a drug product shall be of suitable size, construction and location to facilitate cleaning, maintenance, and proper operations.",
+      "type": "judgment",
+      "plain": "The building is big enough, built well enough, and in the right place to be cleaned, maintained, and worked in properly. This covers warehouses as well as production buildings.",
+      "decider": "Quality control unit, with engineering",
+      "evidence": [
+        "Facility layout drawings and the operations planned for each room",
+        "Construction materials and finishes, and whether they can be cleaned",
+        "Site assessment: nearby sources of dust, pests, flooding, or odors",
+        "Review of the building before first use and after every significant change"
+      ],
+      "settles_into": {
+        "firm_decides": "The criteria a building or room must meet for size, construction, and location for the operations planned in it, and who approves it before first use and after every significant change.",
+        "hard_rule": "No building or room is used for {manufacturing, processing, packing, or holding} until {the quality control unit} has approved it against {the firm's written criteria}, and again after each significant change.",
+        "signals": [
+          "cleaning or maintenance problems traced to the building",
+          "pest, dust, or flooding events",
+          "rooms used for operations they were not approved for"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.42(a)",
+      "version": "v2",
+      "content_hash": "47390ed7dfa4",
+      "url": "https://provengmp.org/rules/211/42#211.42(a)"
+    },
+    {
+      "id": "211.42(b)-1",
+      "citation": "21 CFR 211.42(b)",
+      "quote": "Any such building shall have adequate space for the orderly placement of equipment and materials to prevent mixups between different components, drug product containers, closures, labeling, in-process materials, or drug products, and to prevent contamination.",
+      "type": "judgment",
+      "plain": "There is enough room to keep equipment and materials in order, so that different materials are not confused with each other and do not contaminate each other.",
+      "decider": "Quality control unit, with production and warehouse management",
+      "evidence": [
+        "Storage capacity compared with peak inventory",
+        "Walk-throughs: materials in aisles, stacked together, or staged in the wrong place",
+        "Mix-up and contamination deviations traced to crowding"
+      ],
+      "settles_into": {
+        "firm_decides": "For each storage and production area, the designated places for each kind of material and equipment, and the maximum occupancy (for example a percentage of storage positions) before action is taken.",
+        "hard_rule": "Materials and equipment are placed only in {their designated places}, never in aisles or mixed with other materials, and when {an area} passes {maximum occupancy} no further material is received into it until space is restored.",
+        "signals": [
+          "materials found in aisles or staged in the wrong place",
+          "occupancy near the maximum",
+          "mix-ups traced to crowding"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Track occupancy as a number each week; a rising trend gives warning before a mix-up does."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.42(b)-1",
+      "version": "v2",
+      "content_hash": "d19940f87775",
+      "url": "https://provengmp.org/rules/211/42#211.42(b)-1"
+    },
+    {
+      "id": "211.42(b)-2",
+      "citation": "21 CFR 211.42(b)",
+      "quote": "The flow of components, drug product containers, closures, labeling, in-process materials, and drug products through the building or buildings shall be designed to prevent contamination.",
+      "type": "judgment",
+      "plain": "The route materials and product take through the building is planned so that they do not contaminate each other.",
+      "decider": "Quality control unit, with engineering",
+      "evidence": [
+        "A flow diagram for materials, product, people, and waste, approved before use",
+        "Points where clean and dirty, or released and unreleased, paths cross, and the control at each",
+        "Observation that the real flow matches the diagram"
+      ],
+      "settles_into": {
+        "firm_decides": "The approved flow diagram for materials, product, people, and waste, and the control at each point where clean and dirty, or released and unreleased, paths cross.",
+        "hard_rule": "Materials, product, people, and waste move only along {the approved flow diagram}, and every crossing point has {its named control} in place; a change to the flow is approved before it is used.",
+        "signals": [
+          "observed movement off the approved routes",
+          "contamination or mix-ups at crossing points"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.42(b)-2",
+      "version": "v2",
+      "content_hash": "304495cf3afa",
+      "url": "https://provengmp.org/rules/211/42#211.42(b)-2"
+    },
+    {
+      "id": "211.42(c)-1",
+      "citation": "21 CFR 211.42(c)",
+      "quote": "Operations shall be performed within specifically defined areas of adequate size.",
+      "type": "rule",
+      "plain": "Every operation is done inside an area that has been defined for it, and nowhere else. An area is a room or a marked zone whose use is written down. An area's use is not changed while something is still going on there. Where the area is a location in another control system (211.42(c)-2), the operation starts there only when all its material is closed (sealed containers). Whether the area is big enough is the separate judgment 211.42(c)-size.",
+      "pair": {
+        "must": "The system must let an operation run in an area defined for it (in a location of another control system, with all its material closed).",
+        "must_not": "No operation ever runs outside an area defined for it, and an area is never given a new use while an operation is still under way there."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_42.r211_42_c_area_must",
+        "must_not": "GmpRules.Part211.S211_42.r211_42_c_area_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_42.r211_42_c_area_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.42(c)-1",
+      "version": "v2",
+      "content_hash": "82b03d42cadb",
+      "url": "https://provengmp.org/rules/211/42#211.42(c)-1"
+    },
+    {
+      "id": "211.42(c)-size",
+      "citation": "21 CFR 211.42(c)",
+      "quote": "areas of adequate size",
+      "type": "judgment",
+      "plain": "Each defined area is big enough for the work done in it.",
+      "decider": "Quality control unit, with the owner of the area",
+      "evidence": [
+        "The equipment, materials, and people the operation needs at its busiest",
+        "Observation of the operation, and deviations traced to lack of space"
+      ],
+      "settles_into": {
+        "firm_decides": "For each defined area, the operation it is sized for and the most equipment, material, and people it may hold at once.",
+        "hard_rule": "No defined area is used for {operation} with more than {its rated equipment, material, or people}, and an area is not used for an operation it was not sized for.",
+        "signals": [
+          "deviations traced to lack of space",
+          "areas seen over their rated load"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.42(c)-size",
+      "version": "v2",
+      "content_hash": "bdb7fa9e071d",
+      "url": "https://provengmp.org/rules/211/42#211.42(c)-size"
+    },
+    {
+      "id": "211.42(c)-2",
+      "citation": "21 CFR 211.42(c)(1)-(10)",
+      "quote": "There shall be separate or defined areas or such other control systems for the firm's operations as are necessary to prevent contamination or mixups during the course of the following procedures:",
+      "type": "rule",
+      "plain": "Each of the ten listed procedures that a firm performs has its own area: (1) receiving and holding untested incoming materials, (2) holding rejected ones, (3) storing released ones, (4) storing in-process materials, (5) manufacturing, (6) packaging and labeling, (7) quarantine of finished product, (8) storing released product, (9) laboratory work, and (10) aseptic processing. The strict reading taken here (D0) is that one area never serves two of the ten at the same time, so rejected stock never sits with released stock, and unreleased product never sits with released product. The text also allows 'such other control systems ... as are necessary to prevent contamination or mixups' in place of separate or defined areas. That route is the regulation's own, so it is part of the rule and needs no change control (ProvenGMP baseline): an 'area' in the model may be a controlled location in such a system, for example a status location in a validated warehouse computer system (211.68) that blocks the picking of any lot not released, and the same proofs hold. The strict reading of the condition 'as are necessary to prevent contamination or mixups' (D0): another control system can only prevent mixups, not contamination, so it stands in for a physical area only where every material involved is closed (sealed containers). That limits it to the holding and storage procedures, (1) to (4), (7) and (8), and to closed material in them. Manufacturing (5), packaging and labeling (6), laboratory work (9) and aseptic processing (10) always handle exposed material, so they always keep a separate or defined physical area, and exposed material in a holding or storage procedure (for example, open in-process material) does too.",
+      "pair": {
+        "must": "The system must let an idle area be defined for any of the listed procedures, and an idle controlled location in another control system be defined for a holding or storage procedure, (1) to (4), (7) or (8), whose material is all closed.",
+        "must_not": "Two different listed procedures are never under way in the same area or controlled location; materials of different status (untested, rejected, released, in-process, or finished product before and after release) are never stored in the same area or controlled location; a location in another control system is never defined for manufacturing, packaging and labeling, laboratory work, or aseptic processing; and exposed material never goes into such a location."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_42.r211_42_c_separate_must",
+        "must_not": "GmpRules.Part211.S211_42.r211_42_c_separate_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_42.r211_42_c_separate_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_42.defined_areas_are_not_shared",
+          "GmpRules.Part211.S211_42.statuses_never_share_an_area",
+          "GmpRules.Part211.S211_42.system_location_never_misused",
+          "GmpRules.Part211.S211_42.exposed_never_starts_in_system_location"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Use a location in a control system, rather than a physical area, for material that is not fully sealed (for example, covered in-process containers in a shared room).",
+          "risk": "Exposed material of different status or product sits side by side; dust, spills or a wrong pick contaminate or mix it, and the computer status cannot prevent that.",
+          "control": "Only through the firm's own documented change process: a written contamination risk assessment for that material and room, physical covers and spacing defined in the procedure, environmental controls shown to protect the exposed material, and quality control unit approval."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "With another control system, the separation exists only in the computer. A wrong status, a manual override, or work during a system outage can put rejected or untested material into a batch. Blocking overrides (or letting only the quality control unit approve them), a written procedure for outages, and a locked area for rejected material close those gaps."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.42(c)-2",
+      "version": "v4",
+      "content_hash": "dd5994a36cc3",
+      "url": "https://provengmp.org/rules/211/42#211.42(c)-2"
+    },
+    {
+      "id": "211.42(c)(10)-1",
+      "citation": "21 CFR 211.42(c)(10)(i)-(vi)",
+      "quote": "(10) Aseptic processing, which includes as appropriate: (i) Floors, walls, and ceilings of smooth, hard surfaces that are easily cleanable; (ii) Temperature and humidity controls; (iii) An air supply filtered through high-efficiency particulate air filters under positive pressure, regardless of whether flow is laminar or nonlaminar; (iv) A system for monitoring environmental conditions; (v) A system for cleaning and disinfecting the room and equipment to produce aseptic conditions; (vi) A system for maintaining any equipment used to control the aseptic conditions.",
+      "type": "rule",
+      "plain": "Aseptic processing runs only while six things are in place: smooth, hard, easily cleaned surfaces; temperature and humidity control; HEPA-filtered air under positive pressure; environmental monitoring; a cleaning and disinfection system; and a maintenance system for the control equipment. The text says 'as appropriate'. The strict reading taken here (D0) requires all six, and if one is lost during a run, the run stops.",
+      "pair": {
+        "must": "The system must let aseptic processing run when all six are in place.",
+        "must_not": "Aseptic processing is never running while any of the six is missing or has failed."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_42.r211_42_c10_must",
+        "must_not": "GmpRules.Part211.S211_42.r211_42_c10_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_42.r211_42_c10_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_42.r211_42_c10_air_loss_stops"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Leave out one of the six features because it is not appropriate for the process (for example, room humidity control where product is filled inside a closed isolator).",
+          "risk": "The missing control turns out to matter: microbes grow, or operators or product are affected, and nobody is measuring it.",
+          "control": "Only through the firm's own documented change process: a written justification for that feature and that process, approved by the quality control unit, with media fills run under the actual conditions."
+        }
+      ],
+      "key": "211.42(c)(10)-1",
+      "version": "v1",
+      "content_hash": "904eeecfb3bf",
+      "url": "https://provengmp.org/rules/211/42#211.42(c)(10)-1"
+    },
+    {
+      "id": "211.42(c)(10)-2",
+      "citation": "21 CFR 211.42(c)(10)(v)",
+      "quote": "to produce aseptic conditions",
+      "type": "judgment",
+      "plain": "Having the six features is not enough. Someone must decide, on evidence, that together they really do produce aseptic conditions.",
+      "decider": "Quality control unit, with microbiology",
+      "evidence": [
+        "Media fill (process simulation) results",
+        "Environmental and personnel monitoring data and trends",
+        "Airflow pattern studies and filter integrity tests",
+        "Disinfectant effectiveness data for the organisms found in the facility"
+      ],
+      "settles_into": {
+        "firm_decides": "The evidence that shows aseptic conditions: media fill frequency and acceptance criteria, environmental and personnel monitoring limits, airflow and filter tests, and disinfectant effectiveness.",
+        "hard_rule": "No aseptic processing runs unless {the latest media fill} met {acceptance criteria}, {environmental and personnel monitoring} is within {limits}, and {airflow and filter integrity tests} are current.",
+        "signals": [
+          "media fill contamination",
+          "environmental or personnel monitoring excursions",
+          "filter integrity failures"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.42(c)(10)-2",
+      "version": "v2",
+      "content_hash": "9ab694a73df4",
+      "url": "https://provengmp.org/rules/211/42#211.42(c)(10)-2"
+    },
+    {
+      "id": "211.42(d)",
+      "citation": "21 CFR 211.42(d)",
+      "quote": "Operations relating to the manufacture, processing, and packing of penicillin shall be performed in facilities separate from those used for other drug products for human use.",
+      "type": "rule",
+      "plain": "Penicillin is never made, processed, or packed in a facility used for any other human drug. Tiny traces can cause a severe reaction in an allergic patient. The strict reading taken here (D0) has two parts: a separate facility means a separate building, and a facility that has been used for penicillin does not later take in other human drugs. The sentence names penicillin and human drugs only; it does not mention other antibiotics or drugs for animals.",
+      "pair": {
+        "must": "The system must let penicillin be made in a facility that has never served another human drug.",
+        "must_not": "No facility ever serves both penicillin and another drug product for human use, at the same time or one after the other."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Penicillin.penicillin_must",
+        "must_not": "GmpRules.Part211.Penicillin.penicillin_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Penicillin.penicillin_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Penicillin.new_facility_never_mixed"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Make penicillin in an isolated part of a building that also makes other human drugs, instead of in a separate building.",
+          "risk": "Penicillin dust travels on people, carts, waste, or air through a shared door or corridor and reaches another drug.",
+          "control": "Only through the firm's own documented change process: no shared entrances, people, equipment, or materials; completely separate air handling (211.46(d)); and routine testing of the other products and areas for penicillin (see 211.176)."
+        },
+        {
+          "change": "Convert a former penicillin facility to make other human drugs.",
+          "risk": "Penicillin residue stays in ducts, drains, ceilings, and equipment long after production ends.",
+          "control": "Only through the firm's own documented change process: a written decontamination plan, testing that shows no detectable penicillin, and quality control unit approval before any other product enters."
+        }
+      ],
+      "key": "211.42(d)",
+      "version": "v1",
+      "content_hash": "fe14ff787c14",
+      "url": "https://provengmp.org/rules/211/42#211.42(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,278 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.135",
+  "citation": "21 CFR 117.135",
+  "heading": "Preventive controls",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/135",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.135",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a)(1) You must identify and implement preventive controls to provide assurances that any hazards requiring a preventive control will be significantly minimized or prevented and the food manufactured, processed, packed, or held by your facility will not be adulterated under section 402 of the Federal Food, Drug, and Cosmetic Act or misbranded under section 403(w) of the Federal Food, Drug, and Cosmetic Act.",
+    "(2) Preventive controls required by paragraph (a)(1) of this section include:",
+    "(i) Controls at critical control points (CCPs), if there are any CCPs; and",
+    "(ii) Controls, other than those at CCPs, that are also appropriate for food safety.",
+    "(b) Preventive controls must be written.",
+    "(c) Preventive controls include, as appropriate to the facility and the food:",
+    "(1) Process controls. Process controls include procedures, practices, and processes to ensure the control of parameters during operations such as heat processing, acidifying, irradiating, and refrigerating foods. Process controls must include, as appropriate to the nature of the applicable control and its role in the facility's food safety system:",
+    "(i) Parameters associated with the control of the hazard; and",
+    "(ii) The maximum or minimum value, or combination of values, to which any biological, chemical, or physical parameter must be controlled to significantly minimize or prevent a hazard requiring a process control.",
+    "(2) Food allergen controls. Food allergen controls include procedures, practices, and processes to control food allergens. Food allergen controls must include those procedures, practices, and processes employed for:",
+    "(i) Ensuring protection of food from allergen cross-contact, including during storage, handling, and use; and",
+    "(ii) Labeling the finished food, including ensuring that the finished food is not misbranded under section 403(w) of the Federal Food, Drug, and Cosmetic Act.",
+    "(3) Sanitation controls. Sanitation controls include procedures, practices, and processes to ensure that the facility is maintained in a sanitary condition adequate to significantly minimize or prevent hazards such as environmental pathogens, biological hazards due to employee handling, and food allergen hazards. Sanitation controls must include, as appropriate to the facility and the food, procedures, practices, and processes for the:",
+    "(i) Cleanliness of food-contact surfaces, including food-contact surfaces of utensils and equipment;",
+    "(ii) Prevention of allergen cross-contact and cross-contamination from insanitary objects and from personnel to food, food packaging material, and other food-contact surfaces and from raw product to processed product.",
+    "(4) Supply-chain controls. Supply-chain controls include the supply-chain program as required by subpart G of this part.",
+    "(5) Recall plan. Recall plan as required by § 117.139.",
+    "(6) Other controls. Preventive controls include any other procedures, practices, and processes necessary to satisfy the requirements of paragraph (a) of this section. Examples of other controls include hygiene training and other current good manufacturing practices."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "117.135(a)(1)-1",
+      "citation": "21 CFR 117.135(a)(1)",
+      "quote": "You must identify and implement preventive controls to provide assurances that any hazards requiring a preventive control will be significantly minimized or prevented and the food manufactured, processed, packed, or held by your facility will not be adulterated under section 402 of the Federal Food, Drug, and Cosmetic Act or misbranded under section 403(w) of the Federal Food, Drug, and Cosmetic Act.",
+      "type": "rule",
+      "plain": "Every hazard that the hazard analysis found requires a preventive control has one that is identified, written (117.135(b)), and in operation before the food is made, processed, packed, or held. The only other way the food may proceed is one of the circumstances in 117.136, with every condition that section attaches to it, and those circumstances are open only to a manufacturer/processor of the food. A facility that only packs or holds the food needs its own control for every such hazard.",
+      "pair": {
+        "must": "A food whose every hazard requiring a preventive control has an identified, written, and implemented control (or, at a manufacturer/processor, a 117.136 circumstance with all its conditions) must be able to be made, processed, packed, and held.",
+        "must_not": "No food is ever made, processed, packed, or held while a hazard requiring a preventive control lacks an identified, written, and implemented control, unless the facility is a manufacturer/processor of the food and a 117.136 circumstance applies with all its conditions."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_135_a1_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_135_a1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_135_a1_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartC.unwritten_control_fails",
+          "GmpRules.Part117.SubpartC.packer_or_holder_cannot_rely"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.135(a)(1)-1",
+      "version": "v2",
+      "content_hash": "87a4b6555e4b",
+      "url": "https://provengmp.org/rules/117/135#117.135(a)(1)-1"
+    },
+    {
+      "id": "117.135(a)(1)-2",
+      "citation": "21 CFR 117.135(a)(1)",
+      "quote": "to provide assurances that any hazards requiring a preventive control will be significantly minimized or prevented",
+      "type": "judgment",
+      "plain": "Whether a chosen control is strong enough to significantly minimize or prevent its hazard, and to keep the food from being adulterated or from leaving out an allergen on the label, is a judgment the PCQI makes. Validation (117.160) is where the evidence for it lives.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "The scientific and technical basis for each control (validation studies, published process lethality, supplier data)",
+        "Monitoring and verification results for the control in use",
+        "Corrective actions and product test results that show whether the control held"
+      ],
+      "settles_into": {
+        "firm_decides": "For each hazard requiring a preventive control, the control chosen, the result it must achieve (for example a log reduction, a temperature and time, an allergen changeover outcome), and the evidence that shows it achieves that result.",
+        "hard_rule": "{control} is in operation for {hazard} only while it is set to achieve {the firm's written target} and {the evidence named for it} shows the target is met.",
+        "signals": [
+          "monitoring results outside the control's limits",
+          "product or environmental tests positive for the hazard",
+          "corrective actions that recur for the same control"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "A corrective action under 117.150 is a signal about the control as well as the lot; review recurring ones as evidence the control may not be strong enough."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.135(a)(1)-2",
+      "version": "v1",
+      "content_hash": "63b7b90567bf",
+      "url": "https://provengmp.org/rules/117/135#117.135(a)(1)-2"
+    },
+    {
+      "id": "117.135(a)(2)",
+      "citation": "21 CFR 117.135(a)(2)",
+      "quote": "Preventive controls required by paragraph (a)(1) of this section include:",
+      "type": "scope",
+      "plain": "Preventive controls are of two kinds: controls at critical control points (CCPs), where there are any, and other controls that are also appropriate for food safety. A facility with no CCP still needs preventive controls for its hazards.",
+      "status": "machine_checked",
+      "key": "117.135(a)(2)",
+      "version": "v1",
+      "content_hash": "f5e8974ef072",
+      "url": "https://provengmp.org/rules/117/135#117.135(a)(2)"
+    },
+    {
+      "id": "117.135(b)",
+      "citation": "21 CFR 117.135(b)",
+      "quote": "Preventive controls must be written.",
+      "type": "rule",
+      "plain": "Every preventive control is written and is part of the food safety plan (117.126(b)(2)). A control that people carry out from habit or memory is not a preventive control under this part.",
+      "pair": {
+        "must": "A written preventive control that is in the plan must be able to be put in force.",
+        "must_not": "No preventive control is ever counted as in force unless it is written and part of the food safety plan."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_135_b_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_135_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_135_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.135(b)",
+      "version": "v1",
+      "content_hash": "d8528cd7dd3e",
+      "url": "https://provengmp.org/rules/117/135#117.135(b)"
+    },
+    {
+      "id": "117.135(c)",
+      "citation": "21 CFR 117.135(c)",
+      "quote": "Preventive controls include, as appropriate to the facility and the food:",
+      "type": "scope",
+      "plain": "The kinds of preventive control are: process controls; food allergen controls; sanitation controls; supply-chain controls (the supply-chain program of Subpart G); the recall plan (117.139); and any other procedure, practice, or process needed to meet 117.135(a), such as hygiene training and other good manufacturing practices. Which kinds a facility needs follows from its hazard analysis.",
+      "status": "machine_checked",
+      "key": "117.135(c)",
+      "version": "v1",
+      "content_hash": "00169a361325",
+      "url": "https://provengmp.org/rules/117/135#117.135(c)"
+    },
+    {
+      "id": "117.135(c)(1)",
+      "citation": "21 CFR 117.135(c)(1)",
+      "quote": "Process controls must include, as appropriate to the nature of the applicable control and its role in the facility's food safety system: (i) Parameters associated with the control of the hazard; and (ii) The maximum or minimum value, or combination of values, to which any biological, chemical, or physical parameter must be controlled to significantly minimize or prevent a hazard requiring a process control.",
+      "type": "rule",
+      "plain": "A process control (for example cooking, acidifying, irradiating, or refrigerating) includes the parameters that control the hazard and the maximum or minimum value, or combination of values, to which each must be held. The strict reading taken here (D0) is that every process control names its parameters, and names its limits unless the PCQI has written why a numeric limit does not fit that control (the same included-or-excused-in-writing checklist as 117.155(a) and 117.165(a)). A control with neither its limits nor that written reason is not put in the plan. Whether a limit fits a particular control is the PCQI's judgment, recorded under 117.135(c)(1)-2.",
+      "pair": {
+        "must": "A process control that names its parameters, and names its limits or carries the PCQI's written reason why a limit does not fit, must be able to be put in the plan.",
+        "must_not": "No process control is ever put in the plan without its parameters, or without its maximum or minimum values unless the PCQI has written why a numeric limit does not fit that control."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_135_c1_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_135_c1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_135_c1_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartC.cook_step_without_limit_fails"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Name each parameter that matters (for example time, temperature, and product thickness for a cook step), not a single summary number."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.135(c)(1)",
+      "version": "v2",
+      "content_hash": "fa766f33af20",
+      "url": "https://provengmp.org/rules/117/135#117.135(c)(1)"
+    },
+    {
+      "id": "117.135(c)(1)-2",
+      "citation": "21 CFR 117.135(c)(1)",
+      "quote": "Process controls must include, as appropriate to the nature of the applicable control and its role in the facility's food safety system: (i) Parameters associated with the control of the hazard; and (ii) The maximum or minimum value, or combination of values, to which any biological, chemical, or physical parameter must be controlled to significantly minimize or prevent a hazard requiring a process control.",
+      "type": "judgment",
+      "plain": "Which parameters control the hazard, what their maximum or minimum values are, and whether a numeric limit fits a given process control at all, is the PCQI's judgment, made for the nature of the control and its role in the food safety system. The rule in 117.135(c)(1) only accepts a missing limit when this judgment is written down.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "The hazard the control addresses and the science behind it",
+        "The process parameters that affect the hazard, and the values that achieve control",
+        "Validation results for those values (117.160)"
+      ],
+      "settles_into": {
+        "firm_decides": "For each process control, the parameters that control the hazard and the maximum or minimum values (critical limits), or the written reason a numeric limit does not fit that control.",
+        "hard_rule": "{process control} runs only with {parameter} held at or beyond {critical limit}; a reading outside {critical limit} stops the product as a deviation, and no process control is in the plan without its parameters and limits or the PCQI's written reason.",
+        "signals": [
+          "readings near or outside the limits",
+          "product tests that fail although the readings were within limits"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.135(c)(1)-2",
+      "version": "v1",
+      "content_hash": "b455da014b37",
+      "url": "https://provengmp.org/rules/117/135#117.135(c)(1)-2"
+    },
+    {
+      "id": "117.135(c)(2)",
+      "citation": "21 CFR 117.135(c)(2)",
+      "quote": "Food allergen controls must include those procedures, practices, and processes employed for:",
+      "type": "rule",
+      "plain": "Where an allergen is a hazard requiring a preventive control, the allergen controls cover both: (i) protecting food from allergen cross-contact, in storage, handling, and use; and (ii) labeling the finished food, so that every major food allergen it contains is declared and the food is not misbranded under section 403(w). Controlling cross-contact does not make up for an unchecked label, nor the other way round.",
+      "pair": {
+        "must": "A facility whose allergen controls cover cross-contact (storage, handling, use) and labeling must be able to put them in force.",
+        "must_not": "Where an allergen hazard requires a control, allergen controls are never put in force without procedures for both cross-contact (in storage, handling, and use) and labeling the finished food."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_135_c2_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_135_c2_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_135_c2_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Check the label against the recipe at every label change and every packaging run start; undeclared allergens are the most common reason for food recalls in the United States."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.135(c)(2)",
+      "version": "v1",
+      "content_hash": "9e005f5d2b12",
+      "url": "https://provengmp.org/rules/117/135#117.135(c)(2)"
+    },
+    {
+      "id": "117.135(c)(3)",
+      "citation": "21 CFR 117.135(c)(3)",
+      "quote": "Sanitation controls must include, as appropriate to the facility and the food, procedures, practices, and processes for the:",
+      "type": "rule",
+      "plain": "Sanitation controls keep the facility clean enough to significantly minimize or prevent hazards such as environmental pathogens, hazards from people handling food, and allergens. They cover (i) the cleanliness of food-contact surfaces (including utensils and equipment), and (ii) the prevention of allergen cross-contact and of cross-contamination from insanitary objects, from people, and from raw to processed product. The strict reading taken here (D0): where the hazard analysis calls for sanitation controls, both parts are covered unless the PCQI has written why one does not fit the facility and the food (the same included-or-excused-in-writing checklist as 117.155(a) and 117.165(a)). Whether a part fits is the PCQI's judgment, recorded under 117.135(c)(3)-2.",
+      "pair": {
+        "must": "Sanitation controls that cover both parts, or carry the PCQI's written reason for a part that does not fit, must be able to be put in force.",
+        "must_not": "No sanitation controls are ever put in force while either part (food-contact surface cleanliness, or prevention of cross-contact and cross-contamination) is neither covered nor excused in writing by the PCQI."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_135_c3_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_135_c3_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_135_c3_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.135(c)(3)",
+      "version": "v2",
+      "content_hash": "ebcdf7a40d52",
+      "url": "https://provengmp.org/rules/117/135#117.135(c)(3)"
+    },
+    {
+      "id": "117.135(c)(3)-2",
+      "citation": "21 CFR 117.135(c)(3)",
+      "quote": "Sanitation controls must include, as appropriate to the facility and the food, procedures, practices, and processes for the:",
+      "type": "judgment",
+      "plain": "Which sanitation controls each area and line needs, and whether either part does not fit the facility and the food, is the PCQI's judgment. The rule in 117.135(c)(3) only accepts a part left out when this judgment is written down.",
+      "decider": "The preventive controls qualified individual (PCQI), with the sanitation lead",
+      "evidence": [
+        "The hazards the analysis assigned to sanitation",
+        "Cleaning and sanitizing procedures, and their validation for allergen removal where used",
+        "Environmental monitoring results, where the food needs them (117.165(a)(3))",
+        "Flow of people, equipment, and raw and processed product"
+      ],
+      "settles_into": {
+        "firm_decides": "For each area and line, which sanitation controls apply (food-contact surface cleaning, allergen cleaning, separation of raw from processed, hygiene zones), the frequency and method of each, and how completion is checked.",
+        "hard_rule": "{line or area} starts production only after {sanitation control} has been performed by {method} within {interval} and {the check the firm chose} has passed.",
+        "signals": [
+          "environmental monitoring positives",
+          "allergen swab or residue test failures after cleaning",
+          "complaints about foreign material or undeclared allergens"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.135(c)(3)-2",
+      "version": "v1",
+      "content_hash": "a26e662ab13f",
+      "url": "https://provengmp.org/rules/117/135#117.135(c)(3)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

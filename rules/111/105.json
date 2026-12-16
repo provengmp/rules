@@ -1,0 +1,98 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.105",
+  "citation": "21 CFR 111.105",
+  "heading": "What must quality control personnel do?",
+  "part": "111",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/111/105",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.105",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Quality control personnel must ensure that your manufacturing, packaging, labeling, and holding operations ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record. To do so, quality control personnel must perform operations that include:",
+    "(a) Approving or rejecting all processes, specifications, written procedures, controls, tests, and examinations, and deviations from or modifications to them, that may affect the identity, purity, strength, or composition of a dietary supplement;",
+    "(b) Reviewing and approving the documentation setting forth the basis for qualification of any supplier;",
+    "(c) Reviewing and approving the documentation setting forth the basis for why meeting in-process specifications, in combination with meeting component specifications, will help ensure that the identity, purity, strength, and composition of the dietary supplement are met;",
+    "(d) Reviewing and approving the documentation setting forth the basis for why the results of appropriate tests or examinations for each product specification selected under § 111.75(c)(1) will ensure that the finished batch of the dietary supplement meets product specifications;",
+    "(e) Reviewing and approving the basis and the documentation for why any product specification is exempted from the verification requirements in § 111.75(c)(1), and for why any component and in-process testing, examination, or monitoring, or other methods will ensure that such exempted product specification is met without verification through periodic testing of the finished batch;",
+    "(f) Ensuring that required representative samples are collected;",
+    "(g) Ensuring that required reserve samples are collected and held;",
+    "(h) Determining whether all specifications established under § 111.70(a) are met; and",
+    "(i) Performing other operations required under this subpart."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartE",
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.105-1",
+      "citation": "21 CFR 111.105",
+      "quote": "Quality control personnel must ensure that your manufacturing, packaging, labeling, and holding operations ensure the quality of the dietary supplement and that the dietary supplement is packaged and labeled as specified in the master manufacturing record.",
+      "type": "judgment",
+      "plain": "Quality control personnel answer for the result: the operations really do produce a good supplement in the right package. The list that follows is the least they do. Whether it is enough for this firm is a judgment.",
+      "decider": "Quality control personnel",
+      "evidence": [
+        "Failed batches, deviations, complaints, and returns, and what was learned from each",
+        "Whether every operation in (a) to (i) has a person and a procedure",
+        "Whether quality control personnel have stopped a batch when they should have"
+      ],
+      "settles_into": {
+        "firm_decides": "For each manufacturing, packaging, labeling, and holding operation, the quality control check that shows it produced the specified quality and the packaging and labeling in the master manufacturing record, and who in quality control performs it.",
+        "hard_rule": "No batch moves past {operation} until {the quality control check the firm assigned to it} is done and recorded by {quality control personnel}.",
+        "signals": [
+          "batches failing at release for faults an earlier check should have caught",
+          "complaints or returns for wrong packaging or labeling",
+          "operations with no assigned quality control check"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Map every operation in the master manufacturing record to its quality control check; an operation with none is where quality is assumed rather than shown."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.105-1",
+      "version": "v2",
+      "content_hash": "7b7dd1ce3bac",
+      "url": "https://provengmp.org/rules/111/105#111.105-1"
+    },
+    {
+      "id": "111.105-2",
+      "citation": "21 CFR 111.105",
+      "quote": "To do so, quality control personnel must perform operations that include:",
+      "type": "rule",
+      "plain": "Only quality control personnel may approve or reject processes, specifications, written procedures, controls, tests, and examinations, and any deviation from or modification to them, that may affect the identity, purity, strength, or composition of a supplement; the reasons behind supplier qualification, in-process specifications, and finished batch tests; and any specification left out of testing. They also see that samples and reserve samples are collected and that specifications are met. Nothing on the list takes effect without their review and approval, never while an investigation on it is open (follows the ProvenGMP baseline), and never on the approval of someone who performed or supervised the work (follows the ProvenGMP baseline on independence from production). They may come from outside the firm (follows the ProvenGMP baseline on the quality unit).",
+      "pair": {
+        "must": "The system must let an item that independent quality control personnel reviewed and approved take effect.",
+        "must_not": "No item on the list ever takes effect without their review and approval, on the approval of someone who performed or supervised the work, or while an investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.qcItem_must",
+        "must_not": "GmpRules.Part111.SubpartF.qcItem_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.qcItem_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartF.production_approval_fails",
+          "GmpRules.Part111.SubpartF.unreviewed_approval_fails",
+          "GmpRules.Part111.SubpartF.self_approval_fails",
+          "GmpRules.Part111.SubpartF.open_investigation_blocks",
+          "GmpRules.Part111.SubpartE.r111_80_mustNot",
+          "GmpRules.Part111.SubpartE.r111_83_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.105-2",
+      "version": "v3",
+      "content_hash": "a46aa00324a0",
+      "url": "https://provengmp.org/rules/111/105#111.105-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

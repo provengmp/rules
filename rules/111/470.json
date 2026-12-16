@@ -1,0 +1,57 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.470",
+  "citation": "21 CFR 111.470",
+  "heading": "What requirements apply to distributing dietary supplements?",
+  "part": "111",
+  "subpart": "M",
+  "url": "https://provengmp.org/rules/111/470",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.470",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must distribute dietary supplements under conditions that will protect the dietary supplements against contamination and deterioration."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartL"
+  ],
+  "requirements": [
+    {
+      "id": "111.470",
+      "citation": "21 CFR 111.470",
+      "quote": "You must distribute dietary supplements under conditions that will protect the dietary supplements against contamination and deterioration.",
+      "type": "rule",
+      "plain": "The product is protected on the road as well as in the warehouse. The strict reading taken here (D0) is that shipping keeps the same conditions as storage. No lot ships until quality control personnel have released it for distribution (follows the ProvenGMP baseline: no lot ships until the quality unit releases it).",
+      "pair": {
+        "must": "The system must let a released lot leave under suitable conditions.",
+        "must_not": "A shipment never leaves under conditions that do not protect the product, and a lot that quality control personnel have not released never ships."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.r111_470_must",
+        "must_not": "GmpRules.Part111.SubpartL.r111_470_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.r111_470_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartL.unreleased_lot_never_ships"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Ship a lot that quality control personnel have not yet released 'under quarantine' to another site of the firm or a contract warehouse.",
+          "risk": "A lot that later fails reaches customers, or cannot be found for recall.",
+          "control": "Only through the firm's own documented change process, with a shipment record, a quality agreement that holds the lot in quarantine at the receiving site, no distribution to customers until release, and traceability for recall (as in the ProvenGMP baseline)."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.470",
+      "version": "v3",
+      "content_hash": "3eb13200d5b9",
+      "url": "https://provengmp.org/rules/111/470#111.470"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

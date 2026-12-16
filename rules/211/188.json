@@ -1,0 +1,134 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.188",
+  "citation": "21 CFR 211.188",
+  "heading": "Batch production and control records",
+  "part": "211",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/211/188",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.188",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Batch production and control records shall be prepared for each batch of drug product produced and shall include complete information relating to the production and control of each batch. These records shall include:",
+    "(a) An accurate reproduction of the appropriate master production or control record, checked for accuracy, dated, and signed;",
+    "(b) Documentation that each significant step in the manufacture, processing, packing, or holding of the batch was accomplished, including:",
+    "(1) Dates;",
+    "(2) Identity of individual major equipment and lines used;",
+    "(3) Specific identification of each batch of component or in-process material used;",
+    "(4) Weights and measures of components used in the course of processing;",
+    "(5) In-process and laboratory control results;",
+    "(6) Inspection of the packaging and labeling area before and after use;",
+    "(7) A statement of the actual yield and a statement of the percentage of theoretical yield at appropriate phases of processing;",
+    "(8) Complete labeling control records, including specimens or copies of all labeling used;",
+    "(9) Description of drug product containers and closures;",
+    "(10) Any sampling performed;",
+    "(11) Identification of the persons performing and directly supervising or checking each significant step in the operation, or if a significant step in the operation is performed by automated equipment under § 211.68, the identification of the person checking the significant step performed by the automated equipment.",
+    "(12) Any investigation made according to § 211.192.",
+    "(13) Results of examinations made in accordance with § 211.134."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.TwoPerson",
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.Records"
+  ],
+  "requirements": [
+    {
+      "id": "211.188-1",
+      "citation": "21 CFR 211.188",
+      "quote": "Batch production and control records shall be prepared for each batch of drug product produced and shall include complete information relating to the production and control of each batch.",
+      "type": "rule",
+      "plain": "Every batch has its own record that tells the whole story of how it was made and checked. The quality control unit does not release a batch before it has reviewed that record (211.192).",
+      "pair": {
+        "must": "The system must let a complete batch record go to the quality control unit for approval.",
+        "must_not": "An incomplete batch record never goes forward for approval, and no batch is released before its record is reviewed."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_188_b_must",
+        "must_not": "GmpRules.Part211.Records.r211_188_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_188_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_192_review_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.188-1",
+      "version": "v2",
+      "content_hash": "2f9cb3d76438",
+      "url": "https://provengmp.org/rules/211/188#211.188-1"
+    },
+    {
+      "id": "211.188(a)",
+      "citation": "21 CFR 211.188(a)",
+      "quote": "These records shall include: (a) An accurate reproduction of the appropriate master production or control record, checked for accuracy, dated, and signed;",
+      "type": "rule",
+      "plain": "The batch record starts as an exact copy of the right master record. Someone checks the copy, dates it, and signs it. The strict reading taken here (D0) is that this is done before the batch starts.",
+      "pair": {
+        "must": "The system must let a batch start from a checked, dated, and signed copy of its master record.",
+        "must_not": "A batch never starts from a copy that nobody checked, dated, and signed."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_188_a_must",
+        "must_not": "GmpRules.Part211.Records.r211_188_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_188_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.188(a)",
+      "version": "v1",
+      "content_hash": "2a43fe3f5600",
+      "url": "https://provengmp.org/rules/211/188#211.188(a)"
+    },
+    {
+      "id": "211.188(b)",
+      "citation": "21 CFR 211.188(b)(1)-(13)",
+      "quote": "(b) Documentation that each significant step in the manufacture, processing, packing, or holding of the batch was accomplished, including:",
+      "type": "rule",
+      "plain": "The batch record documents thirteen things: dates; equipment and lines used; the batch of every material used; weights; test results; inspection of the packaging area before and after use; yields; labeling, with specimens; containers and closures; sampling; who did and who checked each significant step; any investigation; and the examination of the finished packages.",
+      "pair": {
+        "must": "The system must let a batch record with all thirteen go to the quality control unit for approval.",
+        "must_not": "A batch record never goes forward for approval with any of the thirteen missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_188_b_must",
+        "must_not": "GmpRules.Part211.Records.r211_188_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_188_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.188(b)",
+      "version": "v1",
+      "content_hash": "d8fae865b680",
+      "url": "https://provengmp.org/rules/211/188#211.188(b)"
+    },
+    {
+      "id": "211.188(b)(11)",
+      "citation": "21 CFR 211.188(b)(11)",
+      "quote": "Identification of the persons performing and directly supervising or checking each significant step in the operation, or if a significant step in the operation is performed by automated equipment under § 211.68, the identification of the person checking the significant step performed by the automated equipment.",
+      "type": "rule",
+      "plain": "For each significant step, the record names who did it and who checked it, and they are two different people. If a machine did the step, the record names the person who checked the machine's work.",
+      "pair": {
+        "must": "The system must accept a significant step done by one person, or by a suitable machine, and checked by another person.",
+        "must_not": "A significant step is never accepted with nobody named as checking it, or with the same person in both places."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.TwoPerson.twoPerson_must",
+        "must_not": "GmpRules.Part211.TwoPerson.twoPerson_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.TwoPerson.twoPerson_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.TwoPerson.no_self_check",
+          "GmpRules.Part211.TwoPerson.machine_needs_a_person"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.188(b)(11)",
+      "version": "v1",
+      "content_hash": "23d12d0f5711",
+      "url": "https://provengmp.org/rules/211/188#211.188(b)(11)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,541 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Results and products that fail a specification",
+  "citation": "ProvenGMP cosmetics baseline: Results and products that fail a specification",
+  "heading": "Results and products that fail a specification",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/out-of-specification",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "out-of-specification",
+    "iso_22716": [
+      "10"
+    ],
+    "parallels": [
+      "211.115",
+      "211.192",
+      "111.77",
+      "111.87",
+      "111.90",
+      "111.113"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.OutOfSpecification"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.out-of-specification-1",
+      "citation": "ProvenGMP cosmetics baseline: a failure is recorded and the batch held at once",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "10"
+        ],
+        "parallels": [
+          "211.192-2",
+          "111.113(a)",
+          "111.87"
+        ]
+      },
+      "type": "rule",
+      "plain": "Any failure to meet a specification (a failing test result, a finished batch, bulk, raw material or packaging that does not conform) is written down as a record the moment it is seen, and the same act puts the batch or material on hold. It stays on hold until the record is closed and its decision is carried out: rejected, reprocessed and retested, or released under cosmetics.out-of-specification-6. A failing result on product already released or shipped is recorded the same way (as 211.192 requires for drugs).",
+      "pair": {
+        "must": "A failure that has been seen must be able to be recorded at once.",
+        "must_not": "A recorded failure never leaves its batch or material off hold, except by a release this topic allows."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.OutOfSpecification.capture_must",
+        "must_not": "GmpRules.Cosmetics.OutOfSpecification.hold_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.OutOfSpecification.capture_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.OutOfSpecification.oos_topic_consistent"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.192-2",
+          "111.113(a)",
+          "cosmetics.release-2",
+          "cosmetics.out-of-specification-2",
+          "cosmetics.out-of-specification-3"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Let anyone who sees a failure open the record (the analyst, the operator, the warehouse), not only the quality function; the hold then starts without waiting for a meeting."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-1",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.out-of-specification-2",
+      "citation": "ProvenGMP cosmetics baseline: every failure record has an owner and a due date",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.192-2",
+          "111.113(a)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Recording a failure names the person responsible for it and the date it is due, in the same act, so no failure record ever sits without an owner or a due date. How many days a record has is the firm's own choice (cosmetics.out-of-specification-10); the rule holds for any number it picks.",
+      "pair": {
+        "must": "Recording a failure must give it an owner and a due date.",
+        "must_not": "No failure record ever exists without an owner or without a due date."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.OutOfSpecification.assign_must",
+        "must_not": "GmpRules.Cosmetics.OutOfSpecification.assign_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.OutOfSpecification.assign_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.OutOfSpecification.due_is_firms_choice"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "assign",
+        "related": [
+          "cosmetics.out-of-specification-1",
+          "cosmetics.out-of-specification-8",
+          "cosmetics.out-of-specification-10"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-2",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-2",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.out-of-specification-3",
+      "citation": "ProvenGMP cosmetics baseline: a written investigation with a root cause and a corrective action",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "10"
+        ],
+        "parallels": [
+          "211.192-4",
+          "111.113(c)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every failure is investigated, and its record closes only when it holds the written investigation, the root cause found, the corrective action taken or planned, the assessment of other batches (cosmetics.out-of-specification-4) and the written decision (cosmetics.out-of-specification-5). The investigator writes the record while doing the work, not later from memory (as 111.113(c) requires for supplements). Strict reading taken here (D0): every failure gets a root cause and a corrective action, including one traced to a laboratory error, because the error itself has a cause that can recur.",
+      "pair": {
+        "must": "A record that holds everything it needs must be able to be closed.",
+        "must_not": "No failure record is ever closed without its written investigation, root cause, corrective action, assessment of other batches and written decision."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.OutOfSpecification.close_must",
+        "must_not": "GmpRules.Cosmetics.OutOfSpecification.close_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.OutOfSpecification.close_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.OutOfSpecification.no_root_cause_no_close"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.192-4",
+          "111.113(c)",
+          "cosmetics.out-of-specification-4",
+          "cosmetics.out-of-specification-5"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Close a failure traced to an obvious laboratory error (a dropped sample, a wrong dilution caught at once) with the invalidation alone, without a separate root cause and corrective action.",
+          "risk": "The same error recurs because nobody asked why it happened, and real failures start to be explained away as laboratory errors.",
+          "control": "Only through the firm's documented change process, with a written list of the error types that qualify, every such invalidation still made by an independent member of the quality function, and a periodic count of them to catch a rising trend."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-3",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.out-of-specification-4",
+      "citation": "ProvenGMP cosmetics baseline: the investigation reaches other batches",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.192-3"
+        ]
+      },
+      "type": "rule",
+      "plain": "The investigation names every other batch, of this product and of other products, that may share the cause (the same raw material lot, equipment, process step or time window), records a conclusion for each, and puts any batch that may be affected on hold until that conclusion is reached. The record does not close until this is done. Which batches 'may share the cause' is the firm's written criteria (cosmetics.out-of-specification-11).",
+      "pair": {
+        "must": "A record whose other batches have been assessed, and that has everything else it needs, must be able to be closed.",
+        "must_not": "No failure record is ever closed before the other batches that may be affected were named and assessed."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.OutOfSpecification.close_must",
+        "must_not": "GmpRules.Cosmetics.OutOfSpecification.otherBatches_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.OutOfSpecification.close_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.192-3",
+          "cosmetics.out-of-specification-3",
+          "cosmetics.out-of-specification-11"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-4",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-4",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.out-of-specification-5",
+      "citation": "ProvenGMP cosmetics baseline: the decision, by an independent member of the quality function",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "10"
+        ],
+        "parallels": [
+          "111.87",
+          "111.77(a)-1",
+          "211.115(b)",
+          "211.192-2"
+        ]
+      },
+      "type": "rule",
+      "plain": "Only an independent member of the quality function decides what happens to a failing batch or material, and the decision is written on the record: reject it, reprocess it, or release it. No one decides about a batch they made or supervised, even as a member of the quality function, and a decision by production, sales or the owner counts for nothing (this carries the ProvenGMP baseline on independence, D8, over to cosmetics). 'Release' is open only after the failing result was invalidated by an independent member on a documented assignable cause; a failing result that was never invalidated is never decided 'release', however many retests pass (this carries the ProvenGMP baseline on retests, D3, over to cosmetics; cosmetics.release-4 proves the same at release). For a batch that was ever reprocessed, 'release' also needs a passing full retest on the record. The decision comes last: it can be signed only once the written investigation, the root cause, the corrective action and the assessment of other batches are on the record, and any of them (or an invalidation, or a contamination finding) added after a decision cancels it, so the record needs a new decision. This is the same evidence-first guard as the drug feedback loop.",
+      "pair": {
+        "must": "Once the investigation, root cause, corrective action and assessment of other batches are on an open failure record, an independent member of the quality function must be able to write the decision on it.",
+        "must_not": "No decision is ever on the record from someone outside the quality function or someone who made or supervised the batch, or before the investigation, root cause, corrective action and assessment of other batches; and no 'release' decision is ever made on a failure that was not invalidated, or on a reprocessed batch without a passing full retest."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.OutOfSpecification.decide_must",
+        "must_not": "GmpRules.Cosmetics.OutOfSpecification.decide_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.OutOfSpecification.decide_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.OutOfSpecification.decide_needs_evidence",
+          "GmpRules.Cosmetics.OutOfSpecification.new_evidence_needs_new_decision",
+          "GmpRules.Cosmetics.OutOfSpecification.release_decision_needs_invalidation"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "111.87",
+          "211.192-4",
+          "cosmetics.release-4",
+          "cosmetics.release-5",
+          "cosmetics.out-of-specification-6"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Release a batch despite a failing result that was not invalidated, after a full investigation shows the result does not reflect the batch.",
+          "risk": "A real failure is overridden and a nonconforming product reaches consumers.",
+          "control": "Only through the firm's documented change process, with a written investigation, the quality function's signed scientific justification, and every result kept on the record (the same variation point as cosmetics.release-4)."
+        },
+        {
+          "change": "In a very small firm, the one person who makes batches also decides on their failures.",
+          "risk": "Nobody independent catches that person's own errors or the pressure to release.",
+          "control": "Only through the firm's documented change process, with a written justification and a periodic review of every failure decision by a qualified person not involved in production."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-5",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-5",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.out-of-specification-6",
+      "citation": "ProvenGMP cosmetics baseline: an open failure record holds the batch",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.192-2",
+          "111.77(a)-2"
+        ]
+      },
+      "type": "rule",
+      "plain": "A batch with a failure on it is not released while the failure record is open. After the record closes, it is released only when the decision was 'release' on an invalidated failure, or 'reprocess' and the reprocessed batch passed its full retest. Whatever the route, a batch that was ever reprocessed is released only with a passing full retest on the record: invalidating a failed retest never stands in for a passing one. A 'reject' decision is final: a batch decided 'reject' is never reprocessed and never released, and its only ways out are destruction or return to the supplier (cosmetics.waste-3). Every other release condition of cosmetics.release-1 still applies. This carries the ProvenGMP baseline on open investigations (D1) over to cosmetics; cosmetics.release-2 proves the same from the release side.",
+      "pair": {
+        "must": "A batch whose failure record closed with a decision that allows it must be able to be released.",
+        "must_not": "No batch is ever released while its failure record is open, nor after a 'reject' decision, nor, on any route, after reprocessing without a passing full retest; a batch decided 'reject' is never reprocessed."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.OutOfSpecification.release_must",
+        "must_not": "GmpRules.Cosmetics.OutOfSpecification.release_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.OutOfSpecification.release_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.OutOfSpecification.open_record_blocks_release",
+          "GmpRules.Cosmetics.OutOfSpecification.reprocessed_release_needs_passing_retest",
+          "GmpRules.Cosmetics.OutOfSpecification.reject_is_final"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "211.192-2",
+          "cosmetics.release-2",
+          "cosmetics.out-of-specification-5"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-6",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-6",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.out-of-specification-7",
+      "citation": "ProvenGMP cosmetics baseline: reprocessing under an approved procedure, then a full retest",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "10"
+        ],
+        "parallels": [
+          "211.115(a)-1",
+          "211.115(b)",
+          "111.90(a)",
+          "111.90(c)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A failing batch is reprocessed only after its failure record has closed with the decision 'reprocess', and only under a written reprocessing procedure that an independent member of the quality function has approved for this batch. Each approval covers one reprocessing; a second reprocessing needs a new approval. The reprocessed batch is then tested again against its full finished-product specification and released only if it passes. Only that first full retest counts: repeating it until it passes changes nothing. The one exception is a failing retest that an independent member of the quality function invalidates on a documented assignable cause: that allows one repeat full retest, which must itself pass before the batch can be released, on any route. A failing retest is a new failure: it stays on the record, and the record reopens, with a new due date, to be investigated, decided and closed again before anything else happens to the batch. Strict reading taken here (D0), as for drugs in 211.115(b): approval is batch by batch, not a general approval, and nothing is reprocessed while the investigation into why it failed is still open, because until the cause is known nobody can be sure reprocessing fixes it. Material the investigation finds contaminated with microorganisms or a foreign substance that reprocessing cannot reliably remove is never decided 'reprocess' and never reprocessed: a 'reprocess' decision made before that finding no longer stands and must be decided again, and the batch is rejected. This carries the ProvenGMP baseline on retests (D3) over to cosmetics.",
+      "pair": {
+        "must": "A batch with an approved reprocessing procedure must be able to be reprocessed.",
+        "must_not": "No batch is ever reprocessed without its own approval of a reprocessing procedure, given after its record closed with 'reprocess', and contaminated material is never reprocessed; no reprocessed batch is released, on any route, without a passing full retest (the first one, or the one repeat an invalidation allows), and a failing retest reopens the record."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.OutOfSpecification.reprocess_must",
+        "must_not": "GmpRules.Cosmetics.OutOfSpecification.reprocess_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.OutOfSpecification.reprocess_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.OutOfSpecification.approval_mustNot",
+          "GmpRules.Cosmetics.OutOfSpecification.release_mustNot",
+          "GmpRules.Cosmetics.OutOfSpecification.reprocess_needs_new_approval",
+          "GmpRules.Cosmetics.OutOfSpecification.failing_retest_reopens",
+          "GmpRules.Cosmetics.OutOfSpecification.reprocessed_release_needs_passing_retest",
+          "GmpRules.Cosmetics.OutOfSpecification.repeat_retest_ignored",
+          "GmpRules.Cosmetics.OutOfSpecification.contaminated_never_reprocessed",
+          "GmpRules.Cosmetics.OutOfSpecification.contaminated_not_decided_reprocess"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "211.115(b)",
+          "111.90(c)",
+          "cosmetics.out-of-specification-5",
+          "cosmetics.out-of-specification-6"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Approve one general rework procedure (for example, re-mixing a separated emulsion) for all batches of a product, instead of approving each reprocessing batch by batch.",
+          "risk": "A batch whose failure has a different cause is reworked by habit, the rework hides the cause, and the product's stability or preservation is changed without anyone looking.",
+          "control": "Only through the firm's documented change process, with the general procedure validated for the named failure types only, the investigation still closed before each use, and every reworked batch fully retested and noted for stability follow-up."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-7",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-7",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.out-of-specification-8",
+      "citation": "ProvenGMP cosmetics baseline: late failure records are escalated",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.192-2",
+          "111.113(a)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A failure record still open the day after its due date is escalated to the head of the quality function (or the person the firm names in writing), and the escalation is recorded. The batch stays on hold meanwhile (cosmetics.out-of-specification-6). This holds for any due date the firm picks.",
+      "pair": {
+        "must": "An open record that has reached its due date must be escalated when the next day comes.",
+        "must_not": "No open failure record ever sits past its due date without having been escalated."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.OutOfSpecification.escalate_must",
+        "must_not": "GmpRules.Cosmetics.OutOfSpecification.escalate_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.OutOfSpecification.escalate_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "escalate",
+        "related": [
+          "cosmetics.out-of-specification-2",
+          "cosmetics.out-of-specification-10"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-8",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-8",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.out-of-specification-9",
+      "citation": "ProvenGMP cosmetics baseline: failures are reviewed for trends",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.180(e)-1",
+          "211.180(e)-2"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every closed failure record is included in the firm's next periodic quality review, which looks across failures for repeated causes, products, materials and equipment and starts corrective action where a trend shows. A review day never passes without the review. How often the review runs is the firm's own choice; the rule holds for any period of at least one day (the shared feedback-loop model proves this once for every kind of record).",
+      "pair": {
+        "must": "On the review day, every closed failure record must be included in the review.",
+        "must_not": "A review day never passes without the review being held."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.FeedbackLoop.review_must",
+        "must_not": "GmpRules.Part211.FeedbackLoop.review_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.FeedbackLoop.review_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "211.180(e)-1",
+          "cosmetics.out-of-specification-3"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "A product made often or a recent run of failures can justify a shorter review period than the year 211.180(e) uses for drugs."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-9",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-9",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.out-of-specification-10",
+      "citation": "ProvenGMP cosmetics baseline: how quickly a failure is resolved",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.192-2",
+          "111.113(a)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The firm sets in writing how many days a failure record has to close, which may differ by kind of failure (a laboratory result, a finished batch, a raw material), and the review period for cosmetics.out-of-specification-9. The deadlines must be short enough that held product and affected batches are not left waiting while the cause may still be affecting production.",
+      "decider": "The quality function, in its procedure for failures",
+      "evidence": [
+        "How long investigations of each kind have actually taken",
+        "How long product can be held before its shelf life or customer orders suffer",
+        "How fast production would repeat the failure if the cause were still present"
+      ],
+      "settles_into": {
+        "firm_decides": "The number of days each kind of failure record has before it is due, who it is escalated to, and how often the trend review runs.",
+        "hard_rule": "Every {kind of failure} record closes within {days} days of being recorded, or is escalated to {role} on day {days + 1}; closed records are reviewed for trends every {review period}.",
+        "signals": [
+          "records escalated again and again for the same kind of failure",
+          "investigations closed just before the deadline with thin root causes",
+          "the same root cause found in two reviews running"
+        ],
+        "lean": "GmpRules.Cosmetics.OutOfSpecification.due_is_firms_choice"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "assign",
+        "related": [
+          "cosmetics.out-of-specification-2",
+          "cosmetics.out-of-specification-8",
+          "cosmetics.out-of-specification-9"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-10",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-10",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.out-of-specification-11",
+      "citation": "ProvenGMP cosmetics baseline: which other batches may be affected",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.192-3"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The firm sets in writing what links another batch to a failure closely enough that it must be assessed: for example the same raw material lot, the same equipment, the same process step or the same production window.",
+      "decider": "The quality function, with the investigator",
+      "evidence": [
+        "Raw material lot and equipment use records linking batches",
+        "The failure's suspected cause and how far it could reach",
+        "The batch records and test results of the linked batches"
+      ],
+      "settles_into": {
+        "firm_decides": "The links that bring another batch into a failure investigation, and how each linked batch is assessed.",
+        "hard_rule": "Every batch that shares {links} with a failing batch is named in the investigation, held until assessed, and given a written conclusion by {assessment} before the record closes.",
+        "signals": [
+          "a later failure traced to a cause already investigated",
+          "complaints about a batch that was linked but judged unaffected"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "cosmetics.out-of-specification-4",
+          "211.192-3"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "The more precisely raw material lots and equipment are recorded per batch, the smaller and surer the set of linked batches."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.out-of-specification-11",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/out-of-specification#cosmetics.out-of-specification-11",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

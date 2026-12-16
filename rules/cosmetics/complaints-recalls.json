@@ -1,0 +1,623 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Complaints, returns, and recalls",
+  "citation": "ProvenGMP cosmetics baseline: Complaints, returns, and recalls",
+  "heading": "Complaints, returns, and recalls",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/complaints-recalls",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "complaints-recalls",
+    "iso_22716": [
+      "14"
+    ],
+    "parallels": [
+      "211.150",
+      "211.180",
+      "211.198",
+      "211.204",
+      "111.130",
+      "111.503",
+      "111.510",
+      "111.530",
+      "111.553",
+      "111.560",
+      "111.570"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.ComplaintsRecalls",
+    "GmpRules.Retention"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.complaints-recalls-1",
+      "citation": "ProvenGMP cosmetics baseline: every complaint is captured on receipt",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "14"
+        ],
+        "parallels": [
+          "211.198(a)-1",
+          "211.198(b)-1",
+          "111.553",
+          "111.570(b)(2)"
+        ]
+      },
+      "type": "rule",
+      "plain": "The firm handles complaints by a written procedure, followed as written. Every complaint about a product's quality or safety, whether it comes by letter, telephone, e-mail, a retailer, or a post the firm sees, is written down as a complaint record when anyone at the firm receives it, and the same act gives it an owner and a due date. No complaint is held informally, and none waits for an owner. A departure from the complaint procedure is itself a deviation (carries the ProvenGMP baseline that 'followed' excludes a deviation, D6, over to cosmetics).",
+      "pair": {
+        "must": "A received complaint must be captured as a record, with an owner and a due date.",
+        "must_not": "No captured complaint is ever without an owner or a due date."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ComplaintsRecalls.capture_must",
+        "must_not": "GmpRules.Cosmetics.ComplaintsRecalls.assign_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ComplaintsRecalls.capture_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ComplaintsRecalls.due_is_firms_choice"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.198(a)-1",
+          "211.192",
+          "211.180",
+          "cosmetics.complaints-recalls-2",
+          "cosmetics.complaints-recalls-5"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Give customer service, sales, social-media and retailer contacts one way to pass a complaint on, and count it as received the day any of them saw it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-1",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-2",
+      "citation": "ProvenGMP cosmetics baseline: the quality function reviews every complaint",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "14"
+        ],
+        "parallels": [
+          "211.198(a)-2",
+          "211.198(a)-3",
+          "111.560(a)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A member of the quality function (the person or group the firm designates in writing; cosmetics law names no quality unit) reviews every complaint, not only those someone else has sorted as serious, as 211.198(a)-2 reads for drugs. The review decides whether the complaint may involve a product that fails its specification or a serious adverse event, such as a severe skin reaction, an eye injury, or an infection. If it may, an investigation is required and no later review can take that back. A complaint closes only after this review is on its record.",
+      "pair": {
+        "must": "A complaint that has been reviewed by the quality function and has everything else it needs must be able to close.",
+        "must_not": "No complaint ever closes without a review by a member of the quality function, and a complaint found to involve a possible failure or serious adverse event never closes without an investigation."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ComplaintsRecalls.close_must",
+        "must_not": "GmpRules.Cosmetics.ComplaintsRecalls.close_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ComplaintsRecalls.close_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ComplaintsRecalls.possible_failure_stays",
+          "GmpRules.Cosmetics.ComplaintsRecalls.failure_needs_inv"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "assign",
+        "related": [
+          "211.198(a)-2",
+          "211.192",
+          "cosmetics.complaints-recalls-1",
+          "cosmetics.complaints-recalls-3",
+          "usc.364a(b)(1)",
+          "usc.364a(e)(1)"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Trained customer-service staff sort complaints, and only those marked as a possible failure or adverse event go to the quality function.",
+          "risk": "A complaint sorted wrongly never reaches the quality function, and a contaminated or failing batch stays on the market.",
+          "control": "Only through the firm's documented change process: written sorting criteria approved by the quality function, the quality function reviewing a sample of the other complaints at a set frequency, and every complaint still counted in the trend review."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "Under the Modernization of Cosmetics Regulation Act of 2022 (FD&C Act section 605, 21 U.S.C. 364a), a serious adverse event with a cosmetic in the United States is reported to FDA within 15 business days of receipt, with a copy of the label (usc.364a(b)(1)), and records of every adverse event report are kept for 6 years (usc.364a(e)(1), carried into cosmetics.complaints-recalls-9). Those duties are the statute's and are on file as their own requirements. Build the 15-day clock into the review step so it starts the day the complaint is received."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-2",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-3",
+      "citation": "ProvenGMP cosmetics baseline: investigating a complaint",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "14"
+        ],
+        "parallels": [
+          "211.198(b)(2)",
+          "211.192",
+          "111.560(b)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A complaint that needs an investigation closes only when the investigation is written up with its root cause, its corrective action, and the other batches that may be affected, named and assessed. While the investigation is open, the batch it concerns is not released or shipped (cosmetics.release-2 and -3, carrying the ProvenGMP baseline over to cosmetics).",
+      "pair": {
+        "must": "An investigated complaint with its findings, root cause, corrective action and other-batch assessment recorded must be able to close.",
+        "must_not": "An investigated complaint never closes without its root cause, its corrective action, and the assessment of other batches."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ComplaintsRecalls.close_must",
+        "must_not": "GmpRules.Cosmetics.ComplaintsRecalls.close_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ComplaintsRecalls.close_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ComplaintsRecalls.no_root_cause_no_close"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.198(b)(2)",
+          "211.192",
+          "cosmetics.release-2",
+          "cosmetics.complaints-recalls-4"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-3",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-4",
+      "citation": "ProvenGMP cosmetics baseline: the written decision that closes a complaint",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "14"
+        ],
+        "parallels": [
+          "211.198(b)(1)",
+          "211.198(b)(3)",
+          "111.560(c)",
+          "111.570(b)(2)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A complaint closes only with a written decision made by an independent member of the quality function: someone who did not make or supervise the batch it concerns (carries the ProvenGMP baseline on independence over to cosmetics). Its record shows the product, the batch number, who complained, the nature of the complaint, and the reply to the complainant, as far as these are known; the firm asks for what is missing, the batch number above all. A complaint that was not investigated closes only with the written reason and the name of the member who decided; 'not needed' alone closes nothing. The decision comes last: it can be signed only once the quality function's review is on the record and, where the review found a possible failure, the investigation, root cause, corrective action and assessment of other batches (otherwise the written reason for not investigating); any of them added after a decision cancels it, so the complaint needs a new decision. This is the same evidence-first guard as the drug feedback loop.",
+      "pair": {
+        "must": "A complaint with its record, review, investigation or written reason, reply, and an independent member's written decision made after them must be able to close.",
+        "must_not": "No complaint closes without a written decision by an independent member of the quality function, signed after the review and the investigation (or the written reason for not investigating) were on the record, without the reply recorded, or, if it was not investigated, without the reason and the decider's name."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ComplaintsRecalls.close_must",
+        "must_not": "GmpRules.Cosmetics.ComplaintsRecalls.independence_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ComplaintsRecalls.close_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ComplaintsRecalls.decide_mustNot",
+          "GmpRules.Cosmetics.ComplaintsRecalls.decide_must",
+          "GmpRules.Cosmetics.ComplaintsRecalls.decide_doNothingFails",
+          "GmpRules.Cosmetics.ComplaintsRecalls.new_evidence_needs_new_decision",
+          "GmpRules.Cosmetics.ComplaintsRecalls.close_mustNot",
+          "GmpRules.Cosmetics.ComplaintsRecalls.no_reason_no_close"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "211.198(b)(3)",
+          "211.192",
+          "cosmetics.complaints-recalls-3",
+          "cosmetics.complaints-recalls-7"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-4",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-5",
+      "citation": "ProvenGMP cosmetics baseline: late complaints are escalated",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.192",
+          "211.198(a)-2"
+        ]
+      },
+      "type": "rule",
+      "plain": "A complaint still open after its due date is escalated to the head of the quality function the next day, whatever due date the firm has set. Nothing sits open and unnoticed past its date.",
+      "pair": {
+        "must": "An open complaint that has reached its due date must be escalated when the next day comes.",
+        "must_not": "An open complaint never sits past its due date without being escalated."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ComplaintsRecalls.escalate_must",
+        "must_not": "GmpRules.Cosmetics.ComplaintsRecalls.escalate_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ComplaintsRecalls.escalate_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "escalate",
+        "related": [
+          "211.192",
+          "cosmetics.complaints-recalls-1",
+          "cosmetics.complaints-recalls-6"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-5",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-5",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-6",
+      "citation": "ProvenGMP cosmetics baseline: complaint time limits",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.198(a)-1",
+          "111.560(a)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The firm sets in its complaint procedure how quickly each kind of complaint is reviewed, investigated, and closed. A possible serious adverse event or a possible contamination gets the shortest limits. The rule that late complaints are escalated (cosmetics.complaints-recalls-5) holds for whatever limits the firm sets.",
+      "decider": "The quality function, in the complaint procedure",
+      "evidence": [
+        "The kinds of complaint the firm receives and the harm each can signal",
+        "Any statutory reporting clock that applies (for a serious adverse event, the 15 business days of FD&C Act section 605)",
+        "How long past complaints actually took to review, investigate, and close"
+      ],
+      "settles_into": {
+        "firm_decides": "The categories of complaint, and for each one the days allowed for the quality function's review, for the investigation, and for closing.",
+        "hard_rule": "A {category} complaint is reviewed by the quality function within {review days}, investigated within {investigation days}, and closed within {closing days} of receipt; one that is not is escalated to {head of the quality function} the next day.",
+        "signals": [
+          "complaints escalated as late",
+          "a serious adverse event reported to FDA late or nearly late",
+          "the same complaint category reopened after closing"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "assign",
+        "related": [
+          "cosmetics.complaints-recalls-1",
+          "cosmetics.complaints-recalls-5"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-6",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-6",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-7",
+      "citation": "ProvenGMP cosmetics baseline: every closed complaint reaches the trend review",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "14"
+        ],
+        "parallels": [
+          "211.180(e)-1",
+          "211.180(f)"
+        ]
+      },
+      "type": "rule",
+      "plain": "The quality function reviews complaints for trends at the interval the firm sets, and every complaint closed since the last review is in the next one. A review day never passes without the review, whatever interval the firm picks.",
+      "pair": {
+        "must": "On the review day, every closed complaint must be included in the trend review.",
+        "must_not": "A trend review day never passes without the review."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ComplaintsRecalls.review_must",
+        "must_not": "GmpRules.Cosmetics.ComplaintsRecalls.review_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ComplaintsRecalls.review_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ComplaintsRecalls.loop_consistent"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "211.180(e)-1",
+          "211.180(f)",
+          "cosmetics.complaints-recalls-8"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-7",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-7",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-8",
+      "citation": "ProvenGMP cosmetics baseline: what a complaint trend triggers",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "14"
+        ],
+        "parallels": [
+          "211.180(e)-1",
+          "211.180(f)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The trend review looks across complaints by product, batch, kind of complaint, and site, and a trend opens its own investigation even when each complaint on its own was closed. What counts as a trend, and how often the review runs, is the firm's rule; the review's findings go to the firm's management in writing.",
+      "decider": "The quality function, reporting to the firm's management",
+      "evidence": [
+        "Complaint counts by product, batch, kind and period",
+        "Complaints per units sold, so a rise in sales is not mistaken for a trend",
+        "Investigations and corrective actions opened from past reviews, and whether they worked"
+      ],
+      "settles_into": {
+        "firm_decides": "How often the trend review runs, how complaints are grouped, and the level of complaints that counts as a trend.",
+        "hard_rule": "Every {interval}, the quality function reviews all complaints closed since the last review grouped by {grouping}; any group above {trend level} opens an investigation, and the findings go in writing to {management}.",
+        "signals": [
+          "a recall or regulator finding traced to complaints that were each closed on their own",
+          "the same root cause found in investigations from different review periods"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "211.180(e)-1",
+          "211.180(f)",
+          "cosmetics.complaints-recalls-7"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Group by batch as well as by product: a single bad batch is easy to miss in a product-level count."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-8",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-8",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-9",
+      "citation": "ProvenGMP cosmetics baseline: complaint records are kept",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.198(b)-2",
+          "111.570(a)",
+          "usc.364a(e)(1)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Each complaint record, with its investigation, is kept in the firm's designated complaint file until at least one year after the end of the product's shelf life (its expiration date or period after opening, whichever ends later), or one year after the complaint was received, whichever is later. A product sold with no stated shelf life keeps its complaint records at least three years after the batch was distributed, and at least one year after the complaint came in. This carries the drug rule's strict reading (211.198(b)-2 and -3) over to cosmetics. A complaint that reports an adverse event (any health-related event with the use of the product, serious or not; when in doubt, treated as one) is also an adverse event report under the statute, and its record is kept at least 6 years after it was received, as 21 U.S.C. 364a(e)(1) requires (usc.364a(e)(1)), even when the shelf-life dates above end sooner. The statute's own exception stays in the rule with no change control (ProvenGMP baseline, as in usc.364a(e)(1)): a responsible person that is a small business under 364h and makes or processes none of the 364h(b) products keeps the adverse event record at least 3 years instead of 6 (small_business_three_years); the shelf-life dates above still apply to it in full. Every record is kept until the latest of all its dates.",
+      "pair": {
+        "must": "Every complaint record must be put into retention.",
+        "must_not": "A complaint record is never thrown away before the latest of its dates, and a complaint that reports an adverse event is never thrown away within 6 years of its receipt (3 years for a qualifying small business)."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.late_complaint_runs_longer",
+          "GmpRules.Cosmetics.ComplaintsRecalls.adverse_event_six_years",
+          "GmpRules.Cosmetics.ComplaintsRecalls.adverse_event_never_shorter",
+          "GmpRules.Cosmetics.ComplaintsRecalls.adverse_event_discard_refused",
+          "GmpRules.Cosmetics.ComplaintsRecalls.small_business_three_years"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "A firm that relies on the 3-year period does well to check every year, in writing, that it is still a small business under 364h and makes none of the 364h(b) products. A firm that grows past the limits, or starts making an eye-area, injected, internal-use or long-lasting product, owes 6 years from that day; simply keeping 6 years avoids the question."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-9",
+      "version": "v4",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-9",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-10",
+      "citation": "ProvenGMP cosmetics baseline: returned product",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "14"
+        ],
+        "parallels": [
+          "211.204-1",
+          "211.204-2",
+          "111.503",
+          "111.510",
+          "111.530"
+        ]
+      },
+      "type": "rule",
+      "plain": "Returned product is quarantined the moment it comes back. It goes back into saleable stock only after an independent member of the quality function has evaluated it: how it was stored and shipped while away is known and acceptable, its containers, closures and labels are intact, and it was examined or tested and found within its specification, with the evaluation and decision recorded. When any of that is in doubt, it is destroyed or reprocessed under control (cosmetics.waste and cosmetics.out-of-specification). A return that suggests a failure is also a complaint and enters this loop (cosmetics.complaints-recalls-1).",
+      "pair": {
+        "must": "A returned batch that passed every item of the evaluation must be able to go back into stock.",
+        "must_not": "No returned product goes back into saleable stock without quarantine, an independent evaluation, known and acceptable storage while away, intact containers, a result within specification, and a record."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ComplaintsRecalls.restock_must",
+        "must_not": "GmpRules.Cosmetics.ComplaintsRecalls.restock_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ComplaintsRecalls.restock_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.204-1",
+          "111.503",
+          "cosmetics.complaints-recalls-1"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Return unopened retail returns to stock on a visual check alone.",
+          "risk": "Product stored in a hot car or tampered with in a way the eye does not see goes back on sale.",
+          "control": "Only through the firm's documented change process: limited to returns whose storage while away is documented (for example, a retailer's controlled warehouse), with a tamper check, a record per return, and the quality function's sign-off."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-10",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-10",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-11",
+      "citation": "ProvenGMP cosmetics baseline: when to recall",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "14"
+        ],
+        "parallels": [
+          "211.150(b)",
+          "111.560(b)",
+          "usc.364g(a)",
+          "usc.364g(a)-2",
+          "usc.364g(d)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The firm has a written recall procedure, naming who decides on a recall and how fast. When a complaint, a failing result, a return or a regulator's notice suggests that distributed product may harm a consumer or fails its specification, the quality function, with the firm's management, decides in writing whether to recall, how far (retail or consumer level), and whether to tell FDA. The decision is not always the firm's own choice. Under 21 U.S.C. 364g, when FDA finds a reasonable probability that a cosmetic is adulterated or misbranded and will cause serious harm or death, it first gives the responsible person the chance to stop distribution and recall voluntarily (usc.364g(a)); if the firm does not, FDA may order it to cease distribution at once (usc.364g(a)-2), and after a hearing may amend the order to require a recall (usc.364g(c)). A person under such an order immediately stops distribution or recalls as the order says, and sends the notifications it requires (usc.364g(d)). So an FDA offer under 364g(a) is itself a trigger that gets a written recall decision at once, and an FDA order is carried out as written, through this procedure, with no decision left to the firm on whether to comply.",
+      "decider": "The quality function, with the firm's management, under the written recall procedure",
+      "evidence": [
+        "The health hazard: who could be harmed, how badly, and how likely",
+        "Which batches are affected, and how far they reached, from the distribution records (cosmetics.release-8)",
+        "The investigation behind it, and whether the cause is confined to those batches",
+        "Any request or order from FDA under 21 U.S.C. 364g, and what it covers"
+      ],
+      "settles_into": {
+        "firm_decides": "Who can decide a recall, the triggers that require a recall decision, the time allowed to make it, and the depth of recall for each kind of hazard.",
+        "hard_rule": "Within {hours} of {trigger}, {recall decider} records a written decision whether to recall; a {hazard class} recall goes to {depth}, and FDA is told within {time}. An FDA offer of a voluntary recall under 21 U.S.C. 364g(a) is a trigger; an FDA order under 364g is carried out as written the day it is received, and no unit it covers ships.",
+        "signals": [
+          "a recall decided later than the procedure allows",
+          "complaints about a batch that kept arriving after a decision not to recall",
+          "a mock recall that could not name every consignee",
+          "FDA offering a voluntary recall the firm had not already decided on"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "211.150(b)",
+          "cosmetics.complaints-recalls-12",
+          "cosmetics.complaints-recalls-3",
+          "usc.364g(a)",
+          "usc.364g(a)-2",
+          "usc.364g(d)"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Run a mock recall at least once a year: the time it takes to name every consignee of a batch is the time a real recall will lose."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-11",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-11",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.complaints-recalls-12",
+      "citation": "ProvenGMP cosmetics baseline: carrying out and closing a recall",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "14"
+        ],
+        "parallels": [
+          "211.150(b)",
+          "211.196",
+          "111.570(b)(2)",
+          "usc.364g(d)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A recall is carried out under the written recall procedure and closes only when: the decision is recorded by the quality function; every consignee the distribution records show for the recalled batches was notified and confirmed; recovered product is held apart under control; the quantities made, shipped, recovered and remaining are reconciled; the recall's effectiveness was checked and recorded; the complaint or failure record behind it is closed; and, where FDA ordered the recall or the stop of distribution under 21 U.S.C. 364g, every notification and update the order requires was sent (usc.364g(d)). A recall FDA ordered is carried out the same way as one the firm chose, and the order's own terms are added to the list, never subtracted from it.",
+      "pair": {
+        "must": "A recall with every item complete must be able to close.",
+        "must_not": "No recall closes while a consignee on the distribution records was not notified, recovered product is not segregated, quantities are not reconciled, effectiveness is unchecked, the record behind it is open, or a notification an FDA order requires was not sent."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ComplaintsRecalls.recall_must",
+        "must_not": "GmpRules.Cosmetics.ComplaintsRecalls.recall_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ComplaintsRecalls.recall_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ComplaintsRecalls.ordered_recall_needs_order_notifications"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "211.150(b)",
+          "cosmetics.release-8",
+          "cosmetics.complaints-recalls-11",
+          "usc.364g(d)"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Check effectiveness against the consignee list itself, not a sample, when the hazard is serious."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.complaints-recalls-12",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/complaints-recalls#cosmetics.complaints-recalls-12",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

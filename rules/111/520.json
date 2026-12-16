@@ -1,0 +1,58 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.520",
+  "citation": "21 CFR 111.520",
+  "heading": "When may a returned dietary supplement be salvaged?",
+  "part": "111",
+  "subpart": "N",
+  "url": "https://provengmp.org/rules/111/520",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.520",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You may salvage a returned dietary supplement only if quality control personnel conduct a material review and make a disposition decision to allow the salvage."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartN"
+  ],
+  "requirements": [
+    {
+      "id": "111.520",
+      "citation": "21 CFR 111.520",
+      "quote": "You may salvage a returned dietary supplement only if quality control personnel conduct a material review and make a disposition decision to allow the salvage.",
+      "type": "rule",
+      "plain": "Returned product is sold again only after quality control personnel have reviewed it and decided to allow that. ProvenGMP's strict reading (D0), beyond the regulation's words: only a return whose seals are unbroken and whose storage history is known can be salvaged. A return is also never salvaged while any investigation on it is open, such as the 111.530 investigation of other batches (follows the ProvenGMP baseline).",
+      "pair": {
+        "must": "The system must let a return approved for salvage, with unbroken seals and a known storage history, go back on sale.",
+        "must_not": "A return never goes back on sale without the review and that decision, with a broken seal or an unknown storage history, or while an investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_520_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_520_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_520_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartN.salvage_needs_seals_and_history",
+          "GmpRules.Part111.SubpartN.open_investigation_blocks_restock"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Salvage a return with a broken seal or an unknown storage history after testing it against every product specification.",
+          "risk": "Tampering, contamination, or heat and humidity damage that testing a sample does not find reaches a second customer.",
+          "control": "Only through the firm's own documented change process, with a written list of the tests that replace the seal and storage checks, and approval of each such salvage by quality control personnel."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.520",
+      "version": "v3",
+      "content_hash": "f816ce81d764",
+      "url": "https://provengmp.org/rules/111/520#111.520"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

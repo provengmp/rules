@@ -1,0 +1,57 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.420",
+  "citation": "21 CFR 111.420",
+  "heading": "What requirements apply to repackaging and relabeling?",
+  "part": "111",
+  "subpart": "L",
+  "url": "https://provengmp.org/rules/111/420",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.420",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You may repackage or relabel dietary supplements only after quality control personnel have approved such repackaging or relabeling.",
+    "(b) You must examine a representative sample of each batch of repackaged or relabeled dietary supplements to determine whether the repackaged or relabeled dietary supplements meet all specifications established in accordance with § 111.70(g).",
+    "(c) Quality control personnel must approve or reject each batch of repackaged or relabeled dietary supplement prior to its release for distribution."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartL"
+  ],
+  "requirements": [
+    {
+      "id": "111.420",
+      "citation": "21 CFR 111.420(a)-(c)",
+      "quote": "You may repackage or relabel dietary supplements only after quality control personnel have approved such repackaging or relabeling. (b) You must examine a representative sample of each batch of repackaged or relabeled dietary supplements to determine whether the repackaged or relabeled dietary supplements meet all specifications established in accordance with § 111.70(g). (c) Quality control personnel must approve or reject each batch of repackaged or relabeled dietary supplement prior to its release for distribution.",
+      "type": "rule",
+      "plain": "Repackaging or relabeling needs two approvals from quality control personnel: one before the work starts and one for the result. The work itself never starts without the first approval. In between, a sample of each batch is examined against its specifications. A batch is also never released while any investigation on it is open (follows the ProvenGMP baseline: any open investigation blocks release by quality control personnel).",
+      "pair": {
+        "must": "The system must let approved repackaging or relabeling start, and must let a batch with both approvals and a good sample be released.",
+        "must_not": "Repackaging or relabeling never starts before quality control personnel approved it, and a repackaged or relabeled batch is never released with one approval missing, without the sample, or while an investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartL.r111_420_must",
+        "must_not": "GmpRules.Part111.SubpartL.r111_420_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartL.r111_420_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartL.one_approval_is_not_two",
+          "GmpRules.Part111.SubpartL.relabel_open_investigation_holds",
+          "GmpRules.Part111.SubpartL.r111_420_start_mustNot",
+          "GmpRules.Part111.SubpartL.r111_420_start_must",
+          "GmpRules.Part111.SubpartL.r111_420_start_doNothingFails",
+          "GmpRules.Part111.SubpartL.production_cannot_start_relabeling"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.420",
+      "version": "v3",
+      "content_hash": "67034c2dac30",
+      "url": "https://provengmp.org/rules/111/420#111.420"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

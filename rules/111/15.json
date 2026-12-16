@@ -1,0 +1,620 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.15",
+  "citation": "21 CFR 111.15",
+  "heading": "What sanitation requirements apply to your physical plant and grounds?",
+  "part": "111",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/111/15",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.15",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Grounds. You must keep the grounds of your physical plant in a condition that protects against the contamination of components, dietary supplements, or contact surfaces. The methods for adequate ground maintenance include:",
+    "(1) Properly storing equipment, removing litter and waste, and cutting weeds or grass within the immediate vicinity of the physical plant so that it does not attract pests, harbor pests, or provide pests a place for breeding;",
+    "(2) Maintaining roads, yards, and parking lots so that they do not constitute a source of contamination in areas where components, dietary supplements, or contact surfaces are exposed;",
+    "(3) Adequately draining areas that may contribute to the contamination of components, dietary supplements, or contact surfaces by seepage, filth or any other extraneous materials, or by providing a breeding place for pests;",
+    "(4) Adequately operating systems for waste treatment and disposal so that they do not constitute a source of contamination in areas where components, dietary supplements, or contact surfaces are exposed; and",
+    "(5) If your plant grounds are bordered by grounds not under your control, and if those other grounds are not maintained in the manner described in this section, you must exercise care in the plant by inspection, extermination, or other means to exclude pests, dirt, and filth or any other extraneous materials that may be a source of contamination.",
+    "(b) Physical plant facilities. (1) You must maintain your physical plant in a clean and sanitary condition; and",
+    "(2) You must maintain your physical plant in repair sufficient to prevent components, dietary supplements, or contact surfaces from becoming contaminated.",
+    "(c) Cleaning compounds, sanitizing agents, pesticides, and other toxic materials. (1) You must use cleaning compounds and sanitizing agents that are free from microorganisms of public health significance and that are safe and adequate under the conditions of use.",
+    "(2) You must not use or hold toxic materials in a physical plant in which components, dietary supplements, or contact surfaces are manufactured or exposed, unless those materials are necessary as follows:",
+    "(i) To maintain clean and sanitary conditions;",
+    "(ii) For use in laboratory testing procedures;",
+    "(iii) For maintaining or operating the physical plant or equipment; or",
+    "(iv) For use in the plant's operations.",
+    "(3) You must identify and hold cleaning compounds, sanitizing agents, pesticides, pesticide chemicals, and other toxic materials in a manner that protects against contamination of components, dietary supplements, or contact surfaces.",
+    "(d) Pest control. (1) You must not allow animals or pests in any area of your physical plant. Guard or guide dogs are allowed in some areas of your physical plant if the presence of the dogs will not result in contamination of components, dietary supplements, or contact surfaces;",
+    "(2) You must take effective measures to exclude pests from the physical plant and to protect against contamination of components, dietary supplements, and contact surfaces on the premises by pests; and",
+    "(3) You must not use insecticides, fumigants, fungicides, or rodenticides, unless you take precautions to protect against the contamination of components, dietary supplements, or contact surfaces.",
+    "(e) Water supply. (1) You must provide water that is safe and sanitary, at suitable temperatures, and under pressure as needed, for all uses where water does not become a component of the dietary supplement.",
+    "(2) Water that is used in a manner such that the water may become a component of the dietary supplement, e.g., when such water contacts components, dietary supplements, or any contact surface, must, at a minimum, comply with applicable Federal, State, and local requirements and not contaminate the dietary supplement.",
+    "(f) Plumbing. The plumbing in your physical plant must be of an adequate size and design and be adequately installed and maintained to:",
+    "(1) Carry sufficient amounts of water to required locations throughout the physical plant;",
+    "(2) Properly convey sewage and liquid disposable waste from your physical plant;",
+    "(3) Avoid being a source of contamination to components, dietary supplements, water supplies, or any contact surface, or creating an unsanitary condition;",
+    "(4) Provide adequate floor drainage in all areas where floors are subject to flooding-type cleaning or where normal operations release or discharge water or other liquid waste on the floor; and",
+    "(5) Not allow backflow from, or cross connection between, piping systems that discharge waste water or sewage and piping systems that carry water used for manufacturing dietary supplements, for cleaning contact surfaces, or for use in bathrooms or hand-washing facilities.",
+    "(g) Sewage disposal. You must dispose of sewage into an adequate sewage system or through other adequate means.",
+    "(h) Bathrooms. You must provide your employees with adequate, readily accessible bathrooms. The bathrooms must be kept clean and must not be a potential source of contamination to components, dietary supplements, or contact surfaces.",
+    "(i) Hand-washing facilities. You must provide hand-washing facilities that are designed to ensure that an employee's hands are not a source of contamination of components, dietary supplements, or any contact surface, by providing facilities that are adequate, convenient, and furnish running water at a suitable temperature.",
+    "(j) Trash disposal. You must convey, store, and dispose of trash to:",
+    "(1) Minimize the development of odors;",
+    "(2) Minimize the potential for the trash to attract, harbor, or become a breeding place for pests;",
+    "(3) Protect against contamination of components, dietary supplements, any contact surface, water supplies, and grounds surrounding your physical plant; and",
+    "(4) Control hazardous waste to prevent contamination of components, dietary supplements, and contact surfaces.",
+    "(k) Sanitation supervisors. You must assign one or more employees to supervise overall sanitation. Each of these supervisors must be qualified by education, training, or experience to develop and supervise sanitation procedures."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part111.SubpartB",
+    "GmpRules.Part111.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "111.15(a)-1",
+      "citation": "21 CFR 111.15(a)",
+      "quote": "You must keep the grounds of your physical plant in a condition that protects against the contamination of components, dietary supplements, or contact surfaces.",
+      "type": "judgment",
+      "plain": "The land around the building does not bring dirt or pests to the product: litter and waste are removed, grass is cut, roads are kept up, standing water is drained, and waste systems work. Someone decides whether that is enough.",
+      "decider": "The sanitation supervisor (111.15(k))",
+      "evidence": [
+        "Grounds inspection records",
+        "Pest activity found outside the building",
+        "Drainage and waste handling"
+      ],
+      "settles_into": {
+        "firm_decides": "What condition the grounds must be in (litter, waste, grass, roads, drainage, waste systems), how often they are inspected, and what a finding triggers.",
+        "hard_rule": "The grounds are inspected every {interval} against {the firm's written grounds criteria}, and every finding is corrected within {time} or recorded as a deviation.",
+        "signals": [
+          "Pest activity inside the building that traces back to the grounds",
+          "The same grounds finding on several inspections in a row"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Inspect the grounds more often in the seasons when pests and standing water are worst."
+        },
+        {
+          "pattern": "records",
+          "text": "A dated inspection record with each finding and its correction is the evidence that the grounds are kept, not a statement that they are."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.15(a)-1",
+      "version": "v2",
+      "content_hash": "f841db45de8d",
+      "url": "https://provengmp.org/rules/111/15#111.15(a)-1"
+    },
+    {
+      "id": "111.15(a)(5)",
+      "citation": "21 CFR 111.15(a)(5)",
+      "quote": "If your plant grounds are bordered by grounds not under your control, and if those other grounds are not maintained in the manner described in this section, you must exercise care in the plant by inspection, extermination, or other means to exclude pests, dirt, and filth or any other extraneous materials that may be a source of contamination.",
+      "type": "judgment",
+      "plain": "If a neighbor's land is badly kept, the firm cannot use that as an excuse. It takes more care inside its own building.",
+      "decider": "The sanitation supervisor (111.15(k))",
+      "evidence": [
+        "A written look at the neighboring land and what it could bring in",
+        "The extra inspections or pest control done because of it"
+      ],
+      "settles_into": {
+        "firm_decides": "Whether neighboring grounds not under the firm's control are kept as 111.15(a) requires, and if not, which extra inspection, extermination, or other measures it takes inside its plant and how often.",
+        "hard_rule": "While {neighboring grounds} are rated as not maintained, the firm carries out {the extra measures it chose} every {interval}, and records each one.",
+        "signals": [
+          "Pests or dirt found near the walls or doors that face the neighboring grounds",
+          "A change on the neighboring land (construction, waste, standing water) with no review of the extra measures"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Look at the neighboring grounds again whenever they change, not only on a fixed schedule."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.15(a)(5)",
+      "version": "v2",
+      "content_hash": "92d984b58526",
+      "url": "https://provengmp.org/rules/111/15#111.15(a)(5)"
+    },
+    {
+      "id": "111.15(b)(1)",
+      "citation": "21 CFR 111.15(b)(1)",
+      "quote": "You must maintain your physical plant in a clean and sanitary condition;",
+      "type": "rule",
+      "plain": "The building is clean and sanitary. The strict reading taken here (D0) is that work with exposed product stops as soon as it is not.",
+      "pair": {
+        "must": "The system must let work go on in a plant that is clean, in repair, and free of animals and pests.",
+        "must_not": "Work with exposed product never goes on in a plant that is not clean and sanitary."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.plant_must",
+        "must_not": "GmpRules.Part111.SubpartC.plant_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.plant_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.15(b)(1)",
+      "version": "v2",
+      "content_hash": "eed2b040d1e6",
+      "url": "https://provengmp.org/rules/111/15#111.15(b)(1)"
+    },
+    {
+      "id": "111.15(b)(2)",
+      "citation": "21 CFR 111.15(b)(2)",
+      "quote": "You must maintain your physical plant in repair sufficient to prevent components, dietary supplements, or contact surfaces from becoming contaminated.",
+      "type": "rule",
+      "plain": "Nothing in the building is broken in a way that could contaminate the product, such as peeling paint or a leaking roof above it.",
+      "pair": {
+        "must": "The system must let work go on in a plant that is clean, in repair, and free of animals and pests.",
+        "must_not": "Work with exposed product never goes on under damage that could contaminate it."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.plant_must",
+        "must_not": "GmpRules.Part111.SubpartC.plant_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.plant_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.15(b)(2)",
+      "version": "v2",
+      "content_hash": "49ef8d69bc35",
+      "url": "https://provengmp.org/rules/111/15#111.15(b)(2)"
+    },
+    {
+      "id": "111.15(c)(1)",
+      "citation": "21 CFR 111.15(c)(1)",
+      "quote": "You must use cleaning compounds and sanitizing agents that are free from microorganisms of public health significance and that are safe and adequate under the conditions of use.",
+      "type": "rule",
+      "plain": "Cleaners and sanitizers do not carry dangerous microorganisms themselves, are safe, and work at the strength and for the time they are used.",
+      "pair": {
+        "must": "The system must let a suitable cleaner or sanitizer be used.",
+        "must_not": "A cleaner or sanitizer is never used when it may be contaminated, is unsafe, or does not work as used."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_15_c1_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_15_c1_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_15_c1_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.15(c)(1)",
+      "version": "v1",
+      "content_hash": "663c75c00fd2",
+      "url": "https://provengmp.org/rules/111/15#111.15(c)(1)"
+    },
+    {
+      "id": "111.15(c)(2)",
+      "citation": "21 CFR 111.15(c)(2)",
+      "quote": "You must not use or hold toxic materials in a physical plant in which components, dietary supplements, or contact surfaces are manufactured or exposed, unless those materials are necessary as follows:",
+      "type": "rule",
+      "plain": "A toxic material is in the plant only if it is needed for one of four things: cleaning, laboratory testing, running the plant or its equipment, or the plant's operations. If nobody can say which one, it goes.",
+      "pair": {
+        "must": "The system must let a toxic material be held for one of the four reasons when it is identified and safely stored.",
+        "must_not": "A toxic material is never held or used in the plant without one of the four reasons."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_15_toxic_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_15_toxic_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_15_toxic_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartC.no_reason_no_toxic"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.15(c)(2)",
+      "version": "v1",
+      "content_hash": "e14e8a1645ca",
+      "url": "https://provengmp.org/rules/111/15#111.15(c)(2)"
+    },
+    {
+      "id": "111.15(c)(3)",
+      "citation": "21 CFR 111.15(c)(3)",
+      "quote": "You must identify and hold cleaning compounds, sanitizing agents, pesticides, pesticide chemicals, and other toxic materials in a manner that protects against contamination of components, dietary supplements, or contact surfaces.",
+      "type": "rule",
+      "plain": "Every cleaning compound, sanitizing agent, pesticide, and other toxic material is labeled with what it is and kept where it cannot get into the product.",
+      "pair": {
+        "must": "The system must let a labeled, safely stored material be held.",
+        "must_not": "A toxic material is never held without a label or where it could reach the product."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_15_toxic_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_15_toxic_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_15_toxic_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.15(c)(3)",
+      "version": "v2",
+      "content_hash": "b3f023bc1ce2",
+      "url": "https://provengmp.org/rules/111/15#111.15(c)(3)"
+    },
+    {
+      "id": "111.15(d)(1)",
+      "citation": "21 CFR 111.15(d)(1)",
+      "quote": "You must not allow animals or pests in any area of your physical plant. Guard or guide dogs are allowed in some areas of your physical plant if the presence of the dogs will not result in contamination of components, dietary supplements, or contact surfaces;",
+      "type": "rule",
+      "plain": "There are no pests anywhere in the plant, and no animals other than guard or guide dogs. One pest found where product is exposed stops the work there. The regulation itself allows guard or guide dogs in some areas if their presence will not result in contamination of components, dietary supplements, or contact surfaces, so that route is part of the rule and needs no change control (ProvenGMP baseline). The strict reading of the condition (D0): a dog goes only into areas the firm has named in writing where it cannot contaminate those things; a dog anywhere else stops work with exposed product, as a pest does (dog_where_it_cannot_contaminate).",
+      "pair": {
+        "must": "The system must let work go on in a plant that is clean, in repair, and free of pests and animals, with any guard or guide dog only in a named area where it cannot contaminate.",
+        "must_not": "Work with exposed product never goes on while there is a pest or an animal in the plant, other than a guard or guide dog in a named area where it cannot contaminate."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.plant_must",
+        "must_not": "GmpRules.Part111.SubpartC.plant_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.plant_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartC.pest_stops_work",
+          "GmpRules.Part111.SubpartC.dog_where_it_cannot_contaminate"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Hair and dirt travel on clothing from an area where dogs are allowed to the product. A map of the allowed areas, none with exposed product, components, or contact surfaces, and cleaning after each visit keep the route safe. Plan how to receive a visitor with a guide dog: refusing one may break disability law."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.15(d)(1)",
+      "version": "v3",
+      "content_hash": "eda93b05c0b8",
+      "url": "https://provengmp.org/rules/111/15#111.15(d)(1)"
+    },
+    {
+      "id": "111.15(d)(2)",
+      "citation": "21 CFR 111.15(d)(2)",
+      "quote": "You must take effective measures to exclude pests from the physical plant and to protect against contamination of components, dietary supplements, and contact surfaces on the premises by pests;",
+      "type": "judgment",
+      "plain": "The pest control program works. A contract with a pest control company is not proof; fewer pests is.",
+      "decider": "The sanitation supervisor (111.15(k))",
+      "evidence": [
+        "Trap counts and sightings over time",
+        "Doors, gaps, and screens inspected",
+        "What was done after each finding"
+      ],
+      "settles_into": {
+        "firm_decides": "The pest control program: where traps and monitors are, how often they are checked, the counts or sightings that require action, and what the action is.",
+        "hard_rule": "Every {monitor} is checked every {interval}; any count above {action level}, and any pest seen where product is exposed, starts {the written response} and is recorded.",
+        "signals": [
+          "Trap counts rising over several checks",
+          "A pest found where product, components, or contact surfaces are exposed",
+          "The same location over the action level again after a response"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Place monitors by risk: entrances, receiving, waste areas, and every room where product is exposed."
+        },
+        {
+          "pattern": "signals",
+          "text": "Watch the trend in counts, not only single counts. A slow rise is the early warning."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.15(d)(2)",
+      "version": "v2",
+      "content_hash": "b968c1ec575a",
+      "url": "https://provengmp.org/rules/111/15#111.15(d)(2)"
+    },
+    {
+      "id": "111.15(d)(3)",
+      "citation": "21 CFR 111.15(d)(3)",
+      "quote": "You must not use insecticides, fumigants, fungicides, or rodenticides, unless you take precautions to protect against the contamination of components, dietary supplements, or contact surfaces.",
+      "type": "rule",
+      "plain": "Pest poisons are used only with precautions that keep them off the product, such as removing or covering everything first.",
+      "pair": {
+        "must": "The system must let a pesticide be used when its precautions are in place.",
+        "must_not": "A pesticide is never used without precautions that protect the product."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_15_toxic_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_15_toxic_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_15_toxic_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.15(d)(3)",
+      "version": "v1",
+      "content_hash": "5bdbc10a908d",
+      "url": "https://provengmp.org/rules/111/15#111.15(d)(3)"
+    },
+    {
+      "id": "111.15(e)(1)",
+      "citation": "21 CFR 111.15(e)(1)",
+      "quote": "You must provide water that is safe and sanitary, at suitable temperatures, and under pressure as needed, for all uses where water does not become a component of the dietary supplement.",
+      "type": "rule",
+      "plain": "Water for washing and cleaning is safe and sanitary, at the right temperature and pressure. If it is not, it is not used.",
+      "pair": {
+        "must": "The system must let safe, sanitary water be used.",
+        "must_not": "Water that is not safe and sanitary is never in use."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_15_e_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_15_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_15_e_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.15(e)(1)",
+      "version": "v1",
+      "content_hash": "d9375a76743a",
+      "url": "https://provengmp.org/rules/111/15#111.15(e)(1)"
+    },
+    {
+      "id": "111.15(e)(2)",
+      "citation": "21 CFR 111.15(e)(2)",
+      "quote": "Water that is used in a manner such that the water may become a component of the dietary supplement, e.g., when such water contacts components, dietary supplements, or any contact surface, must, at a minimum, comply with applicable Federal, State, and local requirements and not contaminate the dietary supplement.",
+      "type": "rule",
+      "plain": "Water that may end up in the product, including the water used to rinse equipment, meets all the water rules that apply and does not contaminate the product. If records do not show that, the water is not used (111.23(c)).",
+      "pair": {
+        "must": "The system must let water that meets the rules, with records that show it, touch the product.",
+        "must_not": "Water never touches product, components, or contact surfaces when it does not meet the rules or no record shows that it does."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_15_e_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_15_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_15_e_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartC.unrecorded_water_not_used"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.15(e)(2)",
+      "version": "v1",
+      "content_hash": "8f5c71e2d184",
+      "url": "https://provengmp.org/rules/111/15#111.15(e)(2)"
+    },
+    {
+      "id": "111.15(f)-1",
+      "citation": "21 CFR 111.15(f)",
+      "quote": "The plumbing in your physical plant must be of an adequate size and design and be adequately installed and maintained to:",
+      "type": "judgment",
+      "plain": "The plumbing brings enough water where it is needed, takes sewage and waste away, drains the floors, and contaminates nothing. Whether it is adequate is for someone who knows plumbing to decide.",
+      "decider": "Facilities engineering, with the sanitation supervisor",
+      "evidence": [
+        "Plumbing drawings and inspection reports",
+        "Water pressure and floor drainage at the busiest time",
+        "Leaks and blockages, and how fast they were fixed"
+      ],
+      "settles_into": {
+        "firm_decides": "The plumbing's design basis (water flow and pressure at peak demand, drain capacity, floor slope), how often the plumbing and floor drains are inspected, and how fast a leak or blockage must be fixed.",
+        "hard_rule": "The plumbing and floor drains are inspected every {interval} against {the firm's written plumbing criteria}; a leak or blockage is fixed within {time}, and work with exposed product stops in an area where one could reach the product until it is fixed.",
+        "signals": [
+          "Standing water on floors or drains that back up",
+          "Low water pressure at sinks or cleaning stations at the busiest time",
+          "The same leak or blockage coming back"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Include the drains and pipes above or beside exposed product in every inspection; a drip from overhead is the plumbing failure that reaches the product."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.15(f)-1",
+      "version": "v2",
+      "content_hash": "e03307a40af4",
+      "url": "https://provengmp.org/rules/111/15#111.15(f)-1"
+    },
+    {
+      "id": "111.15(f)(5)",
+      "citation": "21 CFR 111.15(f)(5)",
+      "quote": "Not allow backflow from, or cross connection between, piping systems that discharge waste water or sewage and piping systems that carry water used for manufacturing dietary supplements, for cleaning contact surfaces, or for use in bathrooms or hand-washing facilities.",
+      "type": "rule",
+      "plain": "Waste water can never flow back into clean water, and the two sets of pipes are never joined. If either happens, the water is out of use until it is fixed.",
+      "pair": {
+        "must": "The system must let water be used when there is no backflow and no cross connection.",
+        "must_not": "Water is never in use while waste water could flow back or the two systems are joined."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.r111_15_f_must",
+        "must_not": "GmpRules.Part111.SubpartC.r111_15_f_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.r111_15_f_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.15(f)(5)",
+      "version": "v1",
+      "content_hash": "a6f50a242b69",
+      "url": "https://provengmp.org/rules/111/15#111.15(f)(5)"
+    },
+    {
+      "id": "111.15(g)",
+      "citation": "21 CFR 111.15(g)",
+      "quote": "You must dispose of sewage into an adequate sewage system or through other adequate means.",
+      "type": "judgment",
+      "plain": "Sewage leaves the plant through a system that can handle it.",
+      "decider": "Facilities engineering, with the sanitation supervisor",
+      "evidence": [
+        "Connection to the public sewer, or a permit and inspections for a private system",
+        "Backups and overflows"
+      ],
+      "settles_into": {
+        "firm_decides": "Which sewage system the plant uses (public sewer or a permitted private system), how often a private system is inspected and serviced, and what a backup or overflow triggers.",
+        "hard_rule": "Sewage leaves the plant only through {the named sewer or permitted system}, which is inspected every {interval}; any backup or overflow stops work with exposed product in the affected area and is recorded and investigated.",
+        "signals": [
+          "Sewage backups, overflows or odors in the plant",
+          "A missed inspection or service of a private system"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.15(g)",
+      "version": "v2",
+      "content_hash": "b35eca44decd",
+      "url": "https://provengmp.org/rules/111/15#111.15(g)"
+    },
+    {
+      "id": "111.15(h)-1",
+      "citation": "21 CFR 111.15(h)",
+      "quote": "You must provide your employees with adequate, readily accessible bathrooms.",
+      "type": "judgment",
+      "plain": "There are enough bathrooms, and people can reach them easily.",
+      "decider": "The firm's management, with the sanitation supervisor",
+      "evidence": [
+        "Number of bathrooms for the number of people on the largest shift",
+        "Distance from the work areas, and whether the route goes through exposed product"
+      ],
+      "settles_into": {
+        "firm_decides": "How many bathrooms the plant needs for its largest shift, where they are, and the route from each work area to them.",
+        "hard_rule": "The plant has at least {number} bathrooms for every {number of employees} on its largest shift, each within {distance or walking time} of every work area, reached by a route that does not pass through areas with exposed product.",
+        "signals": [
+          "Lines at bathrooms at breaks or shift changes",
+          "People seen taking a route through exposed-product areas to reach a bathroom"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Recount when a shift grows or a work area moves; a number set for the old layout stops fitting."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.15(h)-1",
+      "version": "v2",
+      "content_hash": "0f8560117a01",
+      "url": "https://provengmp.org/rules/111/15#111.15(h)-1"
+    },
+    {
+      "id": "111.15(h)-2",
+      "citation": "21 CFR 111.15(h)",
+      "quote": "The bathrooms must be kept clean and must not be a potential source of contamination to components, dietary supplements, or contact surfaces.",
+      "type": "rule",
+      "plain": "Bathrooms are kept clean and cannot contaminate the product. Work with exposed product stops while a bathroom could contaminate it (the strict reading, D0).",
+      "pair": {
+        "must": "The system must let work go on in a plant whose bathrooms are clean and cannot contaminate the product.",
+        "must_not": "Work with exposed product never goes on while a bathroom could contaminate it."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartC.plant_must",
+        "must_not": "GmpRules.Part111.SubpartC.plant_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartC.plant_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.15(h)-2",
+      "version": "v3",
+      "content_hash": "d46e74c9510d",
+      "url": "https://provengmp.org/rules/111/15#111.15(h)-2"
+    },
+    {
+      "id": "111.15(i)",
+      "citation": "21 CFR 111.15(i)",
+      "quote": "You must provide hand-washing facilities that are designed to ensure that an employee's hands are not a source of contamination of components, dietary supplements, or any contact surface, by providing facilities that are adequate, convenient, and furnish running water at a suitable temperature.",
+      "type": "judgment",
+      "plain": "There are enough places to wash hands, close to where people need them, with running water at a comfortable temperature. A sink that is too far away is not used.",
+      "decider": "The sanitation supervisor (111.15(k))",
+      "evidence": [
+        "Sinks at the entrance to each area with exposed product",
+        "Water temperature, soap, and a clean way to dry hands",
+        "Observation of whether people really use them"
+      ],
+      "settles_into": {
+        "firm_decides": "Where hand-washing stations are, the water temperature range, the soap and hand-drying supplies at each, and how often they are checked and restocked.",
+        "hard_rule": "A hand-washing station with running water between {low} and {high} degrees, soap, and {single-use towels or other sanitary drying} is at {every entrance to an area with exposed product}, and each is checked and restocked every {interval}; work in that area does not start while its station is out of order.",
+        "signals": [
+          "A station found without soap, towels or warm water",
+          "People seen entering exposed-product areas without washing",
+          "Environmental or hand swabs with high counts"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Put the sink where the hands are needed: at the entrance itself, so washing is the natural last step before the product."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.15(i)",
+      "version": "v2",
+      "content_hash": "f5fad06d03c2",
+      "url": "https://provengmp.org/rules/111/15#111.15(i)"
+    },
+    {
+      "id": "111.15(j)",
+      "citation": "21 CFR 111.15(j)",
+      "quote": "You must convey, store, and dispose of trash to:",
+      "type": "judgment",
+      "plain": "Trash is moved, stored, and removed so that it does not smell, attract pests, or contaminate the product, the water, or the grounds. Hazardous waste is controlled.",
+      "decider": "The sanitation supervisor (111.15(k))",
+      "evidence": [
+        "How often trash is removed, and the route it takes through the plant",
+        "Covered containers, and their condition",
+        "Pest findings near trash areas, and hazardous waste records"
+      ],
+      "settles_into": {
+        "firm_decides": "The trash containers and where they stand, how often each area is emptied, the route trash takes out of the plant, where it is held outside, and how often it leaves the site.",
+        "hard_rule": "Trash is collected only in {covered containers} at {locations}, emptied at least every {interval}, moved out by {route that avoids exposed product}, and held only in {outside holding area} until it is removed at least every {removal interval}; hazardous waste is handled by {the firm's hazardous-waste procedure}.",
+        "signals": [
+          "Overflowing or uncovered containers found during inspections",
+          "Pest activity or odors near trash areas",
+          "Trash moved through an area with exposed product"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Empty containers in production areas at least at the end of each shift, so trash never sits overnight next to the product."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.15(j)",
+      "version": "v2",
+      "content_hash": "70949311d24c",
+      "url": "https://provengmp.org/rules/111/15#111.15(j)"
+    },
+    {
+      "id": "111.15(k)-1",
+      "citation": "21 CFR 111.15(k)",
+      "quote": "You must assign one or more employees to supervise overall sanitation.",
+      "type": "rule",
+      "plain": "At least one of the firm's own employees is assigned to supervise sanitation for the whole plant. The text says 'employees', so an outside cleaning or pest company may do sanitation work, but it does not fill this supervising role.",
+      "pair": {
+        "must": "The system must let the plant run when an employee qualified to supervise sanitation is assigned.",
+        "must_not": "The plant never runs without an employee assigned as its qualified sanitation supervisor."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartB.supervised_must",
+        "must_not": "GmpRules.Part111.SubpartB.supervised_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartB.supervised_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.15(k)-1",
+      "version": "v2",
+      "content_hash": "b783d0c576a3",
+      "url": "https://provengmp.org/rules/111/15#111.15(k)-1"
+    },
+    {
+      "id": "111.15(k)-2",
+      "citation": "21 CFR 111.15(k)",
+      "quote": "Each of these supervisors must be qualified by education, training, or experience to develop and supervise sanitation procedures.",
+      "type": "judgment",
+      "plain": "The sanitation supervisor knows enough to write the sanitation procedures as well as to enforce them.",
+      "decider": "The firm's management",
+      "evidence": [
+        "Education, training, or experience in sanitation",
+        "Sanitation procedures the person wrote or improved"
+      ],
+      "settles_into": {
+        "firm_decides": "The education, training, or experience a sanitation supervisor must have, written as the qualifications for the role, and how the firm checks and records that each supervisor meets them.",
+        "hard_rule": "No one is assigned as a sanitation supervisor until a record shows they meet {the firm's written qualifications for the role}, and each supervisor completes {sanitation training} every {interval}.",
+        "signals": [
+          "Sanitation findings at inspections or audits that the procedures did not foresee",
+          "Sanitation procedures that go unchanged after a contamination event"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep the qualification record with the assignment, so anyone can see why this person holds the role."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.15(k)-2",
+      "version": "v2",
+      "content_hash": "f7b36bcc28db",
+      "url": "https://provengmp.org/rules/111/15#111.15(k)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

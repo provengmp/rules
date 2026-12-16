@@ -1,0 +1,49 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.8",
+  "citation": "21 CFR 117.8",
+  "heading": "Applicability of subpart B of this part to the off-farm packing and holding of raw agricultural commodities",
+  "part": "117",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/117/8",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.8",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Except as provided by § 117.5(k)(1), subpart B of this part applies to the off-farm packaging, packing, and holding of raw agricultural commodities. Compliance with this requirement for raw agricultural commodities that are produce as defined in part 112 of this chapter may be achieved by complying with subpart B of this part or with the applicable requirements for packing and holding in part 112 of this chapter."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartA"
+  ],
+  "requirements": [
+    {
+      "id": "117.8",
+      "citation": "21 CFR 117.8",
+      "quote": "Except as provided by § 117.5(k)(1), subpart B of this part applies to the off-farm packaging, packing, and holding of raw agricultural commodities. Compliance with this requirement for raw agricultural commodities that are produce as defined in part 112 of this chapter may be achieved by complying with subpart B of this part or with the applicable requirements for packing and holding in part 112 of this chapter.",
+      "type": "scope",
+      "plain": "Packaging, packing, and holding raw agricultural commodities off the farm is under the food GMP (Subpart B), unless the establishment is one that 117.5(k)(1) lists (for example one solely holding or transporting raw agricultural commodities). For produce, the packer may meet this through Subpart B or through the packing and holding rules of the Produce Safety Rule (Part 112); the model takes no position on which, but the firm must name one route in writing and follow all of it.",
+      "lean": {
+        "extra": [
+          "GmpRules.Part117.SubpartA.offFarm_rac_under_subpartB"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "State in the food safety plan which route (Subpart B or Part 112) the operation follows for produce, so an auditor and the staff know which rules apply."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.8",
+      "version": "v1",
+      "content_hash": "ae2f9f45abb6",
+      "url": "https://provengmp.org/rules/117/8#117.8"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

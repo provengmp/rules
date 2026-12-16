@@ -1,0 +1,161 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 701.9",
+  "citation": "21 CFR 701.9",
+  "heading": "Exemptions from labeling requirements",
+  "part": "701",
+  "subpart": "A",
+  "url": "https://provengmp.org/rules/701/9",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-701.9",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Except as provided by paragraphs (b) and (c) of this section, a shipment or other delivery of a cosmetic which is, in accordance with the practice of the trade, to be processed, labeled, or repacked in substantial quantity at an establishment other than that where originally processed or packed, shall be exempt, during the time of introduction into and movement in interstate commerce and the time of holding in such establishment, from compliance with the labeling requirements of sections 601(a) and 602(b) of the act if:",
+    "(1) The person who introduced such shipment or delivery into interstate commerce is the operator of the establishment where such cosmetic is to be processed, labeled, or repacked; or",
+    "(2) In case such person is not such operator, such shipment or delivery is made to such establishment under a written agreement, signed by and containing the post office addresses of such person and such operator, and containing such specifications for the processing, labeling, or repacking, as the case may be, of such cosmetic in such establishment as will insure, if such specifications are followed, that such cosmetic will not be adulterated or misbranded within the meaning of the act upon completion of such processing, labeling, or repacking. Such person and such operator shall each keep a copy of such agreement until 2 years after the final shipment or delivery of such cosmetic from such establishment, and shall make such copies available for inspection at any reasonable hour to any officer or employee of the Department who requests them.",
+    "(b) An exemption of a shipment or other delivery of a cosmetic under paragraph (a)(1) of this section shall, at the beginning of the act of removing such shipment or delivery, or any part thereof, from such establishment, become void ab initio if the cosmetic comprising such shipment, delivery, or part is adulterated or misbranded within the meaning of the act when so removed.",
+    "(c) An exemption of a shipment or other delivery of a cosmetic under paragraph (a)(2) of this section shall become void ab initio with respect to the person who introduced such shipment or delivery into interstate commerce upon refusal by such person to make available for inspection a copy of the agreement, as required by such clause.",
+    "(d) An exemption of a shipment or other delivery of a cosmetic under paragraph (a)(2) of this section shall expire:",
+    "(1) At the beginning of the act of removing such shipment or delivery, or any part thereof, from such establishment if the cosmetic comprising such shipment, delivery, or part is adulterated or misbranded within the meaning of the act when so removed; or",
+    "(2) Upon refusal by the operator of the establishment where such cosmetic is to be processed, labeled, or repacked, to make available for inspection a copy of the agreement, as required by such clause."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab700",
+    "GmpRules.Part701.Labeling"
+  ],
+  "requirements": [
+    {
+      "id": "701.9(a)",
+      "citation": "21 CFR 701.9(a)",
+      "quote": "Except as provided by paragraphs (b) and (c) of this section, a shipment or other delivery of a cosmetic which is, in accordance with the practice of the trade, to be processed, labeled, or repacked in substantial quantity at an establishment other than that where originally processed or packed, shall be exempt, during the time of introduction into and movement in interstate commerce and the time of holding in such establishment, from compliance with the labeling requirements of sections 601(a) and 602(b) of the act if:",
+      "type": "rule",
+      "plain": "A bulk cosmetic may travel to another establishment, and wait there, without its finished label, but only while it is going to be processed, labeled, or repacked there in substantial quantity, as the trade does, and only by one of two routes (both stay in the rule, following the ProvenGMP baseline): (1) the sender operates the receiving establishment; or (2) the sender and the operator have a written agreement, signed by both, with both post office addresses, and with specifications for the processing, labeling, or repacking that, if followed, leave the cosmetic neither adulterated nor misbranded.",
+      "pair": {
+        "must": "The system must let an unlabeled bulk shipment go to another establishment when it is going there to be processed, labeled, or repacked in substantial quantity, as the trade does, and the sender operates that establishment or a complete signed agreement covers it.",
+        "must_not": "An unlabeled cosmetic never moves to another establishment under this exemption unless it is going there to be processed, labeled, or repacked in substantial quantity, as the trade does, and the sender operates it or a written agreement, signed by both, with both addresses and specifications that keep the product lawful, covers the shipment."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_9_a_must",
+        "must_not": "GmpRules.Part701.r701_9_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_9_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.unsigned_agreement_fails",
+          "GmpRules.Part701.own_site_needs_purpose"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.9(a)",
+      "version": "v3",
+      "content_hash": "68fcc046aa02",
+      "url": "https://provengmp.org/rules/701/9#701.9(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.9(a)(2)",
+      "citation": "21 CFR 701.9(a)(2)",
+      "quote": "Such person and such operator shall each keep a copy of such agreement until 2 years after the final shipment or delivery of such cosmetic from such establishment, and shall make such copies available for inspection at any reasonable hour to any officer or employee of the Department who requests them.",
+      "type": "rule",
+      "plain": "Under an agreement, the sender and the operator each keep a copy of it until at least two years (24 months) after the last shipment of that cosmetic leaves the establishment, and each shows it to an FDA inspector who asks, at any reasonable hour. Refusing to show it ends the exemption (701.9(c) and (d)(2)). The retention half is this requirement's pair; the duty to show the copy is its own requirement, 701.9(a)(2)-show.",
+      "pair": {
+        "must": "The system must let each party discard its copy once 24 months have passed since the final shipment from the establishment.",
+        "must_not": "Neither party's copy of the agreement is ever discarded before 24 months after the final shipment from the establishment."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_9_a2_must",
+        "must_not": "GmpRules.Part701.r701_9_a2_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_9_a2_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.twenty_three_months_too_early"
+        ]
+      },
+      "status": "machine_checked",
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Count the two years from the final shipment of that cosmetic out of the receiving establishment, not from the date the agreement was signed. Record that final date on the agreement file."
+        }
+      ],
+      "key": "701.9(a)(2)",
+      "version": "v2",
+      "content_hash": "4d1c97a3c982",
+      "url": "https://provengmp.org/rules/701/9#701.9(a)(2)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.9(a)(2)-show",
+      "citation": "21 CFR 701.9(a)(2)",
+      "quote": "shall make such copies available for inspection at any reasonable hour to any officer or employee of the Department who requests them.",
+      "type": "rule",
+      "plain": "The second duty in 701.9(a)(2): the sender and the operator each show their copy of the agreement to any officer or employee of the Department who asks for it at a reasonable hour. A request at a reasonable hour is never left with the copy withheld. A sender who refuses loses the exemption from the start (701.9(c)); an operator who refuses ends it (701.9(d)).",
+      "pair": {
+        "must": "The system must close an inspector's request for the agreement once the copy was made available.",
+        "must_not": "A request for the agreement from an officer or employee of the Department, made at a reasonable hour, is never closed with the copy withheld."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_9_a2_show_must",
+        "must_not": "GmpRules.Part701.r701_9_a2_show_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_9_a2_show_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.refusing_to_show_agreement_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.9(a)(2)-show",
+      "version": "v1",
+      "content_hash": "bcc45f2edc70",
+      "url": "https://provengmp.org/rules/701/9#701.9(a)(2)-show",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.9(b)",
+      "citation": "21 CFR 701.9(b)",
+      "quote": "An exemption of a shipment or other delivery of a cosmetic under paragraph (a)(1) of this section shall, at the beginning of the act of removing such shipment or delivery, or any part thereof, from such establishment, become void ab initio if the cosmetic comprising such shipment, delivery, or part is adulterated or misbranded within the meaning of the act when so removed.",
+      "type": "scope",
+      "plain": "When the sender operates the receiving establishment, the exemption is lost from the start (as if it had never applied) for any part of the shipment that leaves the establishment adulterated or misbranded. The whole trip is then a violation.",
+      "status": "machine_checked",
+      "key": "701.9(b)",
+      "version": "v1",
+      "content_hash": "f142f7d9687a",
+      "url": "https://provengmp.org/rules/701/9#701.9(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.9(c)",
+      "citation": "21 CFR 701.9(c)",
+      "quote": "An exemption of a shipment or other delivery of a cosmetic under paragraph (a)(2) of this section shall become void ab initio with respect to the person who introduced such shipment or delivery into interstate commerce upon refusal by such person to make available for inspection a copy of the agreement, as required by such clause.",
+      "type": "scope",
+      "plain": "Under an agreement, a sender who refuses to show its copy of the agreement to FDA loses the exemption from the start.",
+      "status": "machine_checked",
+      "key": "701.9(c)",
+      "version": "v1",
+      "content_hash": "e2ae9d5c6f6d",
+      "url": "https://provengmp.org/rules/701/9#701.9(c)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.9(d)",
+      "citation": "21 CFR 701.9(d)",
+      "quote": "An exemption of a shipment or other delivery of a cosmetic under paragraph (a)(2) of this section shall expire:",
+      "type": "scope",
+      "plain": "Under an agreement, the exemption ends when any part of the shipment leaves the establishment adulterated or misbranded, or when the operator refuses to show its copy of the agreement to FDA.",
+      "status": "machine_checked",
+      "key": "701.9(d)",
+      "version": "v1",
+      "content_hash": "11ae810f4822",
+      "url": "https://provengmp.org/rules/701/9#701.9(d)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

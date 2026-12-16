@@ -1,0 +1,141 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.315",
+  "citation": "21 CFR 117.315",
+  "heading": "Requirements for record retention",
+  "part": "117",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/117/315",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.315",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a)(1) All records required by this part must be retained at the plant or facility for at least 2 years after the date they were prepared.",
+    "(2) Records that a facility relies on during the 3-year period preceding the applicable calendar year to support its status as a qualified facility must be retained at the facility as long as necessary to support the status of a facility as a qualified facility during the applicable calendar year.",
+    "(b) Records that relate to the general adequacy of the equipment or processes being used by a facility, including the results of scientific studies and evaluations, must be retained by the facility for at least 2 years after their use is discontinued (e.g., because the facility has updated the written food safety plan (§ 117.126) or records that document validation of the written food safety plan (§ 117.155(b)));",
+    "(c) Except for the food safety plan, offsite storage of records is permitted if such records can be retrieved and provided onsite within 24 hours of request for official review. The food safety plan must remain onsite. Electronic records are considered to be onsite if they are accessible from an onsite location.",
+    "(d) If the plant or facility is closed for a prolonged period, the food safety plan may be transferred to some other reasonably accessible location but must be returned to the plant or facility within 24 hours for official review upon request."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "117.315(a)(1)",
+      "citation": "21 CFR 117.315(a)(1)",
+      "quote": "All records required by this part must be retained at the plant or facility for at least 2 years after the date they were prepared.",
+      "type": "metric",
+      "plain": "Every Part 117 record is kept at the plant or facility for at least 2 years (24 months) after the date it was prepared.",
+      "measure": "Months since the record was prepared",
+      "threshold": "At least 24 months before it may be discarded",
+      "lean": {
+        "at_least": "GmpRules.Part117.SubpartF.KeptLongEnough",
+        "example": "GmpRules.Part117.SubpartF.month_23_too_soon"
+      },
+      "status": "machine_checked",
+      "key": "117.315(a)(1)",
+      "version": "v1",
+      "content_hash": "cf6807b5c260",
+      "url": "https://provengmp.org/rules/117/315#117.315(a)(1)"
+    },
+    {
+      "id": "117.315(a)-discard",
+      "citation": "21 CFR 117.315(a)-(b)",
+      "quote": "Records that a facility relies on during the 3-year period preceding the applicable calendar year to support its status as a qualified facility must be retained at the facility as long as necessary to support the status of a facility as a qualified facility during the applicable calendar year.",
+      "type": "rule",
+      "plain": "No record is discarded early. Every record is kept at least 24 months after it was prepared. A record the facility relies on, from the 3 preceding years, to support this year's qualified facility status is kept as long as it supports that status. A record on the general adequacy of equipment or processes (for example a validation study or scientific evaluation) is kept while it is in use and for at least 24 months after its use stops, for example after the plan is updated (117.315(b)).",
+      "pair": {
+        "must": "A record past all of its retention periods must be able to be discarded.",
+        "must_not": "No record is ever discarded before 24 months after it was prepared, while it supports this year's qualified facility status, or, for a record on the adequacy of equipment or processes, while it is in use or within 24 months after its use stopped."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartF.r117_315_must",
+        "must_not": "GmpRules.Part117.SubpartF.r117_315_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartF.r117_315_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartF.adequacy_record_in_use_kept"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.315(a)-discard",
+      "version": "v1",
+      "content_hash": "721d1f02d42d",
+      "url": "https://provengmp.org/rules/117/315#117.315(a)-discard"
+    },
+    {
+      "id": "117.315(b)",
+      "citation": "21 CFR 117.315(b)",
+      "quote": "Records that relate to the general adequacy of the equipment or processes being used by a facility, including the results of scientific studies and evaluations, must be retained by the facility for at least 2 years after their use is discontinued (e.g., because the facility has updated the written food safety plan (§ 117.126) or records that document validation of the written food safety plan (§ 117.155(b)));",
+      "type": "rule",
+      "plain": "Records on the general adequacy of the equipment or processes, including scientific studies and evaluations, are kept for at least 2 years after their use stops (for example, after the plan or its validation is updated). While still in use they are never discarded, however old.",
+      "pair": {
+        "must": "An adequacy record whose use stopped more than 24 months ago must be able to be discarded.",
+        "must_not": "No record on the adequacy of equipment or processes is ever discarded while it is in use or within 24 months after its use stopped."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartF.r117_315_must",
+        "must_not": "GmpRules.Part117.SubpartF.r117_315_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartF.r117_315_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartF.adequacy_record_in_use_kept"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.315(b)",
+      "version": "v1",
+      "content_hash": "1159fa1504be",
+      "url": "https://provengmp.org/rules/117/315#117.315(b)"
+    },
+    {
+      "id": "117.315(c)",
+      "citation": "21 CFR 117.315(c)",
+      "quote": "The food safety plan must remain onsite.",
+      "type": "rule",
+      "plain": "The food safety plan stays on site. Other records may be stored off site if they can be retrieved and provided on site within 24 hours of a request for official review. Electronic records count as on site if they can be reached from an on-site location. The one exception for the plan is a prolonged closure (117.315(d)).",
+      "pair": {
+        "must": "A plan kept on site, and other records on site or retrievable within 24 hours, must be able to count as properly kept.",
+        "must_not": "The food safety plan is never kept off site while the plant operates, and no other record is ever kept off site unless it can be retrieved and provided on site within 24 hours."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartF.r117_315_c_must",
+        "must_not": "GmpRules.Part117.SubpartF.r117_315_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartF.r117_315_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartF.plan_offsite_while_open_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.315(c)",
+      "version": "v1",
+      "content_hash": "55b105b6d2c3",
+      "url": "https://provengmp.org/rules/117/315#117.315(c)"
+    },
+    {
+      "id": "117.315(d)",
+      "citation": "21 CFR 117.315(d)",
+      "quote": "If the plant or facility is closed for a prolonged period, the food safety plan may be transferred to some other reasonably accessible location but must be returned to the plant or facility within 24 hours for official review upon request.",
+      "type": "rule",
+      "plain": "During a prolonged closure, the plan may be moved to another reasonably accessible place, but it is returned to the plant within 24 hours when FDA asks to review it.",
+      "pair": {
+        "must": "During a prolonged closure, a plan kept at another reasonably accessible place and returned within 24 hours of a request must be able to count as properly kept.",
+        "must_not": "During a prolonged closure, the plan is never kept anywhere it cannot be returned from within 24 hours of a request."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartF.r117_315_c_must",
+        "must_not": "GmpRules.Part117.SubpartF.r117_315_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartF.r117_315_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.315(d)",
+      "version": "v2",
+      "content_hash": "2179586e609f",
+      "url": "https://provengmp.org/rules/117/315#117.315(d)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.535",
+  "citation": "21 CFR 111.535",
+  "heading": "Under this subpart N, what records must you make and keep?",
+  "part": "111",
+  "subpart": "N",
+  "url": "https://provengmp.org/rules/111/535",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.535",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep records required under this subpart N in accordance with subpart P of this part.",
+    "(b) You must make and keep the following records:",
+    "(1) Written procedures for fulfilling the requirements of this subpart N.",
+    "(2) Any material review and disposition decision on a returned dietary supplement;",
+    "(3) The results of any testing or examination conducted to determine compliance with product specifications established under § 111.70(e); and,",
+    "(4) Documentation of the reevaluation by quality control personnel of any dietary supplement that is reprocessed and the determination by quality control personnel of whether the reprocessed dietary supplement meets product specifications established in accordance with § 111.70(e)."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention"
+  ],
+  "requirements": [
+    {
+      "id": "111.535",
+      "citation": "21 CFR 111.535(a)-(b)",
+      "quote": "You must make and keep records required under this subpart N in accordance with subpart P of this part. (b) You must make and keep the following records:",
+      "type": "rule",
+      "plain": "Four kinds of records about returns are kept: the procedures, each review and its decision, the test results, and the second look at anything reprocessed. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every required record of a return must be put into retention.",
+        "must_not": "A record of a return is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.535",
+      "version": "v2",
+      "content_hash": "bf41cd48d769",
+      "url": "https://provengmp.org/rules/111/535#111.535"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

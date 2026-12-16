@@ -1,0 +1,158 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 701.11",
+  "citation": "21 CFR 701.11",
+  "heading": "Identity labeling",
+  "part": "701",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/701/11",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-701.11",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) The principal display panel of a cosmetic in package form shall bear as one of its principal features a statement of the identity of the commodity.",
+    "(b) Such statement of identity shall be in terms of:",
+    "(1) The common or usual name of the cosmetic; or",
+    "(2) An appropriately descriptive name or, when the nature of the cosmetic is obvious, a fanciful name understood by the public to identify such cosmetic; or",
+    "(3) An appropriate illustration or vignette representing the intended cosmetic use.",
+    "(c) The statement of identity shall be presented in bold type on the principal display panel, shall be in a size reasonably related to the most prominent printed matter on such panel, and shall be in lines generally parallel to the base on which the package rests as it is designed to be displayed."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab700",
+    "GmpRules.Part701.Labeling"
+  ],
+  "requirements": [
+    {
+      "id": "701.11(a)",
+      "citation": "21 CFR 701.11(a)",
+      "quote": "The principal display panel of a cosmetic in package form shall bear as one of its principal features a statement of the identity of the commodity.",
+      "type": "rule",
+      "plain": "The principal display panel says what the product is, and says it as one of the main things on the panel, not hidden in small print.",
+      "pair": {
+        "must": "The system must let a package ship when its principal display panel carries a statement of identity as a principal feature.",
+        "must_not": "A cosmetic in package form never ships without a statement of identity as a principal feature of its principal display panel."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_11_a_must",
+        "must_not": "GmpRules.Part701.r701_11_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_11_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.11(a)",
+      "version": "v1",
+      "content_hash": "0d5df8a2242d",
+      "url": "https://provengmp.org/rules/701/11#701.11(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.11(b)",
+      "citation": "21 CFR 701.11(b)",
+      "quote": "Such statement of identity shall be in terms of:",
+      "type": "rule",
+      "plain": "The statement of identity uses one of the regulation's routes (all stay in the rule, following the ProvenGMP baseline): (1) the product's common or usual name; (2) an appropriately descriptive name, or, only when the nature of the product is obvious, a fanciful name the public understands as naming it; or (3) an appropriate illustration or vignette showing what the product is for. A fanciful name alone, for a product whose nature is not obvious, is not enough.",
+      "pair": {
+        "must": "The system must let a package ship when its statement of identity uses one of the regulation's routes.",
+        "must_not": "A package never ships with a statement of identity that is not a common or usual name, an appropriately descriptive name, a fanciful name for a product of obvious nature, or an appropriate illustration."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_11_b_must",
+        "must_not": "GmpRules.Part701.r701_11_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_11_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part701.fanciful_needs_obvious_nature"
+        ]
+      },
+      "status": "machine_checked",
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Whether a name is 'appropriately descriptive', or a product's nature 'obvious', is decided by the labeling approver and recorded with the label. When in doubt, use the common or usual name."
+        }
+      ],
+      "key": "701.11(b)",
+      "version": "v2",
+      "content_hash": "ab31e2d74754",
+      "url": "https://provengmp.org/rules/701/11#701.11(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.11(c)-1",
+      "citation": "21 CFR 701.11(c)",
+      "quote": "The statement of identity shall be presented in bold type on the principal display panel",
+      "type": "rule",
+      "plain": "The statement of identity is in bold type, on the principal display panel.",
+      "pair": {
+        "must": "The system must let a package ship when its statement of identity is in bold on the principal display panel.",
+        "must_not": "A package never ships with a statement of identity that is not bold or not on the principal display panel."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_11_c_bold_must",
+        "must_not": "GmpRules.Part701.r701_11_c_bold_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_11_c_bold_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.11(c)-1",
+      "version": "v1",
+      "content_hash": "1943e8dd7a9d",
+      "url": "https://provengmp.org/rules/701/11#701.11(c)-1",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.11(c)-2",
+      "citation": "21 CFR 701.11(c)",
+      "quote": "shall be in a size reasonably related to the most prominent printed matter on such panel",
+      "type": "judgment",
+      "plain": "The statement of identity is in a size reasonably related to the largest printing on the panel, so the brand name or a claim does not dwarf it. What counts as 'reasonably related' is a judgment.",
+      "decider": "The person the firm names to approve labeling before use",
+      "evidence": [
+        "The height of the statement of identity compared with the most prominent printed matter on the panel"
+      ],
+      "settles_into": {
+        "firm_decides": "The smallest size the statement of identity may have relative to the most prominent printed matter on the panel, for example a minimum fraction of its height.",
+        "hard_rule": "The statement of identity is at least {the firm's fraction} of the height of the most prominent printed matter on the principal display panel.",
+        "signals": [
+          "Shoppers or reviewers who cannot tell what the product is from the front panel"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "701.11(c)-2",
+      "version": "v1",
+      "content_hash": "3fec515dcb29",
+      "url": "https://provengmp.org/rules/701/11#701.11(c)-2",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "701.11(c)-3",
+      "citation": "21 CFR 701.11(c)",
+      "quote": "shall be in lines generally parallel to the base on which the package rests as it is designed to be displayed",
+      "type": "rule",
+      "plain": "The statement of identity runs in lines generally parallel to the base the package stands on when displayed, not up the side.",
+      "pair": {
+        "must": "The system must let a package ship when its statement of identity runs parallel to the display base.",
+        "must_not": "A package never ships with its statement of identity running other than generally parallel to its display base."
+      },
+      "lean": {
+        "must": "GmpRules.Part701.r701_11_c_parallel_must",
+        "must_not": "GmpRules.Part701.r701_11_c_parallel_mustNot",
+        "do_nothing_fails": "GmpRules.Part701.r701_11_c_parallel_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "701.11(c)-3",
+      "version": "v1",
+      "content_hash": "079c3dfb54b6",
+      "url": "https://provengmp.org/rules/701/11#701.11(c)-3",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

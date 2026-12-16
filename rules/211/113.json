@@ -1,0 +1,127 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.113",
+  "citation": "21 CFR 211.113",
+  "heading": "Control of microbiological contamination",
+  "part": "211",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/211/113",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.113",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Appropriate written procedures, designed to prevent objectionable microorganisms in drug products not required to be sterile, shall be established and followed.",
+    "(b) Appropriate written procedures, designed to prevent microbiological contamination of drug products purporting to be sterile, shall be established and followed. Such procedures shall include validation of all aseptic and sterilization processes."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.S211_110"
+  ],
+  "requirements": [
+    {
+      "id": "211.113(a)-1",
+      "citation": "21 CFR 211.113(a)",
+      "quote": "Appropriate written procedures, designed to prevent objectionable microorganisms in drug products not required to be sterile, shall be established and followed.",
+      "type": "rule",
+      "plain": "Products that do not have to be sterile still have written procedures that keep harmful microbes out, and those procedures are followed as written. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Work done by its written microbial-control procedure is carried out and logged as followed.",
+        "must_not": "No such work is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.113(a)-1",
+      "version": "v2",
+      "content_hash": "ca86f0106505",
+      "url": "https://provengmp.org/rules/211/113#211.113(a)-1"
+    },
+    {
+      "id": "211.113(a)-2",
+      "citation": "21 CFR 211.113(a)",
+      "quote": "designed to prevent objectionable microorganisms in drug products not required to be sterile",
+      "type": "judgment",
+      "plain": "Someone decides which microbes would be harmful in this product, and whether the procedures really keep them out. The answer depends on who uses the product and how: a microbe that does no harm on healthy skin can be dangerous in a nasal spray.",
+      "decider": "Quality control unit, with microbiology",
+      "evidence": [
+        "A written list of objectionable microorganisms for each product, with the reasons",
+        "Water system, raw material, and environmental results",
+        "Whether the product lets microbes grow (water activity, preservative effectiveness)",
+        "Species identified in product and environment, not only total counts"
+      ],
+      "settles_into": {
+        "firm_decides": "For each non-sterile product, the written list of objectionable microorganisms with the reasons, and the controls on water, materials, and environment meant to keep them out.",
+        "hard_rule": "No batch of {product} is released when {a listed objectionable organism} is found in it, and every organism found in product or environment is identified to species and checked against {the list}.",
+        "signals": [
+          "listed organisms found in product, water, or environment",
+          "unidentified organisms in counts",
+          "complaints of infection or spoilage"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.113(a)-2",
+      "version": "v2",
+      "content_hash": "ba7f1d0152af",
+      "url": "https://provengmp.org/rules/211/113#211.113(a)-2"
+    },
+    {
+      "id": "211.113(b)-1",
+      "citation": "21 CFR 211.113(b)",
+      "quote": "Appropriate written procedures, designed to prevent microbiological contamination of drug products purporting to be sterile, shall be established and followed.",
+      "type": "rule",
+      "plain": "Any product that claims to be sterile is made under written procedures that prevent microbial contamination, and they are followed as written. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Sterile manufacturing work done by its written procedure is carried out and logged as followed.",
+        "must_not": "No sterile manufacturing work is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.113(b)-1",
+      "version": "v2",
+      "content_hash": "2fc2dfd1c475",
+      "url": "https://provengmp.org/rules/211/113#211.113(b)-1"
+    },
+    {
+      "id": "211.113(b)-2",
+      "citation": "21 CFR 211.113(b)",
+      "quote": "Such procedures shall include validation of all aseptic and sterilization processes.",
+      "type": "rule",
+      "plain": "Every aseptic step and every sterilization step is validated before a sterile product is made with it. 'All' means all: one step that is not validated is enough to stop the process from being used.",
+      "pair": {
+        "must": "The system must let a process be used once all its aseptic and sterilization steps are validated.",
+        "must_not": "A product that claims to be sterile is never made by a process with an aseptic or sterilization step that has not been validated."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_110.r211_113_b_must",
+        "must_not": "GmpRules.Part211.S211_110.r211_113_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_110.r211_113_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.113(b)-2",
+      "version": "v1",
+      "content_hash": "c54c706f838a",
+      "url": "https://provengmp.org/rules/211/113#211.113(b)-2"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

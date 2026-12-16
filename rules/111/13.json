@@ -1,0 +1,80 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.13",
+  "citation": "21 CFR 111.13",
+  "heading": "What supervisor requirements apply?",
+  "part": "111",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/111/13",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.13",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must assign qualified personnel to supervise the manufacturing, packaging, labeling, or holding of dietary supplements.",
+    "(b) Each supervisor whom you use must be qualified by education, training, or experience to supervise."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part111.SubpartB"
+  ],
+  "requirements": [
+    {
+      "id": "111.13(a)",
+      "citation": "21 CFR 111.13(a)",
+      "quote": "You must assign qualified personnel to supervise the manufacturing, packaging, labeling, or holding of dietary supplements.",
+      "type": "rule",
+      "plain": "Every operation has a qualified supervisor assigned to it. The strict reading taken here (D0) is that work does not go on when there is none: if the supervisor is away, someone else who is qualified is assigned first.",
+      "pair": {
+        "must": "The system must let work go on under a qualified, assigned supervisor.",
+        "must_not": "Work never goes on without a qualified supervisor assigned to it."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartB.supervised_must",
+        "must_not": "GmpRules.Part111.SubpartB.supervised_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartB.supervised_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.13(a)",
+      "version": "v1",
+      "content_hash": "7203f39259df",
+      "url": "https://provengmp.org/rules/111/13#111.13(a)"
+    },
+    {
+      "id": "111.13(b)",
+      "citation": "21 CFR 111.13(b)",
+      "quote": "Each supervisor whom you use must be qualified by education, training, or experience to supervise.",
+      "type": "judgment",
+      "plain": "Being good at the work is not the same as being able to supervise it. Someone decides that each supervisor is qualified to supervise, and the reason is on file.",
+      "decider": "The firm's management",
+      "evidence": [
+        "The supervisor's education, training, and experience, including in supervising",
+        "Knowledge of Part 111 and of the procedures the supervisor enforces"
+      ],
+      "settles_into": {
+        "firm_decides": "What a person needs, by education, training, or experience, to supervise each kind of operation, separate from what they need to do the work.",
+        "hard_rule": "Nobody is assigned to supervise {operation} until {management role} has recorded that the person meets {the firm's written supervisor qualifications for it}.",
+        "signals": [
+          "Deviations or missed checks on shifts led by a newly appointed supervisor",
+          "A supervisor assignment with no qualification record behind it"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Set supervisor qualifications per area or operation. Supervising a warehouse and supervising blending are different jobs."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.13(b)",
+      "version": "v2",
+      "content_hash": "3f30dc465407",
+      "url": "https://provengmp.org/rules/111/13#111.13(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://provengmp.org/rules/schema.json",
+  "title": "ProvenGMP section (Public Draft 0.x)",
+  "description": "One section of the ProvenGMP rule set (a CFR section, or a U.S. Code section under /rules/usc/), as published at /rules/<part>/<section>.json.",
+  "type": "object",
+  "required": [
+    "name",
+    "citation",
+    "part",
+    "url",
+    "source_as_of",
+    "regulation_text",
+    "requirements",
+    "license",
+    "notice",
+    "publisher"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "citation": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "part": {
+      "type": "string"
+    },
+    "subpart": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "ecfr_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": [
+        "cfr",
+        "usc"
+      ],
+      "description": "Absent means cfr (eCFR text). usc: a U.S. Code section, linked by source_url."
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "source_as_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "regulation_text": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lean_modules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "key",
+          "version",
+          "type",
+          "plain",
+          "status",
+          "url"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable ID. Never reused for a different requirement."
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v[0-9]+$",
+            "description": "Rises whenever anything a reader sees changes."
+          },
+          "content_hash": {
+            "type": "string",
+            "description": "Hash of everything a reader sees (from versions.yaml)."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "plain": {
+            "type": "string",
+            "description": "The requirement in plain English."
+          },
+          "status": {
+            "enum": [
+              "ai_drafted",
+              "machine_checked",
+              "reviewed"
+            ]
+          },
+          "reviewed_by": {
+            "type": "string"
+          },
+          "reviewed_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "beyond_text": {
+            "type": "string",
+            "description": "Beyond the regulation’s text: ProvenGMP baseline choice (strictest reading): what in this entry goes beyond the regulation's words."
+          },
+          "variation_points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "change",
+                "risk",
+                "control"
+              ],
+              "properties": {
+                "change": {
+                  "type": "string"
+                },
+                "risk": {
+                  "type": "string"
+                },
+                "control": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string",
+            "description": "The regulation's own words, quoted from the eCFR."
+          },
+          "type": {
+            "enum": [
+              "rule",
+              "metric",
+              "judgment",
+              "scope"
+            ]
+          },
+          "pair": {
+            "type": "object",
+            "properties": {
+              "must": {
+                "type": "string",
+                "description": "Required: what the system must do or allow."
+              },
+              "must_not": {
+                "type": "string",
+                "description": "Never allowed."
+              }
+            }
+          },
+          "lean": {
+            "description": "Names of the Lean theorems that check this requirement."
+          },
+          "measure": {
+            "type": "string"
+          },
+          "threshold": {
+            "type": "string"
+          },
+          "settles_into": {
+            "type": "object",
+            "description": "Firm-defined rule: the hard rule this judgment becomes once the firm's own procedure settles it. Required of the firm.",
+            "required": [
+              "firm_decides",
+              "hard_rule"
+            ],
+            "properties": {
+              "firm_decides": {
+                "type": "string"
+              },
+              "hard_rule": {
+                "type": "string",
+                "description": "{blanks} are the firm's values."
+              },
+              "signals": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "What would tell the firm its rule isn't working."
+              },
+              "lean": {
+                "type": "string"
+              }
+            }
+          },
+          "feedback_loop": {
+            "type": "object",
+            "description": "A rule in the regulation's built-in feedback loop: its part in the loop and the related rules.",
+            "required": [
+              "loop",
+              "role",
+              "related"
+            ],
+            "properties": {
+              "loop": {
+                "enum": [
+                  "quality_feedback"
+                ]
+              },
+              "role": {
+                "enum": [
+                  "capture",
+                  "assign",
+                  "investigate",
+                  "decide",
+                  "escalate",
+                  "review"
+                ]
+              },
+              "related": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "pointers": {
+            "type": "array",
+            "description": "ProvenGMP guidance, not a requirement. Advice for the people deciding.",
+            "items": {
+              "type": "object",
+              "required": [
+                "pattern",
+                "text"
+              ],
+              "properties": {
+                "pattern": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "basis": {
+            "enum": [
+              "regulation",
+              "statute",
+              "expected",
+              "practice"
+            ],
+            "description": "Where the requirement comes from. Absent means regulation. regulation: From the regulation; statute: From statute; expected: Expected in FDA's cosmetics GMP rule; practice: Good industry practice (ProvenGMP)."
+          },
+          "basis_label": {
+            "type": "string"
+          },
+          "not_in_force": {
+            "type": "string",
+            "description": "Present when FDA has stayed the quoted regulation or it is not yet effective: the Federal Register notice. Such a rule is labeled practice: ProvenGMP keeps it, FDA does not currently require it."
+          },
+          "derived_from": {
+            "type": "object",
+            "description": "For an expected or practice requirement: its sources, by number only (never a standard's text).",
+            "properties": {
+              "iso_22716": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "ISO 22716 clause numbers."
+              },
+              "parallels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The Part 211/111/117 rules it mirrors."
+              },
+              "other": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Another standard and its clause number."
+              }
+            }
+          }
+        }
+      }
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "term",
+          "key",
+          "version",
+          "url"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable ID. Never reused for a different requirement."
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v[0-9]+$",
+            "description": "Rises whenever anything a reader sees changes."
+          },
+          "content_hash": {
+            "type": "string",
+            "description": "Hash of everything a reader sees (from versions.yaml)."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "plain": {
+            "type": "string",
+            "description": "The requirement in plain English."
+          },
+          "status": {
+            "enum": [
+              "ai_drafted",
+              "machine_checked",
+              "reviewed"
+            ]
+          },
+          "reviewed_by": {
+            "type": "string"
+          },
+          "reviewed_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "beyond_text": {
+            "type": "string",
+            "description": "Beyond the regulation’s text: ProvenGMP baseline choice (strictest reading): what in this entry goes beyond the regulation's words."
+          },
+          "variation_points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "change",
+                "risk",
+                "control"
+              ],
+              "properties": {
+                "change": {
+                  "type": "string"
+                },
+                "risk": {
+                  "type": "string"
+                },
+                "control": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "term": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "part_111_differs": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "license": {
+      "type": "object"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "schema": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.126",
+  "citation": "21 CFR 117.126",
+  "heading": "Food safety plan",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/126",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.126",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Requirement for a food safety plan. (1) You must prepare, or have prepared, and implement a written food safety plan.",
+    "(2) The food safety plan must be prepared, or its preparation overseen, by one or more preventive controls qualified individuals.",
+    "(b) Contents of a food safety plan. The written food safety plan must include:",
+    "(1) The written hazard analysis as required by § 117.130(a)(2);",
+    "(2) The written preventive controls as required by § 117.135(b);",
+    "(3) The written supply-chain program as required by subpart G of this part;",
+    "(4) The written recall plan as required by § 117.139(a); and",
+    "(5) The written procedures for monitoring the implementation of the preventive controls as required by § 117.145(a);",
+    "(6) The written corrective action procedures as required by § 117.150(a)(1); and",
+    "(7) The written verification procedures as required by § 117.165(b).",
+    "(c) Records. The food safety plan required by this section is a record that is subject to the requirements of subpart F of this part."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "117.126(a)(1)",
+      "citation": "21 CFR 117.126(a)(1)",
+      "quote": "You must prepare, or have prepared, and implement a written food safety plan.",
+      "type": "rule",
+      "plain": "A facility that Subpart C covers (a registered food facility that no exemption in 117.5 takes out) makes, processes, packs, or holds food only while it has a written food safety plan and is carrying it out. The firm may write the plan itself or have someone else write it, but a plan on paper that is not being followed does not count.",
+      "pair": {
+        "must": "A facility with a written food safety plan that it is carrying out must be able to make, process, pack, and hold its food.",
+        "must_not": "No covered food is ever made, processed, packed, or held without a written food safety plan that the facility is implementing."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_126_a1_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_126_a1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_126_a1_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Write down, in the plan itself, which foods and which lines it covers, so that a new product cannot start outside it."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.126(a)(1)",
+      "version": "v1",
+      "content_hash": "7b52ad02b0b3",
+      "url": "https://provengmp.org/rules/117/126#117.126(a)(1)"
+    },
+    {
+      "id": "117.126(a)(2)",
+      "citation": "21 CFR 117.126(a)(2)",
+      "quote": "The food safety plan must be prepared, or its preparation overseen, by one or more preventive controls qualified individuals.",
+      "type": "rule",
+      "plain": "A preventive controls qualified individual (PCQI: someone qualified by completing standardized training in risk-based preventive controls, or by job experience, as 117.3 defines it) prepares the plan or oversees its preparation. The strict reading taken here (D0) is that the plan names that person, and the firm's records show how that person is qualified (as 117.180(d) requires), so the claim can be checked.",
+      "pair": {
+        "must": "A plan prepared or overseen by a named, qualified PCQI must be able to be adopted.",
+        "must_not": "No food safety plan is ever adopted unless one or more PCQIs, named in it and with their qualification on file, prepared it or oversaw its preparation."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_126_a2_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_126_a2_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_126_a2_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "A consultant may write the plan, but the PCQI who prepares or oversees it must be someone the firm can name and whose qualification it holds on file."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.126(a)(2)",
+      "version": "v1",
+      "content_hash": "9303b43f803b",
+      "url": "https://provengmp.org/rules/117/126#117.126(a)(2)"
+    },
+    {
+      "id": "117.126(b)",
+      "citation": "21 CFR 117.126(b)",
+      "quote": "The written food safety plan must include:",
+      "type": "rule",
+      "plain": "The written plan holds seven parts: (1) the written hazard analysis (117.130(a)(2)); (2) the written preventive controls (117.135(b)); (3) the written supply-chain program (Subpart G); (4) the written recall plan (117.139(a)); (5) the written monitoring procedures (117.145(a)); (6) the written corrective action procedures (117.150(a)(1)); and (7) the written verification procedures (117.165(b)). The hazard analysis is always there, whatever it found. The strict reading taken here (D0): any other part that a later section says the facility does not need (for example, 117.140 when there is no preventive control, or 117.405 when no hazard is controlled by a supplier) is not simply left out; the plan says that it is not required and why.",
+      "pair": {
+        "must": "A plan with all seven parts, or with a written reason for each part that is not required, must be able to be adopted.",
+        "must_not": "No food safety plan is ever adopted without its hazard analysis, or with any other part missing and no written reason why it is not required."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_126_b_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_126_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_126_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.SubpartC.no_hazard_analysis_no_plan"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep a contents page that lists all seven parts and, for each part, either where it is or the section that lifts the duty; an inspector reads the plan in that order."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.126(b)",
+      "version": "v1",
+      "content_hash": "8491084f00bc",
+      "url": "https://provengmp.org/rules/117/126#117.126(b)"
+    },
+    {
+      "id": "117.126(c)",
+      "citation": "21 CFR 117.126(c)",
+      "quote": "The food safety plan required by this section is a record that is subject to the requirements of subpart F of this part.",
+      "type": "scope",
+      "plain": "The food safety plan is a record, so every record rule in Subpart F applies to it: among them, the owner, operator, or agent in charge signs and dates it when it is first completed and on any change (117.310), and it is kept for the retention period of 117.315.",
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep each superseded version of the plan with the dates it was in force: 117.315(b) keeps records on the adequacy of a process for 2 years after their use stops, and the old plan is the evidence of what was in force when an older lot was made."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.126(c)",
+      "version": "v1",
+      "content_hash": "e228da670c45",
+      "url": "https://provengmp.org/rules/117/126#117.126(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

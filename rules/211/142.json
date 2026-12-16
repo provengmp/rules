@@ -1,0 +1,141 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.142",
+  "citation": "21 CFR 211.142",
+  "heading": "Warehousing procedures",
+  "part": "211",
+  "subpart": "H",
+  "url": "https://provengmp.org/rules/211/142",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.142",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Written procedures describing the warehousing of drug products shall be established and followed. They shall include:",
+    "(a) Quarantine of drug products before release by the quality control unit.",
+    "(b) Storage of drug products under appropriate conditions of temperature, humidity, and light so that the identity, strength, quality, and purity of the drug products are not affected."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_22"
+  ],
+  "requirements": [
+    {
+      "id": "211.142-1",
+      "citation": "21 CFR 211.142",
+      "quote": "Written procedures describing the warehousing of drug products shall be established and followed.",
+      "type": "rule",
+      "plain": "Warehousing runs under written procedures, and they are followed as written. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "A warehousing activity done by its written procedure is carried out and logged as followed.",
+        "must_not": "No warehousing activity is carried out without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.142-1",
+      "version": "v2",
+      "content_hash": "93ee61825714",
+      "url": "https://provengmp.org/rules/211/142#211.142-1"
+    },
+    {
+      "id": "211.142(a)",
+      "citation": "21 CFR 211.142(a)",
+      "quote": "They shall include: (a) Quarantine of drug products before release by the quality control unit.",
+      "type": "rule",
+      "plain": "Drug product stays in quarantine until the quality control unit releases it, and nobody else can release it.",
+      "pair": {
+        "must": "A lot that is ready is released from quarantine by the quality control unit.",
+        "must_not": "No lot leaves quarantine by release unless it was ready, and no one but the quality control unit releases it."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_165_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.never_released_unless_ready",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_165_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_22_a_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.142(a)",
+      "version": "v2",
+      "content_hash": "28d942c3e72e",
+      "url": "https://provengmp.org/rules/211/142#211.142(a)"
+    },
+    {
+      "id": "211.142(a)-ship",
+      "citation": "21 CFR 211.142(a); see also 211.150 and 211.192",
+      "quote": "(a) Quarantine of drug products before release by the quality control unit.",
+      "type": "rule",
+      "plain": "No lot leaves the site until the quality control unit releases it, and a released lot does not ship while any investigation or discrepancy on it is open (follows the ProvenGMP baseline on open investigations, D1). Nor does it ship while its latest result fails, or while a failing result on it stands that the quality control unit has not invalidated on a documented assignable cause, even after its investigations are closed (211.165(f), and the ProvenGMP baseline on retests, D3). Until it ships, the quality control unit can put a released lot back on hold by rejecting it. Shipping an unreleased lot 'under quarantine' is not part of the rule; it is a variation point a firm may adopt only through its own documented change process.",
+      "pair": {
+        "must": "The system must let a lot ship once the quality control unit has released it, nothing is open on it, its latest result conforms, and no failing result on it stands.",
+        "must_not": "No lot ships (is distributed) unless the quality control unit released it, and none ships while an investigation or discrepancy on it is open, while its latest result fails, or while a failing result on it stands that was not invalidated on a documented cause."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_142_a_ship_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_142_a_ship_openInvestigation_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_142_a_ship_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_142_a_ship_mustNot",
+          "GmpRules.Part211.LotRelease.unreleased_lot_cannot_ship",
+          "GmpRules.Part211.LotRelease.r211_165_f_ship_mustNot",
+          "GmpRules.Part211.LotRelease.r211_142_released_can_be_held"
+        ]
+      },
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Ship an unreleased lot 'under quarantine' (to a contract warehouse, a sister site, or a third-party logistics provider) before the quality control unit releases it.",
+          "risk": "Unreleased product reaches a customer or is mixed with released stock at the receiving site; a later rejection needs a recall-style retrieval.",
+          "control": "Only through the firm's own documented change process: the shipment record marks every such lot 'shipped under quarantine', a quality agreement makes the receiving site hold it in quarantine, it is not distributed to customers until the quality control unit releases it, and every such shipment is traceable for recall (211.150(b))."
+        }
+      ],
+      "beyond_text": "211.142(a) requires quarantine before release; it does not say in words that an unreleased lot may never leave the site. The baseline takes the strictest reading, and shipping under quarantine is recorded only as a place a company may adapt.",
+      "key": "211.142(a)-ship",
+      "version": "v5",
+      "content_hash": "180ca07975db",
+      "url": "https://provengmp.org/rules/211/142#211.142(a)-ship"
+    },
+    {
+      "id": "211.142(b)",
+      "citation": "21 CFR 211.142(b)",
+      "quote": "(b) Storage of drug products under appropriate conditions of temperature, humidity, and light so that the identity, strength, quality, and purity of the drug products are not affected.",
+      "type": "judgment",
+      "plain": "Drug products are stored under temperature, humidity, and light conditions that keep their identity, strength, quality, and purity intact.",
+      "decider": "Quality control unit",
+      "evidence": [
+        "Labeled storage conditions",
+        "Stability data supporting those conditions (211.166)",
+        "Warehouse temperature and humidity mapping and monitoring records",
+        "Light protection (packaging or storage) for light-sensitive products"
+      ],
+      "settles_into": {
+        "firm_decides": "For each product, the storage temperature, humidity, and light limits from its labeling and stability data, and the mapped warehouse zones that meet them.",
+        "hard_rule": "No {product} is stored outside {a mapped zone that meets its limits}, and a monitoring excursion beyond {its limit} puts the affected stock on hold until the quality control unit assesses it.",
+        "signals": [
+          "temperature or humidity excursions",
+          "stability failures linked to storage",
+          "light-sensitive product found unprotected"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.142(b)",
+      "version": "v2",
+      "content_hash": "3a3e6f8fe088",
+      "url": "https://provengmp.org/rules/211/142#211.142(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

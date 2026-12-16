@@ -1,0 +1,140 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.140",
+  "citation": "21 CFR 117.140",
+  "heading": "Preventive control management components",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/140",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.140",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Except as provided by paragraphs (b) and (c) of this section, the preventive controls required under § 117.135 are subject to the following preventive control management components as appropriate to ensure the effectiveness of the preventive controls, taking into account the nature of the preventive control and its role in the facility's food safety system:",
+    "(1) Monitoring in accordance with § 117.145;",
+    "(2) Corrective actions and corrections in accordance with § 117.150; and",
+    "(3) Verification in accordance with § 117.155.",
+    "(b) The supply-chain program established in subpart G of this part is subject to the following preventive control management components as appropriate to ensure the effectiveness of the supply-chain program, taking into account the nature of the hazard controlled before receipt of the raw material or other ingredient:",
+    "(1) Corrective actions and corrections in accordance with § 117.150, taking into account the nature of any supplier non-conformance;",
+    "(2) Review of records in accordance with § 117.165(a)(4); and",
+    "(3) Reanalysis in accordance with § 117.170.",
+    "(c) The recall plan established in § 117.139 is not subject to the requirements of paragraph (a) of this section."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Management",
+    "GmpRules.Part117.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "117.140(a)",
+      "citation": "21 CFR 117.140(a)",
+      "quote": "the preventive controls required under § 117.135 are subject to the following preventive control management components as appropriate to ensure the effectiveness of the preventive controls, taking into account the nature of the preventive control and its role in the facility's food safety system:",
+      "type": "rule",
+      "plain": "Each preventive control (other than the supply-chain program, which 117.140(b) covers, and the recall plan, which 117.140(c) leaves out) is managed through (1) monitoring (117.145), (2) corrective actions and corrections (117.150), and (3) verification (117.155). The strict reading taken here (D0): every such control gets all three, unless the plan says in writing, for a component left out, why it does not fit that control (the same included-or-excused-in-writing checklist as 117.126(b) and 117.155(a)). Whether a component fits is the PCQI's judgment, recorded under 117.140(a)-2.",
+      "pair": {
+        "must": "A preventive control that has monitoring, corrective actions, and verification, or the PCQI's written reason for any one left out, must be able to be relied on in the plan.",
+        "must_not": "No preventive control is ever relied on in the plan while monitoring, corrective actions, or verification is neither in place nor excused in writing by the PCQI."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_140_a_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_140_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_140_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.140(a)",
+      "version": "v2",
+      "content_hash": "2379f19237c2",
+      "url": "https://provengmp.org/rules/117/140#117.140(a)"
+    },
+    {
+      "id": "117.140(a)-2",
+      "citation": "21 CFR 117.140(a)",
+      "quote": "the preventive controls required under § 117.135 are subject to the following preventive control management components as appropriate to ensure the effectiveness of the preventive controls, taking into account the nature of the preventive control and its role in the facility's food safety system:",
+      "type": "judgment",
+      "plain": "Which of monitoring, corrective actions, and verification a particular preventive control needs, given its nature and its role in the food safety system, is the PCQI's judgment. The rule in 117.140(a) only accepts a component left out when this judgment is written down.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "Each preventive control, the hazard it controls, and how it works",
+        "Whether the control has a parameter that can be monitored, or is a practice such as hygiene training",
+        "FDA's guidance on preventive control management components for the kind of control"
+      ],
+      "settles_into": {
+        "firm_decides": "For each preventive control, which of monitoring, corrective actions, and verification apply, and the written reason for any that does not.",
+        "hard_rule": "Every preventive control in the plan has {monitoring}, {corrective action procedures}, and {verification}, or a PCQI-signed reason for each one left out.",
+        "signals": [
+          "a control failure that was found late because nothing monitored it",
+          "an inspection observation that a control lacks a management component"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.140(a)-2",
+      "version": "v1",
+      "content_hash": "bc7fa966c98f",
+      "url": "https://provengmp.org/rules/117/140#117.140(a)-2"
+    },
+    {
+      "id": "117.140(b)",
+      "citation": "21 CFR 117.140(b)",
+      "quote": "The supply-chain program established in subpart G of this part is subject to the following preventive control management components as appropriate to ensure the effectiveness of the supply-chain program, taking into account the nature of the hazard controlled before receipt of the raw material or other ingredient:",
+      "type": "rule",
+      "plain": "The supply-chain program is managed through (1) corrective actions and corrections (117.150, taking into account the nature of any supplier non-conformance), (2) review of records (117.165(a)(4)), and (3) reanalysis (117.170). The strict reading taken here (D0): all three apply to the supply-chain program unless the PCQI has written why one does not fit the hazard the supplier controls (the same included-or-excused-in-writing checklist as 117.140(a)). Whether a component fits is the PCQI's judgment, recorded under 117.140(b)-2.",
+      "pair": {
+        "must": "A supply-chain program that has corrective actions, review of records, and reanalysis, or the PCQI's written reason for any one left out, must be able to be relied on.",
+        "must_not": "No supply-chain program is ever relied on while corrective actions, review of records, or reanalysis is neither in place nor excused in writing by the PCQI."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_140_b_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_140_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_140_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.140(b)",
+      "version": "v2",
+      "content_hash": "bf9e229eb6bb",
+      "url": "https://provengmp.org/rules/117/140#117.140(b)"
+    },
+    {
+      "id": "117.140(b)-2",
+      "citation": "21 CFR 117.140(b)",
+      "quote": "The supply-chain program established in subpart G of this part is subject to the following preventive control management components as appropriate to ensure the effectiveness of the supply-chain program, taking into account the nature of the hazard controlled before receipt of the raw material or other ingredient:",
+      "type": "judgment",
+      "plain": "Which of corrective actions, review of records, and reanalysis the supply-chain program needs, given the nature of the hazard controlled before receipt, and how each is carried out, is the PCQI's judgment. The rule in 117.140(b) only accepts a component left out when this judgment is written down.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "The hazards controlled by suppliers before receipt",
+        "Supplier verification records and any supplier non-conformances"
+      ],
+      "settles_into": {
+        "firm_decides": "How supplier non-conformances lead to corrective action, how often supply-chain records are reviewed, and what triggers a reanalysis of the supply-chain program.",
+        "hard_rule": "Every supplier non-conformance opens a corrective action under 117.150 within {days}; supply-chain records are reviewed within {days} of creation; the program is reanalyzed at least every {interval} and after {trigger}.",
+        "signals": [
+          "repeat non-conformances from one supplier",
+          "a supplier hazard found at receipt that the program did not expect"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.140(b)-2",
+      "version": "v1",
+      "content_hash": "e48e63bcad82",
+      "url": "https://provengmp.org/rules/117/140#117.140(b)-2"
+    },
+    {
+      "id": "117.140(c)",
+      "citation": "21 CFR 117.140(c)",
+      "quote": "The recall plan established in § 117.139 is not subject to the requirements of paragraph (a) of this section.",
+      "type": "scope",
+      "plain": "The recall plan does not need monitoring, corrective action procedures, or verification under 117.140(a). It is still tested in practice by its own effectiveness checks (117.139(b)(3)).",
+      "status": "machine_checked",
+      "key": "117.140(c)",
+      "version": "v1",
+      "content_hash": "60d21941d57e",
+      "url": "https://provengmp.org/rules/117/140#117.140(c)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

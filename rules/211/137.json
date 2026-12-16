@@ -1,0 +1,211 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.137",
+  "citation": "21 CFR 211.137",
+  "heading": "Expiration dating",
+  "part": "211",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/211/137",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.137",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) To assure that a drug product meets applicable standards of identity, strength, quality, and purity at the time of use, it shall bear an expiration date determined by appropriate stability testing described in § 211.166.",
+    "(b) Expiration dates shall be related to any storage conditions stated on the labeling, as determined by stability studies described in § 211.166.",
+    "(c) If the drug product is to be reconstituted at the time of dispensing, its labeling shall bear expiration information for both the reconstituted and unreconstituted drug products.",
+    "(d) Expiration dates shall appear on labeling in accordance with the requirements of § 201.17 of this chapter.",
+    "(e) Homeopathic drug products shall be exempt from the requirements of this section.",
+    "(f) Allergenic extracts that are labeled “No U.S. Standard of Potency” are exempt from the requirements of this section.",
+    "(g) New drug products for investigational use are exempt from the requirements of this section, provided that they meet appropriate standards or specifications as demonstrated by stability studies during their use in clinical investigations. Where new drug products for investigational use are to be reconstituted at the time of dispensing, their labeling shall bear expiration information for the reconstituted drug product.",
+    "(h) Pending consideration of a proposed exemption, published in the Federal Register of September 29, 1978, the requirements in this section shall not be enforced for human OTC drug products if their labeling does not bear dosage limitations and they are stable for at least 3 years as supported by appropriate stability data."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.S211_132"
+  ],
+  "requirements": [
+    {
+      "id": "211.137(a)",
+      "citation": "21 CFR 211.137(a)",
+      "quote": "To assure that a drug product meets applicable standards of identity, strength, quality, and purity at the time of use, it shall bear an expiration date determined by appropriate stability testing described in § 211.166.",
+      "type": "rule",
+      "plain": "Every drug product carries an expiration date, and the date comes from stability testing. A date with no study behind it counts as no date.",
+      "pair": {
+        "must": "The system must let a product whose date is supported by stability testing be labeled for sale.",
+        "must_not": "A product is never labeled for sale without an expiration date, or with a date that stability testing does not support."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_137_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_137_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_137_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_132.unsupported_date_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.137(a)",
+      "version": "v1",
+      "content_hash": "a545f38315ad",
+      "url": "https://provengmp.org/rules/211/137#211.137(a)"
+    },
+    {
+      "id": "211.137(b)",
+      "citation": "21 CFR 211.137(b)",
+      "quote": "Expiration dates shall be related to any storage conditions stated on the labeling, as determined by stability studies described in § 211.166.",
+      "type": "rule",
+      "plain": "The date is true for the storage conditions printed on the label. If the label says to store at room temperature, the studies behind the date were run at room temperature and not in a refrigerator.",
+      "pair": {
+        "must": "The system must let a product be labeled when its date was studied under its labeled storage conditions.",
+        "must_not": "A product is never labeled with a date that was not studied under the storage conditions on the same label."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_137_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_137_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_137_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.137(b)",
+      "version": "v1",
+      "content_hash": "507fd3904976",
+      "url": "https://provengmp.org/rules/211/137#211.137(b)"
+    },
+    {
+      "id": "211.137(c)",
+      "citation": "21 CFR 211.137(c)",
+      "quote": "If the drug product is to be reconstituted at the time of dispensing, its labeling shall bear expiration information for both the reconstituted and unreconstituted drug products.",
+      "type": "rule",
+      "plain": "A product that is mixed when it is dispensed, such as a powder that becomes a liquid, has two limits on its label: one for the product before mixing and one for after.",
+      "pair": {
+        "must": "The system must let a product with both limits on its label be labeled for sale.",
+        "must_not": "A product that has to be mixed is never labeled with only one of the two limits."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_137_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_137_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_137_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_132.mixed_product_needs_its_date"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.137(c)",
+      "version": "v1",
+      "content_hash": "7da53efa7315",
+      "url": "https://provengmp.org/rules/211/137#211.137(c)"
+    },
+    {
+      "id": "211.137(d)",
+      "citation": "21 CFR 211.137(d)",
+      "quote": "Expiration dates shall appear on labeling in accordance with the requirements of § 201.17 of this chapter.",
+      "type": "rule",
+      "plain": "The date is placed on the label and packaging where 21 CFR 201.17 says. That section is outside this rule set; the model only asks whether its placement rules were met.",
+      "pair": {
+        "must": "The system must let a product with its date placed as 201.17 requires be labeled for sale.",
+        "must_not": "A product is never labeled for sale with its date missing from a place that 201.17 requires."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_137_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_137_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_137_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.137(d)",
+      "version": "v1",
+      "content_hash": "a863f4a0a41e",
+      "url": "https://provengmp.org/rules/211/137#211.137(d)"
+    },
+    {
+      "id": "211.137(e)",
+      "citation": "21 CFR 211.137(e)",
+      "quote": "Homeopathic drug products shall be exempt from the requirements of this section.",
+      "type": "scope",
+      "plain": "Homeopathic drug products do not need an expiration date. They still need a written stability assessment (211.166(c)).",
+      "status": "machine_checked",
+      "key": "211.137(e)",
+      "version": "v1",
+      "content_hash": "33ffb233b15e",
+      "url": "https://provengmp.org/rules/211/137#211.137(e)"
+    },
+    {
+      "id": "211.137(f)",
+      "citation": "21 CFR 211.137(f)",
+      "quote": "Allergenic extracts that are labeled “No U.S. Standard of Potency” are exempt from the requirements of this section.",
+      "type": "scope",
+      "plain": "Allergenic extracts with that exact statement on the label are exempt from this section.",
+      "status": "machine_checked",
+      "key": "211.137(f)",
+      "version": "v1",
+      "content_hash": "5371d7c40110",
+      "url": "https://provengmp.org/rules/211/137#211.137(f)"
+    },
+    {
+      "id": "211.137(g)-1",
+      "citation": "21 CFR 211.137(g)",
+      "quote": "New drug products for investigational use are exempt from the requirements of this section, provided that they meet appropriate standards or specifications as demonstrated by stability studies during their use in clinical investigations.",
+      "type": "rule",
+      "plain": "Products used in clinical studies may go without a printed date, but only while stability studies show that they still meet their specifications. Without the studies there is no exemption.",
+      "pair": {
+        "must": "The system must let an investigational product supported by stability studies be used without an expiration date.",
+        "must_not": "An investigational product never uses the exemption without stability studies behind it."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_137_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_137_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_137_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_132.investigational_needs_studies"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.137(g)-1",
+      "version": "v1",
+      "content_hash": "4d707ce6e3c6",
+      "url": "https://provengmp.org/rules/211/137#211.137(g)-1"
+    },
+    {
+      "id": "211.137(g)-2",
+      "citation": "21 CFR 211.137(g)",
+      "quote": "Where new drug products for investigational use are to be reconstituted at the time of dispensing, their labeling shall bear expiration information for the reconstituted drug product.",
+      "type": "rule",
+      "plain": "Even an exempt study product says on its label how long it can be used after mixing.",
+      "pair": {
+        "must": "The system must let an investigational product with its after-mixing limit be labeled.",
+        "must_not": "An investigational product that has to be mixed is never labeled without its after-mixing limit."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_132.r211_137_must",
+        "must_not": "GmpRules.Part211.S211_132.r211_137_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_132.r211_137_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.137(g)-2",
+      "version": "v1",
+      "content_hash": "84934fe650e4",
+      "url": "https://provengmp.org/rules/211/137#211.137(g)-2"
+    },
+    {
+      "id": "211.137(h)",
+      "citation": "21 CFR 211.137(h)",
+      "quote": "Pending consideration of a proposed exemption, published in the Federal Register of September 29, 1978, the requirements in this section shall not be enforced for human OTC drug products if their labeling does not bear dosage limitations and they are stable for at least 3 years as supported by appropriate stability data.",
+      "type": "scope",
+      "plain": "FDA does not enforce the date requirement for some over-the-counter products: those with no dosage limits on the label and data showing at least three years of stability. The text says the rule is not enforced; it does not say the rule is gone. The strict reading taken here (D0) is that these products carry a date like any other.",
+      "status": "machine_checked",
+      "variation_points": [
+        {
+          "change": "Sell an over-the-counter product with no expiration date under 211.137(h).",
+          "risk": "The stability data get old, or the formula or the package changes, and nobody notices that the three years are no longer supported.",
+          "control": "Only through the firm's own documented change process: current data showing at least three years of stability in the marketed package, a check of the label for dosage limits at every label change, and records and samples kept for three years after distribution."
+        }
+      ],
+      "key": "211.137(h)",
+      "version": "v1",
+      "content_hash": "c2fe32f9e354",
+      "url": "https://provengmp.org/rules/211/137#211.137(h)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

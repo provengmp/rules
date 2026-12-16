@@ -1,0 +1,251 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 U.S.C. 361",
+  "citation": "21 U.S.C. 361",
+  "heading": "Adulterated cosmetics",
+  "part": "usc",
+  "subpart": null,
+  "url": "https://provengmp.org/rules/usc/361",
+  "ecfr_url": null,
+  "source_as_of": "2026-12-02",
+  "regulation_text": [
+    "(a) If it bears or contains any poisonous or deleterious substance which may render it injurious to users under the conditions of use prescribed in the labeling thereof, or under such conditions of use as are customary or usual, except that this provision shall not apply to coal-tar hair dye, the label of which bears the following legend conspicuously displayed thereon: “Caution—This product contains ingredients which may cause skin irritation on certain individuals and a preliminary test according to accompanying directions should first be made. This product must not be used for dyeing the eyelashes or eyebrows; to do so may cause blindness.”, and the labeling of which bears adequate directions for such preliminary testing. For the purposes of this paragraph and paragraph (e) the term “hair dye” shall not include eyelash dyes or eyebrow dyes.",
+    "(b) If it consists in whole or in part of any filthy, putrid, or decomposed substance.",
+    "(c) If it has been prepared, packed, or held under insanitary conditions whereby it may have become contaminated with filth, or whereby it may have been rendered injurious to health.",
+    "(d) If its container is composed, in whole or in part, of any poisonous or deleterious substance which may render the contents injurious to health.",
+    "(e) If it is not a hair dye and it is, or it bears or contains, a color additive which is unsafe within the meaning of section 379e(a) of this title.",
+    "(f) If it has been manufactured or processed under conditions that do not meet the good manufacturing practice requirements of section 364b of this title.",
+    "(g) If it is a cosmetic product, and the cosmetic product, including each ingredient in the cosmetic product, does not have adequate substantiation for safety, as defined in section 364d(c) of this title."
+  ],
+  "lean_modules": [
+    "GmpRules.Mocra.Vocab",
+    "GmpRules.Mocra.Duties"
+  ],
+  "source_kind": "usc",
+  "source_url": "https://uscode.house.gov/us/usc/t21/s361",
+  "requirements": [
+    {
+      "id": "usc.361(a)",
+      "citation": "21 U.S.C. 361(a)",
+      "quote": "If it bears or contains any poisonous or deleterious substance which may render it injurious to users under the conditions of use prescribed in the labeling thereof, or under such conditions of use as are customary or usual, except that this provision shall not apply to coal-tar hair dye, the label of which bears the following legend conspicuously displayed thereon: “Caution—This product contains ingredients which may cause skin irritation on certain individuals and a preliminary test according to accompanying directions should first be made. This product must not be used for dyeing the eyelashes or eyebrows; to do so may cause blindness.”, and the labeling of which bears adequate directions for such preliminary testing.",
+      "type": "judgment",
+      "plain": "A cosmetic is adulterated, and never ships, if it contains a poisonous or harmful substance that may make it injurious to users, either as the label directs or as people customarily use it. Whether a substance 'may render it injurious' is a safety judgment. The one exception is a coal-tar hair dye whose label carries the caution legend, displayed conspicuously, AND whose labeling carries adequate directions for the preliminary (patch) test: both are needed. An eyelash or eyebrow dye is never a 'hair dye' and never uses the exception. The exception is from 361(a) only: under the ProvenGMP baseline, a coal-tar hair dye must still be substantiated for safety under 361(g) and keep its safety records under 364d(b).",
+      "decider": "The firm's qualified safety assessor",
+      "evidence": [
+        "The formula and the safety data on each ingredient",
+        "The labeled directions and the customary or usual ways people use the product",
+        "Adverse event reports for the product and its ingredients (364a)",
+        "For a coal-tar hair dye: the label with the caution legend and the patch-test directions"
+      ],
+      "settles_into": {
+        "firm_decides": "What evidence shows that no substance in the product may make it injurious under labeled or customary use, and who signs that finding.",
+        "hard_rule": "No cosmetic ships until {the qualified safety assessor} has signed a finding that no ingredient may render it injurious under labeled or customary use, or, for a coal-tar hair dye, until its label carries the caution legend and its labeling the patch-test directions.",
+        "signals": [
+          "Serious adverse event reports (364a) the safety finding did not anticipate",
+          "Customers using the product in ways the label did not foresee"
+        ],
+        "lean": "GmpRules.Mocra.Duties.r361_a_mustNot"
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Consider customary use, not only labeled use: a product people commonly use near the eyes is judged for the eyes, whatever the label says."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.361(a)",
+      "version": "v2",
+      "content_hash": "b8d099ba9095",
+      "url": "https://provengmp.org/rules/usc/361#usc.361(a)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.361(a)-2",
+      "citation": "21 U.S.C. 361(a)",
+      "quote": "For the purposes of this paragraph and paragraph (e) the term “hair dye” shall not include eyelash dyes or eyebrow dyes.",
+      "type": "scope",
+      "plain": "For 361(a) and 361(e), an eyelash or eyebrow dye is never a 'hair dye'. So it never uses the coal-tar exception of (a), and never escapes the color additive rule of (e). The Lean proves an eyebrow dye with the caution legend and directions still fails (eyebrow_dye_never_excepted).",
+      "status": "machine_checked",
+      "key": "usc.361(a)-2",
+      "version": "v1",
+      "content_hash": "db08d021ff02",
+      "url": "https://provengmp.org/rules/usc/361#usc.361(a)-2",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.361(b)",
+      "citation": "21 U.S.C. 361(b)",
+      "quote": "If it consists in whole or in part of any filthy, putrid, or decomposed substance.",
+      "type": "rule",
+      "plain": "A cosmetic that consists in whole or in part of any filthy, putrid or decomposed substance is adulterated and never ships. 'In part' means any part: there is no tolerance in the statute.",
+      "pair": {
+        "must": "The system must let a cosmetic with no filthy, putrid or decomposed substance in it pass this gate.",
+        "must_not": "A cosmetic found to contain any filthy, putrid or decomposed substance never ships."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r361_b_must",
+        "must_not": "GmpRules.Mocra.Duties.r361_b_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r361_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "usc.361(b)",
+      "version": "v1",
+      "content_hash": "c9a382137930",
+      "url": "https://provengmp.org/rules/usc/361#usc.361(b)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.361(c)",
+      "citation": "21 U.S.C. 361(c)",
+      "quote": "If it has been prepared, packed, or held under insanitary conditions whereby it may have become contaminated with filth, or whereby it may have been rendered injurious to health.",
+      "type": "judgment",
+      "plain": "A cosmetic prepared, packed or held under insanitary conditions where it MAY have become contaminated with filth or MAY have been made injurious is adulterated, even if no contamination is ever found in it. Whether conditions were insanitary in that sense is a judgment. Following D0, the strict reading: a batch made or held where such conditions existed does not ship until the firm has decided in writing that the batch could not have been affected. Until FDA writes its GMP rule (364b), the cosmetics topic baseline (buildings, equipment, production, personnel) is how a firm keeps its conditions sanitary.",
+      "decider": "The firm's quality function",
+      "evidence": [
+        "Cleaning and sanitation records for the rooms and equipment the batch used",
+        "Pest control records and any sightings",
+        "Environmental and water monitoring results",
+        "Deviation records for the batch and the period it was made and held (cosmetics.deviations)"
+      ],
+      "settles_into": {
+        "firm_decides": "What conditions count as insanitary in its plant, and what review clears a batch made or held while they existed.",
+        "hard_rule": "No batch made, packed or held while {an insanitary condition the firm's SOP names} existed ships until {the quality function} has decided in writing that it could not have been contaminated or made injurious.",
+        "signals": [
+          "Microbial failures or complaints of spoiled product",
+          "Pest sightings, leaks or cleaning missed in an area that held product"
+        ],
+        "lean": "GmpRules.Mocra.Duties.r361_c_mustNot"
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "The statute reaches holding as well as making: warehouses, trailers and contract storage count."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.361(c)",
+      "version": "v1",
+      "content_hash": "e199596b9a7c",
+      "url": "https://provengmp.org/rules/usc/361#usc.361(c)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.361(d)",
+      "citation": "21 U.S.C. 361(d)",
+      "quote": "If its container is composed, in whole or in part, of any poisonous or deleterious substance which may render the contents injurious to health.",
+      "type": "judgment",
+      "plain": "A cosmetic whose container is made, in whole or in part, of a poisonous or harmful substance that may make the contents injurious is adulterated and never ships. Whether a container material may make the contents injurious (by leaching, for example) is a judgment.",
+      "decider": "The firm's qualified safety assessor",
+      "evidence": [
+        "The container and closure materials, from the supplier's specifications",
+        "Compatibility and migration data for the product in that container",
+        "Stability results in the final container"
+      ],
+      "settles_into": {
+        "firm_decides": "What evidence shows a container material cannot make the contents injurious, and who signs it.",
+        "hard_rule": "No cosmetic ships in a container whose materials {the qualified safety assessor} has not cleared for that product, on {the firm's required compatibility evidence}.",
+        "signals": [
+          "Stability failures or changes in the product near its container",
+          "A supplier change of container material"
+        ],
+        "lean": "GmpRules.Mocra.Duties.r361_d_mustNot"
+      },
+      "status": "machine_checked",
+      "key": "usc.361(d)",
+      "version": "v1",
+      "content_hash": "96def863b811",
+      "url": "https://provengmp.org/rules/usc/361#usc.361(d)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.361(e)",
+      "citation": "21 U.S.C. 361(e)",
+      "quote": "If it is not a hair dye and it is, or it bears or contains, a color additive which is unsafe within the meaning of section 379e(a) of this title.",
+      "type": "rule",
+      "plain": "A cosmetic that is not a hair dye never ships if it is, bears or contains a color additive that is unsafe under 21 U.S.C. 379e(a), that is, one not used as FDA's color additive listing (and, where required, batch certification) allows for that use. An eyelash or eyebrow dye is not a hair dye, so this rule covers it.",
+      "pair": {
+        "must": "The system must let a cosmetic whose every color additive is permitted for that use pass this gate.",
+        "must_not": "A cosmetic that is not a hair dye never ships with a color additive that is unsafe under 379e(a)."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r361_e_must",
+        "must_not": "GmpRules.Mocra.Duties.r361_e_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r361_e_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "usc.361(e)",
+      "version": "v1",
+      "content_hash": "84f6c3c55f07",
+      "url": "https://provengmp.org/rules/usc/361#usc.361(e)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.361(f)",
+      "citation": "21 U.S.C. 361(f)",
+      "quote": "If it has been manufactured or processed under conditions that do not meet the good manufacturing practice requirements of section 364b of this title.",
+      "type": "scope",
+      "plain": "Once FDA writes its cosmetic GMP rule under 364b, a cosmetic made or processed under conditions that fail it is adulterated. As of the source date no final rule is on file, so this paragraph binds nothing yet; the cosmetics topic baseline (D11) is how ProvenGMP expects firms to work meanwhile. A small business that 364h exempts from 364b would be outside this paragraph, but not outside (a)-(e) or (g).",
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Build to the cosmetics topic baseline now: when FDA's rule arrives it is meant to be consistent with national and international standards (364b(a)), so a firm already working that way will have less to change."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.361(f)",
+      "version": "v1",
+      "content_hash": "136592d6106d",
+      "url": "https://provengmp.org/rules/usc/361#usc.361(f)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    },
+    {
+      "id": "usc.361(g)",
+      "citation": "21 U.S.C. 361(g)",
+      "quote": "If it is a cosmetic product, and the cosmetic product, including each ingredient in the cosmetic product, does not have adequate substantiation for safety, as defined in section 364d(c) of this title.",
+      "type": "rule",
+      "plain": "A cosmetic product that does not have adequate substantiation of safety, for the product itself and for each ingredient, is adulterated and never ships, whatever its label says. This is the statute behind the ProvenGMP baseline: the 740.10 warning is never a route to market. Whether the substantiation is 'adequate' is the judgment of 364d(a) (usc.364d(a)); this rule is the gate that judgment opens: no signed substantiation covering the product and every ingredient, no shipment. Following D13 and D0, the model applies it to a coal-tar hair dye too, because 364d(b)'s exception is from 364d(a) only, not from 361(g).",
+      "pair": {
+        "must": "The system must let a cosmetic product whose safety, and each ingredient's, is substantiated pass this gate.",
+        "must_not": "A cosmetic product never ships without adequate substantiation of safety for the product and for each of its ingredients."
+      },
+      "lean": {
+        "must": "GmpRules.Mocra.Duties.r361_g_must",
+        "must_not": "GmpRules.Mocra.Duties.r361_g_mustNot",
+        "do_nothing_fails": "GmpRules.Mocra.Duties.r361_g_doNothingFails",
+        "extra": [
+          "GmpRules.Mocra.Duties.unsubstantiated_is_adulterated",
+          "GmpRules.Mocra.Duties.r361_mustNot",
+          "GmpRules.Mocra.Duties.r361_must",
+          "GmpRules.Mocra.Duties.r361_doNothingFails"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Substantiate each ingredient AND the finished product; the statute names both."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "usc.361(g)",
+      "version": "v2",
+      "content_hash": "ba9555e1dae5",
+      "url": "https://provengmp.org/rules/usc/361#usc.361(g)",
+      "basis": "statute",
+      "basis_label": "From statute"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

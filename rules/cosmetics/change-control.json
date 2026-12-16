@@ -1,0 +1,253 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Controlling changes",
+  "citation": "ProvenGMP cosmetics baseline: Controlling changes",
+  "heading": "Controlling changes",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/change-control",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "change-control",
+    "iso_22716": [
+      "15"
+    ],
+    "parallels": [
+      "211.68",
+      "211.100",
+      "211.160",
+      "211.180",
+      "111.27",
+      "111.30"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.ChangeControl"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.change-control-1",
+      "citation": "ProvenGMP cosmetics baseline: approval before a change takes effect",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "15"
+        ],
+        "parallels": [
+          "211.100(a)-3",
+          "211.160(a)-1",
+          "211.68(b)-1",
+          "111.30(d)",
+          "usc.364d(a)",
+          "usc.364d(a)-2"
+        ]
+      },
+      "type": "rule",
+      "plain": "No change that could affect the product takes effect until it is written down, its effect on quality and safety has been assessed in writing, and an independent member of the quality function has approved it. That covers a change to a formula, a raw-material or packaging supplier, a process, equipment, a specification, a test method, the facility, or a label. The version that takes effect is exactly the version that was approved: an edit made after approval needs its own approval. The person who proposed the change does not approve it. A change to the formula or to an ingredient (its identity, amount, grade or supplier) also takes effect only once the safety substantiation of the changed product and each of its ingredients has been confirmed in writing by the firm's qualified safety assessor, with its records on file (usc.364d(a), usc.364d(a)-2); until then no batch is made or shipped to the changed formula (cosmetics.release-9). The quality function is the person or group the firm designates in writing; cosmetics law names no such unit. This carries the ProvenGMP baseline on independence (D8) and on safety substantiation (D13) over to cosmetics, and the drug rules' strict reading that changes are approved by the quality unit before use (211.100(a), 211.160(a)).",
+      "pair": {
+        "must": "A change that is written, assessed, and approved by an independent member of the quality function, with confirmed safety substantiation where it touches the formula or an ingredient, must be able to take effect in the version that was approved.",
+        "must_not": "No change takes effect unless it was written, its impact assessed, and approved by a member of the quality function other than its proposer, and never in a version other than the one approved; no formula or ingredient change takes effect before the changed product's safety substantiation is confirmed in writing."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ChangeControl.change_must",
+        "must_not": "GmpRules.Cosmetics.ChangeControl.change_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ChangeControl.change_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ChangeControl.formula_change_needs_substantiation"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Classify some changes (for example a like-for-like spare part or a typo in a procedure) as minor and let a supervisor approve them without the quality function.",
+          "risk": "A change wrongly called minor alters the product, and nobody independent looks at it.",
+          "control": "Only through the firm's documented change process: a written list of what counts as minor, decided by the quality function in advance, with every minor change still recorded and the list reviewed periodically by the quality function."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "This topic is the firm's own documented change process. Every variation point in the rule set says a firm may adopt a looser practice only through that process, so a firm whose change control is weak has no safe way to adopt any of them."
+        },
+        {
+          "pattern": "scope",
+          "text": "A supplier's change counts too: ask suppliers in writing to notify you of changes to their material, site, or process, and put each notice through your own change process."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.change-control-1",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/change-control#cosmetics.change-control-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.change-control-2",
+      "citation": "ProvenGMP cosmetics baseline: assessing a change's impact",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "15"
+        ],
+        "parallels": [
+          "211.100(a)-1",
+          "211.160(b)-1"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Each change is assessed by people with the right expertise for what it touches, for its effect on the product's quality and safety: whether the product still meets its specification, whether its stability, preservation, or safety assessment still holds, whether the label must change, and whether equipment, methods, or processes need to be validated again. Which assessments each kind of change needs is the firm's judgment, with one fixed floor: a change to the formula or to an ingredient always has its safety substantiation confirmed in writing before it takes effect (cosmetics.change-control-1, D13).",
+      "decider": "The quality function, with the experts the change touches (formulation, microbiology, safety assessment, labeling, engineering)",
+      "evidence": [
+        "The written description of the change and what it affects",
+        "Data or reasoning on stability, preservation, specification, and safety for the changed product",
+        "Which documents, labels, equipment, and methods the change touches"
+      ],
+      "settles_into": {
+        "firm_decides": "Which kinds of change need which assessments beyond the fixed floor (a formula or ingredient change always needs its safety substantiation confirmed in writing; for example, it may also need a stability study), and who is qualified to sign each assessment.",
+        "hard_rule": "A change of kind {change kind} is approved only when the change record holds {the required assessments for that kind}, each signed by {the qualified assessor}.",
+        "signals": [
+          "a deviation, complaint, or out-of-specification result traced to a change",
+          "stability failures in batches made after a change",
+          "changes approved with an assessment section left blank"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Ask of every change: does it touch the formula, the materials, the process, the equipment, the test, the label, or the place? Each yes names an assessment."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.change-control-2",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/change-control#cosmetics.change-control-2",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.change-control-3",
+      "citation": "ProvenGMP cosmetics baseline: changed computer systems are validated before use",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.68(a)-1",
+          "211.68(b)-1",
+          "111.30(d)",
+          "111.30(e)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A change to a computer system, its software, or automated equipment is used only after it has been approved as a change (cosmetics.change-control-1), tested to show it does what it is meant to do, and the quality function has approved that validation record. The version used is the version that was validated.",
+      "pair": {
+        "must": "A system change that is approved and validated, with its validation approved by the quality function, must be able to go into use in the validated version.",
+        "must_not": "No changed computer system, program, or automated equipment is used before its change is approved and its validation is done and approved, and never in a version other than the one validated."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ChangeControl.system_must",
+        "must_not": "GmpRules.Cosmetics.ChangeControl.system_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ChangeControl.system_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Accept a vendor's software update on the vendor's own testing, without the firm's own validation.",
+          "risk": "The update changes a calculation, a limit, or a record in a way the vendor did not test for the firm's use.",
+          "control": "Only through the firm's documented change process, with a written assessment of what the update touches, the vendor's test evidence on file, and a check of the firm's own critical functions before use."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.change-control-3",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/change-control#cosmetics.change-control-3",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.change-control-4",
+      "citation": "ProvenGMP cosmetics baseline: documents and training before a change is effective",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "15"
+        ],
+        "parallels": [
+          "211.100(a)-3",
+          "211.100(b)-1"
+        ]
+      },
+      "type": "rule",
+      "plain": "An approved change becomes the way the work is done only when every affected document (procedure, master formula, specification, label file) has been revised, superseded copies are out of use, and everyone who does the changed work has been trained on it, with the training recorded. Until then, the work goes on the old, approved way.",
+      "pair": {
+        "must": "An approved change with its documents revised, old copies withdrawn, and people trained must be able to become effective.",
+        "must_not": "No change becomes effective while it is unapproved, an affected document is unrevised, an old copy is still in use, or someone doing the work is untrained on it."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.ChangeControl.effective_must",
+        "must_not": "GmpRules.Cosmetics.ChangeControl.effective_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.ChangeControl.effective_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.ChangeControl.effective_needs_approval"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.change-control-4",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/change-control#cosmetics.change-control-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.change-control-5",
+      "citation": "ProvenGMP cosmetics baseline: reviewing a change after it takes effect",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.180(e)-1",
+          "211.192-4"
+        ]
+      },
+      "type": "judgment",
+      "plain": "After a change takes effect, the firm checks that it did what it was meant to do and harmed nothing: the first batches made under it meet their specification, and no new deviations, complaints, or failures follow from it. A change that did not work goes back through the change process.",
+      "decider": "The quality function",
+      "evidence": [
+        "Results of the first batches made after the change",
+        "Deviations, complaints, and out-of-specification results since the change",
+        "Stability data on batches made after the change, where the change could affect shelf life"
+      ],
+      "settles_into": {
+        "firm_decides": "Which changes get an effectiveness review, what it looks at, and when it is done.",
+        "hard_rule": "Every change of kind {change kind} is closed only after {the quality function} records an effectiveness review of {what is reviewed} within {period} of the change taking effect.",
+        "signals": [
+          "change records closed without an effectiveness review",
+          "the same problem returning after a change meant to fix it"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "211.180(e)-1",
+          "211.192-4"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Feed the effectiveness review from the same deviation and complaint records the product review uses, so a change that caused a problem shows up in both."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.change-control-5",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/change-control#cosmetics.change-control-5",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

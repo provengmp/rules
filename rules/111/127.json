@@ -1,0 +1,61 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.127",
+  "citation": "21 CFR 111.127",
+  "heading": "What quality control operations are required for packaging and labeling operations?",
+  "part": "111",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/111/127",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.127",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Quality control operations for packaging and labeling operations must include:",
+    "(a) Reviewing the results of any visual examination and documentation to ensure that specifications established under § 111.70(f) are met for all products that you receive for packaging and labeling as a dietary supplement (and for distribution rather than for return to the supplier);",
+    "(b) Approving, and releasing from quarantine, all products that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier) before they are used for packaging or labeling;",
+    "(c) Reviewing and approving all records for packaging and label operations;",
+    "(d) Determining whether the finished packaged and labeled dietary supplement conforms to specifications established in accordance with § 111.70(g);",
+    "(e) Conducting any required material review and making any required disposition decision;",
+    "(f) Approving or rejecting any repackaging of a packaged dietary supplement;",
+    "(g) Approving or rejecting any relabeling of a packaged and labeled dietary supplement; and",
+    "(h) Approving for release, or rejecting, any packaged and labeled dietary supplement (including a repackaged or relabeled dietary supplement) for distribution."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "111.127",
+      "citation": "21 CFR 111.127",
+      "quote": "Quality control operations for packaging and labeling operations must include:",
+      "type": "rule",
+      "plain": "Quality control personnel release product received for packaging before it is packaged, approve the packaging and label records, determine that the finished packages meet their specifications, and approve or reject any repackaging or relabeling. The finished packages are then released or rejected by them and by nobody else. Nothing here is released while any investigation or material review on it is open (follows the ProvenGMP baseline on open investigations), and nobody approves or releases work they performed or supervised (follows the ProvenGMP baseline).",
+      "pair": {
+        "must": "The system must let received product, a relabeling, or finished packages that were reviewed, conform, and were approved by independent quality control personnel go forward.",
+        "must_not": "None of these ever goes forward without the review and approval of quality control personnel, and never while an investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartF.qcItem_must",
+        "must_not": "GmpRules.Part111.SubpartF.qcItem_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartF.qcItem_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartF.production_approval_fails",
+          "GmpRules.Part111.SubpartF.unreviewed_approval_fails",
+          "GmpRules.Part111.SubpartF.open_investigation_blocks",
+          "GmpRules.Part111.SubpartF.self_approval_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.127",
+      "version": "v3",
+      "content_hash": "513d43e56da6",
+      "url": "https://provengmp.org/rules/111/127#111.127"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,516 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · ProvenGMP cosmetics baseline: Deviations from procedures",
+  "citation": "ProvenGMP cosmetics baseline: Deviations from procedures",
+  "heading": "Deviations from procedures",
+  "part": "cosmetics",
+  "url": "https://provengmp.org/rules/cosmetics/deviations",
+  "source_as_of": "2026-12-14",
+  "regulation_text": [],
+  "topic": {
+    "id": "deviations",
+    "iso_22716": [
+      "13"
+    ],
+    "parallels": [
+      "211.100",
+      "211.160",
+      "211.192",
+      "111.113"
+    ]
+  },
+  "basis_labels": {
+    "regulation": "From the regulation",
+    "statute": "From statute",
+    "expected": "Expected in FDA's cosmetics GMP rule",
+    "practice": "Good industry practice (ProvenGMP)"
+  },
+  "lean_modules": [
+    "GmpRules.Cosmetics.Deviations"
+  ],
+  "requirements": [
+    {
+      "id": "cosmetics.deviations-1",
+      "citation": "ProvenGMP cosmetics baseline: every departure is recorded at the time",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "13"
+        ],
+        "parallels": [
+          "211.100(b)-1",
+          "211.100(b)-3",
+          "211.160(a)-3",
+          "111.113(a)"
+        ]
+      },
+      "type": "rule",
+      "plain": "Every departure from a written procedure, in production, packaging, the laboratory, the warehouse or anywhere else the procedures reach, is written down as a deviation when it happens, not at the end of the shift or the batch. A departure is never \"following\" the procedure, even when it is recorded: it starts this deviation procedure. This carries the ProvenGMP baseline that following a procedure excludes a deviation (D6) over to cosmetics.",
+      "pair": {
+        "must": "A departure from a written procedure must be recorded as a deviation in the same act.",
+        "must_not": "No departure from a written procedure is ever left unrecorded."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Deviations.record_must",
+        "must_not": "GmpRules.Cosmetics.Deviations.record_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Deviations.record_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Deviations.no_deviation_in_limbo",
+          "GmpRules.Cosmetics.Deviations.deviations_topic_consistent"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.100(b)-3",
+          "211.160(a)-3",
+          "111.113(a)",
+          "cosmetics.deviations-2",
+          "cosmetics.deviations-5"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Give people a deviation form or entry they can reach at the line in under a minute; a deviation that is hard to record is a deviation that is not recorded."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-1",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-1",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.deviations-2",
+      "citation": "ProvenGMP cosmetics baseline: an owner and a due date from the start",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.100(b)-3",
+          "111.113(a)"
+        ]
+      },
+      "type": "rule",
+      "plain": "When a deviation is recorded, the same act gives it a named owner and a due date. The due date is the day of the deviation plus the number of days the firm's own procedure sets; the rule holds for any number the firm picks. No recorded deviation is ever without an owner or a due date, so none sits in limbo.",
+      "pair": {
+        "must": "Recording a deviation must give it a named owner and a due date.",
+        "must_not": "No recorded deviation is ever without an owner or without a due date."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Deviations.assign_must",
+        "must_not": "GmpRules.Cosmetics.Deviations.assign_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Deviations.assign_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Deviations.due_is_firms_choice"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "assign",
+        "related": [
+          "211.100(b)-3",
+          "cosmetics.deviations-1",
+          "cosmetics.deviations-7"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Name a person, not a department, as the owner: a deviation owned by \"Production\" is owned by no one."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-2",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-2",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.deviations-3",
+      "citation": "ProvenGMP cosmetics baseline: how far each deviation is investigated",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "13"
+        ],
+        "parallels": [
+          "211.192-1",
+          "211.192-2",
+          "111.113(b)(1)"
+        ]
+      },
+      "type": "judgment",
+      "plain": "Every deviation gets a written assessment of its effect on the product, made by a member of the quality function, with the reason, not just a conclusion: \"no impact\" alone is not an assessment, and an assessment by anyone outside the quality function does not count. Whether a deviation may affect quality (safety, microbial cleanliness, the formula, the fill, the label) is a judgment. It never decides whether the deviation is investigated: under the strict reading (D0) every deviation is investigated, with a root cause and a corrective action (cosmetics.deviations-4). It decides how deep the investigation goes, for example whether other batches and the product itself are examined. When in doubt, the deviation is treated as one that may affect quality, and once any assessment has found that it may, no later assessment takes that back.",
+      "decider": "A member of the quality function, in the deviation procedure",
+      "evidence": [
+        "The deviation record: what the procedure said, what was done, and the batches it touched",
+        "The product's specification and its sensitivity to the step that was departed from (for example, preservative addition or fill temperature)",
+        "Earlier deviations of the same kind and what they turned out to mean"
+      ],
+      "settles_into": {
+        "firm_decides": "The written criteria that say when a deviation may affect product quality and so needs the deeper investigation (other batches, testing of the product), and how many days each kind of deviation has before it is due.",
+        "hard_rule": "Every deviation is investigated with a root cause and a corrective action before it closes; one that meets {the firm's criteria for possible quality impact}, or that the assessor cannot rule out, also has {the other batches and product checks the firm's procedure lists} examined before it closes; every deviation is due within {days} of being recorded.",
+        "signals": [
+          "a deviation closed as no-impact whose batch later fails or draws complaints",
+          "the same deviation recurring after being judged minor",
+          "deviations routinely reaching their due date before the assessment is written"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.192-2",
+          "111.113(b)(1)",
+          "cosmetics.deviations-4"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Write the criteria by step: the steps that set safety and microbial quality (preservative, water, hot fill, cleaning) should always count as quality-affecting."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-3",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-3",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.deviations-4",
+      "citation": "ProvenGMP cosmetics baseline: investigation before closing",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "13"
+        ],
+        "parallels": [
+          "211.192-2",
+          "211.192-4",
+          "211.22(a)-3",
+          "111.113(c)"
+        ]
+      },
+      "type": "rule",
+      "plain": "No deviation closes without its written impact assessment by a member of the quality function, and no deviation closes until its written investigation, its root cause and its corrective action are all on the record. Strict reading taken here (D0): this holds for every deviation, including one the assessment judges to have no effect on quality, because the parallels (211.192) do not sort discrepancies into two tiers and a deviation nobody asked the cause of tends to recur. Closing a minor deviation on its assessment alone is a variation point, as the same shortcut is in cosmetics.out-of-specification. A finding that a deviation may affect quality is never taken back by a later assessment. A decision alone does not close a deviation.",
+      "pair": {
+        "must": "A deviation whose impact assessment, investigation, root cause and corrective action are all on the record, with its written decision, must be able to close.",
+        "must_not": "No deviation closes without a written impact assessment by a member of the quality function, or without its investigation, root cause and corrective action, whatever the assessment found."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Deviations.close_must",
+        "must_not": "GmpRules.Cosmetics.Deviations.close_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Deviations.close_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Deviations.assess_must",
+          "GmpRules.Cosmetics.Deviations.assess_doNothingFails",
+          "GmpRules.Cosmetics.Deviations.outsider_assessment_ignored",
+          "GmpRules.Cosmetics.Deviations.may_affect_stays",
+          "GmpRules.Cosmetics.Deviations.no_assessment_no_close",
+          "GmpRules.Cosmetics.Deviations.no_root_cause_no_close"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "investigate",
+        "related": [
+          "211.192-2",
+          "211.192-4",
+          "211.22(a)-3",
+          "cosmetics.deviations-3",
+          "cosmetics.out-of-specification"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Close a deviation that the written assessment finds has no possible effect on quality (a minor deviation) on the assessment and an immediate correction alone, without a separate investigation, root cause and corrective action.",
+          "risk": "A deviation wrongly judged minor hides a real effect on the product, and the same departure recurs because nobody asked why it happened.",
+          "control": "Only through the firm's documented change process: a written, narrow definition of what counts as minor (never a step that sets safety or microbial quality), the assessment made by a member of the quality function, every minor deviation still counted in the trend review, and a recurrence of the same minor deviation opening a full investigation."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "\"Human error\" is where a root cause analysis starts, not where it ends: ask what let the error happen and what would stop it next time."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-4",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-4",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.deviations-5",
+      "citation": "ProvenGMP cosmetics baseline: closed by an independent written decision",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.100(b)-3",
+          "211.192-4",
+          "211.22(a)-1",
+          "111.113(c)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A deviation closes only on a written decision by an independent member of the quality function: someone in the function the firm designates who did not do or supervise the work the deviation is about. A decision that is not written, or made by anyone else, closes nothing. The decision comes last: it can be signed only once the impact assessment, the written investigation, the root cause and the corrective action are all on the record, and any of them added after a decision cancels it, so the deviation needs a new decision. This carries the strict reading of 211.100(b) (the quality unit justifies deviations) and the ProvenGMP baseline on independence (D8) over to cosmetics, with the same evidence-first guard as the drug feedback loop.",
+      "pair": {
+        "must": "Once the assessment, investigation, root cause and corrective action are on the record, an independent member of the quality function must be able to record the written decision that closes a deviation.",
+        "must_not": "No deviation is ever closed on a decision that is unwritten, made by someone outside the quality function or involved in the work, or signed before its assessment, investigation, root cause and corrective action were all on the record."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Deviations.decide_must",
+        "must_not": "GmpRules.Cosmetics.Deviations.close_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Deviations.decide_doNothingFails",
+        "extra": [
+          "GmpRules.Cosmetics.Deviations.decide_mustNot",
+          "GmpRules.Cosmetics.Deviations.new_evidence_needs_new_decision",
+          "GmpRules.Cosmetics.Deviations.non_independent_decision_ignored",
+          "GmpRules.Cosmetics.Deviations.unwritten_decision_ignored",
+          "GmpRules.Cosmetics.Deviations.maker_cannot_close"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "211.100(b)-3",
+          "211.192-4",
+          "111.113(c)",
+          "cosmetics.deviations-4"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Let a named production manager close a minor deviation, with the quality function seeing the record afterwards.",
+          "risk": "A deviation that affects quality is judged minor by the people who caused it, and the batch moves on before the quality function sees it.",
+          "control": "Only through the firm's documented change process: a written, narrow definition of minor, the quality function reviewing every such record before the batch is released, and every minor deviation still counted in the trend review."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-5",
+      "version": "v5",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-5",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.deviations-6",
+      "citation": "ProvenGMP cosmetics baseline: an open deviation holds its batch",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.100(b)-3",
+          "211.192-2"
+        ]
+      },
+      "type": "rule",
+      "plain": "No batch is released while a deviation on it is open. This carries the ProvenGMP baseline on open investigations (D1) over to cosmetics, as cosmetics.release-2 does for every kind of investigation.",
+      "pair": {
+        "must": "Once every deviation on a batch is closed, the batch must be able to be released.",
+        "must_not": "No batch is ever released while a deviation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Deviations.hold_must",
+        "must_not": "GmpRules.Cosmetics.Deviations.hold_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Deviations.hold_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "cosmetics.release-2",
+          "211.192-2",
+          "211.100(b)-3"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-6",
+      "version": "v3",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-6",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.deviations-7",
+      "citation": "ProvenGMP cosmetics baseline: late deviations are escalated",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.100(b)-3",
+          "211.180(f)"
+        ]
+      },
+      "type": "rule",
+      "plain": "A deviation still open after its due date is escalated, the next day, to the head of the quality function, who sees it and decides what happens next. This holds for any due period the firm sets.",
+      "pair": {
+        "must": "An open deviation that has reached its due date must be escalated when the next day comes.",
+        "must_not": "No open deviation ever sits past its due date without being escalated."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Deviations.escalate_must",
+        "must_not": "GmpRules.Cosmetics.Deviations.escalate_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Deviations.escalate_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "escalate",
+        "related": [
+          "211.180(f)",
+          "cosmetics.deviations-2"
+        ]
+      },
+      "variation_points": [
+        {
+          "change": "Extend a deviation's due date instead of escalating it.",
+          "risk": "Repeated extensions keep a deviation open indefinitely while its batch waits or, worse, the same problem recurs.",
+          "control": "Only through the firm's documented change process: each extension is approved in writing by the head of the quality function, with a reason and a new date, and the number of extensions is reported in the trend review."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-7",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-7",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    },
+    {
+      "id": "cosmetics.deviations-8",
+      "citation": "ProvenGMP cosmetics baseline: every closed deviation reaches the trend review",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "13"
+        ],
+        "parallels": [
+          "211.180(e)-1",
+          "211.180(f)"
+        ]
+      },
+      "type": "rule",
+      "plain": "The quality function reviews deviations for trends on a fixed schedule the firm sets, and every deviation closed since the last review is in the next one. A review day never passes without the review. This holds for any review period the firm picks (at least a day).",
+      "pair": {
+        "must": "On each review day, every closed deviation must be included in the trend review.",
+        "must_not": "No trend review day ever passes without the review."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Deviations.review_must",
+        "must_not": "GmpRules.Cosmetics.Deviations.review_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Deviations.review_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "211.180(e)-1",
+          "211.180(f)",
+          "cosmetics.deviations-9"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-8",
+      "version": "v2",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-8",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.deviations-9",
+      "citation": "ProvenGMP cosmetics baseline: what the trend review looks for and does",
+      "basis": "expected",
+      "derived_from": {
+        "iso_22716": [
+          "13"
+        ],
+        "parallels": [
+          "211.180(e)-1",
+          "211.180(e)-2"
+        ]
+      },
+      "type": "judgment",
+      "plain": "The trend review looks across deviations for patterns (the same step, product, line, shift or supplier), checks that earlier corrective actions worked, and opens a new record when they did not or when a pattern points to a cause no single deviation showed. What counts as a pattern, and how often to review, is the firm's judgment.",
+      "decider": "The head of the quality function",
+      "evidence": [
+        "Every deviation closed since the last review, grouped by step, product, line and cause",
+        "The corrective actions taken and whether the deviation recurred after them",
+        "Complaints and failing results for the same products in the same period"
+      ],
+      "settles_into": {
+        "firm_decides": "How often the trend review runs, how deviations are grouped, what number or kind of recurrence counts as a trend, and who must act on one.",
+        "hard_rule": "Every {review period}, the head of the quality function reviews all deviations closed since the last review; any {grouping} with {number} or more deviations, or any deviation that recurred after its corrective action, opens a new record with an owner and a due date.",
+        "signals": [
+          "the same deviation appearing in two reviews in a row",
+          "corrective actions with no check of whether they worked",
+          "a complaint trend the deviation review did not foresee"
+        ]
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "review",
+        "related": [
+          "211.180(e)-1",
+          "cosmetics.deviations-8",
+          "cosmetics.deviations-1"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "A small site with few deviations still benefits from a quarterly look: a yearly review can let a recurring problem run for months."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-9",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-9",
+      "basis_label": "Expected in FDA's cosmetics GMP rule"
+    },
+    {
+      "id": "cosmetics.deviations-10",
+      "citation": "ProvenGMP cosmetics baseline: planned deviations are approved beforehand",
+      "basis": "practice",
+      "derived_from": {
+        "parallels": [
+          "211.100(a)-1",
+          "211.100(b)-3"
+        ]
+      },
+      "type": "rule",
+      "plain": "A departure that is planned (a substitute raw material for one batch, a temporary change to a step) does not start until it is written down with its reason, the batches or period it covers are named, its effect on the product is assessed, and an independent member of the quality function has approved it, dated before the work starts. Approval after the fact makes it an unplanned deviation, handled under cosmetics.deviations-1 to -9. A change meant to last is not a planned deviation; it goes through change control.",
+      "pair": {
+        "must": "A planned deviation with its written, prior approval must be able to go ahead.",
+        "must_not": "No planned deviation ever starts without being written, scoped, assessed, and approved by an independent member of the quality function before it starts."
+      },
+      "lean": {
+        "must": "GmpRules.Cosmetics.Deviations.planned_must",
+        "must_not": "GmpRules.Cosmetics.Deviations.planned_mustNot",
+        "do_nothing_fails": "GmpRules.Cosmetics.Deviations.planned_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "capture",
+        "related": [
+          "211.100(b)-3",
+          "cosmetics.deviations-1"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "If the same planned deviation is approved again and again, it is a change in disguise: move it to change control."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "cosmetics.deviations-10",
+      "version": "v1",
+      "url": "https://provengmp.org/rules/cosmetics/deviations#cosmetics.deviations-10",
+      "basis_label": "Good industry practice (ProvenGMP)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "standards": "ISO 22716 and other standards are cited by clause number only; their text is not reproduced"
+  },
+  "notice": "Baseline, not advice. Expected and practice rules are ProvenGMP's, not FDA's: the cosmetics regulations on file set out no GMP system. Not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

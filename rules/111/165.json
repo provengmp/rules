@@ -1,0 +1,123 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.165",
+  "citation": "21 CFR 111.165",
+  "heading": "What requirements apply to a product received for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier)?",
+  "part": "111",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/111/165",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.165",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must visually examine each immediate container or grouping of immediate containers in a shipment of product that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier) for appropriate content label, container damage, or broken seals to determine whether the container condition may have resulted in contamination or deterioration of the received product.",
+    "(b) You must visually examine the supplier's invoice, guarantee, or certification in a shipment of the received product to ensure that the received product is consistent with your purchase order.",
+    "(c) You must quarantine the received product until:",
+    "(1) You collect representative samples of each unique shipment, and of each unique lot within each unique shipment, of received product;",
+    "(2) Quality control personnel review and approve the documentation to determine whether the received product meets the specifications that you established under § 111.70(f); and",
+    "(3) Quality control personnel approve the received product for packaging or labeling as a dietary supplement and release the received product from quarantine.",
+    "(d)(1) You must identify each unique lot within each unique shipment of received product in a manner that allows you to trace the lot to the supplier, the date received, the name of the received product, the status of the received product (e.g., quarantined, approved, or rejected), and to the product that you packaged or labeled and distributed as a dietary supplement.",
+    "(2) You must use this unique identifier whenever you record the disposition of each unique lot within each unique shipment of the received product.",
+    "(e) You must hold the received product under conditions that will protect against contamination and deterioration, and avoid mixups."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartG"
+  ],
+  "requirements": [
+    {
+      "id": "111.165(a)",
+      "citation": "21 CFR 111.165(a)-(b)",
+      "quote": "You must visually examine each immediate container or grouping of immediate containers in a shipment of product that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier) for appropriate content label, container damage, or broken seals to determine whether the container condition may have resulted in contamination or deterioration of the received product. (b) You must visually examine the supplier's invoice, guarantee, or certification in a shipment of the received product to ensure that the received product is consistent with your purchase order.",
+      "type": "rule",
+      "plain": "A firm that buys finished product in bulk, to package or label it, checks each shipment on arrival: the containers, and the supplier's papers against the order.",
+      "pair": {
+        "must": "The system must let a checked lot that meets the other conditions be released.",
+        "must_not": "Received product is never released before its containers and papers were examined."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.received_must",
+        "must_not": "GmpRules.Part111.SubpartG.received_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.received_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.165(a)",
+      "version": "v2",
+      "content_hash": "a36a5157fdc0",
+      "url": "https://provengmp.org/rules/111/165#111.165(a)"
+    },
+    {
+      "id": "111.165(c)",
+      "citation": "21 CFR 111.165(c)",
+      "quote": "You must quarantine the received product until:",
+      "type": "rule",
+      "plain": "The product stays in quarantine until it is sampled and quality control personnel have approved the papers that show it meets its specifications, and have released it. It is also held while any investigation on it is still open (follows the ProvenGMP baseline: any open investigation blocks release by quality control personnel).",
+      "pair": {
+        "must": "Quality control personnel can release a lot that is ready.",
+        "must_not": "Received product never leaves quarantine before it was sampled, its papers were approved, and quality control personnel released it, and never while an investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.received_must",
+        "must_not": "GmpRules.Part111.SubpartG.received_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.received_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartG.no_release_from_the_truck",
+          "GmpRules.Part111.SubpartG.only_qc_releases_lot",
+          "GmpRules.Part111.SubpartG.open_investigation_holds_lot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.165(c)",
+      "version": "v3",
+      "content_hash": "d681f1d81a31",
+      "url": "https://provengmp.org/rules/111/165#111.165(c)"
+    },
+    {
+      "id": "111.165(d)",
+      "citation": "21 CFR 111.165(d)(1)-(2)",
+      "quote": "You must identify each unique lot within each unique shipment of received product in a manner that allows you to trace the lot to the supplier, the date received, the name of the received product, the status of the received product (e.g., quarantined, approved, or rejected), and to the product that you packaged or labeled and distributed as a dietary supplement. (2) You must use this unique identifier whenever you record the disposition of each unique lot within each unique shipment of the received product.",
+      "type": "rule",
+      "plain": "Each lot has its own identifier, used in every record about it, so that a finished package can be traced back to the firm that made what is in it.",
+      "pair": {
+        "must": "The system must let an identified lot that meets the other conditions be released.",
+        "must_not": "Received product without its own identifier is never released."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.received_must",
+        "must_not": "GmpRules.Part111.SubpartG.received_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.received_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.165(d)",
+      "version": "v2",
+      "content_hash": "164b8104be9a",
+      "url": "https://provengmp.org/rules/111/165#111.165(d)"
+    },
+    {
+      "id": "111.165(e)",
+      "citation": "21 CFR 111.165(e)",
+      "quote": "You must hold the received product under conditions that will protect against contamination and deterioration, and avoid mixups.",
+      "type": "rule",
+      "plain": "Received product is stored so that it stays clean, does not spoil, and is not confused with anything else.",
+      "pair": {
+        "must": "The system must let a suitable storage place be used.",
+        "must_not": "A place that does not protect against contamination, spoiling, and mixups is never used."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.holding_must",
+        "must_not": "GmpRules.Part111.SubpartG.holding_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.holding_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.165(e)",
+      "version": "v1",
+      "content_hash": "607e72fcb54e",
+      "url": "https://provengmp.org/rules/111/165#111.165(e)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

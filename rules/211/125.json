@@ -1,0 +1,248 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.125",
+  "citation": "21 CFR 211.125",
+  "heading": "Labeling issuance",
+  "part": "211",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/211/125",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.125",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Strict control shall be exercised over labeling issued for use in drug product labeling operations.",
+    "(b) Labeling materials issued for a batch shall be carefully examined for identity and conformity to the labeling specified in the master or batch production records.",
+    "(c) Procedures shall be used to reconcile the quantities of labeling issued, used, and returned, and shall require evaluation of discrepancies found between the quantity of drug product finished and the quantity of labeling issued when such discrepancies are outside narrow preset limits based on historical operating data. Such discrepancies shall be investigated in accordance with § 211.192. Labeling reconciliation is waived for cut or roll labeling if a 100-percent examination for correct labeling is performed in accordance with § 211.122(g)(2).",
+    "(d) All excess labeling bearing lot or control numbers shall be destroyed.",
+    "(e) Returned labeling shall be maintained and stored in a manner to prevent mixups and provide proper identification.",
+    "(f) Procedures shall be written describing in sufficient detail the control procedures employed for the issuance of labeling; such written procedures shall be followed."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.Labeling",
+    "GmpRules.Part211.Trigger"
+  ],
+  "requirements": [
+    {
+      "id": "211.125(a)",
+      "citation": "21 CFR 211.125(a)",
+      "quote": "Strict control shall be exercised over labeling issued for use in drug product labeling operations.",
+      "type": "judgment",
+      "plain": "From the moment labels leave storage, the firm knows where they are and who has them. The rest of this section says what that control includes; someone still decides whether the whole of it is strict enough.",
+      "decider": "Quality control unit",
+      "evidence": [
+        "Issuance records: who requested, issued, and received the labels, and the exact count",
+        "How labels are carried to the line and kept there (for example, in a locked cage)",
+        "Reconciliation results, and label mix-ups or near misses"
+      ],
+      "settles_into": {
+        "firm_decides": "Who may request, issue, and receive labeling, how it is carried to the line and secured there, and how a count difference is handled.",
+        "hard_rule": "No labeling leaves storage without {a recorded request, issue, and receipt with exact count}, it is kept only in {its secured place} on the line, and a count difference opens an investigation before the batch is released.",
+        "signals": [
+          "reconciliation differences",
+          "label mix-ups or near misses",
+          "labels found outside their secured place"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "211.125(b)-(f) set the specific controls; this judgment asks whether the whole is strict enough."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.125(a)",
+      "version": "v2",
+      "content_hash": "ac035b301b75",
+      "url": "https://provengmp.org/rules/211/125#211.125(a)"
+    },
+    {
+      "id": "211.125(b)",
+      "citation": "21 CFR 211.125(b)",
+      "quote": "Labeling materials issued for a batch shall be carefully examined for identity and conformity to the labeling specified in the master or batch production records.",
+      "type": "rule",
+      "plain": "Labels issued for a batch are compared with the label the batch record calls for, before they go to the line. A label that is correct for another strength or an earlier version fails this check.",
+      "pair": {
+        "must": "The system must let labels that were examined and match the batch record go to the line.",
+        "must_not": "Issued labels never go to the line unexamined, or when they are not the labels the batch record calls for."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_125_b_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_125_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_125_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.125(b)",
+      "version": "v1",
+      "content_hash": "51f5a3f32f8a",
+      "url": "https://provengmp.org/rules/211/125#211.125(b)"
+    },
+    {
+      "id": "211.125(c)-1",
+      "citation": "21 CFR 211.125(c)",
+      "quote": "Procedures shall be used to reconcile the quantities of labeling issued, used, and returned, and shall require evaluation of discrepancies found between the quantity of drug product finished and the quantity of labeling issued when such discrepancies are outside narrow preset limits based on historical operating data.",
+      "type": "rule",
+      "plain": "After each batch, the labels are counted: issued on one side; on product, returned, and destroyed on the other. If the two sides differ by more than the preset limit, the batch's labeling is not closed out until the difference has been investigated. Too many labels is as serious as too few, because extra labels came from somewhere else. The one exception is the regulation's own waiver (211.125(c)-waiver): cut or roll labeling whose every label got the 100-percent examination of 211.122(g)(2) closes out without the count, with no change control (ProvenGMP baseline; full_check_waives_count).",
+      "pair": {
+        "must": "The system must let a batch's labeling be closed out when the count is within the limit, when the difference has been investigated, or when it is cut or roll labeling whose every label got the 100-percent examination of 211.122(g)(2).",
+        "must_not": "A batch's labeling is never closed out while the count is outside the limit and the investigation is not finished, unless it is cut or roll labeling whose every label got the 100-percent examination of 211.122(g)(2)."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_125_c_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_125_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_125_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Labeling.missing_labels_wait",
+          "GmpRules.Part211.Labeling.extra_labels_wait",
+          "GmpRules.Part211.Labeling.full_check_waives_count"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "The waiver for cut or roll labeling with a 100-percent electronic examination is the regulation's own route and needs no change control. The examination proves that the labels on the product are right; it does not show where missing labels went. Challenging the equipment during each run and looking for loose labels at the line inspection before the next run (211.130(e)) covers that gap."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.125(c)-1",
+      "version": "v4",
+      "content_hash": "546dd03536c4",
+      "url": "https://provengmp.org/rules/211/125#211.125(c)-1"
+    },
+    {
+      "id": "211.125(c)-limit",
+      "citation": "21 CFR 211.125(c)",
+      "quote": "narrow preset limits based on historical operating data",
+      "type": "metric",
+      "plain": "The limit is set before the run, from the firm's own past batches, and it is narrow. It is not adjusted afterward to fit the result.",
+      "measure": "The difference between labels issued and labels accounted for (on product, returned, and destroyed), in either direction",
+      "threshold": "At most the limit set in advance for that line and label type from the firm's past data",
+      "lean": {
+        "within": "GmpRules.Part211.Labeling.WithinLabelLimit",
+        "example": "GmpRules.Part211.Labeling.extra_labels_wait"
+      },
+      "status": "machine_checked",
+      "key": "211.125(c)-limit",
+      "version": "v2",
+      "content_hash": "5d7b74c43e11",
+      "url": "https://provengmp.org/rules/211/125#211.125(c)-limit"
+    },
+    {
+      "id": "211.125(c)-2",
+      "citation": "21 CFR 211.125(c)",
+      "quote": "Such discrepancies shall be investigated in accordance with § 211.192.",
+      "type": "rule",
+      "plain": "A label count outside the limit opens an investigation in the same act, and it is investigated like any other unexplained discrepancy (211.192). The investigation closes only with a complete written record. The quality control unit does not release the batch while that investigation is open (follows the ProvenGMP baseline on open investigations).",
+      "pair": {
+        "must": "A label count outside the limit must open an investigation, and the system must let that investigation be closed with a complete written record.",
+        "must_not": "A count outside the limit is never left without an investigation opened for it, and the quality control unit never releases a batch while its labeling investigation is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Trigger.trigger_must",
+        "must_not": "GmpRules.Part211.Trigger.trigger_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Trigger.trigger_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Trigger.r211_125_c_count_opens",
+          "GmpRules.Part211.LotRelease.r211_192_investigate_must",
+          "GmpRules.Part211.LotRelease.r211_192_anyOpenInvestigation_mustNot",
+          "GmpRules.Part211.LotRelease.r211_192_openDiscrepancy_mustNot",
+          "GmpRules.Part211.LotRelease.r211_192_record_complete"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.125(c)-2",
+      "version": "v3",
+      "content_hash": "7d488f696647",
+      "url": "https://provengmp.org/rules/211/125#211.125(c)-2"
+    },
+    {
+      "id": "211.125(c)-waiver",
+      "citation": "21 CFR 211.125(c)",
+      "quote": "Labeling reconciliation is waived for cut or roll labeling if a 100-percent examination for correct labeling is performed in accordance with § 211.122(g)(2).",
+      "type": "scope",
+      "plain": "An exception: the label count is not required for cut or roll labels when every label gets the 100 percent examination for correct labeling under 211.122(g)(2). The exception is part of the rule in 211.125(c)-1 and needs no change control (ProvenGMP baseline); it holds only while that examination is actually performed on every label.",
+      "status": "machine_checked",
+      "key": "211.125(c)-waiver",
+      "version": "v3",
+      "content_hash": "0fb21636d31a",
+      "url": "https://provengmp.org/rules/211/125#211.125(c)-waiver"
+    },
+    {
+      "id": "211.125(d)",
+      "citation": "21 CFR 211.125(d)",
+      "quote": "All excess labeling bearing lot or control numbers shall be destroyed.",
+      "type": "rule",
+      "plain": "Left-over labels that already carry a lot number are destroyed after the run. They never go back to storage and are never used on anything else.",
+      "pair": {
+        "must": "Left-over labeling with a lot or control number on it must be destroyed.",
+        "must_not": "Left-over labeling with a lot or control number on it is never put on product."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.destroyLabels_must",
+        "must_not": "GmpRules.Part211.Labeling.destroyLabels_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.destroyLabels_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.125(d)",
+      "version": "v2",
+      "content_hash": "7728aeeb5843",
+      "url": "https://provengmp.org/rules/211/125#211.125(d)"
+    },
+    {
+      "id": "211.125(e)",
+      "citation": "21 CFR 211.125(e)",
+      "quote": "Returned labeling shall be maintained and stored in a manner to prevent mixups and provide proper identification.",
+      "type": "rule",
+      "plain": "Unused labels with no lot number may go back to storage, but only once they are identified and put in a place of their own. Loose labels never go back into a stack of another kind.",
+      "pair": {
+        "must": "The system must let returned labels that are identified and have their own place go back into storage.",
+        "must_not": "Returned labels never go back into storage unidentified or in the same place as another kind."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_125_e_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_125_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_125_e_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Labeling.onePerPlace_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.125(e)",
+      "version": "v1",
+      "content_hash": "7da61cf643df",
+      "url": "https://provengmp.org/rules/211/125#211.125(e)"
+    },
+    {
+      "id": "211.125(f)",
+      "citation": "21 CFR 211.125(f)",
+      "quote": "Procedures shall be written describing in sufficient detail the control procedures employed for the issuance of labeling; such written procedures shall be followed.",
+      "type": "rule",
+      "plain": "How labels are issued is written down in enough detail, and it is followed as written. A departure is not 'following' the procedure: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Issuing labels by the written procedure is carried out and logged as followed.",
+        "must_not": "No labels are issued without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.125(f)",
+      "version": "v2",
+      "content_hash": "2f375f619109",
+      "url": "https://provengmp.org/rules/211/125#211.125(f)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

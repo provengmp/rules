@@ -1,0 +1,222 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.194",
+  "citation": "21 CFR 211.194",
+  "heading": "Laboratory records",
+  "part": "211",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/211/194",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.194",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Laboratory records shall include complete data derived from all tests necessary to assure compliance with established specifications and standards, including examinations and assays, as follows:",
+    "(1) A description of the sample received for testing with identification of source (that is, location from where sample was obtained), quantity, lot number or other distinctive code, date sample was taken, and date sample was received for testing.",
+    "(2) A statement of each method used in the testing of the sample. The statement shall indicate the location of data that establish that the methods used in the testing of the sample meet proper standards of accuracy and reliability as applied to the product tested. (If the method employed is in the current revision of the United States Pharmacopeia, National Formulary, AOAC INTERNATIONAL, Book of Methods, 1 or in other recognized standard references, or is detailed in an approved new drug application and the referenced method is not modified, a statement indicating the method and reference will suffice). The suitability of all testing methods used shall be verified under actual conditions of use.",
+    "1 Copies may be obtained from: AOAC INTERNATIONAL, 481 North Frederick Ave., suite 500, Gaithersburg, MD 20877.",
+    "(3) A statement of the weight or measure of sample used for each test, where appropriate.",
+    "(4) A complete record of all data secured in the course of each test, including all graphs, charts, and spectra from laboratory instrumentation, properly identified to show the specific component, drug product container, closure, in-process material, or drug product, and lot tested.",
+    "(5) A record of all calculations performed in connection with the test, including units of measure, conversion factors, and equivalency factors.",
+    "(6) A statement of the results of tests and how the results compare with established standards of identity, strength, quality, and purity for the component, drug product container, closure, in-process material, or drug product tested.",
+    "(7) The initials or signature of the person who performs each test and the date(s) the tests were performed.",
+    "(8) The initials or signature of a second person showing that the original records have been reviewed for accuracy, completeness, and compliance with established standards.",
+    "(b) Complete records shall be maintained of any modification of an established method employed in testing. Such records shall include the reason for the modification and data to verify that the modification produced results that are at least as accurate and reliable for the material being tested as the established method.",
+    "(c) Complete records shall be maintained of any testing and standardization of laboratory reference standards, reagents, and standard solutions.",
+    "(d) Complete records shall be maintained of the periodic calibration of laboratory instruments, apparatus, gauges, and recording devices required by § 211.160(b)(4).",
+    "(e) Complete records shall be maintained of all stability testing performed in accordance with § 211.166."
+  ],
+  "lean_modules": [
+    "GmpRules.Part211.Records"
+  ],
+  "requirements": [
+    {
+      "id": "211.194(a)",
+      "citation": "21 CFR 211.194(a)",
+      "quote": "Laboratory records shall include complete data derived from all tests necessary to assure compliance with established specifications and standards, including examinations and assays, as follows:",
+      "type": "rule",
+      "plain": "The record of a test has eight parts: the sample; the method; the amount used; all the raw data; the calculations; the result compared with its limit; who did the test and when; and a second person's review of the original records. 'Complete' and 'all' are read strictly (D0): a run that was stopped, repeated, or not liked is in the record too. No result is reported until the record is complete. A failing result keeps its place in the record. If a result was set aside, the record also holds the basis: the documented assignable cause, approved by the quality control unit (follows the ProvenGMP baseline on retests, after FDA's OOS guidance). A test done by an outside laboratory counts only when the firm has qualified that laboratory, has a written quality agreement with it, and the quality control unit can see its raw data and records; responsibility for the result stays with the firm (follows the ProvenGMP baseline on third-party laboratories).",
+      "pair": {
+        "must": "The system must let a result with a complete, reviewed record be reported, including one from a qualified outside laboratory with a quality agreement and raw-data access.",
+        "must_not": "A test result is never reported from a record with a part missing, a run left out, a result set aside without its documented and approved basis, no second person's review, or from an outside laboratory without all three safeguards."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_194_a_must",
+        "must_not": "GmpRules.Part211.Records.r211_194_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_194_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.hidden_run_is_incomplete",
+          "GmpRules.Part211.Records.invalidation_needs_basis",
+          "GmpRules.Part211.Records.outside_lab_needs_safeguards",
+          "GmpRules.Part211.Records.qualified_outside_lab_counts"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.194(a)",
+      "version": "v3",
+      "content_hash": "c836b8d16215",
+      "url": "https://provengmp.org/rules/211/194#211.194(a)"
+    },
+    {
+      "id": "211.194(a)(2)-1",
+      "citation": "21 CFR 211.194(a)(2)",
+      "quote": "The statement shall indicate the location of data that establish that the methods used in the testing of the sample meet proper standards of accuracy and reliability as applied to the product tested.",
+      "type": "rule",
+      "plain": "The record names the test method and says where the data are that prove the method works for this product. For an unchanged method that is in the current revision of the United States Pharmacopeia or National Formulary, in AOAC's Book of Methods, or in an approved drug application, naming the method and the source is enough. A method from an older revision does not qualify: it needs its own data.",
+      "pair": {
+        "must": "The system must let a method be used when its proof is located, or when it is an unchanged recognized method.",
+        "must_not": "A method is never used when nobody can say where its proof is, and a changed book method never passes as the original."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_194_a2_must",
+        "must_not": "GmpRules.Part211.Records.r211_194_a2_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_194_a2_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.modified_book_method_needs_data"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.194(a)(2)-1",
+      "version": "v2",
+      "content_hash": "7041753bfcb0",
+      "url": "https://provengmp.org/rules/211/194#211.194(a)(2)-1"
+    },
+    {
+      "id": "211.194(a)(2)-2",
+      "citation": "21 CFR 211.194(a)(2)",
+      "quote": "The suitability of all testing methods used shall be verified under actual conditions of use.",
+      "type": "rule",
+      "plain": "Every method, including one from a recognized book, is shown to work in this laboratory, with these people, instruments, and products.",
+      "pair": {
+        "must": "The system must let a method verified under actual conditions of use be used.",
+        "must_not": "A method is never used before it has been verified under actual conditions of use."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_194_a2_must",
+        "must_not": "GmpRules.Part211.Records.r211_194_a2_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_194_a2_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.book_method_needs_verification"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.194(a)(2)-2",
+      "version": "v1",
+      "content_hash": "af1bc1b4beaf",
+      "url": "https://provengmp.org/rules/211/194#211.194(a)(2)-2"
+    },
+    {
+      "id": "211.194(a)(8)",
+      "citation": "21 CFR 211.194(a)(7) and (8)",
+      "quote": "The initials or signature of a second person showing that the original records have been reviewed for accuracy, completeness, and compliance with established standards.",
+      "type": "rule",
+      "plain": "A second person, never the one who did the test, reviews the original records and signs. Reviewing a summary or a printout of the final number is not a review of the original records.",
+      "pair": {
+        "must": "The system must let a result reviewed by a second person be reported.",
+        "must_not": "A result is never reported when nobody reviewed it or when the person who did the test is also the reviewer."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_194_a_must",
+        "must_not": "GmpRules.Part211.Records.r211_194_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_194_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Records.same_person_twice_fails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.194(a)(8)",
+      "version": "v2",
+      "content_hash": "84dd13fbe94f",
+      "url": "https://provengmp.org/rules/211/194#211.194(a)(8)"
+    },
+    {
+      "id": "211.194(b)",
+      "citation": "21 CFR 211.194(b)",
+      "quote": "Complete records shall be maintained of any modification of an established method employed in testing. Such records shall include the reason for the modification and data to verify that the modification produced results that are at least as accurate and reliable for the material being tested as the established method.",
+      "type": "rule",
+      "plain": "When a laboratory changes an established method, the record gives the reason and the data that show the changed method is at least as accurate and reliable as the original. The changed method is not used until then (D0).",
+      "pair": {
+        "must": "The system must let a changed method with its reason and its data be used.",
+        "must_not": "A changed method is never used without a recorded reason and data that show it is at least as good."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_194_b_must",
+        "must_not": "GmpRules.Part211.Records.r211_194_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_194_b_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.194(b)",
+      "version": "v1",
+      "content_hash": "017197d3f2c5",
+      "url": "https://provengmp.org/rules/211/194#211.194(b)"
+    },
+    {
+      "id": "211.194(c)",
+      "citation": "21 CFR 211.194(c)",
+      "quote": "Complete records shall be maintained of any testing and standardization of laboratory reference standards, reagents, and standard solutions.",
+      "type": "rule",
+      "plain": "A test compares the sample with a standard, so the standard needs its own record: how it was tested, prepared, and standardized. The strict reading taken here (D0) is that a result is not accepted while a record it rests on is missing.",
+      "pair": {
+        "must": "The system must let a result whose supporting records are complete be accepted.",
+        "must_not": "A result is never accepted while the record of a standard, reagent, or solution it used is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_194_c_must",
+        "must_not": "GmpRules.Part211.Records.r211_194_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_194_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.194(c)",
+      "version": "v1",
+      "content_hash": "c59ce0fd861c",
+      "url": "https://provengmp.org/rules/211/194#211.194(c)"
+    },
+    {
+      "id": "211.194(d)",
+      "citation": "21 CFR 211.194(d)",
+      "quote": "Complete records shall be maintained of the periodic calibration of laboratory instruments, apparatus, gauges, and recording devices required by § 211.160(b)(4).",
+      "type": "rule",
+      "plain": "Every calibration of every laboratory instrument is on record, including the ones it failed.",
+      "pair": {
+        "must": "The system must let a result whose supporting records are complete be accepted.",
+        "must_not": "A result is never accepted while the calibration record of an instrument it used is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_194_c_must",
+        "must_not": "GmpRules.Part211.Records.r211_194_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_194_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.194(d)",
+      "version": "v1",
+      "content_hash": "746c0a803cb9",
+      "url": "https://provengmp.org/rules/211/194#211.194(d)"
+    },
+    {
+      "id": "211.194(e)",
+      "citation": "21 CFR 211.194(e)",
+      "quote": "Complete records shall be maintained of all stability testing performed in accordance with § 211.166.",
+      "type": "rule",
+      "plain": "All stability testing is on record, including results that do not support the expiration date.",
+      "pair": {
+        "must": "The system must let a conclusion whose supporting records are complete be accepted.",
+        "must_not": "A stability conclusion is never accepted while any of its test records is missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Records.r211_194_c_must",
+        "must_not": "GmpRules.Part211.Records.r211_194_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Records.r211_194_c_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.194(e)",
+      "version": "v1",
+      "content_hash": "ec122f414116",
+      "url": "https://provengmp.org/rules/211/194#211.194(e)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

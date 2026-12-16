@@ -1,0 +1,64 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.310",
+  "citation": "21 CFR 111.310",
+  "heading": "What are the requirements for the laboratory facilities that you use?",
+  "part": "111",
+  "subpart": "J",
+  "url": "https://provengmp.org/rules/111/310",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.310",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must use adequate laboratory facilities to perform whatever testing and examinations are necessary to determine whether:",
+    "(a) Components that you use meet specifications;",
+    "(b) In-process specifications are met as specified in the master manufacturing record; and",
+    "(c) Dietary supplements that you manufacture meet specifications."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "111.310",
+      "citation": "21 CFR 111.310",
+      "quote": "You must use adequate laboratory facilities to perform whatever testing and examinations are necessary to determine whether:",
+      "type": "judgment",
+      "plain": "The laboratory can really do the tests the firm needs, for components, for in-process specifications, and for finished supplements. Whether it is adequate is a judgment made for each kind of test. It may be the firm's own laboratory or an outside one, but an outside laboratory counts only when the firm has qualified it, has a written quality agreement with it, and quality control personnel can see its raw data and records. Responsibility for every result stays with the firm's quality control personnel (follows the ProvenGMP baseline on third-party laboratories and outside quality units).",
+      "decider": "Quality control personnel",
+      "evidence": [
+        "A list of every test the specifications need, and which laboratory does each one",
+        "The laboratory's equipment, calibration records, and qualified people for those tests",
+        "For an outside laboratory: the firm's qualification of it (such as results on samples whose answer is known), the signed quality agreement, and proof that quality control personnel can see its raw data and records"
+      ],
+      "settles_into": {
+        "firm_decides": "Which laboratory performs each test the specifications need, and what qualifies a laboratory (its own or an outside one) for that test.",
+        "hard_rule": "Test {test} is performed only at a laboratory on the firm's approved list for {test}; an outside laboratory is on that list only while it is qualified under {qualification procedure}, a signed quality agreement is in force, and quality control personnel can see its raw data and records.",
+        "signals": [
+          "Results from one laboratory that disagree with another's on the same sample",
+          "Out-of-specification results traced to the laboratory rather than the product",
+          "Late, incomplete, or missing raw data from an outside laboratory"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "List every test in every specification against the laboratory that performs it; a test with no laboratory named is the gap this rule exists to find."
+        },
+        {
+          "pattern": "independence",
+          "text": "Check an outside laboratory with samples whose answer is known before relying on it, and again from time to time."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "111.310",
+      "version": "v3",
+      "content_hash": "fae85a656bea",
+      "url": "https://provengmp.org/rules/111/310#111.310"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,215 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 700.25",
+  "citation": "21 CFR 700.25",
+  "heading": "Tamper-resistant packaging requirements for cosmetic products",
+  "part": "700",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/700/25",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-700.25",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) General. Because most cosmetic liquid oral hygiene products and vaginal products are not now packaged in tamper-resistant retail packages, there is the opportunity for the malicious adulteration of those cosmetic products with health risks to individuals who unknowingly purchase adulterated products and with loss of consumer confidence in the security of cosmetic product packages. The Food and Drug Administration has the authority and responsibility under the Federal Food, Drug, and Cosmetic Act (the act) to establish a uniform national requirement for tamper-resistant packaging of cosmetic liquid oral hygiene products or products used vaginally that will improve the packaging security and help assure the safety of those products. Such a cosmetic product for retail sale that is not packaged in a tamper-resistant package or that is not properly labeled under this section is adulterated under section 601 of the act or misbranded under section 602 of the act, or both.",
+    "(b) Requirement for tamper-resistant package. Each manufacturer and packer who packages a cosmetic liquid oral hygiene product or vaginal product for retail sale shall package the product in a tamper-resistant package, if this product is accessible to the public while held for sale. A tamper-resistant package is one having an indicator or barrier to entry which, if breached or missing, can reasonably be expected to provide visible evidence to consumers that tampering has occurred. To reduce the likelihood of substitution of a tamper-resistant feature after tampering, the indicator or barrier to entry is required to be distinctive by design (e.g., an aerosol product container) or by the use of an identifying characteristic (e.g., a pattern, name, registered trademark, logo, or picture). For purposes of this section, the term “distinctive by design” means the packaging cannot be duplicated with commonly available materials or through commonly available processes. For purposes of this section, the term “aerosol product” means a product which depends upon the power of a liquified or compressed gas to expel the contents from the container. A tamper-resistant package may involve an immediate-container and closure system or secondary-container or carton system or any combination of systems intended to provide a visual indication of package integrity. The tamper-resistant feature shall be designed to and shall remain intact when handled in a reasonable manner during manufacture, distribution, and retail display.",
+    "(c) Labeling. Each retail package of a cosmetic product covered by this section, except aerosol products as defined in paragraph (b) of this section, is required to bear a statement that is prominently placed so that consumers are alerted to the specific tamper-resistant feature of the package. The labeling statement is also required to be so placed that it will be unaffected if the tamper-resistant feature of the package is breached or missing. If the tamper-resistant feature chosen to meet the requirement in paragraph (b) of this section is one that uses an identifying characteristic, that characteristic is required to be referred to in the labeling statement. For example, the labeling statement on a bottle with a shrink band could say “For your protection, this bottle has an imprinted seal around the neck.”",
+    "(d) Requests for exemptions from packaging and labeling requirements. A manufacturer or packer may request an exemption from the packaging and labeling requirements of this section. A request for an exemption is required to be submitted in the form of a citizen petition under § 10.30 of this chapter and should be clearly identified on the envelope as a “Request for Exemption from Tamper-resistant Rule.” The petition is required to contain the following:",
+    "(1) The name of the product.",
+    "(2) The reasons that the product's compliance with the tamper-resistant packaging or labeling requirements of this section is unnecessary or cannot be achieved.",
+    "(3) A description of alternative steps that are available, or that the petitioner has already taken, to reduce the likelihood that the product will be the subject of malicious adulteration.",
+    "(4) Other information justifying an exemption.",
+    "(e) Effective date. Cosmetic products covered by this section are required to comply with the requirements of this section on the dates listed below except to the extent that a product's manufacturer or packer has obtained an exemption from a packaging or labeling requirement.",
+    "(1) Initial effective date for packaging requirements. (i) The packaging requirement in paragraph (b) of this section is effective on Feburary 7, 1983 for each affected cosmetic product (except vaginal tablets) packaged for retail sale on or after that date, except for the requirement in paragraph (b) of this section for a distinctive indicator or barrier to entry.",
+    "(ii) The packaging requirement in paragraph (b) of this section is effective on May 5, 1983 for each cosmetic product that is a vaginal tablet packaged for retail sale on or after that date.",
+    "(2) Initial effective date for labeling requirements. The requirement in paragraph (b) of this section that the indicator or barrier to entry be distinctive by design and the requirement in paragraph (c) of this section for a labeling statement are effective on May 5, 1983 for each affected cosmetic product packaged for retail sale on or after that date, except that the requirement for a specific label reference to any identifying characteristic is effective on February 6, 1984 for each affected cosmetic product packaged for retail sale on or after that date.",
+    "(3) Retail level effective date. The tamper-resistant packaging requirement of paragraph (b) of this section is effective February 6, 1984 for each affected cosmetic product held for sale on or after that date that was packaged for retail sale before May 5, 1983. This does not include the requirement in paragraph (b) of this section that the indicator or barrier to entry be distinctive by design. Products packaged for retail sale after May 5, 1983, as required to be in compliance with all aspects of the regulations without regard to the retail level effective date.",
+    "This information collection requirement has been approved by the Office of Management and Budget under number 0910-0149."
+  ],
+  "lean_modules": [
+    "GmpRules.Part700.Specific"
+  ],
+  "requirements": [
+    {
+      "id": "700.25(a)",
+      "citation": "21 CFR 700.25(a)",
+      "quote": "Such a cosmetic product for retail sale that is not packaged in a tamper-resistant package or that is not properly labeled under this section is adulterated under section 601 of the act or misbranded under section 602 of the act, or both.",
+      "type": "scope",
+      "plain": "The section covers cosmetic liquid oral hygiene products (such as mouthwash) and vaginal products sold at retail. One of them without a tamper-resistant package, or without the label statement, is adulterated, misbranded, or both.",
+      "status": "machine_checked",
+      "key": "700.25(a)",
+      "version": "v1",
+      "content_hash": "59b5b9aeb10a",
+      "url": "https://provengmp.org/rules/700/25#700.25(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.25(b)-1",
+      "citation": "21 CFR 700.25(b)",
+      "quote": "Each manufacturer and packer who packages a cosmetic liquid oral hygiene product or vaginal product for retail sale shall package the product in a tamper-resistant package, if this product is accessible to the public while held for sale.",
+      "type": "rule",
+      "plain": "Every liquid oral hygiene or vaginal cosmetic packaged for retail sale that is accessible to the public while held for sale goes into a tamper-resistant package: one with an indicator or barrier to entry that, if breached or missing, can reasonably be expected to show consumers visible evidence of tampering. The regulation's own words limit the duty to a product the public can reach while it is held for sale, and under the ProvenGMP baseline the rule keeps that limit: whether the product is accessible to the public is an input to the gate, and a product held for sale only where the public cannot reach it (for example, behind a pharmacy counter) passes without a tamper-resistant feature and without any change control (behind_the_counter_outside_b; the same product on an open shelf fails, open_shelf_needs_feature). An exemption FDA has granted on a petition (700.25(d)) is the regulation's own route and stays in the rule.",
+      "pair": {
+        "must": "A covered product in a package with a working, distinctive indicator or barrier (or with an FDA exemption), or a covered product the public cannot reach while it is held for sale, must be releasable for retail sale.",
+        "must_not": "A covered product that is accessible to the public while held for sale is never released for retail sale without a tamper-resistant package, unless FDA granted an exemption."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_25_b_must",
+        "must_not": "GmpRules.Part700.r700_25_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_25_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part700.behind_the_counter_outside_b",
+          "GmpRules.Part700.open_shelf_needs_feature"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "A packer rarely controls where a store puts the product. A firm that relies on 'not accessible to the public' does well to know, in writing, where each customer holds the product for sale, because a product that reaches an open shelf through a distributor or reseller is back inside the duty."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "700.25(b)-1",
+      "version": "v3",
+      "content_hash": "932a071e0601",
+      "url": "https://provengmp.org/rules/700/25#700.25(b)-1",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.25(b)-2",
+      "citation": "21 CFR 700.25(b)",
+      "quote": "To reduce the likelihood of substitution of a tamper-resistant feature after tampering, the indicator or barrier to entry is required to be distinctive by design (e.g., an aerosol product container) or by the use of an identifying characteristic (e.g., a pattern, name, registered trademark, logo, or picture).",
+      "type": "rule",
+      "plain": "The tamper-resistant feature is distinctive, either by design (it cannot be duplicated with commonly available materials or processes, as an aerosol container cannot) or through an identifying characteristic such as a printed pattern, name, trademark, logo or picture. A plain, unprinted shrink band is not enough (plain_band_fails). The duty follows 700.25(b)-1's own limit (ProvenGMP baseline): it applies to a covered product that is accessible to the public while held for sale, and an FDA exemption on a petition (700.25(d)) stays the regulation's own route.",
+      "pair": {
+        "must": "A package whose indicator or barrier is distinctive by design or carries an identifying characteristic must be releasable, as must a covered product the public cannot reach while it is held for sale, or one FDA has exempted.",
+        "must_not": "A covered product that is accessible to the public while held for sale is never released with an indicator or barrier that anyone could replace with common materials, unless FDA granted an exemption."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_25_b_must",
+        "must_not": "GmpRules.Part700.r700_25_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_25_b_doNothingFails",
+        "extra": [
+          "GmpRules.Part700.plain_band_fails",
+          "GmpRules.Part700.behind_the_counter_outside_b"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "700.25(b)-2",
+      "version": "v3",
+      "content_hash": "0268aebc24fb",
+      "url": "https://provengmp.org/rules/700/25#700.25(b)-2",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.25(b)-3",
+      "citation": "21 CFR 700.25(b)",
+      "quote": "The tamper-resistant feature shall be designed to and shall remain intact when handled in a reasonable manner during manufacture, distribution, and retail display.",
+      "type": "judgment",
+      "plain": "The feature is designed to survive, and does survive, reasonable handling in the plant, in shipping and on the store shelf, so that a broken seal means tampering and not rough transport.",
+      "decider": "The firm's person responsible for packaging design and approval",
+      "evidence": [
+        "Package qualification results: drop, vibration, compression and temperature tests that copy the real distribution route",
+        "Inspection of the feature at filling and before shipment",
+        "Reports of broken or missing seals from customers and stores"
+      ],
+      "settles_into": {
+        "firm_decides": "Which handling tests a package must pass, at what severity, how many units are inspected at the line, and what share of broken seals in the market triggers a review.",
+        "hard_rule": "A package design is used only after it passes {handling tests} at {severity} with no broken feature; every lot is inspected at {sample size} units with no broken feature; and more than {trigger rate} broken features reported from the market opens a review of the design.",
+        "signals": [
+          "Stores or consumers reporting broken seals on packages that were not tampered with",
+          "A change in carrier, pallet pattern or shipping lane"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "signals",
+          "text": "Treat every report of a broken seal as a signal to log and look at, even when it turns out to be transport damage: the same report is how real tampering first shows."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "700.25(b)-3",
+      "version": "v1",
+      "content_hash": "caa5b974f896",
+      "url": "https://provengmp.org/rules/700/25#700.25(b)-3",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.25(c)",
+      "citation": "21 CFR 700.25(c)",
+      "quote": "Each retail package of a cosmetic product covered by this section, except aerosol products as defined in paragraph (b) of this section, is required to bear a statement that is prominently placed so that consumers are alerted to the specific tamper-resistant feature of the package.",
+      "type": "rule",
+      "plain": "Every covered retail package except an aerosol carries a prominent statement telling consumers about its specific tamper-resistant feature. The statement is placed so that it is still there if the feature is breached or missing (so not printed on the seal itself, statement_on_the_seal_fails), and when the feature uses an identifying characteristic, the statement names it. The statement goes on every package 700.25(b) requires to be tamper-resistant and on any covered package that carries a tamper-resistant feature anyway; a covered product the public cannot reach while it is held for sale and that has no feature has nothing to announce (D14).",
+      "pair": {
+        "must": "A covered, non-aerosol package with a prominent statement that survives a breach, and names any identifying characteristic, must be releasable; so must a covered package the public cannot reach while it is held for sale and that carries no tamper-resistant feature, and a package FDA has exempted.",
+        "must_not": "A covered, non-aerosol package that is accessible to the public while held for sale, or that carries a tamper-resistant feature, is never released without the statement, with a statement that a breach would remove, or with a statement that does not name the identifying characteristic used, unless FDA granted an exemption."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_25_c_must",
+        "must_not": "GmpRules.Part700.r700_25_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_25_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part700.statement_on_the_seal_fails",
+          "GmpRules.Part700.behind_the_counter_no_feature_no_statement",
+          "GmpRules.Part700.feature_needs_statement_behind_counter"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "700.25(c)",
+      "version": "v3",
+      "content_hash": "e06684377acb",
+      "url": "https://provengmp.org/rules/700/25#700.25(c)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.25(d)",
+      "citation": "21 CFR 700.25(d)",
+      "quote": "A request for an exemption is required to be submitted in the form of a citizen petition under § 10.30 of this chapter",
+      "type": "rule",
+      "plain": "A firm that asks FDA for an exemption from the packaging or labeling requirement files a citizen petition (21 CFR 10.30) containing all four items: (1) the product's name, (2) why compliance is unnecessary or cannot be achieved, (3) the alternative steps available or already taken against malicious adulteration, and (4) other information justifying the exemption. A petition missing any item is never filed (petition_needs_all_four). Until FDA grants it, the product follows 700.25(b) and (c).",
+      "pair": {
+        "must": "A citizen petition with all four items must be fileable.",
+        "must_not": "An exemption request is never filed except as a citizen petition with all four items."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_25_d_must",
+        "must_not": "GmpRules.Part700.r700_25_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_25_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part700.petition_needs_all_four"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "700.25(d)",
+      "version": "v1",
+      "content_hash": "60860a5971bd",
+      "url": "https://provengmp.org/rules/700/25#700.25(d)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.25(e)",
+      "citation": "21 CFR 700.25(e)",
+      "quote": "Cosmetic products covered by this section are required to comply with the requirements of this section on the dates listed below except to the extent that a product's manufacturer or packer has obtained an exemption from a packaging or labeling requirement.",
+      "type": "scope",
+      "plain": "The packaging and labeling requirements took effect in 1983 and 1984. All of those dates are long past, so the section applies in full to every covered product today, except where FDA granted an exemption.",
+      "status": "machine_checked",
+      "key": "700.25(e)",
+      "version": "v1",
+      "content_hash": "294091e2ecaa",
+      "url": "https://provengmp.org/rules/700/25#700.25(e)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

@@ -1,0 +1,129 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.145",
+  "citation": "21 CFR 117.145",
+  "heading": "Monitoring",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/145",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.145",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "As appropriate to the nature of the preventive control and its role in the facility's food safety system:",
+    "(a) Written procedures. You must establish and implement written procedures, including the frequency with which they are to be performed, for monitoring the preventive control; and",
+    "(b) Monitoring. You must monitor the preventive controls with adequate frequency to provide assurance that they are consistently performed.",
+    "(c) Records. (1) Requirement to document monitoring. You must document the monitoring of preventive controls in accordance with this section in records that are subject to verification in accordance with § 117.155(a)(2) and records review in accordance with § 117.165(a)(4)(i).",
+    "(2) Exception records. (i) Records of refrigeration temperature during storage of food that requires time/temperature control to significantly minimize or prevent the growth of, or toxin production by, pathogens may be affirmative records demonstrating temperature is controlled or exception records demonstrating loss of temperature control.",
+    "(ii) Exception records may be adequate in circumstances other than monitoring of refrigeration temperature."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.Management"
+  ],
+  "requirements": [
+    {
+      "id": "117.145(a)",
+      "citation": "21 CFR 117.145(a)",
+      "quote": "You must establish and implement written procedures, including the frequency with which they are to be performed, for monitoring the preventive control; and",
+      "type": "rule",
+      "plain": "Every preventive control that 117.140 subjects to monitoring has a written monitoring procedure that states how often the monitoring is done, and the facility carries it out. (The opening words of 117.145, \"as appropriate to the nature of the preventive control\", are handled in 117.140(a): a control left without monitoring carries the PCQI's written reason.)",
+      "pair": {
+        "must": "A preventive control with a written, implemented monitoring procedure that states its frequency must be able to be relied on.",
+        "must_not": "No preventive control that is subject to monitoring is ever relied on without a written, implemented monitoring procedure that states how often it is done."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_145_a_must",
+        "must_not": "GmpRules.Part117.Management.r117_145_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_145_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.145(a)",
+      "version": "v1",
+      "content_hash": "7f133e538bce",
+      "url": "https://provengmp.org/rules/117/145#117.145(a)"
+    },
+    {
+      "id": "117.145(b)",
+      "citation": "21 CFR 117.145(b)",
+      "quote": "You must monitor the preventive controls with adequate frequency to provide assurance that they are consistently performed.",
+      "type": "judgment",
+      "plain": "Monitoring is frequent enough to show that the control is performed every time, not just sometimes. How often is enough is a judgment. For a process control on a continuous line, the strict reading taken here (D0) is continuous monitoring or a check on every batch.",
+      "decider": "The preventive controls qualified individual (PCQI)",
+      "evidence": [
+        "How fast the controlled parameter can drift, and how much food is made between checks",
+        "Monitoring history, including how often readings come near the limit",
+        "How much food would be affected if the control failed just after a check"
+      ],
+      "settles_into": {
+        "firm_decides": "For each monitored preventive control, how often it is monitored (or that it is monitored continuously).",
+        "hard_rule": "{preventive control} is monitored at least every {interval or batch}, and a missed check is handled as a deviation under 117.150.",
+        "signals": [
+          "control failures found between checks",
+          "a large amount of affected food at each corrective action",
+          "missed or late checks"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "frequency",
+          "text": "Set the interval so that the food made between two checks is an amount the firm is willing to hold and evaluate if the second check fails."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.145(b)",
+      "version": "v1",
+      "content_hash": "2553c5b8a1b0",
+      "url": "https://provengmp.org/rules/117/145#117.145(b)"
+    },
+    {
+      "id": "117.145(c)(1)",
+      "citation": "21 CFR 117.145(c)(1)",
+      "quote": "You must document the monitoring of preventive controls in accordance with this section in records that are subject to verification in accordance with § 117.155(a)(2) and records review in accordance with § 117.165(a)(4)(i).",
+      "type": "rule",
+      "plain": "Every monitoring check is written in a record, with the date and time and the signature or initials of the person who did it (117.305). A check that was not recorded counts as not done. These records are then verified (117.155(a)(2)) and reviewed (117.165(a)(4)(i)). The baseline is an affirmative record of every check. The regulation's own allowance for refrigeration records (117.145(c)(2)(i)) stays in the rule (ProvenGMP baseline): for refrigerated storage of food that needs time and temperature control for safety, where the facility keeps exception records (a system that records every loss of temperature control), a check that found the temperature in control counts as done without an entry of its own. A check that found a loss of control is always recorded, dated and signed. The regulation also says exception records may be adequate for other monitoring (117.145(c)(2)(ii)); that route is the regulation's own, so it is part of the rule with no change control (ProvenGMP baseline). The strict reading of 'may be adequate' (D0): the food safety plan, prepared or overseen by the preventive controls qualified individual, shows in writing why exception records are adequate for that monitoring; without that showing, every check needs its own entry (other_exception_route_counts, no_exception_route_elsewhere).",
+      "pair": {
+        "must": "A monitoring check recorded with its date and the initials of the person who did it, or an in-control check under exception records (refrigerated storage, or other monitoring the food safety plan shows exception records are adequate for), must be able to count as done.",
+        "must_not": "No monitoring check ever counts as done unless it is recorded, dated, and signed or initialed, except an in-control check under exception records for refrigerated storage, or for other monitoring the food safety plan shows in writing exception records are adequate for."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.Management.r117_145_c1_must",
+        "must_not": "GmpRules.Part117.Management.r117_145_c1_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.Management.r117_145_c1_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Management.refrigeration_exception_route_counts",
+          "GmpRules.Part117.Management.other_exception_route_counts",
+          "GmpRules.Part117.Management.no_exception_route_elsewhere"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "A record with no entries cannot tell 'in control' apart from 'nobody checked'. Exception records hold up best where a device or alarm records every loss of control on its own."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.145(c)(1)",
+      "version": "v4",
+      "content_hash": "35b8703c0ff9",
+      "url": "https://provengmp.org/rules/117/145#117.145(c)(1)"
+    },
+    {
+      "id": "117.145(c)(2)",
+      "citation": "21 CFR 117.145(c)(2)",
+      "quote": "Records of refrigeration temperature during storage of food that requires time/temperature control to significantly minimize or prevent the growth of, or toxin production by, pathogens may be affirmative records demonstrating temperature is controlled or exception records demonstrating loss of temperature control.",
+      "type": "scope",
+      "plain": "For refrigerated storage of food that needs time and temperature control for safety, the regulation allows either kind of record: affirmative records showing the temperature was held, or exception records showing each loss of control. Both routes are the regulation's own and stay in the rule (ProvenGMP baseline). Exception records may also be adequate elsewhere (117.145(c)(2)(ii)); that route is part of 117.145(c)(1) too, with its condition (ProvenGMP baseline).",
+      "status": "machine_checked",
+      "key": "117.145(c)(2)",
+      "version": "v3",
+      "content_hash": "cf4f10c16370",
+      "url": "https://provengmp.org/rules/117/145#117.145(c)(2)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

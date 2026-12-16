@@ -1,0 +1,333 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.122",
+  "citation": "21 CFR 211.122",
+  "heading": "Materials examination and usage criteria",
+  "part": "211",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/211/122",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.122",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) There shall be written procedures describing in sufficient detail the receipt, identification, storage, handling, sampling, examination, and/or testing of labeling and packaging materials; such written procedures shall be followed. Labeling and packaging materials shall be representatively sampled, and examined or tested upon receipt and before use in packaging or labeling of a drug product.",
+    "(b) Any labeling or packaging materials meeting appropriate written specifications may be approved and released for use. Any labeling or packaging materials that do not meet such specifications shall be rejected to prevent their use in operations for which they are unsuitable.",
+    "(c) Records shall be maintained for each shipment received of each different labeling and packaging material indicating receipt, examination or testing, and whether accepted or rejected.",
+    "(d) Labels and other labeling materials for each different drug product, strength, dosage form, or quantity of contents shall be stored separately with suitable identification. Access to the storage area shall be limited to authorized personnel.",
+    "(e) Obsolete and outdated labels, labeling, and other packaging materials shall be destroyed.",
+    "(f) Use of gang-printed labeling for different drug products, or different strengths or net contents of the same drug product, is prohibited unless the labeling from gang-printed sheets is adequately differentiated by size, shape, or color.",
+    "(g) If cut labeling is used for immediate container labels, individual unit cartons, or multiunit cartons containing immediate containers that are not packaged in individual unit cartons, packaging and labeling operations shall include one of the following special control procedures:",
+    "(1) Dedication of labeling and packaging lines to each different strength of each different drug product;",
+    "(2) Use of appropriate electronic or electromechanical equipment to conduct a 100-percent examination for correct labeling during or after completion of finishing operations; or",
+    "(3) Use of visual inspection to conduct a 100-percent examination for correct labeling during or after completion of finishing operations for hand-applied labeling. Such examination shall be performed by one person and independently verified by a second person.",
+    "(4) Use of any automated technique, including differentiation by labeling size and shape, that physically prevents incorrect labeling from being processed by labeling and packaging equipment.",
+    "(h) Printing devices on, or associated with, manufacturing lines used to imprint labeling upon the drug product unit label or case shall be monitored to assure that all imprinting conforms to the print specified in the batch production record."
+  ],
+  "lean_modules": [
+    "GmpRules.Interlock",
+    "GmpRules.Part211.LotRelease",
+    "GmpRules.Part211.Personnel",
+    "GmpRules.Part211.S211_22",
+    "GmpRules.Part211.TwoPerson",
+    "GmpRules.Part211.Labeling"
+  ],
+  "requirements": [
+    {
+      "id": "211.122(a)-1",
+      "citation": "21 CFR 211.122(a)",
+      "quote": "There shall be written procedures describing in sufficient detail the receipt, identification, storage, handling, sampling, examination, and/or testing of labeling and packaging materials",
+      "type": "rule",
+      "plain": "Written procedures cover labels and packaging materials from receipt to examination or testing: receipt, identification, storage, handling, sampling, and examination or testing. If one is missing, the procedures do not take effect.",
+      "pair": {
+        "must": "The system must let procedures that cover every listed topic take effect.",
+        "must_not": "The procedures for labeling and packaging materials never take effect with a listed topic missing."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_122_a_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_122_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_122_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.122(a)-1",
+      "version": "v1",
+      "content_hash": "abb7ec8e70e2",
+      "url": "https://provengmp.org/rules/211/122#211.122(a)-1"
+    },
+    {
+      "id": "211.122(a)-2",
+      "citation": "21 CFR 211.122(a)",
+      "quote": "such written procedures shall be followed",
+      "type": "rule",
+      "plain": "The procedures for labeling and packaging materials are followed as written. A departure is not 'following' them: it starts the deviation procedure (follows the ProvenGMP baseline on 211.22(d)).",
+      "pair": {
+        "must": "Work done by its written procedure is carried out and logged as followed.",
+        "must_not": "No such work is done without a written procedure, nothing is both 'followed' and a deviation, and every departure starts the deviation procedure."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.S211_22.r211_22_d_must",
+        "must_not": "GmpRules.Part211.S211_22.r211_22_d_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.S211_22.r211_22_d_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.S211_22.followed_excludes_deviation",
+          "GmpRules.Part211.S211_22.departure_starts_deviation"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.122(a)-2",
+      "version": "v2",
+      "content_hash": "e48a7151f0a4",
+      "url": "https://provengmp.org/rules/211/122#211.122(a)-2"
+    },
+    {
+      "id": "211.122(a)-3",
+      "citation": "21 CFR 211.122(a)",
+      "quote": "Labeling and packaging materials shall be representatively sampled, and examined or tested upon receipt and before use in packaging or labeling of a drug product.",
+      "type": "rule",
+      "plain": "Every lot of labels and packaging materials is sampled and examined or tested before anyone uses it, and the quality control unit releases it. It follows the same release rule as components (211.84): for a label, the identity check is a comparison with the approved master label, word for word.",
+      "pair": {
+        "must": "Once a lot of labeling or packaging material meets every release condition, the quality control unit's release actually releases it for use.",
+        "must_not": "Labeling and packaging materials are never released for use before they are sampled and examined or tested."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_a_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_84_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_a_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.never_released_unless_ready"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.122(a)-3",
+      "version": "v4",
+      "content_hash": "b216c0cf3707",
+      "url": "https://provengmp.org/rules/211/122#211.122(a)-3"
+    },
+    {
+      "id": "211.122(b)",
+      "citation": "21 CFR 211.122(b)",
+      "quote": "Any labeling or packaging materials meeting appropriate written specifications may be approved and released for use. Any labeling or packaging materials that do not meet such specifications shall be rejected to prevent their use in operations for which they are unsuitable.",
+      "type": "rule",
+      "plain": "Labels and packaging materials that meet their written specifications may be released. Any that do not are rejected, and they are not left waiting in storage where somebody could pick them up.",
+      "pair": {
+        "must": "A failing lot of labeling or packaging material in quarantine is rejected when the quality control unit rejects it.",
+        "must_not": "A lot that does not meet its specifications is never released for use."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.LotRelease.r211_84_e_must",
+        "must_not": "GmpRules.Part211.LotRelease.r211_84_e_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.LotRelease.r211_84_e_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.LotRelease.r211_84_a_must",
+          "GmpRules.Part211.LotRelease.r211_22_a_mustNot"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.122(b)",
+      "version": "v2",
+      "content_hash": "243a6be0779a",
+      "url": "https://provengmp.org/rules/211/122#211.122(b)"
+    },
+    {
+      "id": "211.122(c)",
+      "citation": "21 CFR 211.122(c)",
+      "quote": "Records shall be maintained for each shipment received of each different labeling and packaging material indicating receipt, examination or testing, and whether accepted or rejected.",
+      "type": "rule",
+      "plain": "Every shipment of every labeling or packaging material has its own record showing that it arrived, how it was examined or tested, and whether it was accepted or rejected. The strict reading taken here (D0) is that the record is complete before the shipment is used.",
+      "pair": {
+        "must": "The system must let a shipment with a complete record, and an acceptance, be used.",
+        "must_not": "A shipment is never used while its record is missing the receipt, the examination or testing, or the decision, and a shipment whose recorded decision is 'rejected' is never used."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_122_c_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_122_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_122_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Labeling.rejected_shipment_not_used"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.122(c)",
+      "version": "v2",
+      "content_hash": "5fe43d624575",
+      "url": "https://provengmp.org/rules/211/122#211.122(c)"
+    },
+    {
+      "id": "211.122(d)-1",
+      "citation": "21 CFR 211.122(d)",
+      "quote": "Labels and other labeling materials for each different drug product, strength, dosage form, or quantity of contents shall be stored separately with suitable identification.",
+      "type": "rule",
+      "plain": "Each storage place holds one kind of label only: one product, one strength, one dosage form, one quantity. Two kinds never share a shelf position, a bin, or a drawer, and each place carries suitable identification of what it holds. Labeling is issued only from a place that is both separate and identified.",
+      "pair": {
+        "must": "The system must let an empty storage place take any one kind of label, and let labeling be issued from a separate, identified place.",
+        "must_not": "No storage place ever holds two different kinds of label, and labeling is never issued from a place that is not suitably identified."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.onePerPlace_must",
+        "must_not": "GmpRules.Part211.Labeling.onePerPlace_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.onePerPlace_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Labeling.r211_122_d_ident_must",
+          "GmpRules.Part211.Labeling.r211_122_d_ident_mustNot",
+          "GmpRules.Part211.Labeling.r211_122_d_ident_doNothingFails"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.122(d)-1",
+      "version": "v2",
+      "content_hash": "794d7d0405b0",
+      "url": "https://provengmp.org/rules/211/122#211.122(d)-1"
+    },
+    {
+      "id": "211.122(d)-2",
+      "citation": "21 CFR 211.122(d)",
+      "quote": "Access to the storage area shall be limited to authorized personnel.",
+      "type": "rule",
+      "plain": "Only people who have been authorized enter the label storage area. The text does not say who authorizes them. The model uses the same rule as other limited-access areas (211.28(c)): a supervisor does.",
+      "pair": {
+        "must": "The system must let a person a supervisor has authorized enter the label storage area.",
+        "must_not": "Nobody enters the label storage area without a supervisor's authorization."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Personnel.r211_28_c_must",
+        "must_not": "GmpRules.Part211.Personnel.r211_28_c_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Personnel.r211_28_c_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Personnel.r211_28_c_only_supervisor"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.122(d)-2",
+      "version": "v1",
+      "content_hash": "0f2c8c6d478f",
+      "url": "https://provengmp.org/rules/211/122#211.122(d)-2"
+    },
+    {
+      "id": "211.122(e)",
+      "citation": "21 CFR 211.122(e)",
+      "quote": "Obsolete and outdated labels, labeling, and other packaging materials shall be destroyed.",
+      "type": "rule",
+      "plain": "When a label or packaging material is replaced by a new version or goes out of date, it is never used again, and it is destroyed. Marking it 'obsolete' and keeping it does not meet the rule.",
+      "pair": {
+        "must": "Obsolete and outdated labeling must be destroyed.",
+        "must_not": "Obsolete or outdated labeling is never put on product."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.destroyLabels_must",
+        "must_not": "GmpRules.Part211.Labeling.destroyLabels_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.destroyLabels_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.122(e)",
+      "version": "v2",
+      "content_hash": "9d23e3e46bce",
+      "url": "https://provengmp.org/rules/211/122#211.122(e)"
+    },
+    {
+      "id": "211.122(f)",
+      "citation": "21 CFR 211.122(f)",
+      "quote": "Use of gang-printed labeling for different drug products, or different strengths or net contents of the same drug product, is prohibited unless the labeling from gang-printed sheets is adequately differentiated by size, shape, or color.",
+      "type": "rule",
+      "plain": "Gang printing puts several labels on one sheet, to be cut apart later. A sheet never carries labels for different products, strengths, or net contents unless the labels on it are adequately differentiated by size, shape, or color. That exception is the regulation's own, so it is part of the rule and needs no change control (ProvenGMP baseline; differentiated_sheet_allowed). The strict reading of 'adequately' (D0): the quality control unit approves the differentiation for each sheet design, against written criteria, before the sheet is used.",
+      "pair": {
+        "must": "The system must let a sheet that carries only one kind of label, or labels the quality control unit approved as adequately differentiated by size, shape, or color, be used.",
+        "must_not": "A sheet that carries labels for different products, strengths, or net contents is never used unless they are adequately differentiated by size, shape, or color."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_122_f_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_122_f_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_122_f_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Labeling.differentiated_sheet_allowed"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Judge the difference on printed samples under the line's real lighting, not on screen. A difference that looked clear in design can fail on the floor, where one cut label landing in the wrong stack goes unnoticed; a 100 percent electronic check of labels from a gang-printed sheet catches that."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "211.122(f)",
+      "version": "v3",
+      "content_hash": "3d74ae4c39ba",
+      "url": "https://provengmp.org/rules/211/122#211.122(f)"
+    },
+    {
+      "id": "211.122(g)-1",
+      "citation": "21 CFR 211.122(g)(1)-(4)",
+      "quote": "If cut labeling is used for immediate container labels, individual unit cartons, or multiunit cartons containing immediate containers that are not packaged in individual unit cartons, packaging and labeling operations shall include one of the following special control procedures:",
+      "type": "rule",
+      "plain": "Labels that arrive already cut apart are easy to mix up. A run that uses them has at least one of four controls: a line used only for that product and strength; a 100 percent electronic check; a 100 percent visual check, for labels put on by hand; or a device that physically stops a wrong label. 'One hundred percent' means every label; checking 99 of every 100 does not count.",
+      "pair": {
+        "must": "The system must let cut labeling be used when one of the four controls is in working order.",
+        "must_not": "Cut labeling is never put on product without one of the four special controls in working order."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_122_g_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_122_g_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_122_g_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.Labeling.ninety_nine_is_not_all"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.122(g)-1",
+      "version": "v2",
+      "content_hash": "b2c66ce75b7a",
+      "url": "https://provengmp.org/rules/211/122#211.122(g)-1"
+    },
+    {
+      "id": "211.122(g)-2",
+      "citation": "21 CFR 211.122(g)(3)",
+      "quote": "Such examination shall be performed by one person and independently verified by a second person.",
+      "type": "rule",
+      "plain": "When people check the labels by eye, one person examines them and a different person verifies the check. One person alone is not enough, and a machine does not stand in for either person here: 211.68(c) lets automated equipment replace one of two people only in the sections it names, and 211.122(g)(3) is not one of them.",
+      "pair": {
+        "must": "The system must accept a visual check done by one person and verified by another.",
+        "must_not": "A visual check is never accepted when nobody verified it, when the same person verified it, or when a machine took the place of either person."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.TwoPerson.twoPeople_must",
+        "must_not": "GmpRules.Part211.TwoPerson.twoPeople_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.TwoPerson.twoPeople_doNothingFails",
+        "extra": [
+          "GmpRules.Part211.TwoPerson.machine_is_not_a_second_person",
+          "GmpRules.Part211.Labeling.visual_check_needs_two",
+          "GmpRules.Part211.Labeling.visual_check_no_machine"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.122(g)-2",
+      "version": "v2",
+      "content_hash": "5a607e215807",
+      "url": "https://provengmp.org/rules/211/122#211.122(g)-2"
+    },
+    {
+      "id": "211.122(h)",
+      "citation": "21 CFR 211.122(h)",
+      "quote": "Printing devices on, or associated with, manufacturing lines used to imprint labeling upon the drug product unit label or case shall be monitored to assure that all imprinting conforms to the print specified in the batch production record.",
+      "type": "rule",
+      "plain": "When a machine on the line prints a lot number or expiry date, someone or something watches it for the whole run and compares the print with the batch record. If the print is wrong, or nobody is monitoring it, the line stops.",
+      "pair": {
+        "must": "The system must let the line run while the printing is monitored and matches the batch record.",
+        "must_not": "The line is never running while its printing device is not monitored or its print does not match the batch record."
+      },
+      "lean": {
+        "must": "GmpRules.Part211.Labeling.r211_122_h_must",
+        "must_not": "GmpRules.Part211.Labeling.r211_122_h_mustNot",
+        "do_nothing_fails": "GmpRules.Part211.Labeling.r211_122_h_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "211.122(h)",
+      "version": "v1",
+      "content_hash": "fe239b4d6bf0",
+      "url": "https://provengmp.org/rules/211/122#211.122(h)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

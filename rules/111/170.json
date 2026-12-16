@@ -1,0 +1,50 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.170",
+  "citation": "21 CFR 111.170",
+  "heading": "What requirements apply to rejected components, packaging, and labels, and to rejected products that are received for packaging or labeling as a dietary supplement?",
+  "part": "111",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/111/170",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.170",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must clearly identify, hold, and control under a quarantine system for appropriate disposition any component, packaging, and label, and any product that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier), that is rejected and unsuitable for use in manufacturing, packaging, or labeling operations."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartG"
+  ],
+  "requirements": [
+    {
+      "id": "111.170",
+      "citation": "21 CFR 111.170",
+      "quote": "You must clearly identify, hold, and control under a quarantine system for appropriate disposition any component, packaging, and label, and any product that you receive for packaging or labeling as a dietary supplement (and for distribution rather than for return to the supplier), that is rejected and unsuitable for use in manufacturing, packaging, or labeling operations.",
+      "type": "rule",
+      "plain": "Rejected material is marked and held in quarantine until quality control personnel decide what happens to it. It leaves only for that purpose, and a rejected lot never becomes a released lot.",
+      "pair": {
+        "must": "The system must let a marked, quarantined lot with a decision leave for its disposition.",
+        "must_not": "Rejected material never leaves unmarked, from outside quarantine, or without that decision."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.r111_170_must",
+        "must_not": "GmpRules.Part111.SubpartG.r111_170_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.r111_170_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartG.rejected_stays"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.170",
+      "version": "v2",
+      "content_hash": "f468d6f9ef4f",
+      "url": "https://provengmp.org/rules/111/170#111.170"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

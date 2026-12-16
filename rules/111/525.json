@@ -1,0 +1,52 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.525",
+  "citation": "21 CFR 111.525",
+  "heading": "What requirements apply to a returned dietary supplement that quality control personnel approve for reprocessing?",
+  "part": "111",
+  "subpart": "N",
+  "url": "https://provengmp.org/rules/111/525",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.525",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must ensure that any returned dietary supplements that are reprocessed meet all product specifications established in accordance with § 111.70(e); and",
+    "(b) Quality control personnel must approve or reject the release for distribution of any returned dietary supplement that is reprocessed."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartN"
+  ],
+  "requirements": [
+    {
+      "id": "111.525",
+      "citation": "21 CFR 111.525(a)-(b)",
+      "quote": "You must ensure that any returned dietary supplements that are reprocessed meet all product specifications established in accordance with § 111.70(e); and (b) Quality control personnel must approve or reject the release for distribution of any returned dietary supplement that is reprocessed.",
+      "type": "rule",
+      "plain": "A return that was reprocessed has to meet every product specification, and quality control personnel approve it again before it is sold. Approval to reprocess is not approval to sell. It is never released while any investigation on it is open (follows the ProvenGMP baseline: any open investigation blocks release by quality control personnel).",
+      "pair": {
+        "must": "The system must let a reprocessed return that meets every specification and was released go back on sale.",
+        "must_not": "A reprocessed return never goes back on sale when it fails a specification, was not released, or has an investigation still open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartN.r111_520_must",
+        "must_not": "GmpRules.Part111.SubpartN.r111_520_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartN.r111_520_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartN.reprocessed_must_meet_specs",
+          "GmpRules.Part111.SubpartN.open_investigation_blocks_restock"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.525",
+      "version": "v3",
+      "content_hash": "c63d612ff053",
+      "url": "https://provengmp.org/rules/111/525#111.525"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

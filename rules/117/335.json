@@ -1,0 +1,86 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.335",
+  "citation": "21 CFR 117.335",
+  "heading": "Special requirements applicable to a written assurance",
+  "part": "117",
+  "subpart": "F",
+  "url": "https://provengmp.org/rules/117/335",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.335",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Any written assurance required by this part must contain the following elements:",
+    "(1) Effective date;",
+    "(2) Printed names and signatures of authorized officials;",
+    "(3) The applicable assurance under:",
+    "(i) Section 117.136(a)(2);",
+    "(ii) Section 117.136(a)(3);",
+    "(iii) Section 117.136(a)(4);",
+    "(iv) Section 117.430(c)(2);",
+    "(v) Section 117.430(d)(2); or",
+    "(vi) Section 117.430(e)(2);",
+    "(b) A written assurance required under § 117.136(a)(2), (3), or (4) must include:",
+    "(1) Acknowledgement that the facility that provides the written assurance assumes legal responsibility to act consistently with the assurance and document its actions taken to satisfy the written assurance; and",
+    "(2) Provision that if the assurance is terminated in writing by either entity, responsibility for compliance with the applicable provisions of this part reverts to the manufacturer/processor as of the date of termination."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartF"
+  ],
+  "requirements": [
+    {
+      "id": "117.335(a)",
+      "citation": "21 CFR 117.335(a)",
+      "quote": "Any written assurance required by this part must contain the following elements:",
+      "type": "rule",
+      "plain": "Every written assurance Part 117 requires (under 117.136(a)(2), (3), or (4), or 117.430(c)(2), (d)(2), or (e)(2)) contains its effective date, the printed names and signatures of authorized officials, and the assurance itself as the applicable section words it. A written assurance missing any of these is not relied on.",
+      "pair": {
+        "must": "An assurance with its effective date, the officials' printed names and signatures, and the applicable assurance must be able to be relied on.",
+        "must_not": "No written assurance is ever relied on without its effective date, the printed names and signatures of authorized officials, and the applicable assurance."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartF.r117_335_must",
+        "must_not": "GmpRules.Part117.SubpartF.r117_335_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartF.r117_335_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.335(a)",
+      "version": "v1",
+      "content_hash": "9627780b714d",
+      "url": "https://provengmp.org/rules/117/335#117.335(a)"
+    },
+    {
+      "id": "117.335(b)",
+      "citation": "21 CFR 117.335(b)",
+      "quote": "A written assurance required under § 117.136(a)(2), (3), or (4) must include:",
+      "type": "rule",
+      "plain": "An assurance given under 117.136(a)(2), (3), or (4) also includes the giver's acknowledgement that it takes on legal responsibility to act consistently with the assurance and to document what it does (117.137), and a provision that if either side ends the assurance in writing, responsibility for compliance goes back to the manufacturer/processor on the date it ends.",
+      "pair": {
+        "must": "A 117.136 assurance that includes the acknowledgement of legal responsibility and the termination provision must be able to be relied on.",
+        "must_not": "No 117.136 assurance is ever relied on without the giver's acknowledgement of legal responsibility and the provision that responsibility reverts to the manufacturer/processor on written termination."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartF.r117_335_must",
+        "must_not": "GmpRules.Part117.SubpartF.r117_335_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartF.r117_335_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "other",
+          "text": "When an assurance is terminated, stop the shipments that rely on it the same day; from that date the manufacturer/processor must control the hazard itself (117.135)."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.335(b)",
+      "version": "v1",
+      "content_hash": "79f1380d9288",
+      "url": "https://provengmp.org/rules/117/335#117.335(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

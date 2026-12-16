@@ -1,0 +1,200 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.206",
+  "citation": "21 CFR 117.206",
+  "heading": "Modified requirements that apply to a facility solely engaged in the storage of unexposed packaged food",
+  "part": "117",
+  "subpart": "D",
+  "url": "https://provengmp.org/rules/117/206",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.206",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) If a facility that is solely engaged in the storage of unexposed packaged food stores any such refrigerated packaged food that requires time/temperature control to significantly minimize or prevent the growth of, or toxin production by pathogens, the facility must conduct the following activities as appropriate to ensure the effectiveness of the temperature controls:",
+    "(1) Establish and implement temperature controls adequate to significantly minimize or prevent the growth of, or toxin production by, pathogens;",
+    "(2) Monitor the temperature controls with adequate frequency to provide assurance that the temperature controls are consistently performed;",
+    "(3) If there is a loss of temperature control that may impact the safety of such refrigerated packaged food, take appropriate corrective actions to:",
+    "(i) Correct the problem and reduce the likelihood that the problem will recur;",
+    "(ii) Evaluate all affected food for safety; and",
+    "(iii) Prevent the food from entering commerce, if you cannot ensure the affected food is not adulterated under section 402 of the Federal Food, Drug, and Cosmetic Act;",
+    "(4) Verify that temperature controls are consistently implemented by:",
+    "(i) Calibrating temperature monitoring and recording devices (or checking them for accuracy);",
+    "(ii) Reviewing records of calibration within a reasonable time after the records are created; and",
+    "(iii) Reviewing records of monitoring and corrective actions taken to correct a problem with the control of temperature within 7 working days after the records are created or within a reasonable timeframe, provided that the preventive controls qualified individual prepares (or oversees the preparation of) a written justification for a timeframe that exceeds 7 working days;",
+    "(5) Establish and maintain the following records:",
+    "(i) Records (whether affirmative records demonstrating temperature is controlled or exception records demonstrating loss of temperature control) documenting the monitoring of temperature controls for any such refrigerated packaged food;",
+    "(ii) Records of corrective actions taken when there is a loss of temperature control that may impact the safety of any such refrigerated packaged food; and",
+    "(iii) Records documenting verification activities.",
+    "(b) The records that a facility must establish and maintain under paragraph (a)(5) of this section are subject to the requirements of subpart F of this part."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartD",
+    "GmpRules.Part117.Verification"
+  ],
+  "requirements": [
+    {
+      "id": "117.206(a)",
+      "citation": "21 CFR 117.206(a)",
+      "quote": "If a facility that is solely engaged in the storage of unexposed packaged food stores any such refrigerated packaged food that requires time/temperature control to significantly minimize or prevent the growth of, or toxin production by pathogens, the facility must conduct the following activities as appropriate to ensure the effectiveness of the temperature controls:",
+      "type": "rule",
+      "plain": "A warehouse that only stores unexposed packaged food, and holds refrigerated packaged food that needs time and temperature control for safety, carries out five activities for those temperature controls: it establishes and implements them, monitors them, takes corrective action when control is lost, verifies them, and keeps records. The regulation says \"as appropriate\"; the strict reading taken here (D0) is that all five apply to every such warehouse, and \"as appropriate\" shapes how each is done.",
+      "pair": {
+        "must": "A warehouse with temperature controls, monitoring, corrective action, verification, and records in place must be able to store such food.",
+        "must_not": "No warehouse ever stores refrigerated packaged food that needs temperature control for safety without all five: controls, monitoring, corrective action, verification, and records."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_206_a_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_206_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_206_a_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.206(a)",
+      "version": "v1",
+      "content_hash": "c1bf352b61a9",
+      "url": "https://provengmp.org/rules/117/206#117.206(a)"
+    },
+    {
+      "id": "117.206(a)(1)",
+      "citation": "21 CFR 117.206(a)(1)",
+      "quote": "Establish and implement temperature controls adequate to significantly minimize or prevent the growth of, or toxin production by, pathogens;",
+      "type": "judgment",
+      "plain": "The temperature controls keep the food cold enough to significantly minimize or prevent pathogen growth or toxin production. What temperature is adequate for each food is a judgment. Following the ProvenGMP baseline on food's decider (D12), it is made by the supervisory personnel the warehouse assigns responsibility for compliance under 117.4(c): a warehouse under 117.206 has no food safety plan, so the plan's PCQI is not the decider.",
+      "decider": "The supervisory personnel assigned responsibility for compliance under 117.4(c) (D12), on the food owner's storage instructions",
+      "evidence": [
+        "The storage temperature on the label or in the owner's instructions",
+        "Published limits for the food (for example the FDA Food Code's 41 °F (5 °C) for refrigerated foods that need temperature control)",
+        "Temperature mapping of each cold room"
+      ],
+      "settles_into": {
+        "firm_decides": "For each cold room and each kind of food, the maximum (and where it matters, minimum) storage temperature.",
+        "hard_rule": "{food} is stored only in a room held at or below {maximum temperature}, as shown by {the monitoring device}.",
+        "signals": [
+          "readings drifting toward the limit",
+          "warm spots found by temperature mapping"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.206(a)(1)",
+      "version": "v3",
+      "content_hash": "13283371a5f1",
+      "url": "https://provengmp.org/rules/117/206#117.206(a)(1)"
+    },
+    {
+      "id": "117.206(a)(2)",
+      "citation": "21 CFR 117.206(a)(2)",
+      "quote": "Monitor the temperature controls with adequate frequency to provide assurance that the temperature controls are consistently performed;",
+      "type": "judgment",
+      "plain": "Temperatures are monitored often enough to show that the controls hold all the time. The strict reading taken here (D0): continuous recording with an alarm, or checks frequent enough that a loss of control is caught before the food could be harmed. Following the ProvenGMP baseline on food's decider (D12), the frequency is decided by the supervisory personnel the warehouse assigns responsibility for compliance under 117.4(c), since a 117.206 warehouse has no food safety plan.",
+      "decider": "The supervisory personnel assigned responsibility for compliance under 117.4(c) (D12)",
+      "evidence": [
+        "How fast the room warms when the cooling fails",
+        "How long the food can be above its limit before safety is affected"
+      ],
+      "settles_into": {
+        "firm_decides": "How each cold room is monitored (continuous recorder with alarm, or manual checks) and how often.",
+        "hard_rule": "Each cold room is monitored {continuously with an alarm at limit, or at least every interval}, and a missed check is a deviation.",
+        "signals": [
+          "losses of control found long after they began",
+          "missing readings"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.206(a)(2)",
+      "version": "v3",
+      "content_hash": "9901e1a679b8",
+      "url": "https://provengmp.org/rules/117/206#117.206(a)(2)"
+    },
+    {
+      "id": "117.206(a)(3)",
+      "citation": "21 CFR 117.206(a)(3)",
+      "quote": "If there is a loss of temperature control that may impact the safety of such refrigerated packaged food, take appropriate corrective actions to:",
+      "type": "rule",
+      "plain": "After a loss of temperature control that may affect the food's safety, the warehouse corrects the problem and makes it less likely to happen again, evaluates all affected food for safety, and keeps the food out of commerce unless it can make sure it is not adulterated. The strict reading taken here (D0): the affected food is held from the moment the loss is found.",
+      "pair": {
+        "must": "Food from a loss of temperature control, once the problem is corrected and the food is evaluated and shown not adulterated, must be able to enter commerce.",
+        "must_not": "No food from a loss of temperature control that may affect its safety ever enters commerce until the problem is corrected and made less likely to recur, and the food is evaluated and shown not adulterated."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_206_a3_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_206_a3_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_206_a3_doNothingFails"
+      },
+      "feedback_loop": {
+        "loop": "quality_feedback",
+        "role": "decide",
+        "related": [
+          "117.150(a)(2)-hold",
+          "117.206(a)(5)"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.206(a)(3)",
+      "version": "v1",
+      "content_hash": "c3fb6e326903",
+      "url": "https://provengmp.org/rules/117/206#117.206(a)(3)"
+    },
+    {
+      "id": "117.206(a)(4)",
+      "citation": "21 CFR 117.206(a)(4)",
+      "quote": "Verify that temperature controls are consistently implemented by:",
+      "type": "rule",
+      "plain": "The warehouse verifies its temperature controls by calibrating its temperature monitoring and recording devices (or checking their accuracy), reviewing calibration records within a reasonable time, and reviewing monitoring and corrective action records within 7 working days after they are made, or within a longer time a PCQI justified in writing (the same limit as 117.165(a)(4)(i)).",
+      "pair": {
+        "must": "A warehouse whose devices are calibrated and whose records are reviewed on time must be able to rely on its temperature controls.",
+        "must_not": "No warehouse ever relies on its temperature controls without calibrated devices, reviewed calibration records, and monitoring and corrective action records reviewed within 7 working days or the justified longer time."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_206_a4_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_206_a4_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_206_a4_doNothingFails",
+        "extra": [
+          "GmpRules.Part117.Verification.eighth_working_day_is_late"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.206(a)(4)",
+      "version": "v1",
+      "content_hash": "41a728c1387b",
+      "url": "https://provengmp.org/rules/117/206#117.206(a)(4)"
+    },
+    {
+      "id": "117.206(a)(5)",
+      "citation": "21 CFR 117.206(a)(5)",
+      "quote": "Establish and maintain the following records:",
+      "type": "rule",
+      "plain": "The warehouse keeps: monitoring records of the temperature controls for such food (affirmative records showing the temperature held, or exception records showing each loss of control; both are the regulation's own routes, D9); records of corrective actions after each loss of control that may affect safety; and records of verification activities.",
+      "pair": {
+        "must": "A warehouse with monitoring, corrective action, and verification records must be able to count its controls as documented.",
+        "must_not": "No warehouse's temperature controls ever count as documented without monitoring records (affirmative or exception), corrective action records, and verification records."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartD.r117_206_a5_must",
+        "must_not": "GmpRules.Part117.SubpartD.r117_206_a5_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartD.r117_206_a5_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "117.206(a)(5)",
+      "version": "v1",
+      "content_hash": "7d029559033d",
+      "url": "https://provengmp.org/rules/117/206#117.206(a)(5)"
+    },
+    {
+      "id": "117.206(b)",
+      "citation": "21 CFR 117.206(b)",
+      "quote": "The records that a facility must establish and maintain under paragraph (a)(5) of this section are subject to the requirements of subpart F of this part.",
+      "type": "scope",
+      "plain": "These records follow the record rules of Subpart F, including their contents (117.305) and retention (117.315).",
+      "status": "machine_checked",
+      "key": "117.206(b)",
+      "version": "v1",
+      "content_hash": "f895b88ef786",
+      "url": "https://provengmp.org/rules/117/206#117.206(b)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

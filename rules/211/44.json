@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 211.44",
+  "citation": "21 CFR 211.44",
+  "heading": "Lighting",
+  "part": "211",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/211/44",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-211.44",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "Adequate lighting shall be provided in all areas."
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "211.44",
+      "citation": "21 CFR 211.44",
+      "quote": "Adequate lighting shall be provided in all areas.",
+      "type": "judgment",
+      "plain": "Every area has enough light for the work done there: reading labels, seeing dirt, and inspecting product. 'All areas' includes warehouses, sampling rooms, and corridors, not only production rooms.",
+      "decider": "Quality control unit, with the owner of the area",
+      "evidence": [
+        "The most demanding visual task in each area (for example, reading a small lot number or inspecting a vial)",
+        "Light-level measurements against the level the firm has set for that task",
+        "Burned-out lights found on walk-throughs, and how quickly they are replaced"
+      ],
+      "settles_into": {
+        "firm_decides": "For each kind of area and its most demanding visual task, the minimum light level, how often it is measured, and how fast a failed light is fixed.",
+        "hard_rule": "No {visual task} is performed in {area} where the measured light is below {minimum level}, and a failed light is replaced within {time}.",
+        "signals": [
+          "label or inspection errors in poorly lit places",
+          "measurements below the minimum",
+          "lights left out longer than allowed"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "211.44",
+      "version": "v2",
+      "content_hash": "41ebc7e8dafa",
+      "url": "https://provengmp.org/rules/211/44#211.44"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

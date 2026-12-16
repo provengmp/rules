@@ -1,0 +1,160 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 11.30",
+  "citation": "21 CFR 11.30",
+  "heading": "Controls for open systems",
+  "part": "11",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/11/30",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-11/title-21/section-11.30",
+  "source_as_of": "2026-12-11",
+  "regulation_text": [
+    "Persons who use open systems to create, modify, maintain, or transmit electronic records shall employ procedures and controls designed to ensure the authenticity, integrity, and, as appropriate, the confidentiality of electronic records from the point of their creation to the point of their receipt. Such procedures and controls shall include those identified in § 11.10, as appropriate, and additional measures such as document encryption and use of appropriate digital signature standards to ensure, as necessary under the circumstances, record authenticity, integrity, and confidentiality."
+  ],
+  "lean_modules": [
+    "GmpRules.Vocab11",
+    "GmpRules.Part11.S11_30"
+  ],
+  "requirements": [
+    {
+      "id": "11.30-1",
+      "citation": "21 CFR 11.30",
+      "quote": "Persons who use open systems to create, modify, maintain, or transmit electronic records shall employ procedures and controls designed to ensure the authenticity, integrity, and, as appropriate, the confidentiality of electronic records from the point of their creation to the point of their receipt.",
+      "type": "rule",
+      "plain": "A firm that creates, changes, keeps or sends electronic records on an open system (one whose access the people responsible for the records do not control, 11.3(b)(9)) has written procedures and controls that protect each record's authenticity (who made and sent it) and integrity (that it has not changed) the whole way, from creation to receipt. Strict reading used here (D0): a record received over an open system is not relied on until its authenticity and integrity have been checked on receipt. Confidentiality is the judgment in 11.30-2.",
+      "pair": {
+        "must": "A record whose authenticity and integrity were protected from creation to receipt, and checked on receipt, must be accepted.",
+        "must_not": "No record received over an open system is relied on unless its authenticity and integrity were protected from creation to receipt and checked on receipt."
+      },
+      "lean": {
+        "must": "GmpRules.Part11.S11_30.r11_30_must",
+        "must_not": "GmpRules.Part11.S11_30.r11_30_mustNot",
+        "do_nothing_fails": "GmpRules.Part11.S11_30.r11_30_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Map every path a record takes over an open system (e-mail, a supplier or contract laboratory portal, a cloud share) and name the control on each leg; a gap on one leg breaks the chain from creation to receipt."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.30-1",
+      "version": "v1",
+      "content_hash": "c45cc6e0f50e",
+      "url": "https://provengmp.org/rules/11/30#11.30-1"
+    },
+    {
+      "id": "11.30-2",
+      "citation": "21 CFR 11.30",
+      "quote": "and, as appropriate, the confidentiality of electronic records from the point of their creation to the point of their receipt.",
+      "type": "judgment",
+      "plain": "Records on an open system are also kept confidential from creation to receipt where that is appropriate: for example, patient or consumer data, complaint records with personal details, and the firm's confidential formulas and test results.",
+      "decider": "Quality unit with the firm's information security owner, in the system's risk assessment",
+      "evidence": [
+        "The list of record types on the open system and what each contains (personal data, trade secrets)",
+        "Who outside the firm can reach the system or the transmission path"
+      ],
+      "settles_into": {
+        "firm_decides": "Which kinds of record on each open system must be kept confidential, and the control that does it (encryption in transit and at rest, restricted sharing).",
+        "hard_rule": "No {listed confidential record type} is created, kept or sent on {the open system} without {its named confidentiality control}.",
+        "signals": [
+          "confidential records found readable by people outside the firm",
+          "records sent by a route the list does not cover"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "granularity",
+          "text": "Decide by record type, not by system: one portal can carry both public certificates and confidential batch data."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.30-2",
+      "version": "v1",
+      "content_hash": "9ce298501eba",
+      "url": "https://provengmp.org/rules/11/30#11.30-2"
+    },
+    {
+      "id": "11.30-3",
+      "citation": "21 CFR 11.30",
+      "quote": "Such procedures and controls shall include those identified in § 11.10, as appropriate,",
+      "type": "judgment",
+      "plain": "An open system also carries the closed-system controls of 11.10 ((a) validation through (k) documentation control), as appropriate. Strict baseline (D0): all eleven apply. A control is left out only where the firm's written assessment shows it cannot apply to that open system, with the reason on file; an exclusion without a written reason never counts.",
+      "decider": "Quality unit, in the system's validation plan and risk assessment",
+      "evidence": [
+        "The system's assessment against each of 11.10(a) to (k), with the reason for any control judged not appropriate",
+        "Validation records showing each applied control works"
+      ],
+      "settles_into": {
+        "firm_decides": "For each open system, which of the 11.10(a) to (k) controls it applies, and the written reason for any it excludes.",
+        "hard_rule": "No open system holds Part 11 records until each of 11.10(a) to (k) is in place or excluded in {the firm's written assessment} with {its written reason}.",
+        "signals": [
+          "an excluded control later found needed (for example, after an audit trail gap)",
+          "assessments not updated when the system changes"
+        ],
+        "lean": "GmpRules.Part11.S11_30.r11_30_controls_anyPlan"
+      },
+      "lean": {
+        "extra": [
+          "GmpRules.Part11.S11_30.baseline_needs_every_control",
+          "GmpRules.Part11.S11_30.exclusion_needs_rationale",
+          "GmpRules.Part11.S11_30.Control.all_complete"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Assess all eleven 11.10 controls for every open system, in order, so none is skipped by default; the 11.10 requirements (11.10(a) to 11.10(k)) give the detail of each."
+        },
+        {
+          "pattern": "records",
+          "text": "Keep the reason for each excluded control with the validation package, where an inspector will look."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.30-3",
+      "version": "v1",
+      "content_hash": "8a8835d0b95f",
+      "url": "https://provengmp.org/rules/11/30#11.30-3"
+    },
+    {
+      "id": "11.30-4",
+      "citation": "21 CFR 11.30",
+      "quote": "and additional measures such as document encryption and use of appropriate digital signature standards to ensure, as necessary under the circumstances, record authenticity, integrity, and confidentiality.",
+      "type": "judgment",
+      "plain": "Beyond the 11.10 controls, an open system uses added measures, such as encrypting documents and signing them with digital signatures under an appropriate standard, wherever they are needed to keep records authentic, intact and confidential. The firm lists which kinds of record need which measure; its list then binds every record of that kind.",
+      "decider": "Quality unit with the firm's information security owner",
+      "evidence": [
+        "The record types sent or kept on each open system and the risk to each in transit",
+        "The encryption and digital signature standards the firm adopts, and the tools that apply them"
+      ],
+      "settles_into": {
+        "firm_decides": "Which kinds of record need document encryption, which need a digital signature, and the standards the firm uses for each.",
+        "hard_rule": "No {listed record type} is sent or kept on an open system without {its listed encryption} and {its listed digital signature standard}.",
+        "signals": [
+          "records received that cannot be verified as unchanged",
+          "listed records found sent in plain form"
+        ],
+        "lean": "GmpRules.Part11.S11_30.r11_30_measures_anyPlan"
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "Records that leave the firm (certificates of analysis, batch records sent to a client, submissions) are the usual candidates for a digital signature, because the receiver must be able to verify who signed and that nothing changed."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "11.30-4",
+      "version": "v1",
+      "content_hash": "4a6493d4961c",
+      "url": "https://provengmp.org/rules/11/30#11.30-4"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

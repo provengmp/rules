@@ -1,0 +1,44 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 701.30",
+  "citation": "21 CFR 701.30",
+  "heading": "Ingredient names established for cosmetic ingredient labeling",
+  "part": "701",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/701/30",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-701.30",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "The Commissioner establishes the following names for the purpose of cosmetic ingredient labeling pursuant to paragraph (e) of § 701.3:"
+  ],
+  "lean_modules": [],
+  "requirements": [
+    {
+      "id": "701.30",
+      "citation": "21 CFR 701.30",
+      "quote": "The Commissioner establishes the following names for the purpose of cosmetic ingredient labeling pursuant to paragraph (e) of § 701.3:",
+      "type": "scope",
+      "plain": "FDA lists here the names it has established for ingredient declarations. The quote cites 701.3(e), the paragraph under which such names are established (by petition, or on the Commissioner's own initiative). The duty to use them, and the order of the other sources, is in 701.3(c)(1) to (4) (requirement 701.3(c)): where this list gives a name for an ingredient, the ingredient list on the label uses that name and no other. The list itself is a table that is not in the source text on file, so the rule set does not yet name the individual ingredients.",
+      "pointers": [
+        {
+          "pattern": "records",
+          "text": "Keep a mapping from each formula ingredient to the name used on the label, with its source (this list first, then the other sources 701.3(c) names, in its order), so a label change cannot drift from the required name."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "701.30",
+      "version": "v2",
+      "content_hash": "a864f4f0bdf3",
+      "url": "https://provengmp.org/rules/701/30#701.30",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

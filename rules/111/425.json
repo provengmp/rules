@@ -1,0 +1,50 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.425",
+  "citation": "21 CFR 111.425",
+  "heading": "What requirements apply to a packaged and labeled dietary supplement that is rejected for distribution?",
+  "part": "111",
+  "subpart": "L",
+  "url": "https://provengmp.org/rules/111/425",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.425",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "You must clearly identify, hold, and control under a quarantine system for appropriate disposition any packaged and labeled dietary supplement that is rejected for distribution."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartG"
+  ],
+  "requirements": [
+    {
+      "id": "111.425",
+      "citation": "21 CFR 111.425",
+      "quote": "You must clearly identify, hold, and control under a quarantine system for appropriate disposition any packaged and labeled dietary supplement that is rejected for distribution.",
+      "type": "rule",
+      "plain": "A rejected finished package is marked and held in quarantine until quality control personnel decide what happens to it. It looks exactly like good product, so the marking matters most here. This is the rule of 111.170 again.",
+      "pair": {
+        "must": "The system must let a marked, quarantined lot with a decision leave for its disposition.",
+        "must_not": "Rejected packages never leave unmarked, from outside quarantine, or without that decision."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.r111_170_must",
+        "must_not": "GmpRules.Part111.SubpartG.r111_170_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.r111_170_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartG.rejected_stays"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.425",
+      "version": "v2",
+      "content_hash": "440cbbc8c479",
+      "url": "https://provengmp.org/rules/111/425#111.425"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

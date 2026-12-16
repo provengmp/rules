@@ -1,0 +1,123 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 117.139",
+  "citation": "21 CFR 117.139",
+  "heading": "Recall plan",
+  "part": "117",
+  "subpart": "C",
+  "url": "https://provengmp.org/rules/117/139",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-117.139",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "For food with a hazard requiring a preventive control:",
+    "(a) You must establish a written recall plan for the food.",
+    "(b) The written recall plan must include procedures that describe the steps to be taken, and assign responsibility for taking those steps, to perform the following actions as appropriate to the facility:",
+    "(1) Directly notify the direct consignees of the food being recalled, including how to return or dispose of the affected food;",
+    "(2) Notify the public about any hazard presented by the food when appropriate to protect public health;",
+    "(3) Conduct effectiveness checks to verify that the recall is carried out; and",
+    "(4) Appropriately dispose of recalled food—e.g., through reprocessing, reworking, diverting to a use that does not present a safety concern, or destroying the food."
+  ],
+  "lean_modules": [
+    "GmpRules.Part117.SubpartC"
+  ],
+  "requirements": [
+    {
+      "id": "117.139(a)",
+      "citation": "21 CFR 117.139(a)",
+      "quote": "You must establish a written recall plan for the food.",
+      "type": "rule",
+      "plain": "Every food with a hazard requiring a preventive control has a written recall plan that covers it. The strict reading taken here (D0): no such food is distributed before its written recall plan is in place.",
+      "pair": {
+        "must": "A food with a hazard requiring a preventive control and a written recall plan covering it must be able to be distributed.",
+        "must_not": "No food with a hazard requiring a preventive control is ever distributed without a written recall plan that covers it."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_139_a_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_139_a_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_139_a_doNothingFails"
+      },
+      "pointers": [
+        {
+          "pattern": "scope",
+          "text": "A recall plan is not required by this section for a food with no hazard requiring a preventive control, but distribution records that let the firm find every consignee serve any recall."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.139(a)",
+      "version": "v1",
+      "content_hash": "966b7b86348f",
+      "url": "https://provengmp.org/rules/117/139#117.139(a)"
+    },
+    {
+      "id": "117.139(b)",
+      "citation": "21 CFR 117.139(b)",
+      "quote": "The written recall plan must include procedures that describe the steps to be taken, and assign responsibility for taking those steps, to perform the following actions as appropriate to the facility:",
+      "type": "rule",
+      "plain": "The recall plan has a procedure for each of four actions, and each procedure describes the steps and names who is responsible for taking them: (1) notifying the direct consignees directly, including telling them how to return or dispose of the food; (2) notifying the public about the hazard when that is needed to protect public health; (3) checking that the recall is actually carried out (effectiveness checks); and (4) disposing of the recalled food appropriately, for example by reprocessing, reworking, diverting it to a use that is not a safety concern, or destroying it. The strict reading taken here (D0): \"as appropriate to the facility\" shapes how each procedure is written, not whether it exists; all four are in every plan.",
+      "pair": {
+        "must": "A recall plan with all four procedures, each with its steps and a responsible person, and with return or disposal instructions for consignees, must be able to be adopted.",
+        "must_not": "No recall plan is ever adopted that lacks any of the four procedures, describes steps without naming who takes them, or leaves out how consignees return or dispose of the food."
+      },
+      "lean": {
+        "must": "GmpRules.Part117.SubpartC.r117_139_b_must",
+        "must_not": "GmpRules.Part117.SubpartC.r117_139_b_mustNot",
+        "do_nothing_fails": "GmpRules.Part117.SubpartC.r117_139_b_doNothingFails"
+      },
+      "variation_points": [
+        {
+          "change": "Leave a procedure out of the plan (for example, public notification for a food sold only to other manufacturers) as not appropriate to the facility.",
+          "risk": "The food reaches consumers through a route the firm did not foresee, and nobody knows who should tell the public or how.",
+          "control": "Only through the firm's own documented change process, with a written reason signed by the PCQI, and a named fallback person who decides on public notice if the situation changes."
+        }
+      ],
+      "pointers": [
+        {
+          "pattern": "who_decides",
+          "text": "Name a role and a deputy for each step, not only a person, so the plan still works when someone is away."
+        },
+        {
+          "pattern": "frequency",
+          "text": "Run a mock recall at least once a year and time how long it takes to reach every consignee; that is the effectiveness check of the plan itself."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "117.139(b)",
+      "version": "v1",
+      "content_hash": "5066eee4155a",
+      "url": "https://provengmp.org/rules/117/139#117.139(b)"
+    },
+    {
+      "id": "117.139(b)(2)",
+      "citation": "21 CFR 117.139(b)(2)",
+      "quote": "Notify the public about any hazard presented by the food when appropriate to protect public health;",
+      "type": "judgment",
+      "plain": "Whether a particular recall needs public notice is a judgment made at the time. The plan names who makes it and on what grounds.",
+      "decider": "The person the recall plan names as responsible for public notification, with the firm's senior management",
+      "evidence": [
+        "The hazard, its severity, and who may have eaten the food",
+        "How far the food went (retail, food service, consumers directly)",
+        "FDA's view, where the firm has consulted FDA"
+      ],
+      "settles_into": {
+        "firm_decides": "The criteria that require public notice (for example any food that reached consumers with a hazard that could cause serious illness), who decides, and how fast notice goes out.",
+        "hard_rule": "A recall of food that {meets the firm's criteria for public notice} has public notice issued by {responsible role} within {time} of the recall decision.",
+        "signals": [
+          "consumer illness reports after a recall without public notice",
+          "consignees unable to reach all their own customers"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "117.139(b)(2)",
+      "version": "v1",
+      "content_hash": "08a051dddf3b",
+      "url": "https://provengmp.org/rules/117/139#117.139(b)(2)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

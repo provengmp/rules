@@ -1,0 +1,125 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.155",
+  "citation": "21 CFR 111.155",
+  "heading": "What requirements apply to components of dietary supplements?",
+  "part": "111",
+  "subpart": "G",
+  "url": "https://provengmp.org/rules/111/155",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.155",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must visually examine each immediate container or grouping of immediate containers in a shipment that you receive for appropriate content label, container damage, or broken seals to determine whether the container condition may have resulted in contamination or deterioration of the components;",
+    "(b) You must visually examine the supplier's invoice, guarantee, or certification in a shipment you receive to ensure the components are consistent with your purchase order;",
+    "(c) You must quarantine components before you use them in the manufacture of a dietary supplement until:",
+    "(1) You collect representative samples of each unique lot of components (and, for components that you receive, of each unique shipment, and of each unique lot within each unique shipment);",
+    "(2) Quality control personnel review and approve the results of any tests or examinations conducted on components; and",
+    "(3) Quality control personnel approve the components for use in the manufacture of a dietary supplement, including approval of any treatment (including in-process adjustments) of components to make them suitable for use in the manufacture of a dietary supplement, and releases them from quarantine.",
+    "(d)(1) You must identify each unique lot within each unique shipment of components that you receive and any lot of components that you produce in a manner that allows you to trace the lot to the supplier, the date received, the name of the component, the status of the component (e.g., quarantined, approved, or rejected); and to the dietary supplement that you manufactured and distributed.",
+    "(2) You must use this unique identifier whenever you record the disposition of each unique lot within each unique shipment of components that you receive and any lot of components that you produce.",
+    "(e) You must hold components under conditions that will protect against contamination and deterioration, and avoid mixups."
+  ],
+  "lean_modules": [
+    "GmpRules.Part111.SubpartG"
+  ],
+  "requirements": [
+    {
+      "id": "111.155(a)",
+      "citation": "21 CFR 111.155(a)-(b)",
+      "quote": "You must visually examine each immediate container or grouping of immediate containers in a shipment that you receive for appropriate content label, container damage, or broken seals to determine whether the container condition may have resulted in contamination or deterioration of the components; (b) You must visually examine the supplier's invoice, guarantee, or certification in a shipment you receive to ensure the components are consistent with your purchase order;",
+      "type": "rule",
+      "plain": "When components arrive, someone looks at the containers for wrong labels, damage, and broken seals, and checks the supplier's papers against the order. A lot that was not checked is never released.",
+      "pair": {
+        "must": "The system must let a checked lot that meets the other conditions be released.",
+        "must_not": "A lot is never released before its containers and its papers were examined."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.received_must",
+        "must_not": "GmpRules.Part111.SubpartG.received_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.received_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.155(a)",
+      "version": "v2",
+      "content_hash": "24b86902de13",
+      "url": "https://provengmp.org/rules/111/155#111.155(a)"
+    },
+    {
+      "id": "111.155(c)",
+      "citation": "21 CFR 111.155(c)",
+      "quote": "You must quarantine components before you use them in the manufacture of a dietary supplement until:",
+      "type": "rule",
+      "plain": "Every lot of components, whether received or made by the firm itself, goes into quarantine and stays there until it is sampled, quality control personnel have approved its results, they have approved any treatment or in-process adjustment made to the component to make it suitable for use, and they have released it. Nothing goes straight from the truck to production. A lot is also held while any investigation on it is still open (follows the ProvenGMP baseline: any open investigation blocks release by quality control personnel).",
+      "pair": {
+        "must": "Quality control personnel can release a lot that is ready.",
+        "must_not": "A lot never leaves quarantine for use before it was sampled, its results were approved, any treatment of it was approved, and quality control personnel released it, and never while an investigation on it is open."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.received_must",
+        "must_not": "GmpRules.Part111.SubpartG.received_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.received_doNothingFails",
+        "extra": [
+          "GmpRules.Part111.SubpartG.no_release_from_the_truck",
+          "GmpRules.Part111.SubpartG.only_qc_releases_lot",
+          "GmpRules.Part111.SubpartG.open_investigation_holds_lot",
+          "GmpRules.Part111.SubpartG.unapproved_treatment_holds_lot",
+          "GmpRules.Part111.SubpartG.treating_needs_new_approval"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.155(c)",
+      "version": "v3",
+      "content_hash": "878166897801",
+      "url": "https://provengmp.org/rules/111/155#111.155(c)"
+    },
+    {
+      "id": "111.155(d)",
+      "citation": "21 CFR 111.155(d)(1)-(2)",
+      "quote": "You must identify each unique lot within each unique shipment of components that you receive and any lot of components that you produce in a manner that allows you to trace the lot to the supplier, the date received, the name of the component, the status of the component (e.g., quarantined, approved, or rejected); and to the dietary supplement that you manufactured and distributed. (2) You must use this unique identifier whenever you record the disposition of each unique lot within each unique shipment of components that you receive and any lot of components that you produce.",
+      "type": "rule",
+      "plain": "Each lot in each shipment, and each lot of components the firm makes itself, gets its own identifier, used in every record about it. With it the firm can go from a bottle back to the supplier, and from a supplier forward to every bottle. Two shipments of the same supplier lot get two identifiers.",
+      "pair": {
+        "must": "The system must let an identified lot that meets the other conditions be released.",
+        "must_not": "A lot without its own identifier is never released."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.received_must",
+        "must_not": "GmpRules.Part111.SubpartG.received_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.received_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.155(d)",
+      "version": "v2",
+      "content_hash": "890ee36ef0b5",
+      "url": "https://provengmp.org/rules/111/155#111.155(d)"
+    },
+    {
+      "id": "111.155(e)",
+      "citation": "21 CFR 111.155(e)",
+      "quote": "You must hold components under conditions that will protect against contamination and deterioration, and avoid mixups.",
+      "type": "rule",
+      "plain": "Components are stored so that they stay clean, do not spoil, and are not confused with each other.",
+      "pair": {
+        "must": "The system must let a suitable storage place be used.",
+        "must_not": "A place that does not protect against contamination, spoiling, and mixups is never used."
+      },
+      "lean": {
+        "must": "GmpRules.Part111.SubpartG.holding_must",
+        "must_not": "GmpRules.Part111.SubpartG.holding_mustNot",
+        "do_nothing_fails": "GmpRules.Part111.SubpartG.holding_doNothingFails"
+      },
+      "status": "machine_checked",
+      "key": "111.155(e)",
+      "version": "v1",
+      "content_hash": "c2741540c5c2",
+      "url": "https://provengmp.org/rules/111/155#111.155(e)"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

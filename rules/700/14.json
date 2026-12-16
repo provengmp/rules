@@ -1,0 +1,73 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 700.14",
+  "citation": "21 CFR 700.14",
+  "heading": "Use of vinyl chloride as an ingredient, including propellant of cosmetic aerosol products",
+  "part": "700",
+  "subpart": "B",
+  "url": "https://provengmp.org/rules/700/14",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-700.14",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) Vinyl chloride has been used as an ingredient in cosmetic aerosol products including hair sprays. Where such aerosol products are used in the confines of a small room, as is often the case, the level of vinyl chloride to which the individual may be exposed could be significantly in excess of the safe level established in connection with occupational exposure. Evidence indicates that vinyl chloride inhalation can result in acute toxicity, manifested by dizziness, headache, disorientation, and unconsciousness where inhaled at high concentrations. Studies also demonstrate carcinogenic effects in animals as a result of inhalation exposure to vinyl chloride. Furthermore, vinyl chloride has recently been linked to liver disease, including liver cancer, in workers engaged in the polymerization of vinyl chloride. It is the view of the Commissioner that vinyl chloride is a deleterious substance which may render any cosmetic aerosol product that contains it as an ingredient injurious to users. Accordingly, any cosmetic aerosol product containing vinyl chloride as an ingredient is deemed to be adulterated under section 601(a) of the Federal Food, Drug, and Cosmetic Act.",
+    "(b) Any cosmetic aerosol product containing vinyl chloride as an ingredient shipped within the jurisdiction of the Act is subject to regulatory action."
+  ],
+  "lean_modules": [
+    "GmpRules.Part700.General"
+  ],
+  "requirements": [
+    {
+      "id": "700.14(a)",
+      "citation": "21 CFR 700.14(a)",
+      "quote": "Accordingly, any cosmetic aerosol product containing vinyl chloride as an ingredient is deemed to be adulterated under section 601(a) of the Federal Food, Drug, and Cosmetic Act.",
+      "type": "rule",
+      "plain": "An aerosol cosmetic with vinyl chloride as an ingredient, including as a propellant, is adulterated and is never released for shipment. The ban covers vinyl chloride used as an ingredient at any level; the section names aerosols, so a non-aerosol product falls under the Act's general adulteration rules rather than this section.",
+      "pair": {
+        "must": "An aerosol cosmetic with no vinyl chloride as an ingredient must be releasable for shipment.",
+        "must_not": "An aerosol cosmetic with vinyl chloride as an ingredient, at any level, is never released for shipment."
+      },
+      "lean": {
+        "must": "GmpRules.Part700.r700_14_must",
+        "must_not": "GmpRules.Part700.r700_14_mustNot",
+        "do_nothing_fails": "GmpRules.Part700.r700_14_doNothingFails",
+        "extra": [
+          "GmpRules.Part700.all_sections_consistent"
+        ]
+      },
+      "pointers": [
+        {
+          "pattern": "coverage",
+          "text": "Include the propellant blend in the ingredient check: the propellant is an ingredient, and it is bought separately from the concentrate."
+        }
+      ],
+      "status": "machine_checked",
+      "key": "700.14(a)",
+      "version": "v1",
+      "content_hash": "13fc66d0a515",
+      "url": "https://provengmp.org/rules/700/14#700.14(a)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    },
+    {
+      "id": "700.14(b)",
+      "citation": "21 CFR 700.14(b)",
+      "quote": "Any cosmetic aerosol product containing vinyl chloride as an ingredient shipped within the jurisdiction of the Act is subject to regulatory action.",
+      "type": "scope",
+      "plain": "FDA may act against any such aerosol that is shipped. There is no cut-off date: every shipment is covered.",
+      "status": "machine_checked",
+      "key": "700.14(b)",
+      "version": "v1",
+      "content_hash": "d09f18a6a9ee",
+      "url": "https://provengmp.org/rules/700/14#700.14(b)",
+      "basis": "regulation",
+      "basis_label": "From the regulation"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}

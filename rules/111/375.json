@@ -1,0 +1,51 @@
+{
+  "name": "ProvenGMP Public Draft 0.1 · 21 CFR 111.375",
+  "citation": "21 CFR 111.375",
+  "heading": "Under this subpart K, what records must you make and keep?",
+  "part": "111",
+  "subpart": "K",
+  "url": "https://provengmp.org/rules/111/375",
+  "ecfr_url": "https://www.ecfr.gov/on/2026-12-10/title-21/section-111.375",
+  "source_as_of": "2026-12-10",
+  "regulation_text": [
+    "(a) You must make and keep records required under this subpart K in accordance with subpart P of this part.",
+    "(b) You must make and keep records of the written procedures for manufacturing operations."
+  ],
+  "lean_modules": [
+    "GmpRules.Retention"
+  ],
+  "requirements": [
+    {
+      "id": "111.375",
+      "citation": "21 CFR 111.375(a)-(b)",
+      "quote": "You must make and keep records required under this subpart K in accordance with subpart P of this part. (b) You must make and keep records of the written procedures for manufacturing operations.",
+      "type": "rule",
+      "plain": "The written procedures for manufacturing are kept, including old versions that were in use. Subpart P of Part 111 says for how long; the proof here works for any length of time.",
+      "pair": {
+        "must": "Every required manufacturing record must be put into retention.",
+        "must_not": "A manufacturing record is never thrown away before the time set by Subpart P is over."
+      },
+      "lean": {
+        "must": "GmpRules.retention_must",
+        "must_not": "GmpRules.retention_mustNot",
+        "do_nothing_fails": "GmpRules.retention_doNothingFails",
+        "extra": [
+          "GmpRules.early_discard_refused"
+        ]
+      },
+      "status": "machine_checked",
+      "key": "111.375",
+      "version": "v2",
+      "content_hash": "0852be2e7c03",
+      "url": "https://provengmp.org/rules/111/375#111.375"
+    }
+  ],
+  "license": {
+    "text": "CC BY 4.0",
+    "code": "Apache 2.0",
+    "regulation": "US government work, public domain"
+  },
+  "notice": "Baseline, not advice. A strict starting interpretation of the cited regulation; not legal or regulatory advice; does not establish compliance; not reviewed or endorsed by FDA. Provided as is, without warranty.",
+  "publisher": "ProvenGMP Association",
+  "schema": "https://provengmp.org/rules/schema.json"
+}
